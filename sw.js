@@ -5,7 +5,7 @@ const CACHE = "cultivation-life-cache";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/style.css", "data/bundle.js",
   "js/util.js", "js/settings.js", "js/audio.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js",
-  "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/help.js", "js/ui.js", "js/main.js",
+  "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js", "js/help.js", "js/ui.js", "js/main.js",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png"
 ];
 

@@ -1,0 +1,947 @@
+[
+ {
+  "id": "wolf",
+  "name": "Hungry Wolf",
+  "kind": "beast",
+  "realm": 0,
+  "hp": 0.7,
+  "dmg": 0.58,
+  "moves": [
+   {
+    "name": "bites",
+    "mult": 1
+   },
+   {
+    "name": "Pounce",
+    "mult": 1.7,
+    "cost": 6,
+    "stun": 0.1
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 0,
+    "perRealm": 0
+   },
+   "qi": {
+    "base": 4,
+    "perRealm": 3
+   }
+  },
+  "intro": "A hungry wolf circles you, ribs showing."
+ },
+ {
+  "id": "wild_boar",
+  "name": "Wild Boar",
+  "kind": "beast",
+  "realm": 0,
+  "hp": 0.9,
+  "dmg": 0.38,
+  "guard": 0.1,
+  "moves": [
+   {
+    "name": "gores",
+    "mult": 1
+   },
+   {
+    "name": "Charge",
+    "mult": 1.8,
+    "cost": 7,
+    "stun": 0.25
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 0,
+    "perRealm": 0
+   },
+   "qi": {
+    "base": 4,
+    "perRealm": 3
+   }
+  },
+  "intro": "A boar crashes out of the undergrowth."
+ },
+ {
+  "id": "mountain_tiger",
+  "name": "Mountain Tiger",
+  "kind": "beast",
+  "realm": 1,
+  "hp": 1.1,
+  "dmg": 0.89,
+  "moves": [
+   {
+    "name": "claws",
+    "mult": 1.1
+   },
+   {
+    "name": "Rend",
+    "mult": 1.9,
+    "cost": 8,
+    "crit": 0.3
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 5,
+    "perRealm": 8
+   },
+   "qi": {
+    "base": 8,
+    "perRealm": 8
+   }
+  },
+  "intro": "A tiger watches you from the rocks, tail twitching."
+ },
+ {
+  "id": "venom_serpent",
+  "name": "Venom Serpent",
+  "kind": "beast",
+  "realm": 1,
+  "hp": 0.8,
+  "dmg": 1.15,
+  "moves": [
+   {
+    "name": "bites",
+    "mult": 1
+   },
+   {
+    "name": "Venom Spit",
+    "mult": 1.4,
+    "cost": 5,
+    "pierce": true
+   },
+   {
+    "name": "Coil",
+    "mult": 0,
+    "kind": "guard",
+    "cost": 4,
+    "guard": {
+     "pct": 0.4,
+     "turns": 2
+    }
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 5,
+    "perRealm": 8
+   },
+   "qi": {
+    "base": 8,
+    "perRealm": 8
+   }
+  },
+  "intro": "Something long and green unwinds from the branch above you."
+ },
+ {
+  "id": "spirit_fox",
+  "name": "Spirit Fox",
+  "kind": "beast",
+  "realm": 2,
+  "hp": 0.9,
+  "dmg": 1.64,
+  "arts": [
+   "shadow_step_art"
+  ],
+  "moves": [
+   {
+    "name": "claws",
+    "mult": 1
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 10,
+    "perRealm": 10
+   },
+   "qi": {
+    "base": 14,
+    "perRealm": 12
+   }
+  },
+  "intro": "A fox with too many tails (and too much intelligence) bars your path."
+ },
+ {
+  "id": "iron_back_bear",
+  "name": "Iron-Back Bear",
+  "kind": "beast",
+  "realm": 2,
+  "hp": 1.4,
+  "guard": 0.2,
+  "arts": [
+   "plough_ox_body"
+  ],
+  "moves": [
+   {
+    "name": "mauls",
+    "mult": 1.2
+   },
+   {
+    "name": "Maul",
+    "mult": 2,
+    "cost": 8,
+    "stun": 0.3
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 10,
+    "perRealm": 10
+   },
+   "qi": {
+    "base": 14,
+    "perRealm": 12
+   }
+  },
+  "intro": "An enormous bear rises on its hind legs. Spirit qi shimmers on its back.",
+  "dmg": 0.56
+ },
+ {
+  "id": "thunder_eagle",
+  "name": "Thunder Eagle",
+  "kind": "beast",
+  "realm": 3,
+  "arts": [
+   "nine_heavens_thunder"
+  ],
+  "moves": [
+   {
+    "name": "dives",
+    "mult": 1.1
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 20,
+    "perRealm": 12
+   },
+   "qi": {
+    "base": 25,
+    "perRealm": 18
+   }
+  },
+  "intro": "Lightning crawls over the wings of an eagle that has circled you for hours.",
+  "dmg": 0.54
+ },
+ {
+  "id": "ghost_wolf_alpha",
+  "name": "Ghost Wolf Alpha",
+  "kind": "beast",
+  "realm": 3,
+  "hp": 1.2,
+  "power": 10,
+  "arts": [
+   "frost_needle_art"
+  ],
+  "moves": [
+   {
+    "name": "bites",
+    "mult": 1.1
+   },
+   {
+    "name": "Howl",
+    "mult": 0,
+    "kind": "buff",
+    "cost": 5,
+    "buff": {
+     "mult": 1.3,
+     "turns": 3
+    }
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 20,
+    "perRealm": 12
+   },
+   "qi": {
+    "base": 25,
+    "perRealm": 18
+   }
+  },
+  "intro": "A pale wolf as big as an ox leads the pack out of the fog.",
+  "dmg": 0.59
+ },
+ {
+  "id": "flame_lizard",
+  "name": "Flame Lizard",
+  "kind": "beast",
+  "realm": 4,
+  "dmg": 0.85,
+  "arts": [
+   "crimson_lotus_fire"
+  ],
+  "moves": [
+   {
+    "name": "lashes",
+    "mult": 1
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 30,
+    "perRealm": 15
+   },
+   "qi": {
+    "base": 40,
+    "perRealm": 25
+   }
+  },
+  "intro": "The cave floor glows. Something is breathing fire in the dark."
+ },
+ {
+  "id": "jade_python",
+  "name": "Jade Python",
+  "kind": "beast",
+  "realm": 4,
+  "hp": 1.5,
+  "guard": 0.2,
+  "arts": [
+   "ever_spring_art"
+  ],
+  "moves": [
+   {
+    "name": "constricts",
+    "mult": 1.2,
+    "stun": 0.2
+   },
+   {
+    "name": "Crush",
+    "mult": 2,
+    "cost": 8
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 30,
+    "perRealm": 15
+   },
+   "qi": {
+    "base": 40,
+    "perRealm": 25
+   }
+  },
+  "intro": "The jade pillar you were leaning on starts to move.",
+  "dmg": 0.53
+ },
+ {
+  "id": "moon_fox_matriarch",
+  "name": "Moon Fox Matriarch",
+  "kind": "beast",
+  "realm": 5,
+  "hp": 1.2,
+  "dmg": 1.83,
+  "arts": [
+   "heaven_deceiving_hex",
+   "shadow_step_art"
+  ],
+  "moves": [
+   {
+    "name": "claws",
+    "mult": 1
+   },
+   {
+    "name": "Moonlight Claw",
+    "mult": 1.9,
+    "cost": 6,
+    "pierce": true
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 50,
+    "perRealm": 20
+   },
+   "qi": {
+    "base": 70,
+    "perRealm": 35
+   }
+  },
+  "intro": "Nine pale tails fan out in the moonlight."
+ },
+ {
+  "id": "ice_qilin",
+  "name": "Ice Qilin",
+  "kind": "beast",
+  "realm": 6,
+  "hp": 1.4,
+  "dmg": 0.91,
+  "arts": [
+   "frost_needle_art",
+   "golden_bell_shield"
+  ],
+  "moves": [
+   {
+    "name": "tramples",
+    "mult": 1.3
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 80,
+    "perRealm": 25
+   },
+   "qi": {
+    "base": 120,
+    "perRealm": 50
+   }
+  },
+  "intro": "Frost spreads from the hooves of a qilin."
+ },
+ {
+  "id": "void_roc",
+  "name": "Void Roc",
+  "kind": "beast",
+  "realm": 7,
+  "hp": 1.3,
+  "dmg": 2.25,
+  "arts": [
+   "void_walking_step",
+   "thunder_dragon_roar"
+  ],
+  "moves": [
+   {
+    "name": "rakes",
+    "mult": 1.2
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 120,
+    "perRealm": 30
+   },
+   "qi": {
+    "base": 200,
+    "perRealm": 70
+   }
+  },
+  "intro": "The sky tears open and a roc as big as a mountain looks down."
+ },
+ {
+  "id": "dragon_spawn",
+  "name": "Azure Dragon Spawn",
+  "kind": "beast",
+  "realm": 8,
+  "hp": 1.6,
+  "dmg": 2.31,
+  "arts": [
+   "thunder_dragon_roar",
+   "tribulation_tempered_body"
+  ],
+  "moves": [
+   {
+    "name": "lashes",
+    "mult": 1.3
+   },
+   {
+    "name": "Dragonfire",
+    "mult": 2.2,
+    "cost": 9,
+    "pierce": true
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 180,
+    "perRealm": 40
+   },
+   "qi": {
+    "base": 300,
+    "perRealm": 90
+   }
+  },
+  "intro": "A young dragon, proud and bored, uncoils above the clouds."
+ },
+ {
+  "id": "chaos_behemoth",
+  "name": "Chaos Behemoth",
+  "kind": "beast",
+  "realm": 9,
+  "hp": 2,
+  "dmg": 1.6,
+  "arts": [
+   "unbroken_vajra",
+   "heart_of_the_sun"
+  ],
+  "moves": [
+   {
+    "name": "tramples",
+    "mult": 1.4
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 250,
+    "perRealm": 50
+   },
+   "qi": {
+    "base": 500,
+    "perRealm": 150
+   }
+  },
+  "intro": "The ground itself pushes back at you."
+ },
+ {
+  "id": "village_bully",
+  "name": "Village Bully",
+  "kind": "human",
+  "realm": 0,
+  "hp": 0.7,
+  "dmg": 0.67,
+  "moves": [
+   {
+    "name": "punches",
+    "mult": 1
+   },
+   {
+    "name": "Dirty Trick",
+    "mult": 1.4,
+    "cost": 5,
+    "pierce": true
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 1,
+    "perRealm": 1
+   }
+  },
+  "intro": "The bully cracks his knuckles and grins."
+ },
+ {
+  "id": "thug",
+  "name": "Street Thug",
+  "kind": "human",
+  "realm": 0,
+  "hp": 0.8,
+  "dmg": 0.46,
+  "arts": [
+   "beggar_fortune_palm"
+  ],
+  "moves": [
+   {
+    "name": "swings",
+    "mult": 1
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 3,
+    "perRealm": 3
+   }
+  },
+  "intro": "A thug steps out of the alley with a cudgel."
+ },
+ {
+  "id": "bandit",
+  "name": "Bandit",
+  "kind": "human",
+  "realm": 0,
+  "hp": 0.9,
+  "dmg": 0.44,
+  "arts": [
+   "three_foot_sword"
+  ],
+  "loot": {
+   "gold": {
+    "base": 8,
+    "perRealm": 6
+   }
+  },
+  "intro": "A bandit leaps out, blade drawn. “Your purse, or your life!”"
+ },
+ {
+  "id": "bandit_chief",
+  "name": "Bandit Chief",
+  "kind": "human",
+  "realm": 1,
+  "hp": 1.3,
+  "guard": 0.1,
+  "arts": [
+   "three_foot_sword",
+   "iron_body"
+  ],
+  "loot": {
+   "gold": {
+    "base": 20,
+    "perRealm": 15
+   },
+   "qi": {
+    "base": 6,
+    "perRealm": 6
+   }
+  },
+  "intro": "The chief of the bandits wants a word. His men are not talking.",
+  "dmg": 0.87
+ },
+ {
+  "id": "rogue_cultivator",
+  "name": "Rogue Cultivator",
+  "kind": "human",
+  "realm": 2,
+  "arts": [
+   "blazing_palm",
+   "wind_step"
+  ],
+  "loot": {
+   "gold": {
+    "base": 25,
+    "perRealm": 15
+   },
+   "qi": {
+    "base": 15,
+    "perRealm": 12
+   }
+  },
+  "intro": "A rogue cultivator in patched robes sizes you up for your pouch.",
+  "dmg": 0.76
+ },
+ {
+  "id": "sect_renegade",
+  "name": "Sect Renegade",
+  "kind": "human",
+  "realm": 3,
+  "hp": 1.1,
+  "dmg": 0.67,
+  "arts": [
+   "gleaming_edge",
+   "lantern_ward",
+   "clear_mind"
+  ],
+  "loot": {
+   "gold": {
+    "base": 40,
+    "perRealm": 20
+   },
+   "qi": {
+    "base": 25,
+    "perRealm": 18
+   }
+  },
+  "intro": "A renegade disciple, hunted by his sect, will not be taken alive."
+ },
+ {
+  "id": "blood_cultivator",
+  "name": "Blood Cultivator",
+  "kind": "human",
+  "realm": 4,
+  "hp": 1.1,
+  "dmg": 1.18,
+  "arts": [
+   "soul_rending_whisper",
+   "thorn_vine_curse",
+   "stubborn_weed"
+  ],
+  "loot": {
+   "gold": {
+    "base": 60,
+    "perRealm": 25
+   },
+   "qi": {
+    "base": 45,
+    "perRealm": 28
+   }
+  },
+  "intro": "The smell of iron reaches you before the man does."
+ },
+ {
+  "id": "demonic_elder",
+  "name": "Demonic Elder",
+  "kind": "human",
+  "realm": 5,
+  "hp": 1.3,
+  "dmg": 0.46,
+  "arts": [
+   "soul_rending_whisper",
+   "heaven_deceiving_hex",
+   "nine_lives_art"
+  ],
+  "loot": {
+   "gold": {
+    "base": 90,
+    "perRealm": 30
+   },
+   "qi": {
+    "base": 80,
+    "perRealm": 40
+   }
+  },
+  "intro": "An elder of the demonic path steps from the shadows. Behind him, nothing casts a shadow."
+ },
+ {
+  "id": "heretic_patriarch",
+  "name": "Heretic Patriarch",
+  "kind": "human",
+  "realm": 6,
+  "hp": 1.5,
+  "dmg": 2.4,
+  "arts": [
+   "thousand_blade_rain",
+   "dao_of_causality",
+   "tribulation_tempered_body"
+  ],
+  "loot": {
+   "gold": {
+    "base": 130,
+    "perRealm": 35
+   },
+   "qi": {
+    "base": 150,
+    "perRealm": 60
+   }
+  },
+  "intro": "A patriarch long thought dead opens his eyes.",
+  "moves": [
+   {
+    "name": "strikes",
+    "mult": 1.3
+   }
+  ]
+ },
+ {
+  "id": "sword_hermit",
+  "name": "Sword Hermit",
+  "kind": "human",
+  "realm": 7,
+  "hp": 1.3,
+  "dmg": 3.08,
+  "arts": [
+   "sword_dao_unity",
+   "void_walking_step"
+  ],
+  "loot": {
+   "gold": {
+    "base": 180,
+    "perRealm": 40
+   },
+   "qi": {
+    "base": 240,
+    "perRealm": 80
+   }
+  },
+  "intro": "An old man sits on the cliff with a sword across his knees. “Draw,” he says.",
+  "moves": [
+   {
+    "name": "strikes",
+    "mult": 1.3
+   }
+  ]
+ },
+ {
+  "id": "ancient_sovereign",
+  "name": "Ancient Sovereign",
+  "kind": "human",
+  "realm": 8,
+  "hp": 1.8,
+  "dmg": 1.71,
+  "arts": [
+   "heaven_thunder_dao",
+   "undying_emperor_body",
+   "dao_of_causality"
+  ],
+  "loot": {
+   "gold": {
+    "base": 250,
+    "perRealm": 50
+   },
+   "qi": {
+    "base": 350,
+    "perRealm": 100
+   }
+  },
+  "intro": "An emperor from an era that has no name rises from the throne.",
+  "moves": [
+   {
+    "name": "strikes",
+    "mult": 1.3
+   }
+  ]
+ },
+ {
+  "id": "restless_ghost",
+  "name": "Restless Ghost",
+  "kind": "spirit",
+  "realm": 1,
+  "hp": 0.8,
+  "dmg": 0.89,
+  "moves": [
+   {
+    "name": "chills",
+    "mult": 1,
+    "pierce": true
+   },
+   {
+    "name": "Wail",
+    "mult": 1.5,
+    "cost": 6,
+    "stun": 0.25
+   }
+  ],
+  "loot": {
+   "qi": {
+    "base": 8,
+    "perRealm": 6
+   }
+  },
+  "intro": "The temperature drops. Something remembers dying here."
+ },
+ {
+  "id": "corpse_puppet",
+  "name": "Corpse Puppet",
+  "kind": "spirit",
+  "realm": 2,
+  "hp": 1.3,
+  "dmg": 0.8,
+  "guard": 0.15,
+  "moves": [
+   {
+    "name": "flails",
+    "mult": 1.1
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 8,
+    "perRealm": 6
+   },
+   "qi": {
+    "base": 14,
+    "perRealm": 10
+   }
+  },
+  "intro": "A corpse lurches forward with a talisman on its forehead."
+ },
+ {
+  "id": "blood_wraith",
+  "name": "Blood Wraith",
+  "kind": "spirit",
+  "realm": 3,
+  "arts": [
+   "soul_rending_whisper"
+  ],
+  "moves": [
+   {
+    "name": "claws",
+    "mult": 1
+   }
+  ],
+  "loot": {
+   "qi": {
+    "base": 25,
+    "perRealm": 18
+   }
+  },
+  "intro": "A red mist coalesces into a face.",
+  "dmg": 0.43
+ },
+ {
+  "id": "formation_guardian",
+  "name": "Formation Guardian",
+  "kind": "construct",
+  "realm": 4,
+  "hp": 1.5,
+  "guard": 0.25,
+  "arts": [
+   "golden_bell_shield"
+  ],
+  "moves": [
+   {
+    "name": "slams",
+    "mult": 1.2
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 25,
+    "perRealm": 15
+   },
+   "qi": {
+    "base": 40,
+    "perRealm": 25
+   }
+  },
+  "intro": "The ancient stone figure turns its head.",
+  "dmg": 0.32
+ },
+ {
+  "id": "stone_giant",
+  "name": "Stone Giant",
+  "kind": "construct",
+  "realm": 5,
+  "hp": 2,
+  "dmg": 1.33,
+  "guard": 0.3,
+  "arts": [
+   "tribulation_tempered_body"
+  ],
+  "moves": [
+   {
+    "name": "slams",
+    "mult": 1.3,
+    "stun": 0.3
+   }
+  ],
+  "loot": {
+   "gold": {
+    "base": 40,
+    "perRealm": 20
+   },
+   "qi": {
+    "base": 70,
+    "perRealm": 35
+   }
+  },
+  "intro": "The mountain stands up."
+ },
+ {
+  "id": "heart_demon",
+  "name": "Heart Demon",
+  "kind": "spirit",
+  "realm": 5,
+  "hp": 1.2,
+  "dmg": 1.54,
+  "arts": [
+   "heaven_deceiving_hex"
+  ],
+  "moves": [
+   {
+    "name": "whispers",
+    "mult": 1.2,
+    "pierce": true
+   }
+  ],
+  "loot": {
+   "qi": {
+    "base": 80,
+    "perRealm": 40
+   }
+  },
+  "intro": "Your own voice speaks, from a mouth that is not yours. “You are not worthy.”"
+ },
+ {
+  "id": "tribulation_phantom",
+  "name": "Tribulation Phantom",
+  "kind": "spirit",
+  "realm": 6,
+  "hp": 1.4,
+  "dmg": 1.74,
+  "arts": [
+   "thunder_dragon_roar",
+   "tribulation_tempered_body"
+  ],
+  "moves": [
+   {
+    "name": "strikes",
+    "mult": 1.2
+   }
+  ],
+  "loot": {
+   "qi": {
+    "base": 150,
+    "perRealm": 60
+   }
+  },
+  "intro": "Lightning takes the shape of a man."
+ }
+]

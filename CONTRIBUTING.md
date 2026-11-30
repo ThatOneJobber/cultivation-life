@@ -79,6 +79,7 @@ Inside an outcome's `"effects"`:
 | `lifespan` | Change how many years the character can live. |
 | `learn` | Teach the player arts: `["blazing_palm"]`. Ids come from `data/techniques.json`. It is equipped automatically if a slot is free. Arts that "choose their reader" may refuse the player. |
 | `learnRandom` | Teach one random art: `{ "grade": [1, 2], "type": "attack" }` (`type` is optional). Great for treasure events. |
+| `battle` | Start a turn-based fight (see **Battles** below). It should be the only thing in an outcome's effects besides `win`/`lose`/`flee` text. |
 | `forget` | Remove arts: `"all"` or `["art_id"]`. Use it when a manual is stolen or sold. |
 | `items` | Give or take items: `{ "healing_pill": 2 }` gives two, `{ "antidote": -1 }` removes one. Ids come from `data/items.json`. |
 | `setFlags` | List of story flags to set, e.g. `["savedStranger"]`. |
@@ -167,6 +168,28 @@ A mission is a one-year job with outcomes, written just like an event choice:
 - `risk` is `low`, `medium` or `high` (shown to the player). `sects` (optional) restricts it to those sects, `minRank` and `minRealm` limit who sees it, and `if` takes the usual conditions.
 - Missions replace the random event for that year, so the outcome text is the event. Keep merit rewards roughly: low 8-12, medium 20-25, high 40-55 (plus `perRealm`). Ranks are paced for about 34 missions in a life.
 - The build checks that every sect has at least two missions at every rank.
+
+## Battles (`data/enemies.json`)
+
+An outcome can start a fight with `battle`. The player's equipped arts become their skills, and the enemy fights with the arts and `moves` listed in `data/enemies.json`:
+
+```json
+{ "text": "The wolf lunges.",
+  "effects": { "battle": {
+    "enemy": "wolf",                      // an id, a list of ids, or { "kind": "beast", "offset": 0 }
+    "lethal": false,                      // true: losing means death
+    "canFlee": true,
+    "realm": 0, "relative": false,        // relative: enemy realm = yours + realm
+    "win":  { "text": "You drive it off.", "effects": { "karma": 2 } },
+    "lose": { "text": "It leaves you bleeding.", "effects": { "gold": -5 } },
+    "flee": { "text": "You run." } } } }
+```
+
+- `{ "kind": "beast", "offset": 0 }` picks the enemy of that kind closest to your realm (plus offset), so one event stays fair from realm 0 to realm 9.
+- Do not put `health` in win or lose effects: battle wounds already carry over to your health.
+- Each enemy may list `loot`, which is paid automatically on a win.
+- Enemy fields: `kind`, `realm`, `hp` and `dmg` (multipliers), `power`, `guard` (0 to 0.6), `arts` (ids from `data/techniques.json`), `moves` (natural attacks: `{ "name": "bites", "mult": 1, "cost": 0, "stun": 0.2, "crit": 0.2, "pierce": true }`) and `intro`.
+- To check the balance after you add an enemy: `node tools/battle-sim.js --kit=good --enemy=your_id`. Aim for about 90% wins for weak foes, 70% for ordinary ones, 50% for elites and 35% for bosses with a character whose arts match their realm.
 
 ## Achievements (`data/achievements.json`)
 

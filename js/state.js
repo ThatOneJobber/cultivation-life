@@ -112,6 +112,7 @@
       G.tech.learn(p, "basic_breathing"); // everyone in the old days had this
     }
     if (!p.techEquip) p.techEquip = [];
+    if (p.pending === "__battle__" && !p.battle) p.pending = null; // a save from mid-battle with no battle data
     Object.keys(p.tech).forEach(id => { if (!G.tech.def(id)) delete p.tech[id]; });
     p.techEquip = p.techEquip.filter(id => U.hasOwn(p.tech, id)).slice(0, G.tech.slots(p));
     if (!G.sects.def(p.sect)) p.sect = null; // v0.4 saves: sects had no ranks, so members start at the bottom

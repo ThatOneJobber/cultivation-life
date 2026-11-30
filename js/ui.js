@@ -150,6 +150,43 @@
 
   const act = fn => () => { fn(); render(); };
 
+  /* ---------- battle ---------- */
+  function battleBar(label, cur, max, color, extra) {
+    const r = el("div", "row");
+    r.innerHTML = "<span>" + label + '</span><div class="bar"><div class="fill" style="width:' + Math.max(0, Math.min(100, cur / max * 100)) + "%;background:" + color + '"></div></div><span class="val">' + Math.max(0, Math.round(cur)) + (extra || "") + "</span>";
+    return r;
+  }
+
+  function renderBattle(a) {
+    const p = S.p, b = p.battle, B = G.battle;
+    a.appendChild(el("div", "prompt battle-title", "⚔ " + b.foe.name + " · " + D.realms[b.foe.realm].name + " · round " + b.turn + (b.spec.lethal ? " · to the death" : "")));
+    const box = el("div", "battle");
+    box.appendChild(battleBar(b.foe.name.length > 12 ? "Enemy" : b.foe.name, b.foe.hp, b.foe.max, "#c0504d", " / " + b.foe.max));
+    box.appendChild(battleBar("You", b.me.hp, b.me.max, "#4caf82", " / " + b.me.max));
+    box.appendChild(battleBar("Energy", b.me.en, b.me.enMax, "#5b8dd6", " / " + b.me.enMax));
+    const fxs = c => Object.keys(c.fx).filter(k => c.fx[k]).map(k => ({ guard: "🛡", dodge: "💨", shield: "🔰", buff: "⬆", curse: "⬇", revive: "✦", stun: "💫", free: "∞" }[k] || k)).join(" ");
+    if (fxs(b.me) || fxs(b.foe)) box.appendChild(el("div", "note", "You: " + (fxs(b.me) || "-") + "  ·  " + b.foe.name + ": " + (fxs(b.foe) || "-")));
+    const log = el("div", "blog");
+    b.log.slice(-6).forEach(t => log.appendChild(el("div", "", t)));
+    box.appendChild(log);
+    a.appendChild(box);
+    const go = action => () => { E.battleAct(action); render(); };
+    const row = el("div", "btnrow");
+    addBtn(row, "👊 Strike", go({ type: "strike" }));
+    addBtn(row, "🛡 Defend", go({ type: "defend" }));
+    a.appendChild(row);
+    B.skillsFor(p).forEach(sk => {
+      const free = b.me.fx.free;
+      const cost = free ? 0 : sk.cost;
+      addBtn(a, sk.name + (cost ? " · " + cost + " energy" : "") + " — " + sk.tip, go({ type: "skill", id: sk.id }), "choice", cost > b.me.en);
+    });
+    const row2 = el("div", "btnrow");
+    B.healItems(p).slice(0, 2).forEach(d => addBtn(row2, "💊 " + d.name + " ×" + G.items.count(p, d.id), go({ type: "item", id: d.id })));
+    if (b.spec.canFlee) addBtn(row2, "🏃 Flee (" + Math.round(B.fleeChance(p) * 100) + "%)", go({ type: "flee" }));
+    addBtn(row2, "⏩ Auto", () => { E.battleAuto(); render(); });
+    a.appendChild(row2);
+  }
+
   function renderActions() {
     const p = S.p, a = $("actions");
     a.innerHTML = "";
@@ -158,6 +195,7 @@
       addBtn(a, "Reincarnate", () => reincarnate(), "primary");
       return;
     }
+    if (p.battle) { renderBattle(a); return; }
     if (p.pending) {
       const ev = E.eventById(p.pending);
       a.appendChild(el("div", "prompt", "What do you do?"));

@@ -112,3 +112,8 @@ button.gold:hover:not(:disabled){box-shadow:0 0 14px rgba(212,175,55,.35)}
 
 .gr{font-size:.78em;letter-spacing:.02em}
 .g1{color:#c9b458}.g2{color:#7fc8a9}.g3{color:#7fa8e0}.g4{color:#b48ae8}.g5{color:#f0a05c}.g6{color:#ff7a7a;text-shadow:0 0 6px rgba(255,122,122,.45)}
+
+.battle{background:#0d1a15;border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:4px}
+.blog{font-size:12.5px;color:var(--dim);min-height:5.2em;display:flex;flex-direction:column;gap:1px;margin-top:4px}
+.blog div:last-child{color:var(--text)}
+.battle-title{color:#e0a96d}

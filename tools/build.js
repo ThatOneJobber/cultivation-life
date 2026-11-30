@@ -29,6 +29,7 @@ const sects = readJson("data/sects.json");
 const missions = readJson("data/missions.json");
 const karma = readJson("data/karma.json");
 const achievements = readJson("data/achievements.json");
+const enemies = readJson("data/enemies.json");
 const eventFiles = fs.readdirSync(path.join(ROOT, "data/events")).filter(f => f.endsWith(".json")).sort();
 const events = [];
 const eventFileOf = {};
@@ -76,7 +77,7 @@ for (const p of BALANCE_PATHS) if (!Number.isFinite(getPath(balance, p))) err("d
 for (const [a, b] of [["regen.min", "regen.max"], ["oldAge.drainMin", "oldAge.drainMax"], ["meditation.riskDamageMin", "meditation.riskDamageMax"], ["breakthrough.failDamageMin", "breakthrough.failDamageMax"]]) {
   if (getPath(balance, a) > getPath(balance, b)) err("data/balance.json", a + " is greater than " + b);
 }
-for (const p of ["eventChance", "seclusion.eventChance", "meditation.riskChance", "oldAge.start"]) {
+for (const p of ["eventChance", "secondEventChance", "seclusion.eventChance", "meditation.riskChance", "oldAge.start"]) {
   const v = getPath(balance, p);
   if (Number.isFinite(v) && (v < 0 || v > 1)) err("data/balance.json", "\"" + p + "\" must be between 0 and 1");
 }
@@ -188,7 +189,7 @@ else techniques.forEach(t => {
 const EVENT_KEYS = ["id", "text", "minAge", "maxAge", "minRealm", "maxRealm", "weight", "once", "if", "choices"];
 const CHOICE_KEYS = ["label", "if", "outcomes"];
 const OUTCOME_KEYS = ["chance", "scale", "bonus", "if", "text", "effects"];
-const EFFECT_KEYS = EFFECT_NUM.concat(["merit", "bond", "partner", "child", "trainChild", "losePartner", "items", "learn", "learnRandom", "forget", "setFlags", "sect", "leaveSect", "die"]);
+const EFFECT_KEYS = EFFECT_NUM.concat(["merit", "bond", "partner", "child", "trainChild", "losePartner", "items", "learn", "learnRandom", "forget", "battle", "setFlags", "sect", "leaveSect", "die"]);
 const SCALE_KEYS = cond.NUM_NAMES;
 
 const seenIds = new Set();
@@ -224,6 +225,29 @@ function checkEffects(fx, ow) {
   if (fx.learn !== undefined) {
     if (!Array.isArray(fx.learn) || !fx.learn.every(s => typeof s === "string")) err(ow, "learn must be an array of technique ids");
     else fx.learn.forEach(id => { if (!techIds.includes(id)) err(ow, "learn: unknown technique \"" + id + "\" (see data/techniques.json)"); });
+  }
+  if (fx.battle !== undefined) {
+    const bt = fx.battle, bw = ow + " battle";
+    if (!bt || typeof bt !== "object" || Array.isArray(bt)) err(ow, "battle must be an object");
+    else {
+      checkUnknown(bt, ["enemy", "realm", "relative", "lethal", "canFlee", "win", "lose", "flee"], bw);
+      const en = bt.enemy, ids = (enemies || []).map(e => e.id);
+      if (typeof en === "string") { if (!ids.includes(en)) err(bw, "unknown enemy \"" + en + "\" (see data/enemies.json)"); }
+      else if (Array.isArray(en)) { if (!en.length || !en.every(x => ids.includes(x))) err(bw, "enemy list must hold ids from data/enemies.json"); }
+      else if (en && typeof en === "object") {
+        checkUnknown(en, ["kind", "offset"], bw + " enemy");
+        if (en.kind !== undefined && !(enemies || []).some(e => e.kind === en.kind)) err(bw, "no enemy of kind \"" + en.kind + "\"");
+        if (en.offset !== undefined && !Number.isInteger(en.offset)) err(bw, "enemy.offset must be a whole number");
+      } else err(bw, "needs \"enemy\": an id, a list of ids, or { \"kind\": \"beast\", \"offset\": 0 }");
+      if (bt.realm !== undefined && !Number.isInteger(bt.realm)) err(bw, "realm must be a whole number (raises or lowers the enemy's realm)");
+      ["win", "lose", "flee"].forEach(k => {
+        const o = bt[k];
+        if (o === undefined) return;
+        if (!o || typeof o !== "object") { err(bw, k + " must be { \"text\": ..., \"effects\": {...} }"); return; }
+        checkUnknown(o, ["text", "effects"], bw + " " + k);
+        if (o.effects) { if (o.effects.battle || o.effects.die && k === "win") err(bw, k + " effects cannot start a battle"); checkEffects(o.effects, bw + " " + k); }
+      });
+    }
   }
   if (fx.learnRandom !== undefined) {
     const lr = fx.learnRandom, n = (balance.techniques.grades || []).length;
@@ -299,6 +323,37 @@ for (const ev of events) {
     checkOutcomes(c.outcomes, cw);
   });
 }
+
+/* ---------- validate enemies ---------- */
+if (!Array.isArray(enemies)) err("data/enemies.json", "must be an array");
+else {
+  const eids = new Set();
+  enemies.forEach(en => {
+    const w = "enemy \"" + (en && en.id) + "\" (data/enemies.json)";
+    if (!en || typeof en.id !== "string" || !en.id) { err(w, "needs an id"); return; }
+    if (eids.has(en.id)) err(w, "duplicate id");
+    eids.add(en.id);
+    checkUnknown(en, ["id", "name", "kind", "realm", "hp", "dmg", "power", "guard", "arts", "moves", "loot", "intro"], w);
+    if (typeof en.name !== "string") err(w, "needs a name");
+    if (typeof en.kind !== "string") err(w, "needs a kind (beast, human, spirit, construct...)");
+    if (!Number.isInteger(en.realm) || en.realm < 0 || en.realm >= realms.length) err(w, "realm must be 0 to " + (realms.length - 1));
+    ["hp", "dmg"].forEach(k => { if (en[k] !== undefined && !(en[k] > 0 && en[k] <= 5)) err(w, k + " must be a multiplier above 0 and at most 5"); });
+    if (en.guard !== undefined && !(en.guard >= 0 && en.guard <= 0.6)) err(w, "guard must be 0 to 0.6");
+    if (en.power !== undefined && !(en.power >= 0)) err(w, "power must be 0 or more");
+    (en.arts || []).forEach(id => { if (!techIds.includes(id)) err(w, "unknown art \"" + id + "\""); });
+    (en.moves || []).forEach(m => {
+      if (typeof m.name !== "string") err(w, "every move needs a name");
+      checkUnknown(m, ["name", "kind", "mult", "cost", "crit", "stun", "pierce", "heal", "buff", "curse", "guard", "dodge", "shield", "en"], w + " move " + m.name);
+      if (m.kind !== undefined && !["attack", "guard", "heal", "buff", "focus"].includes(m.kind)) err(w, "move kind must be attack, guard, heal, buff or focus");
+    });
+    if (!(en.arts || []).length && !(en.moves || []).length) err(w, "needs arts or moves");
+    if (en.loot) checkEffects(en.loot, w + " loot");
+  });
+}
+const nb = balance && balance.battle;
+if (!nb) err("data/balance.json", "needs a \"battle\" section");
+else ["hpBase", "hpPerRealm", "healthFloor", "energyBase", "energyPerRealm", "energyInt", "energyRegen", "realmScale", "strike", "strikeEnergy", "defendReduce", "defendEnergy", "foeMastery", "fleeBase", "fleeLuck", "fleePerRealmGap", "turnLimit", "loseHealth", "powerCap", "powerDiv", "guardCap", "guardShare", "woundShare"]
+  .forEach(k => { if (!Number.isFinite(nb[k])) err("data/balance.json battle", k + " must be a number"); });
 
 /* ---------- validate achievements ---------- */
 if (!Array.isArray(achievements)) err("data/achievements.json", "must be an array");
@@ -449,7 +504,7 @@ function done() {
     console.error("\nbundle.js was NOT updated.");
     process.exit(1);
   }
-  const data = { realms, roots, flavor, balance, items, techniques, sects, missions, karma, achievements, events };
+  const data = { realms, roots, flavor, balance, items, techniques, sects, missions, karma, achievements, enemies, events };
   const out = "/* AUTO-GENERATED by tools/build.js from the files in data/. Do not edit by hand. */\n" +
     "globalThis.Game = globalThis.Game || {};\nGame.data = " + JSON.stringify(data) + ";\n";
   fs.writeFileSync(path.join(ROOT, "data/bundle.js"), out);

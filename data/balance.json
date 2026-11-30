@@ -1,8 +1,8 @@
 {
-  "eventChance": 0.75,
+  "eventChance": 0.9,
   "regen": {
-    "min": 0,
-    "max": 3,
+    "min": 2,
+    "max": 5,
     "perRealm": 1
   },
   "oldAge": {
@@ -171,5 +171,42 @@
       "intelligencePerTalent": 0.2,
       "luckPerTalent": 0.1
     }
-  }
+  },
+  "battle": {
+    "hpBase": 60,
+    "hpPerRealm": 40,
+    "healthFloor": 0.35,
+    "energyBase": 30,
+    "energyPerRealm": 10,
+    "energyInt": 0.25,
+    "energyRegen": 3,
+    "realmScale": 0.6,
+    "strike": 9,
+    "strikeEnergy": 4,
+    "defendReduce": 0.6,
+    "defendEnergy": 6,
+    "skill": {
+      "base": 12,
+      "perGrade": 4,
+      "costBase": 4,
+      "costPerGrade": 3
+    },
+    "crit": {
+      "base": 0.08,
+      "luck": 0.002,
+      "mult": 1.6
+    },
+    "foeMastery": 1.15,
+    "fleeBase": 0.45,
+    "fleeLuck": 0.003,
+    "fleePerRealmGap": 0.12,
+    "turnLimit": 40,
+    "loseHealth": 25,
+    "powerCap": 80,
+    "powerDiv": 130,
+    "guardCap": 0.45,
+    "guardShare": 0.75,
+    "woundShare": 0.6
+  },
+  "secondEventChance": 0.35
 }

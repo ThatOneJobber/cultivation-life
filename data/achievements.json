@@ -544,5 +544,45 @@
    "totalKarma>=2000"
   ],
   "reward": 40
+ },
+ {
+  "id": "first_blood",
+  "cat": "Combat",
+  "name": "First Blood",
+  "desc": "Win a battle.",
+  "if": [
+   "wins>=1"
+  ],
+  "reward": 3
+ },
+ {
+  "id": "seasoned_fighter",
+  "cat": "Combat",
+  "name": "Seasoned Fighter",
+  "desc": "Win 10 battles in one life.",
+  "if": [
+   "wins>=10"
+  ],
+  "reward": 8
+ },
+ {
+  "id": "war_hardened",
+  "cat": "Combat",
+  "name": "War-Hardened",
+  "desc": "Win 30 battles in one life.",
+  "if": [
+   "wins>=30"
+  ],
+  "reward": 20
+ },
+ {
+  "id": "giant_slayer",
+  "cat": "Combat",
+  "name": "Giant Slayer",
+  "desc": "Defeat an enemy of a higher realm than yours.",
+  "if": [
+   "flag:giantslayer"
+  ],
+  "reward": 15
  }
 ]

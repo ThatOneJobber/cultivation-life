@@ -1,0 +1,2322 @@
+[
+ {
+  "id": "harvest_festival",
+  "text": "The harvest is the best in years. The whole village is in the mood for celebrating.",
+  "minAge": 8,
+  "maxAge": 80,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Sell the surplus at the market",
+    "outcomes": [
+     {
+      "text": "You sell well and sleep with a heavy purse.",
+      "effects": {
+       "gold": [
+        8,
+        22
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Share it with the neighbours",
+    "outcomes": [
+     {
+      "text": "Nobody forgets who filled their bowls this winter.",
+      "effects": {
+       "karma": 3,
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Brew rice wine for the festival",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "It is wonderful, and so is the headache.",
+      "effects": {
+       "gold": [
+        3,
+        10
+       ],
+       "luck": 1,
+       "health": -3
+      }
+     },
+     {
+      "text": "The batch goes sour.",
+      "effects": {
+       "gold": -4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "drought_year",
+  "text": "No rain for three months. The fields crack and the well drops lower each day.",
+  "minAge": 6,
+  "maxAge": 80,
+  "maxRealm": 2,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Dig the well deeper",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "luck": 0.003
+      },
+      "text": "You strike water, and the village names you its hero.",
+      "effects": {
+       "karma": 3,
+       "luck": 1,
+       "health": -6
+      }
+     },
+     {
+      "text": "Weeks of digging find only mud.",
+      "effects": {
+       "health": -10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Walk to the river town for water",
+    "outcomes": [
+     {
+      "text": "You make the trip with a cart of barrels.",
+      "effects": {
+       "gold": -8,
+       "karma": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pray at the shrine",
+    "outcomes": [
+     {
+      "chance": 0.35,
+      "scale": {
+       "luck": 0.004
+      },
+      "text": "Rain comes the next dawn. Coincidence, probably.",
+      "effects": {
+       "karma": 2,
+       "luck": 2
+      }
+     },
+     {
+      "text": "The sky stays blue.",
+      "effects": {
+       "luck": -1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tax_collector",
+  "text": "The tax collector arrives with two guards and a ledger thicker than your arm.",
+  "minAge": 14,
+  "maxAge": 90,
+  "maxRealm": 2,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Pay what is asked",
+    "outcomes": [
+     {
+      "text": "Painful, but it is over.",
+      "effects": {
+       "gold": -12
+      }
+     }
+    ]
+   },
+   {
+    "label": "Hide the best grain",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "luck": 0.004
+      },
+      "text": "They never find the cellar.",
+      "effects": {
+       "gold": 6
+      }
+     },
+     {
+      "text": "They find it, and they take more than they would have.",
+      "effects": {
+       "gold": -25,
+       "health": -8
+      }
+     }
+    ]
+   },
+   {
+    "label": "Argue the amount",
+    "outcomes": [
+     {
+      "chance": 0.4,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "He knocks a little off, grumbling.",
+      "effects": {
+       "gold": -6
+      }
+     },
+     {
+      "text": "The guards decide to teach you manners.",
+      "effects": {
+       "health": -12,
+       "gold": -12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "village_wedding",
+  "text": "A neighbour's wedding fills the village square with drums, laughter and rice wine.",
+  "minAge": 10,
+  "maxAge": 80,
+  "maxRealm": 3,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Dance until dawn",
+    "outcomes": [
+     {
+      "chance": 0.25,
+      "scale": {
+       "luck": 0.002
+      },
+      "text": "You meet someone who laughs at your jokes.",
+      "effects": {
+       "partner": "mortal",
+       "bond": [
+        20,
+        45
+       ],
+       "luck": 1
+      }
+     },
+     {
+      "text": "You step on a great many toes and have a wonderful night.",
+      "effects": {
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "!partner",
+     "age>=16"
+    ]
+   },
+   {
+    "label": "Help in the kitchen",
+    "outcomes": [
+     {
+      "text": "Nobody notices, and a few people do.",
+      "effects": {
+       "karma": 2,
+       "gold": [
+        2,
+        6
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Drink with the old men",
+    "outcomes": [
+     {
+      "text": "They tell the story of a cultivator who once slept in the barn.",
+      "effects": {
+       "intelligence": 1,
+       "luck": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "travelling_storyteller",
+  "text": "A storyteller sets up under the old tree, telling tales of immortals who step over mountains.",
+  "minAge": 5,
+  "maxAge": 90,
+  "maxRealm": 2,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Listen to every story",
+    "outcomes": [
+     {
+      "text": "You come home with your head full of sword saints.",
+      "effects": {
+       "intelligence": 2,
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pay for the story he does not tell the crowd",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "intelligence": 0.003
+      },
+      "text": "It is mostly nonsense, but one detail about qi is true.",
+      "effects": {
+       "gold": -4,
+       "intelligence": 3
+      }
+     },
+     {
+      "text": "Pure nonsense, though pleasantly told.",
+      "effects": {
+       "gold": -4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Heckle him",
+    "outcomes": [
+     {
+      "text": "He roasts you in front of everyone.",
+      "effects": {
+       "karma": -2,
+       "luck": -1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "neighbour_feud",
+  "text": "Two neighbours are shouting over a boundary stone, and each wants you to take his side.",
+  "minAge": 14,
+  "maxAge": 90,
+  "maxRealm": 3,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Mediate",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "You walk the line with both, and they shake hands.",
+      "effects": {
+       "karma": 4,
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "Both of them are angry with you now.",
+      "effects": {
+       "karma": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Take the richer man's side",
+    "outcomes": [
+     {
+      "text": "He pays you in wine and favours.",
+      "effects": {
+       "gold": [
+        6,
+        14
+       ],
+       "karma": -4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Stay out of it",
+    "outcomes": [
+     {
+      "text": "A wise man keeps his boots clean.",
+      "effects": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hungry_wolves",
+  "text": "A hard winter has driven wolves to the edge of the village. They have taken two goats already.",
+  "minAge": 10,
+  "maxAge": 80,
+  "maxRealm": 1,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Defend the pen",
+    "outcomes": [
+     {
+      "text": "The wolf lunges.",
+      "effects": {
+       "battle": {
+        "enemy": "wolf",
+        "win": {
+         "text": "You drive off the pack and keep your neighbour's goats.",
+         "effects": {
+          "karma": 3,
+          "luck": 1
+         }
+        },
+        "lose": {
+         "text": "The wolf drags you from the fence before the others pull it off.",
+         "effects": {}
+        },
+        "flee": {
+         "text": "You break away, hurt and out of breath."
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bar your door and wait",
+    "outcomes": [
+     {
+      "text": "You listen to them all night. In the morning, three goats are gone.",
+      "effects": {
+       "health": -3,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave food at the treeline",
+    "outcomes": [
+     {
+      "text": "They take it and leave. Your neighbours call you a fool, a tame one.",
+      "effects": {
+       "gold": -5,
+       "karma": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "apprenticeship_offer",
+  "text": "A craftsman in the next town needs an apprentice, and your family can spare you.",
+  "minAge": 12,
+  "maxAge": 20,
+  "maxRealm": 0,
+  "weight": 3,
+  "once": true,
+  "choices": [
+   {
+    "label": "Blacksmith",
+    "outcomes": [
+     {
+      "text": "Hard years, honest hands and a strong back.",
+      "effects": {
+       "health": 5,
+       "gold": [
+        5,
+        15
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Healer",
+    "outcomes": [
+     {
+      "text": "You learn which weeds heal and which kill.",
+      "effects": {
+       "intelligence": 3,
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Scribe",
+    "outcomes": [
+     {
+      "text": "Ink, patience and a great many dull contracts.",
+      "effects": {
+       "intelligence": 5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Stay and work the land",
+    "outcomes": [
+     {
+      "text": "No excitement, but your family is glad you stayed.",
+      "effects": {
+       "karma": 2,
+       "health": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "conscription",
+  "text": "Soldiers ride in with the lord's seal and a list of young men to march to the border.",
+  "minAge": 16,
+  "maxAge": 38,
+  "maxRealm": 1,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Hide in the hills",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "luck": 0.003
+      },
+      "text": "They give up after three days.",
+      "effects": {
+       "luck": -1
+      }
+     },
+     {
+      "text": "They find you and drag you away anyway.",
+      "effects": {
+       "health": -8,
+       "gold": -10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bribe the sergeant",
+    "outcomes": [
+     {
+      "text": "He crosses your name off with a straight face.",
+      "effects": {
+       "gold": -20
+      }
+     }
+    ],
+    "if": [
+     "gold>=20"
+    ]
+   },
+   {
+    "label": "Go and serve",
+    "outcomes": [
+     {
+      "text": "You see the border and come home harder than you left.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": -1
+        },
+        "win": {
+         "text": "You come out of the first skirmish alive, and with plunder.",
+         "effects": {
+          "gold": [
+           10,
+           30
+          ],
+          "karma": -1
+         }
+        },
+        "lose": {
+         "text": "You are left in a ditch. A medic finds you.",
+         "effects": {}
+        },
+        "flee": {
+         "text": "You break away, hurt and out of breath."
+        },
+        "canFlee": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "market_day",
+  "text": "Market day is loud, crowded and full of chances.",
+  "minAge": 6,
+  "maxAge": 90,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Haggle hard",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "luck": 0.003,
+       "intelligence": 0.002
+      },
+      "text": "You get a bargain and are almost proud.",
+      "effects": {
+       "gold": [
+        2,
+        8
+       ]
+      }
+     },
+     {
+      "text": "The seller is better at this than you.",
+      "effects": {
+       "gold": -4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pick a pocket",
+    "outcomes": [
+     {
+      "chance": 0.35,
+      "scale": {
+       "luck": 0.004
+      },
+      "text": "A good haul, and a guilty conscience.",
+      "effects": {
+       "gold": [
+        8,
+        25
+       ],
+       "karma": -5
+      }
+     },
+     {
+      "text": "You are caught and soundly beaten.",
+      "effects": {
+       "health": -12,
+       "karma": -3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Buy a lucky charm",
+    "outcomes": [
+     {
+      "text": "Probably useless. It feels right anyway.",
+      "effects": {
+       "gold": -4,
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "gold>=4"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "house_fire",
+  "text": "You wake to the smell of smoke. The house is on fire.",
+  "minAge": 8,
+  "maxAge": 90,
+  "maxRealm": 2,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Save what you can",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "text": "You drag out your bundle and your neighbour's child.",
+      "effects": {
+       "health": -10,
+       "karma": 3
+      }
+     },
+     {
+      "text": "The roof falls while you are inside.",
+      "effects": {
+       "health": -18,
+       "gold": -20
+      }
+     }
+    ]
+   },
+   {
+    "label": "Run, and save your own skin",
+    "outcomes": [
+     {
+      "text": "You watch it burn from the road.",
+      "effects": {
+       "gold": -15
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lost_child",
+  "text": "A child has wandered into the forest and the whole village is out calling for her.",
+  "minAge": 10,
+  "maxAge": 80,
+  "maxRealm": 2,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Join the search",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "luck": 0.003
+      },
+      "text": "You find her asleep under a tree. The village does not forget.",
+      "effects": {
+       "karma": 5,
+       "luck": 1
+      }
+     },
+     {
+      "text": "You search until midnight and others find her. You are still thanked.",
+      "effects": {
+       "karma": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Stay home, it is not your child",
+    "outcomes": [
+     {
+      "text": "You hear the cheering from your bed.",
+      "effects": {
+       "karma": -1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ghost_story",
+  "text": "The old inn is said to be haunted by a girl who drowned in the well. Tonight the lantern keeps guttering.",
+  "minAge": 10,
+  "maxAge": 60,
+  "maxRealm": 2,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Go down and see",
+    "outcomes": [
+     {
+      "text": "The air turns cold.",
+      "effects": {
+       "battle": {
+        "enemy": "restless_ghost",
+        "win": {
+         "text": "You drive off the ghost. The inn goes quiet and gives you a free meal.",
+         "effects": {
+          "karma": 2,
+          "luck": 1,
+          "qi": [
+           2,
+           8
+          ]
+         }
+        },
+        "lose": {
+         "text": "The cold takes hold of you and holds on.",
+         "effects": {}
+        },
+        "flee": {
+         "text": "You break away, hurt and out of breath."
+        },
+        "canFlee": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pull the blanket over your head",
+    "outcomes": [
+     {
+      "text": "You hear nothing, ever again, for the rest of the night.",
+      "effects": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "river_fishing",
+  "text": "A good day at the river. The fish seem eager.",
+  "minAge": 6,
+  "maxAge": 90,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Fish until dark",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "A fine catch, and you eat well.",
+      "effects": {
+       "gold": [
+        3,
+        8
+       ],
+       "health": 2
+      }
+     },
+     {
+      "text": "Nothing but weeds.",
+      "effects": {}
+     }
+    ]
+   },
+   {
+    "label": "Follow the glow downstream",
+    "outcomes": [
+     {
+      "chance": 0.3,
+      "scale": {
+       "luck": 0.005
+      },
+      "text": "A silver carp with pearly scales. The fishmonger pays handsomely, and the pearls hum.",
+      "effects": {
+       "gold": [
+        15,
+        40
+       ],
+       "qi": [
+        5,
+        15
+       ]
+      }
+     },
+     {
+      "text": "A trick of the light.",
+      "effects": {
+       "luck": -1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "schoolmaster_exam",
+  "text": "The schoolmaster announces an exam. The best student gets a scroll prize.",
+  "minAge": 6,
+  "maxAge": 16,
+  "maxRealm": 0,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Study through the night",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "intelligence": 0.006
+      },
+      "text": "You top the class and win the scroll.",
+      "effects": {
+       "intelligence": 4,
+       "gold": 5
+      }
+     },
+     {
+      "text": "You fall asleep at the desk.",
+      "effects": {
+       "intelligence": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Copy the neighbour's answers",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "luck": 0.004
+      },
+      "text": "It works. You feel sick about it.",
+      "effects": {
+       "intelligence": 1,
+       "karma": -3,
+       "gold": 5
+      }
+     },
+     {
+      "text": "Caught in the act. You wear the cap of shame for a week.",
+      "effects": {
+       "karma": -2,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Skip it and go fishing",
+    "outcomes": [
+     {
+      "text": "Best day of the summer.",
+      "effects": {
+       "luck": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "snowstorm_stranger",
+  "text": "A blizzard rolls in. Someone is knocking at your door.",
+  "minAge": 10,
+  "maxAge": 90,
+  "maxRealm": 2,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Let the stranger in",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "In the morning, he is gone, with a coin left on the table.",
+      "effects": {
+       "karma": 4,
+       "gold": [
+        5,
+        20
+       ]
+      }
+     },
+     {
+      "text": "A thin, silent man. He leaves by dawn with nothing but thanks.",
+      "effects": {
+       "karma": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Keep the door barred",
+    "outcomes": [
+     {
+      "text": "You do not look at the door, and in the morning, you do not look outside.",
+      "effects": {
+       "karma": -3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "caravan_job",
+  "text": "A merchant caravan needs a guard for the three-day road through bandit country.",
+  "minAge": 16,
+  "maxAge": 60,
+  "maxRealm": 2,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Take the job",
+    "outcomes": [
+     {
+      "text": "The bandits come at dusk on the second day.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": -1
+        },
+        "win": {
+         "text": "You break the ambush and the merchant pays double.",
+         "effects": {
+          "gold": [
+           20,
+           45
+          ],
+          "karma": 2
+         }
+        },
+        "lose": {
+         "text": "They knock you out and take the lot.",
+         "effects": {
+          "gold": -10
+         }
+        },
+        "flee": {
+         "text": "You break away, hurt and out of breath."
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Decline",
+    "outcomes": [
+     {
+      "text": "You hear later the caravan was robbed.",
+      "effects": {
+       "luck": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "drunken_uncle",
+  "text": "Your wine-loving uncle swears he was a cultivator once and starts a long, drunk story.",
+  "minAge": 10,
+  "maxAge": 60,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Listen all night",
+    "outcomes": [
+     {
+      "text": "Half of it is nonsense. The other half is breathing advice.",
+      "effects": {
+       "intelligence": 2,
+       "qi": [
+        2,
+        8
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Humour him and leave",
+    "outcomes": [
+     {
+      "text": "You leave him asleep with a blanket over his legs.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "elder_advice",
+  "text": "The village elder takes you aside. \"You look like you want something more than this valley.\"",
+  "minAge": 12,
+  "maxAge": 40,
+  "maxRealm": 1,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Ask what he would do",
+    "outcomes": [
+     {
+      "text": "He tells you to be patient, and to be good first.",
+      "effects": {
+       "karma": 3,
+       "intelligence": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ask for a loan to leave the village",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "karma": 0.003
+      },
+      "text": "He gives you coins and a map.",
+      "effects": {
+       "gold": [
+        15,
+        35
+       ],
+       "luck": 1
+      }
+     },
+     {
+      "text": "\"Not yet,\" he says.",
+      "effects": {}
+     }
+    ]
+   },
+   {
+    "label": "Say nothing",
+    "outcomes": [
+     {
+      "text": "He nods, as if you answered.",
+      "effects": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "beast_cub",
+  "text": "In the underbrush, a small cub whimpers beside its dead mother.",
+  "minAge": 8,
+  "maxAge": 70,
+  "weight": 2,
+  "once": true,
+  "choices": [
+   {
+    "label": "Take it home",
+    "outcomes": [
+     {
+      "text": "It is warm and hungry and absolutely yours.",
+      "effects": {
+       "karma": 3,
+       "luck": 2,
+       "setFlags": [
+        "adoptedCub"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sell it to a trader",
+    "outcomes": [
+     {
+      "text": "A good price, and a bad feeling.",
+      "effects": {
+       "gold": [
+        20,
+        50
+       ],
+       "karma": -4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it be",
+    "outcomes": [
+     {
+      "text": "Nature will do as nature does.",
+      "effects": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "spirit_herb_garden",
+  "text": "A hillside garden of spirit herbs has gone wild. Nobody's tended it in years.",
+  "minAge": 0,
+  "minRealm": 1,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Tend it for a season",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "The garden remembers kindness. You harvest well.",
+      "effects": {
+       "gold": [
+        15,
+        40
+       ],
+       "qi": {
+        "base": 10,
+        "perRealm": 10
+       }
+      }
+     },
+     {
+      "text": "A wasted season among the weeds.",
+      "effects": {
+       "qi": 5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Take the best plants and go",
+    "outcomes": [
+     {
+      "text": "Quick, easy and slightly wrong.",
+      "effects": {
+       "gold": [
+        20,
+        50
+       ],
+       "karma": -3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qi_storm",
+  "text": "A storm of raw qi sweeps across the valley, the kind of thing cultivators wait decades for.",
+  "minAge": 0,
+  "minRealm": 1,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Sit in the storm and cultivate",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "intelligence": 0.003,
+       "luck": 0.002
+      },
+      "text": "Your meridians scream, and your dantian grows.",
+      "effects": {
+       "qi": {
+        "base": 40,
+        "perRealm": 50
+       },
+       "health": -12
+      }
+     },
+     {
+      "text": "It is too much too fast. You collapse.",
+      "effects": {
+       "health": -30,
+       "qi": -20
+      }
+     }
+    ]
+   },
+   {
+    "label": "Watch from a safe distance",
+    "outcomes": [
+     {
+      "text": "You absorb what drifts to you.",
+      "effects": {
+       "qi": {
+        "base": 10,
+        "perRealm": 10
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auction_house",
+  "text": "A hidden auction house in the market town. The auctioneer wears a mask and an expensive smile.",
+  "minAge": 0,
+  "minRealm": 1,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Bid on the pill lot",
+    "outcomes": [
+     {
+      "text": "A fair price, a fair pill.",
+      "effects": {
+       "gold": -40,
+       "items": {
+        "healing_pill": 2
+       }
+      }
+     }
+    ],
+    "if": [
+     "gold>=40"
+    ]
+   },
+   {
+    "label": "Bid on the qi pill",
+    "outcomes": [
+     {
+      "text": "It is expensive, but worth it.",
+      "effects": {
+       "gold": -70,
+       "items": {
+        "qi_pill": 1
+       }
+      }
+     }
+    ],
+    "if": [
+     "gold>=70"
+    ]
+   },
+   {
+    "label": "Watch, and take notes",
+    "outcomes": [
+     {
+      "text": "You learn what things are worth.",
+      "effects": {
+       "intelligence": 2,
+       "luck": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "alchemy_mishap",
+  "text": "A cauldron explodes in the alchemy hall, and a dozen apprentices scramble for the doors.",
+  "minAge": 0,
+  "minRealm": 1,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Rush in and pull people out",
+    "outcomes": [
+     {
+      "text": "You carry out three coughing disciples.",
+      "effects": {
+       "karma": 5,
+       "health": -8,
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Grab the loose pills in the smoke",
+    "outcomes": [
+     {
+      "text": "You pocket a few that survived.",
+      "effects": {
+       "items": {
+        "healing_pill": 1
+       },
+       "karma": -4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Stay out of it",
+    "outcomes": [
+     {
+      "text": "Someone else is a hero tonight.",
+      "effects": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "waterfall_enlightenment",
+  "text": "A waterfall roars over a ledge. Sitting beneath it, you feel your mind go quiet.",
+  "minAge": 0,
+  "minRealm": 1,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Meditate beneath the falls",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "intelligence": 0.003
+      },
+      "text": "For a long moment you understand something.",
+      "effects": {
+       "intelligence": 3,
+       "qi": {
+        "base": 15,
+        "perRealm": 15
+       }
+      }
+     },
+     {
+      "text": "You are only cold, wet and sleepy.",
+      "effects": {
+       "health": -4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bathe and move on",
+    "outcomes": [
+     {
+      "text": "Refreshing, at least.",
+      "effects": {
+       "health": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rival_provocation",
+  "text": "A cocky young cultivator blocks your way and sneers at your robes. A small crowd gathers.",
+  "minAge": 0,
+  "minRealm": 1,
+  "maxRealm": 6,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Answer the challenge",
+    "outcomes": [
+     {
+      "text": "You square up.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": -1
+        },
+        "win": {
+         "text": "He goes down hard, and the crowd goes quiet.",
+         "effects": {
+          "luck": 1,
+          "karma": 0,
+          "qi": [
+           10,
+           30
+          ]
+         }
+        },
+        "lose": {
+         "text": "He wins, and the crowd laughs.",
+         "effects": {}
+        },
+        "flee": {
+         "text": "You break away, hurt and out of breath."
+        },
+        "canFlee": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bow and walk around him",
+    "outcomes": [
+     {
+      "text": "Pride is cheap. Safety is not.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Talk him down",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "A few clever words and he forgets why he was angry.",
+      "effects": {
+       "karma": 2,
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "It makes him angrier.",
+      "effects": {
+       "luck": -1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bounty_board",
+  "text": "The town's bounty board lists a beast that has been eating livestock. The reward is steep.",
+  "minAge": 0,
+  "minRealm": 1,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Take the bounty",
+    "outcomes": [
+     {
+      "text": "You find its lair by dusk.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "beast"
+        },
+        "win": {
+         "text": "The beast dies and the town pays up.",
+         "effects": {
+          "gold": {
+           "base": 30,
+           "perRealm": 30
+          },
+          "karma": 2
+         }
+        },
+        "lose": {
+         "text": "The beast throws you across the cave and walks away.",
+         "effects": {}
+        },
+        "flee": {
+         "text": "You break away, hurt and out of breath."
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pass",
+    "outcomes": [
+     {
+      "text": "Someone else will do it.",
+      "effects": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loan_request",
+  "text": "A fellow disciple is in trouble and asks to borrow some gold.",
+  "minAge": 0,
+  "minRealm": 1,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Lend it",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "He pays you back in kind, and in time.",
+      "effects": {
+       "gold": -30,
+       "karma": 4,
+       "luck": 1
+      }
+     },
+     {
+      "text": "He never returns it.",
+      "effects": {
+       "gold": -30,
+       "karma": 2
+      }
+     }
+    ],
+    "if": [
+     "gold>=30"
+    ]
+   },
+   {
+    "label": "Decline",
+    "outcomes": [
+     {
+      "text": "It is a lot, and you were not close.",
+      "effects": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "spirit_stone_vein",
+  "text": "A thin vein of spirit stones is exposed by a rockslide. Nobody else knows yet.",
+  "minAge": 0,
+  "minRealm": 1,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Mine it quietly",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "Hard labour, but profitable.",
+      "effects": {
+       "gold": {
+        "base": 25,
+        "perRealm": 25
+       },
+       "health": -6,
+       "karma": -2
+      }
+     },
+     {
+      "text": "Another party arrives and the stones are claimed by force.",
+      "effects": {
+       "health": -10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Report it to the sect",
+    "outcomes": [
+     {
+      "text": "The sect rewards honesty well.",
+      "effects": {
+       "merit": {
+        "base": 40,
+        "perRealm": 20
+       },
+       "karma": 3
+      }
+     }
+    ],
+    "if": [
+     "sect"
+    ]
+   },
+   {
+    "label": "Leave it",
+    "outcomes": [
+     {
+      "text": "Cultivators have been poisoned by greed before.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "demon_beast_hunt",
+  "text": "A hunting party forms to clear a demon beast from the pass, and they need one more blade.",
+  "minAge": 0,
+  "minRealm": 2,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Join the party",
+    "outcomes": [
+     {
+      "text": "The hunt turns bloody quickly.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "beast",
+         "offset": 1
+        },
+        "win": {
+         "text": "The beast falls. You earn your share and a good name.",
+         "effects": {
+          "gold": {
+           "base": 40,
+           "perRealm": 30
+          },
+          "qi": {
+           "base": 15,
+           "perRealm": 15
+          },
+          "karma": 2
+         }
+        },
+        "lose": {
+         "text": "The beast wounds you early and the party drags you out.",
+         "effects": {}
+        },
+        "flee": {
+         "text": "You break away, hurt and out of breath."
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sell them directions instead",
+    "outcomes": [
+     {
+      "text": "You get a few coins and a clear conscience, more or less.",
+      "effects": {
+       "gold": [
+        10,
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heart_demon_whisper",
+  "text": "Your thoughts in meditation turn against you. A voice that sounds like yours says everything you have ever feared.",
+  "minAge": 0,
+  "minRealm": 3,
+  "maxRealm": 9,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Face it",
+    "outcomes": [
+     {
+      "text": "It steps out of the dark, wearing your face.",
+      "effects": {
+       "battle": {
+        "enemy": "heart_demon",
+        "win": {
+         "text": "It breaks, and you feel lighter than you have in years.",
+         "effects": {
+          "intelligence": 3,
+          "qi": {
+           "base": 30,
+           "perRealm": 30
+          }
+         }
+        },
+        "lose": {
+         "text": "It leaves you shaken, small and doubtful.",
+         "effects": {
+          "intelligence": -3
+         }
+        },
+        "flee": {
+         "text": "You break away, hurt and out of breath."
+        },
+        "relative": true,
+        "canFlee": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ignore it",
+    "outcomes": [
+     {
+      "text": "It is quiet for a while, then louder.",
+      "effects": {
+       "intelligence": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Chant until it stops",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "The old scripture steadies you.",
+      "effects": {
+       "karma": 1,
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "It is not enough tonight.",
+      "effects": {
+       "qi": -10
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "formation_master",
+  "text": "A travelling formation master offers to teach a technique to anyone who will pay and promise to keep it secret.",
+  "minAge": 0,
+  "minRealm": 2,
+  "weight": 0.4,
+  "once": true,
+  "choices": [
+   {
+    "label": "Pay for the lesson",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "intelligence": 0.003
+      },
+      "text": "You leave with a sheet of notes and a slight headache.",
+      "effects": {
+       "gold": -250,
+       "learnRandom": {
+        "grade": [
+         2,
+         3
+        ]
+       }
+      }
+     },
+     {
+      "text": "The lesson was over your head.",
+      "effects": {
+       "gold": -250,
+       "intelligence": 1
+      }
+     }
+    ],
+    "if": [
+     "gold>=250"
+    ]
+   },
+   {
+    "label": "Offer a trade of favours",
+    "outcomes": [
+     {
+      "text": "He sees something in you.",
+      "effects": {
+       "karma": 2,
+       "luck": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "village_under_attack",
+  "text": "Smoke rises over the village you passed yesterday. A demon beast is loose among the houses.",
+  "minAge": 0,
+  "minRealm": 1,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Rush to help",
+    "outcomes": [
+     {
+      "text": "You reach the village as it charges through the square.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "beast"
+        },
+        "win": {
+         "text": "The beast dies. The villagers press everything they own on you.",
+         "effects": {
+          "karma": 8,
+          "gold": {
+           "base": 10,
+           "perRealm": 10
+          },
+          "luck": 1
+         }
+        },
+        "lose": {
+         "text": "The beast knocks you out. They dragged you away to safety.",
+         "effects": {
+          "karma": 2
+         }
+        },
+        "flee": {
+         "text": "You break away, hurt and out of breath."
+        },
+        "relative": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Move on, it is not your fight",
+    "outcomes": [
+     {
+      "text": "You hear about it for a week afterwards.",
+      "effects": {
+       "karma": -4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "old_battlefield_graveyard",
+  "text": "Ancient soldiers' bones lie under the grass of this field. They stir as you cross it.",
+  "minAge": 0,
+  "minRealm": 2,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Fight the restless dead",
+    "outcomes": [
+     {
+      "text": "Rotting hands claw out of the earth.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "spirit"
+        },
+        "win": {
+         "text": "You put the dead to rest and find a few things they were buried with.",
+         "effects": {
+          "qi": {
+           "base": 15,
+           "perRealm": 15
+          },
+          "karma": 2,
+          "gold": [
+           5,
+           30
+          ]
+         }
+        },
+        "lose": {
+         "text": "The dead drag you down and let go only at dawn.",
+         "effects": {}
+        },
+        "flee": {
+         "text": "You break away, hurt and out of breath."
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Offer incense and cross carefully",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "scale": {
+       "luck": 0.002
+      },
+      "text": "The field settles. You pass untouched.",
+      "effects": {
+       "karma": 2
+      }
+     },
+     {
+      "text": "Something follows you for a mile.",
+      "effects": {
+       "luck": -1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sparring_partner",
+  "text": "Another cultivator of your age and talent offers to spar, no hard feelings.",
+  "minAge": 0,
+  "minRealm": 1,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Spar",
+    "outcomes": [
+     {
+      "text": "You bow, then begin.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human"
+        },
+        "win": {
+         "text": "A good match, and you learn from it.",
+         "effects": {
+          "qi": {
+           "base": 10,
+           "perRealm": 12
+          },
+          "intelligence": 1
+         }
+        },
+        "lose": {
+         "text": "You lose, and learn even more from it.",
+         "effects": {
+          "intelligence": 1
+         }
+        },
+        "flee": {
+         "text": "You break away, hurt and out of breath."
+        },
+        "relative": false,
+        "canFlee": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Politely decline",
+    "outcomes": [
+     {
+      "text": "Some lessons are for another day.",
+      "effects": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heavenly_omen",
+  "text": "The sky splits briefly with an omen: a river of stars, or something very like it.",
+  "minAge": 0,
+  "minRealm": 1,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Meditate under it",
+    "outcomes": [
+     {
+      "text": "For an hour, everything is clear.",
+      "effects": {
+       "qi": {
+        "base": 20,
+        "perRealm": 30
+       },
+       "luck": 1,
+       "intelligence": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Follow where it ended",
+    "outcomes": [
+     {
+      "chance": 0.3,
+      "scale": {
+       "luck": 0.005
+      },
+      "text": "You walk until dawn, and find only a scorch mark and a perfect pebble.",
+      "effects": {
+       "luck": 2,
+       "items": {
+        "fortune_pill": 1
+       }
+      }
+     },
+     {
+      "text": "Nothing but a cold morning.",
+      "effects": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "old_friend_visit",
+  "text": "An old friend from your early years finds you, older and greyer.",
+  "minAge": 30,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Share a meal and a drink",
+    "outcomes": [
+     {
+      "text": "You talk of old times until dawn.",
+      "effects": {
+       "karma": 2,
+       "luck": 1,
+       "health": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ask him for news",
+    "outcomes": [
+     {
+      "text": "He knows a few useful things.",
+      "effects": {
+       "intelligence": 2,
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Excuse yourself, you have work",
+    "outcomes": [
+     {
+      "text": "He leaves quietly.",
+      "effects": {
+       "karma": -2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sect_chores",
+  "text": "Your turn on the roster: the kitchens, the herb beds, or the stairs.",
+  "minAge": 0,
+  "maxRealm": 4,
+  "weight": 4,
+  "if": [
+   "sect"
+  ],
+  "choices": [
+   {
+    "label": "Do it properly",
+    "outcomes": [
+     {
+      "text": "Nobody notices, except the elder who matters.",
+      "effects": {
+       "merit": {
+        "base": 10,
+        "perRealm": 6
+       },
+       "qi": {
+        "base": 3,
+        "perRealm": 4
+       }
+      }
+     }
+    ],
+    "if": [
+     "sect"
+    ]
+   },
+   {
+    "label": "Slack off",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "luck": 0.004
+      },
+      "text": "You get away with it, mostly.",
+      "effects": {
+       "karma": -2
+      }
+     },
+     {
+      "text": "You are caught and given double chores.",
+      "effects": {
+       "merit": -10,
+       "health": -3
+      }
+     }
+    ],
+    "if": [
+     "sect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sect_yearly_tournament",
+  "text": "The annual sect tournament. Every disciple may enter.",
+  "minAge": 0,
+  "minRealm": 1,
+  "weight": 2,
+  "if": [
+   "sect"
+  ],
+  "choices": [
+   {
+    "label": "Enter",
+    "outcomes": [
+     {
+      "text": "You are drawn against a disciple of your own standing.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human"
+        },
+        "win": {
+         "text": "You win your bracket and the sect takes notice.",
+         "effects": {
+          "merit": {
+           "base": 60,
+           "perRealm": 30
+          },
+          "luck": 1
+         }
+        },
+        "lose": {
+         "text": "You lose, and are cheered for trying anyway.",
+         "effects": {
+          "merit": {
+           "base": 10,
+           "perRealm": 5
+          }
+         }
+        },
+        "flee": {
+         "text": "You break away, hurt and out of breath."
+        },
+        "relative": false,
+        "canFlee": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Watch from the stands",
+    "outcomes": [
+     {
+      "text": "A fine show, and you pick up a few ideas.",
+      "effects": {
+       "intelligence": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "elder_checks_progress",
+  "text": "An elder sweeps through the dormitory and asks each disciple what they have achieved this year.",
+  "minAge": 0,
+  "weight": 2,
+  "if": [
+   "sect"
+  ],
+  "choices": [
+   {
+    "label": "Show your best technique",
+    "outcomes": [
+     {
+      "text": "He nods slowly.",
+      "effects": {
+       "merit": {
+        "base": 20,
+        "perRealm": 10
+       },
+       "intelligence": 1
+      }
+     }
+    ],
+    "if": [
+     "sect"
+    ]
+   },
+   {
+    "label": "Admit you are stuck",
+    "outcomes": [
+     {
+      "text": "He gives you a piece of advice, and a bowl of tea.",
+      "effects": {
+       "intelligence": 2,
+       "karma": 1
+      }
+     }
+    ],
+    "if": [
+     "sect"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "grandchildren_visit",
+  "text": "Your grandchildren come to visit, loud and sticky and full of questions.",
+  "minAge": 50,
+  "weight": 3,
+  "if": [
+   "children>=1"
+  ],
+  "choices": [
+   {
+    "label": "Tell them about your adventures",
+    "outcomes": [
+     {
+      "text": "Their eyes go wide. You embellish a little.",
+      "effects": {
+       "karma": 2,
+       "luck": 1,
+       "health": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Teach them a breathing exercise",
+    "outcomes": [
+     {
+      "text": "They giggle through it, and a small one asks to do it again.",
+      "effects": {
+       "karma": 3,
+       "intelligence": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "old_regrets",
+  "text": "A quiet evening. You think of roads you did not take.",
+  "minAge": 55,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Write a letter to someone you wronged",
+    "outcomes": [
+     {
+      "text": "You never send it, but it helps.",
+      "effects": {
+       "karma": 4,
+       "intelligence": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Raise a cup to your younger self",
+    "outcomes": [
+     {
+      "text": "He would have been proud, and a little afraid.",
+      "effects": {
+       "luck": 1,
+       "health": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Chase the feeling away with work",
+    "outcomes": [
+     {
+      "text": "There is always work.",
+      "effects": {
+       "qi": {
+        "base": 5,
+        "perRealm": 10
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -29,7 +29,7 @@ const meditateRate = medArg ? parseFloat(medArg.slice(11)) : 1; // share of year
 
 const ctx = vm.createContext({ console, Math });
 vm.runInContext("globalThis.Game = {}", ctx);
-for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js"]) {
+for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"]) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 }
 const G = ctx.Game, X = ctx.Game.sects, S = G.state, E = G.engine, C = G.cond, U = G.util, D = G.data, I = G.items, T = G.tech;
@@ -93,6 +93,7 @@ const bandEnd = {};
 const famStats = { n: 0, partner: 0, kids: 0, withKids: 0, gen: {} }, famAsc = {};
 const missionCount = {}, sectStats = {}, goldAtEnd = [];
 const DEEP = 6; // "deep" cultivation for the stats below: Void Refinement or beyond (the old Immortal Ascension)
+const battleStats = { n: 0 };
 const firstArt = {};
 const artStats = { n: 0, born: 0, ever: 0, cult: 0, deep: 0 };
 const eventCount = {}, causes = {}, realmHist = D.realms.map(() => 0);
@@ -129,6 +130,7 @@ for (let l = 0; l < lives; l++) {
       lastAction = "event: " + p.pending;
       const hadArt = !!p.everArt;
       E.choose(ok[U.rand(0, ok.length - 1)]);
+      if (p.battle) { battleStats.n++; G.battle.auto(p); }
       if (!hadArt && p.everArt) firstArt[ev.id] = (firstArt[ev.id] || 0) + 1;
     } else if (E.isBreakthroughReady(p) && !E.breakthroughIsRisky(p)) { lastAction = "failed breakthrough"; E.breakthrough(); }
     else {
@@ -169,6 +171,7 @@ console.log("Average events/life  : " + (eventSum / lives).toFixed(1));
 console.log("Reached realm "+DEEP+"+     : " + ascended + " (" + pct(ascended) + ")");
 console.log("Born with a manual: " + pct(artStats.born) + ". Had a manual at death: " + pct(artStats.ever) + ". Reached Qi Condensation+: " + pct(artStats.cult) + ". Realm " + DEEP + "+ among lives with a manual: " + (artStats.ever ? (artStats.deep / artStats.ever * 100).toFixed(1) : 0) + "%");
 if (args.includes("--showevents")) console.log("Event counts: " + Object.entries(eventCount).filter(([k]) => /^(find_|m_|library|hermit|wandering|ancient|thunder|phoenix|sword_tomb|legend|scripture|stranger2|masterlegacy)/.test(k)).map(([k, v]) => k + " " + v).join(", "));
+console.log("Battles fought: " + battleStats.n + " (" + (battleStats.n / lives).toFixed(2) + " per life)");
 console.log("First manual came from: " + Object.entries(firstArt).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => k + " " + v).join(", "));
 console.log("\nHighest realm reached:");
 D.realms.forEach((r, i) => console.log("  " + r.name.padEnd(26) + String(realmHist[i]).padStart(5) + "  " + pct(realmHist[i])));

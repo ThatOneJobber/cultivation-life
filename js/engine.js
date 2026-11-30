@@ -69,12 +69,22 @@
       C.testAll(p, e.if));
   }
 
-  function pickEvent(p) {
-    const pool = eligibleEvents(p);
-    if (!pool.length) return null;
+  function pickFrom(pool) {
     let r = U.random() * pool.reduce((s, e) => s + (e.weight || 1), 0);
     for (const e of pool) { r -= e.weight || 1; if (r <= 0) return e; }
     return pool[pool.length - 1];
+  }
+  function pickEvent(p) {
+    const pool = eligibleEvents(p);
+    return pool.length ? pickFrom(pool) : null;
+  }
+
+  // Starts the event that was waiting behind the last one (if it still makes sense).
+  function nextQueued(p) {
+    if (!p.queued || !p.alive || p.pending) return;
+    const ev = eligibleEvents(p).find(e => e.id === p.queued);
+    p.queued = null;
+    if (ev) startEvent(p, ev);
   }
 
   function startEvent(p, ev) {
@@ -180,6 +190,7 @@
       .concat(refused.map(n => n + " did not choose you"))
       .concat(forgot.map(n => "Lost " + n));
     S.addLog(text || "Nothing much happens.", cls, parts.join(", "));
+    if (fx.battle && p.alive && !fx.die) G.battle.start(p, fx.battle);
     const promoAfter = X.promotion(p);
     if (promoAfter && promoAfter.ready && !(promoBefore && promoBefore.ready && promoBefore.next === promoAfter.next))
       S.addLog("You are ready for promotion to " + promoAfter.next.name + ". Open the Sect tab to take the trial.", "good");
@@ -215,7 +226,11 @@
     if (!p.alive || p.pending) return;
     const r = advanceYear(p, false);
     logLevelUps(r.ups);
-    if (r.event) startEvent(p, r.event);
+    if (r.event) {
+      startEvent(p, r.event);
+      // Some years, a second thing happens right after the first.
+      if (U.chance(B.secondEventChance)) { const pool = eligibleEvents(p).filter(e => e.id !== r.event.id); if (pool.length) p.queued = pickFrom(pool).id; }
+    }
     else S.addLog(U.pick(D.flavor.quiet), "dim", [r.gain ? "Qi +" + r.gain : "", r.stipend ? "Gold +" + r.stipend + " (sect stipend)" : ""].filter(Boolean).join(", "));
     checkDeath(); S.save();
   }
@@ -263,6 +278,7 @@
   function choose(i) {
     const p = S.p;
     if (!p.alive || !p.pending) return;
+    if (p.pending === G.battle.PENDING) return; // a battle must be fought first
     const ev = eventById(p.pending);
     if (!ev) { p.pending = null; return; }
     const c = ev.choices[i];
@@ -270,7 +286,44 @@
     const o = resolveOutcome(p, c);
     p.pending = null;
     applyEffects(p, o.effects, o.text);
-    checkDeath(); S.save();
+    checkDeath(); nextQueued(p); S.save();
+  }
+
+  /* ---------- battles ---------- */
+  // Called by Game.battle when a fight ends. The outcome comes from the event that started it.
+  function finishBattle(p, result, b) {
+    const sp = b.spec, foeD = G.battle.enemyDef(b.foe.id), name = b.foe.name;
+    if (result === "lose") p.stats.health = sp.lethal ? 0 : Math.min(p.stats.health, B.battle.loseHealth);
+    else p.stats.health = U.clamp(Math.round(b.me.startHealth * (1 - (1 - Math.min(1, b.me.hp / b.me.startHp)) * B.battle.woundShare)), 1, 100); // only part of the battle damage lasts
+    p.pending = null;
+    S.addLog("Battle with " + name + " (" + b.turn + " round" + (b.turn > 1 ? "s" : "") + "): " + (result === "win" ? "victory" : result === "lose" ? "defeat" : "you got away") + ".", "dim");
+    if (result === "win") {
+      p.wins = (p.wins || 0) + 1;
+      if (b.foe.realm > b.me.realm) p.flags.giantslayer = p.age;
+      applyEffects(p, sp.win && sp.win.effects, (sp.win && sp.win.text) || "You defeat " + name + ".");
+      if (foeD && foeD.loot) applyEffects(p, foeD.loot, "Spoils from " + name + ".");
+    } else if (result === "lose") {
+      p.losses = (p.losses || 0) + 1;
+      if (sp.lethal) applyEffects(p, { die: "Slain by " + name }, (sp.lose && sp.lose.text) || name + " strikes you down.");
+      else applyEffects(p, sp.lose && sp.lose.effects, (sp.lose && sp.lose.text) || "You are beaten senseless and left in the dirt.");
+    } else {
+      applyEffects(p, sp.flee && sp.flee.effects, (sp.flee && sp.flee.text) || "You get away, hurt and out of breath.");
+    }
+    p.battle = null;
+    checkDeath(); nextQueued(p); S.save();
+  }
+
+  function battleAct(action) {
+    const p = S.p;
+    if (!p.alive || !p.battle) return;
+    G.battle.act(p, action);
+    if (p.battle) S.save();
+  }
+
+  function battleAuto() {
+    const p = S.p;
+    if (!p.alive || !p.battle) return;
+    G.battle.auto(p);
   }
 
   /* ---------- sect missions and promotion ---------- */
@@ -447,7 +500,7 @@
   }
 
   G.engine = {
-    passiveQi, breakChance, breakCap, canMeditate, failDamageRange, bestPill, isBreakthroughReady, breakthroughIsRisky, canSeclude, eventById, eligibleEvents,
+    finishBattle, battleAct, battleAuto, passiveQi, breakChance, breakCap, canMeditate, failDamageRange, bestPill, isBreakthroughReady, breakthroughIsRisky, canSeclude, eventById, eligibleEvents,
     ageUp, seclude, meditate, choose, breakthrough, checkDeath, retire,
     useItem, equipItem, unequipSlot, buyItem, canBuy,
     equipTechnique, unequipTechnique, buyTechnique, canBuyTechnique,

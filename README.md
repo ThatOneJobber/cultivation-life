@@ -17,7 +17,9 @@ No build step is needed to play. **Open `index.html` in any browser.** Your prog
 - **🏯 Sects**: join one of three sects (righteous Azure Cloud, demonic Blood Moon, or the alchemist Verdant Pill Pavilion) through recruitment events. Each has five ranks. Take missions from the **mission board** (a year each, with low, some or high risk) to earn **merit**, then pass a promotion trial to rise. Every rank pays a yearly gold stipend, gives bonuses, and rewards you with items, qi or lifespan. Joining a different sect starts you over at the bottom.
 - **👪 Family**: you may meet a partner (a mortal, or a fellow cultivator as a dao companion), strengthen your bond, and have up to three children. A strong bond gives a small luck bonus. Mortal partners grow old and pass away. Train your children with events. When you die, you can **continue as one of your children**: they keep their root, get a boost to intelligence and luck from their talent, and inherit some gold and your best art. Or reincarnate as a new soul.
 - **☯ Karma tree:** karma you earn when you die buys permanent upgrades. Take one **vow**: the Righteous path (works while your karma is 60 or higher), the Wicked path (40 or lower) or the Path of Balance (41-59). Each path has real benefits and a real price (for example the wicked gain power but suffer bad luck and fragile bodies, while the righteous heal and are blessed but lose their edge and are held to a higher standard). Roots of Fate upgrades help every path. You can forget your vows later for a partial refund.
-- **🏆 Feats (achievements):** 53 permanent milestones across cultivation, long life, wealth, sects, family, arts and many lives. Each unlocks once and pays a little karma. Some are hidden until you earn them.
+- **⚔ Battles:** fights are turn-based. Your **equipped arts become skills**: attack arts hit (blades crit, spells ignore guard, fist arts can stun), defense arts guard, dodge or shield, vitality arts heal, support arts buff you or curse the enemy, and cultivation arts restore energy. Skills cost energy. You can also Strike, Defend, drink a healing pill, flee, or press **Auto**. Enemies (beasts, bandits, rogue cultivators, spirits, ancient guardians) fight with the arts listed in `data/enemies.json`, and their grade matters just as much as yours. Some fights are to the death. Your health is your life force: battle wounds carry over, so a hard fight leaves you weaker.
+- **More to happen:** most years bring an event, and some bring a second one right after it.
+- **🏆 Feats (achievements):** 57 permanent milestones across cultivation, long life, wealth, sects, family, arts and many lives. Each unlocks once and pays a little karma. Some are hidden until you earn them.
 - **? Help** reopens the how-to-play guide (it opens by itself the first time). **🔊 Sound**, **🎵 Music** and **Aa Text size** are in the footer; sound effects and the soft generated music are made in your browser, no audio files. Your name glows brighter as your realm rises. Music mood follows your karma.
 - **Install / offline:** served from GitHub Pages (https), the game can be installed as an app from your browser menu (or the Install button) and keeps working offline.
 - **Export Save / Import Save** let you back up your game or move it between devices.
@@ -43,6 +45,7 @@ js/
   conditions.js     the "if" mini-language used by the data files
   state.js          player state, log, save/load
   engine.js         game rules (no DOM, so it can be tested in Node)
+  battle.js         turn-based battles (skills built from arts)
   help.js           the how-to-play guide
   ui.js             drawing the screen, buttons
   main.js           starts the game

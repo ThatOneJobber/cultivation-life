@@ -142,32 +142,38 @@
     "label": "Fight on the front line",
     "outcomes": [
      {
-      "chance": 0.5,
-      "scale": {
-       "power": 0.012,
-       "health": 0.002
-      },
-      "text": "You earn a name on the battlefield and the sect's gratitude.",
+      "text": "You steady yourself and fight.",
       "effects": {
-       "merit": {
-        "base": 70,
-        "perRealm": 20
-       },
-       "qi": {
-        "base": 30,
-        "perRealm": 20
-       },
-       "health": -15
-      }
-     },
-     {
-      "text": "The line breaks and you barely escape alive.",
-      "effects": {
-       "merit": {
-        "base": 15,
-        "perRealm": 5
-       },
-       "health": -40
+       "battle": {
+        "enemy": {
+         "kind": "human"
+        },
+        "win": {
+         "text": "You earn a name on the battlefield and the sect's gratitude.",
+         "effects": {
+          "merit": {
+           "base": 70,
+           "perRealm": 20
+          },
+          "qi": {
+           "base": 30,
+           "perRealm": 20
+          }
+         }
+        },
+        "lose": {
+         "text": "The line breaks and you barely escape alive.",
+         "effects": {
+          "merit": {
+           "base": 15,
+           "perRealm": 5
+          }
+         }
+        },
+        "flee": {
+         "text": "You get away, though not unscathed."
+        }
+       }
       }
      }
     ]
