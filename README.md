@@ -126,7 +126,7 @@ Requires [Node.js](https://nodejs.org) 16 or newer for the tools. The game itsel
 - [x] Relationships and heirs: partner, children, bloodline
 - [x] Karma upgrade tree with good, wicked and balanced paths
 - [x] Achievements
-- [x] More events (100+ now) and more gear, arts and realms. Still aiming for 150+
+- [x] More events (300+ now, including people, sect and mission chains) and more gear, arts and realms. Always welcome: more of them
 - [x] Polish: tutorial, generated sound and music, text size, installable offline app (PWA)
 - [ ] Translations
 
