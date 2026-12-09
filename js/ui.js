@@ -252,7 +252,7 @@
     if (bagTab === "sect" && !p.sect) bagTab = "bag";
     
     const tabs = el("div", "tabs");
-    [["bag", "🎒 Bag"], ["arts", "📜 Arts"], ["sect", "🏯 Sect"], ["family", "👪 People"], ["karma", "☯ Karma"], ["feats", "🏆 Feats"], ["market", "🏮 Market"]].filter(t => t[0] !== "sect" || p.sect).forEach(([id, label]) => {
+    [["bag", "🎒 Bag"], ["arts", "📜 Arts"], ["sect", "🏯 Sect"], ["family", "👪 People"], ["act", "🧭 Do"], ["karma", "☯ Karma"], ["feats", "🏆 Feats"], ["market", "🏮 Market"]].filter(t => t[0] !== "sect" || p.sect).forEach(([id, label]) => {
       const b = el("button", bagTab === id ? "active" : "", label);
       b.onclick = () => { bagTab = id; renderBag(); };
       tabs.appendChild(b);
@@ -300,6 +300,8 @@
       renderSect(card, p);
     } else if (bagTab === "family") {
       renderFamily(card, p);
+    } else if (bagTab === "act") {
+      renderActivities(card, p);
     } else if (bagTab === "karma") {
       renderKarma(card, p);
     } else if (bagTab === "feats") {
@@ -433,6 +435,21 @@
 
   /* ---------- family ---------- */
   const hasFamily = p => !!p.partner || p.children.length > 0;
+
+  function renderActivities(card, p) {
+    card.appendChild(el("div", "note", "Spare time: " + G.activities.budget(p) + " of " + D.activities.config.perYear + " activities left this year. Some are risky, and some are not very nice."));
+    G.activities.groups(p).forEach(g => {
+      card.appendChild(el("h3", "", g.name));
+      g.items.forEach(x => {
+        const row = el("div", "irow"), info = el("div", "info");
+        info.appendChild(el("div", "nm", x.a.label));
+        info.appendChild(el("div", "ds", x.why || x.a.desc));
+        row.appendChild(info);
+        row.appendChild(button("Do it", () => { E.activity(x.a.id); closeBag(); render(); }, !x.ok));
+        card.appendChild(row);
+      });
+    });
+  }
 
   const openPeople = {};
   function personRow(card, p, n) {

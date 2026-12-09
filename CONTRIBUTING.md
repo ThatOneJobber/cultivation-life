@@ -210,6 +210,10 @@ Events can be about a person with a `with` clause:
 - Effect `"meet": { "rel": "friend|rival|mentor|pet", "cultivator": true, "realm": "same", "species": "dog", "bond": 40 }` creates someone new (they become `{name}` in that outcome's text). Effect `"npc": {...}` (see above) changes the person the event is about.
 - A fight against that person: `"battle": { "enemy": { "npc": true }, ... }`.
 
+## Activities (`data/activities.json`)
+
+The **Do** tab. `config.perYear` limits how many a player can take per year, `groups` is the list of headings. Each activity has `id`, `group`, `label`, `desc`, optional `if`, `gold` or `item` (the cost, taken before the roll) and ordinary `outcomes`, so everything an event can do (battles, `meet`, `learnRandom`, items, flags) works here. Outcome text may use `{name}` after a `meet`. Keep rewards modest: qi from an activity should be well under a year of meditation.
+
 ## Achievements (`data/achievements.json`)
 
 ```json

@@ -130,6 +130,7 @@
       p.people = []; p.nextNpc = 1; p.social = 0;
       ["father", "mother"].forEach(rel => { const n = G.people.make(p, rel, { age: p.age + U.rand(20, 32), bond: U.rand(40, 65) }); if (n.age >= n.lifespan) p.people.pop(); });
     }
+    if (!(p.acts >= 0)) p.acts = 0;
     G.people.ensure(p);
     if (p.sect && !p.people.some(n => n.rel === "member")) G.people.sectRoster(p);
   }

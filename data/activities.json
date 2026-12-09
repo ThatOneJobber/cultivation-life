@@ -1,0 +1,1067 @@
+{
+ "config": {
+  "perYear": 3
+ },
+ "groups": [
+  "Wilderness",
+  "Town",
+  "Shops",
+  "Dark deeds"
+ ],
+ "activities": [
+  {
+   "id": "practice_woods",
+   "group": "Wilderness",
+   "label": "Practise in the woods",
+   "desc": "Train alone among the trees. Beasts may notice.",
+   "if": [
+    "arts>=1"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "text": "You spend days among the trees, striking and breathing. Your art grows a little sharper.",
+     "effects": {
+      "qi": {
+       "base": 8,
+       "perRealm": 9
+      }
+     }
+    },
+    {
+     "chance": 0.25,
+     "text": "A bad fall from a branch. You limp home, a little wiser.",
+     "effects": {
+      "qi": {
+       "base": 4,
+       "perRealm": 4
+      },
+      "health": -6
+     }
+    },
+    {
+     "text": "A wild beast takes exception to your presence.",
+     "effects": {
+      "battle": {
+       "enemy": {
+        "kind": "beast",
+        "offset": 0
+       },
+       "win": {
+        "text": "You drive the beast off, and feel your art improve in the fight.",
+        "effects": {
+         "qi": {
+          "base": 12,
+          "perRealm": 14
+         },
+         "karma": 0
+        }
+       },
+       "lose": {
+        "text": "The beast mauls you and you flee home.",
+        "effects": {
+         "qi": {
+          "base": 3,
+          "perRealm": 3
+         }
+        }
+       },
+       "flee": {
+        "text": "You back away slowly."
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hunt",
+   "group": "Wilderness",
+   "label": "Go hunting",
+   "desc": "Meat and pelts, if you are lucky.",
+   "outcomes": [
+    {
+     "chance": 0.55,
+     "scale": {
+      "luck": 0.002
+     },
+     "text": "You return with a good haul.",
+     "effects": {
+      "gold": [
+       10,
+       40
+      ]
+     }
+    },
+    {
+     "chance": 0.25,
+     "text": "A stag keeps you chasing for days, and escapes.",
+     "effects": {
+      "health": -2
+     }
+    },
+    {
+     "text": "A boar charges out of the brush.",
+     "effects": {
+      "battle": {
+       "enemy": {
+        "kind": "beast",
+        "offset": 0
+       },
+       "win": {
+        "text": "You fell the boar. The meat and hide will sell well.",
+        "effects": {
+         "gold": [
+          25,
+          70
+         ]
+        }
+       },
+       "lose": {
+        "text": "The boar gores you.",
+        "effects": {}
+       },
+       "flee": {
+        "text": "You scramble up a tree and wait."
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "forage",
+   "group": "Wilderness",
+   "label": "Forage for herbs",
+   "desc": "Roots, mushrooms and the odd medicinal herb.",
+   "outcomes": [
+    {
+     "chance": 0.3,
+     "scale": {
+      "luck": 0.003
+     },
+     "text": "You find a bundle of useful herbs and brew them into a pill.",
+     "effects": {
+      "items": {
+       "healing_pill": 1
+      }
+     }
+    },
+    {
+     "chance": 0.2,
+     "text": "An antidote, brewed from marsh herbs.",
+     "effects": {
+      "items": {
+       "antidote": 1
+      }
+     }
+    },
+    {
+     "chance": 0.5,
+     "text": "You find a few herbs, and sell them at the market.",
+     "effects": {
+      "gold": [
+       5,
+       20
+      ]
+     }
+    },
+    {
+     "text": "You eat a strange mushroom. Not a good idea.",
+     "effects": {
+      "health": -8
+     }
+    }
+   ]
+  },
+  {
+   "id": "tame_beast",
+   "group": "Wilderness",
+   "label": "Try to tame a wild beast",
+   "desc": "Face a wild beast. If you win, it may follow you.",
+   "if": [
+    "pets<3"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "text": "A wild creature stares you down.",
+     "effects": {
+      "battle": {
+       "enemy": {
+        "kind": "beast",
+        "offset": 0
+       },
+       "win": {
+        "text": "The beast yields, and follows you home like a puppy. You name it {name}.",
+        "effects": {
+         "meet": {
+          "rel": "pet",
+          "species": "tiger_cub"
+         },
+         "setFlags": [
+          "tamed"
+         ],
+         "karma": 1
+        }
+       },
+       "lose": {
+        "text": "The beast chases you out of its territory.",
+        "effects": {}
+       },
+       "flee": {
+        "text": "You retreat slowly."
+       }
+      }
+     }
+    },
+    {
+     "chance": 0.4,
+     "text": "The creature is a quick, cunning fox. It watches you, then decides you are interesting. You name it {name}.",
+     "effects": {
+      "meet": {
+       "rel": "pet",
+       "species": "fox"
+      },
+      "setFlags": [
+       "tamed"
+      ]
+     }
+    },
+    {
+     "text": "It runs away before you can get close."
+    }
+   ]
+  },
+  {
+   "id": "spirit_spring",
+   "group": "Wilderness",
+   "label": "Seek a spirit spring",
+   "desc": "Rumours of qi-rich water in the hills.",
+   "if": [
+    "realm>=1"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.4,
+     "scale": {
+      "luck": 0.004
+     },
+     "text": "You find a hidden pool, rich in qi. Hours in the water leave you glowing.",
+     "effects": {
+      "qi": {
+       "base": 18,
+       "perRealm": 22
+      }
+     }
+    },
+    {
+     "chance": 0.4,
+     "text": "A cold dip and nothing more.",
+     "effects": {
+      "qi": {
+       "base": 3,
+       "perRealm": 3
+      }
+     }
+    },
+    {
+     "text": "Something in the pool does not like you.",
+     "effects": {
+      "battle": {
+       "enemy": {
+        "kind": "spirit",
+        "offset": 0
+       },
+       "win": {
+        "text": "The pool's guardian relents.",
+        "effects": {
+         "qi": {
+          "base": 16,
+          "perRealm": 18
+         }
+        }
+       },
+       "lose": {
+        "text": "It drives you away.",
+        "effects": {
+         "health": -5
+        }
+       },
+       "flee": {
+        "text": "You run."
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "explore_ruins",
+   "group": "Wilderness",
+   "label": "Explore old ruins",
+   "desc": "Collapsed halls hide treasure, and guardians.",
+   "if": [
+    "realm>=1"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.35,
+     "scale": {
+      "luck": 0.003
+     },
+     "text": "You find a forgotten stash among the rubble.",
+     "effects": {
+      "gold": [
+       40,
+       120
+      ]
+     }
+    },
+    {
+     "chance": 0.08,
+     "scale": {
+      "luck": 0.002
+     },
+     "text": "A mouldy scroll with fragments of an old technique.",
+     "effects": {
+      "learnRandom": {
+       "grade": [
+        1,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "chance": 0.3,
+     "text": "A stone guardian wakes.",
+     "effects": {
+      "battle": {
+       "enemy": {
+        "kind": "construct",
+        "offset": 0
+       },
+       "win": {
+        "text": "The guardian crumbles. Behind it, a small cache.",
+        "effects": {
+         "gold": [
+          50,
+          150
+         ],
+         "qi": {
+          "base": 4,
+          "perRealm": 5
+         }
+        }
+       },
+       "lose": {
+        "text": "It throws you out of the ruins.",
+        "effects": {}
+       },
+       "flee": {
+        "text": "You flee."
+       }
+      }
+     }
+    },
+    {
+     "text": "You find nothing but dust and bats."
+    }
+   ]
+  },
+  {
+   "id": "waterfall",
+   "group": "Wilderness",
+   "label": "Meditate under a waterfall",
+   "desc": "Cold, loud and clarifying.",
+   "if": [
+    "arts>=1"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.55,
+     "text": "The roar of water quiets your mind. You come out sharper.",
+     "effects": {
+      "intelligence": 1,
+      "qi": {
+       "base": 4,
+       "perRealm": 5
+      }
+     }
+    },
+    {
+     "text": "You catch a chill.",
+     "effects": {
+      "health": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "fish",
+   "group": "Wilderness",
+   "label": "Go fishing",
+   "desc": "A slow, peaceful day.",
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "You catch a good basket of fish and sell them.",
+     "effects": {
+      "gold": [
+       5,
+       15
+      ],
+      "health": 1
+     }
+    },
+    {
+     "text": "Not a nibble all day. You enjoy the quiet anyway.",
+     "effects": {
+      "health": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "odd_jobs",
+   "group": "Town",
+   "label": "Work odd jobs",
+   "desc": "Honest work for honest coin.",
+   "outcomes": [
+    {
+     "text": "You haul, mend and carry for a few days.",
+     "effects": {
+      "gold": [
+       12,
+       30
+      ],
+      "health": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gamble",
+   "group": "Town",
+   "label": "Gamble (20 gold)",
+   "desc": "The dice are friendly, sometimes.",
+   "gold": 20,
+   "outcomes": [
+    {
+     "chance": 0.42,
+     "scale": {
+      "luck": 0.003
+     },
+     "text": "The dice love you tonight.",
+     "effects": {
+      "gold": 55,
+      "luck": 0
+     }
+    },
+    {
+     "text": "A bad night at the tables.",
+     "effects": {
+      "karma": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "pray_shrine",
+   "group": "Town",
+   "label": "Pray at a shrine",
+   "desc": "A moment of calm.",
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "text": "A quiet moment. Something stirs, and you leave lighter.",
+     "effects": {
+      "karma": 2,
+      "luck": 1
+     }
+    },
+    {
+     "text": "You light incense and leave, feeling a little better.",
+     "effects": {
+      "karma": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "fortune_teller",
+   "group": "Town",
+   "label": "Visit a fortune teller (15 gold)",
+   "desc": "What does the future hold?",
+   "gold": 15,
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "text": "The old woman peers into your palm. \"Good fortune, if you walk carefully.\"",
+     "effects": {
+      "luck": 2
+     }
+    },
+    {
+     "text": "Vague words and a vaguer smile. Might have been worth it.",
+     "effects": {
+      "luck": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "street_fight",
+   "group": "Town",
+   "label": "Join a street fight ring",
+   "desc": "Bare knuckles for coin.",
+   "outcomes": [
+    {
+     "text": "A crowd forms.",
+     "effects": {
+      "battle": {
+       "enemy": {
+        "kind": "human",
+        "offset": 0
+       },
+       "win": {
+        "text": "You win, and the crowd throws coins.",
+        "effects": {
+         "gold": [
+          25,
+          70
+         ]
+        }
+       },
+       "lose": {
+        "text": "You are carried out, bleeding, with a few coins tossed at you.",
+        "effects": {
+         "gold": [
+          0,
+          5
+         ]
+        }
+       },
+       "flee": {
+        "text": "You slip out the back."
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tavern_gossip",
+   "group": "Town",
+   "label": "Hear gossip at the tavern",
+   "desc": "Drink, listen, talk.",
+   "outcomes": [
+    {
+     "chance": 0.2,
+     "text": "A friendly stranger buys you a drink. You part as friends.",
+     "effects": {
+      "meet": {
+       "rel": "friend"
+      },
+      "gold": -5
+     }
+    },
+    {
+     "chance": 0.3,
+     "text": "You overhear something about a hidden cache, and follow up.",
+     "effects": {
+      "gold": [
+       10,
+       50
+      ]
+     }
+    },
+    {
+     "text": "Nothing but rumour and a headache.",
+     "effects": {
+      "gold": -5
+     }
+    }
+   ]
+  },
+  {
+   "id": "library",
+   "group": "Town",
+   "label": "Study at a library (30 gold)",
+   "desc": "Scholars keep old books.",
+   "gold": 30,
+   "outcomes": [
+    {
+     "chance": 0.55,
+     "text": "A quiet month among the shelves.",
+     "effects": {
+      "intelligence": 2
+     }
+    },
+    {
+     "chance": 0.1,
+     "text": "You discover an old, unread manual in the stacks.",
+     "effects": {
+      "learnRandom": {
+       "grade": [
+        1,
+        1
+       ]
+      },
+      "intelligence": 1
+     }
+    },
+    {
+     "text": "Most of the books are dry as dust.",
+     "effects": {
+      "intelligence": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "charity",
+   "group": "Town",
+   "label": "Give alms to the poor (20 gold)",
+   "desc": "Karma is a long game.",
+   "gold": 20,
+   "outcomes": [
+    {
+     "text": "The beggars bless your name, and a few kind words follow you.",
+     "effects": {
+      "karma": 3,
+      "luck": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "herbalist",
+   "group": "Shops",
+   "label": "Visit the herbalist (30 gold)",
+   "desc": "A shelf of pills and tinctures.",
+   "gold": 30,
+   "outcomes": [
+    {
+     "chance": 0.45,
+     "text": "The herbalist sells you a healing pill.",
+     "effects": {
+      "items": {
+       "healing_pill": 1
+      }
+     }
+    },
+    {
+     "chance": 0.3,
+     "text": "The herbalist sells you a qi pill.",
+     "effects": {
+      "items": {
+       "qi_pill": 1
+      }
+     }
+    },
+    {
+     "text": "The herbalist sells you an antidote.",
+     "effects": {
+      "items": {
+       "antidote": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "blacksmith",
+   "group": "Shops",
+   "label": "Visit the blacksmith (120 gold)",
+   "desc": "A sword, a vest, or something unusual.",
+   "gold": 120,
+   "outcomes": [
+    {
+     "chance": 0.4,
+     "text": "The smith forges you an iron sword.",
+     "effects": {
+      "items": {
+       "iron_sword": 1
+      }
+     }
+    },
+    {
+     "chance": 0.35,
+     "text": "The smith offers you a leather vest, well made.",
+     "effects": {
+      "items": {
+       "leather_vest": 1
+      }
+     }
+    },
+    {
+     "text": "The smith sells you a cold iron saber at a markup.",
+     "effects": {
+      "items": {
+       "cold_iron_saber": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "black_market",
+   "group": "Shops",
+   "label": "Visit the black market (150 gold)",
+   "desc": "Anything for a price. Not always the right thing.",
+   "gold": 150,
+   "if": [
+    "realm>=1"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.3,
+     "text": "A hooded seller slides a greater healing pill across the table.",
+     "effects": {
+      "items": {
+       "greater_healing_pill": 1
+      }
+     }
+    },
+    {
+     "chance": 0.25,
+     "text": "A greater qi pill, at a fair price.",
+     "effects": {
+      "items": {
+       "greater_qi_pill": 1
+      }
+     }
+    },
+    {
+     "chance": 0.15,
+     "text": "A breakthrough pill, with a seal you do not recognise.",
+     "effects": {
+      "items": {
+       "breakthrough_pill": 1
+      }
+     }
+    },
+    {
+     "text": "The seller vanishes with your gold.",
+     "effects": {
+      "karma": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "pet_shop",
+   "group": "Shops",
+   "label": "Visit the animal market (60 gold)",
+   "desc": "A new companion.",
+   "gold": 60,
+   "if": [
+    "pets<3"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.35,
+     "text": "A scruffy, hopeful dog. You name it {name}.",
+     "effects": {
+      "meet": {
+       "rel": "pet",
+       "species": "dog"
+      }
+     }
+    },
+    {
+     "chance": 0.35,
+     "text": "A sleek cat who looks you over critically. You name it {name}.",
+     "effects": {
+      "meet": {
+       "rel": "pet",
+       "species": "cat"
+      }
+     }
+    },
+    {
+     "text": "A graceful crane with a clipped wing. You name it {name}.",
+     "effects": {
+      "meet": {
+       "rel": "pet",
+       "species": "crane"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "manual_stall",
+   "group": "Shops",
+   "label": "Browse a manual stall (200 gold)",
+   "desc": "Most are forgeries. Not all.",
+   "gold": 200,
+   "outcomes": [
+    {
+     "chance": 0.22,
+     "scale": {
+      "luck": 0.004
+     },
+     "text": "Among the dross, a genuine old manual.",
+     "effects": {
+      "learnRandom": {
+       "grade": [
+        1,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "text": "The pages are blank except for the seller's confession. He gives a partial refund.",
+     "effects": {
+      "gold": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "talisman",
+   "group": "Shops",
+   "label": "Buy a talisman (80 gold)",
+   "desc": "Charms against bad luck.",
+   "gold": 80,
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "text": "The talisman's blessing works. For a while.",
+     "effects": {
+      "luck": 3
+     }
+    },
+    {
+     "chance": 0.3,
+     "text": "A lucky charm to carry.",
+     "effects": {
+      "items": {
+       "lucky_charm": 1
+      }
+     }
+    },
+    {
+     "text": "It is a fake.",
+     "effects": {
+      "luck": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "steal",
+   "group": "Dark deeds",
+   "label": "Steal from a merchant",
+   "desc": "Fast hands, light conscience.",
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "scale": {
+      "luck": 0.003
+     },
+     "text": "You lift a purse and vanish into the crowd.",
+     "effects": {
+      "gold": [
+       30,
+       110
+      ],
+      "karma": -3
+     }
+    },
+    {
+     "text": "A guard catches you.",
+     "effects": {
+      "health": -12,
+      "karma": -1,
+      "gold": -20
+     }
+    }
+   ]
+  },
+  {
+   "id": "rob_traveller",
+   "group": "Dark deeds",
+   "label": "Rob a traveller on the road",
+   "desc": "Dangerous, and cruel.",
+   "outcomes": [
+    {
+     "chance": 0.6,
+     "text": "A traveller on the road does not give up easily.",
+     "effects": {
+      "battle": {
+       "enemy": {
+        "kind": "human",
+        "offset": 0
+       },
+       "win": {
+        "text": "You take {his} purse and leave {him} where {he} fell.",
+        "effects": {
+         "gold": [
+          50,
+          170
+         ],
+         "karma": -6
+        }
+       },
+       "lose": {
+        "text": "They beat you off.",
+        "effects": {
+         "karma": -2
+        }
+       },
+       "flee": {
+        "text": "You run."
+       }
+      }
+     }
+    },
+    {
+     "text": "The traveller hands over a purse, white-faced. You feel awful.",
+     "effects": {
+      "gold": [
+       20,
+       60
+      ],
+      "karma": -5
+     }
+    }
+   ]
+  },
+  {
+   "id": "kill_stranger",
+   "group": "Dark deeds",
+   "label": "Kill a stranger",
+   "desc": "There is no turning back from this.",
+   "if": [
+    "age>=14"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.6,
+     "text": "It is quick. You search the body, and walk away. It does not feel the way you thought.",
+     "effects": {
+      "gold": [
+       10,
+       50
+      ],
+      "karma": -12,
+      "setFlags": [
+       "murderer"
+      ]
+     }
+    },
+    {
+     "chance": 0.25,
+     "text": "The stranger's kin find you.",
+     "effects": {
+      "karma": -12,
+      "setFlags": [
+       "murderer"
+      ],
+      "battle": {
+       "enemy": {
+        "kind": "human",
+        "offset": 1
+       },
+       "win": {
+        "text": "You cut them down too.",
+        "effects": {
+         "karma": -6,
+         "gold": [
+          20,
+          90
+         ]
+        }
+       },
+       "lose": {
+        "text": "They leave you for dead.",
+        "effects": {}
+       },
+       "flee": {
+        "text": "You run, with blood on your hands."
+       }
+      }
+     }
+    },
+    {
+     "text": "You are caught in the act, and beaten by the crowd.",
+     "effects": {
+      "health": -18,
+      "karma": -8,
+      "setFlags": [
+       "murderer"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "fling",
+   "group": "Dark deeds",
+   "label": "Seek a fling",
+   "desc": "Brief, irresponsible, and probably not worth it.",
+   "if": [
+    "age>=18"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.55,
+     "text": "A pleasant night, and not much else.",
+     "effects": {
+      "luck": 1,
+      "karma": -1,
+      "bond": -20
+     }
+    },
+    {
+     "chance": 0.2,
+     "text": "The night ends badly. Bad food, worse wine, and a fever.",
+     "effects": {
+      "health": -12,
+      "karma": -1,
+      "bond": -15
+     }
+    },
+    {
+     "text": "Someone remembers your face later, and not fondly.",
+     "effects": {
+      "karma": -2,
+      "gold": -15,
+      "bond": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "poison_well",
+   "group": "Dark deeds",
+   "label": "Poison a rival's well",
+   "desc": "Cruel, cowardly and effective.",
+   "gold": 30,
+   "if": [
+    "rivals>=1"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "Someone falls sick. You never find out who.",
+     "effects": {
+      "karma": -10
+     }
+    },
+    {
+     "text": "You are seen, and chased out of town.",
+     "effects": {
+      "karma": -10,
+      "health": -8
+     }
+    }
+   ]
+  }
+ ]
+}

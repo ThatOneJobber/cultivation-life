@@ -644,5 +644,25 @@
    "npcs>=8"
   ],
   "reward": 15
+ },
+ {
+  "id": "cold_blooded",
+  "cat": "Deeds",
+  "name": "Cold Blooded",
+  "desc": "Kill a stranger for no reason.",
+  "if": [
+   "flag:murderer"
+  ],
+  "reward": 5
+ },
+ {
+  "id": "beast_tamer",
+  "cat": "Deeds",
+  "name": "Beast Tamer",
+  "desc": "Tame a wild beast.",
+  "if": [
+   "flag:tamed"
+  ],
+  "reward": 8
  }
 ]

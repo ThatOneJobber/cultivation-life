@@ -218,7 +218,7 @@
   function advanceYear(p, secluded, eventChance) {
     const dutyUndone = p.sect && X.dutyUndone(p);
     p.age++;
-    p.meditated = false; p.duty = false; p.social = 0;
+    p.meditated = false; p.duty = false; p.social = 0; p.acts = 0;
     const gain = Math.round(passiveQi(p) * (secluded ? B.seclusion.qiBonus : 1));
     p.qi += gain;
     const stipend = X.stipend(p);
@@ -368,6 +368,25 @@
     if (a.gold) p.gold -= a.gold;
     if (a.item) I.add(p, a.item, -1);
     p.social = (p.social || 0) + 1;
+    const o = resolveOutcome(p, a);
+    applyOutcome(p, o);
+    checkDeath();
+    if (!p.pending) p.withNpc = null;
+    S.save();
+  }
+
+  // Spend some spare time on an activity from data/activities.json.
+  function activity(id) {
+    const p = S.p;
+    if (!p.alive || p.pending) return;
+    const info = G.activities.groups(p).reduce((r, g) => r.concat(g.items), []).find(x => x.a.id === id);
+    if (!info || !info.ok) return;
+    const a = info.a;
+    p.withNpc = null;
+    if (a.gold) p.gold -= a.gold;
+    if (a.item) I.add(p, a.item, -1);
+    p.acts = (p.acts || 0) + 1;
+    S.addLog("You decide to: " + a.label.replace(/ \(\d+ gold\)$/, "").toLowerCase() + ".", "dim");
     const o = resolveOutcome(p, a);
     applyOutcome(p, o);
     checkDeath();
@@ -554,7 +573,7 @@
 
   G.engine = {
     finishBattle, battleAct, battleAuto, passiveQi, breakChance, breakCap, canMeditate, failDamageRange, bestPill, isBreakthroughReady, breakthroughIsRisky, canSeclude, eventById, eligibleEvents,
-    ageUp, seclude, meditate, choose, social, breakthrough, checkDeath, retire,
+    ageUp, seclude, meditate, choose, social, activity, breakthrough, checkDeath, retire,
     useItem, equipItem, unequipSlot, buyItem, canBuy,
     equipTechnique, unequipTechnique, buyTechnique, canBuyTechnique,
     doMission, promotionTrial, canSectAct
