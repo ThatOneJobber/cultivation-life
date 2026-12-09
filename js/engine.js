@@ -62,11 +62,11 @@
 
   /* ---------- events ---------- */
   function eligibleEvents(p) {
-    return D.events.filter(e =>
+    return D.events.filter(e => !e.mission &&
       p.age >= (e.minAge ?? 0) && p.age <= (e.maxAge ?? 999) &&
       p.realm >= (e.minRealm ?? 0) && p.realm <= (e.maxRealm ?? 99) &&
       !(e.once && U.hasOwn(p.flags, "seen_" + e.id)) &&
-      C.testAll(p, e.if));
+      C.testAll(p, e.if) && (!e.with || G.people.candidates(p, e.with).length > 0));
   }
 
   function pickFrom(pool) {
@@ -82,7 +82,7 @@
   // Starts the event that was waiting behind the last one (if it still makes sense).
   function nextQueued(p) {
     if (!p.queued || !p.alive || p.pending) return;
-    const ev = eligibleEvents(p).find(e => e.id === p.queued);
+    const ev = eventById(p.queued) && eventById(p.queued).mission ? eventById(p.queued) : eligibleEvents(p).find(e => e.id === p.queued);
     p.queued = null;
     if (ev) startEvent(p, ev);
   }
@@ -91,7 +91,9 @@
     p.pending = ev.id;
     p.eventCount++;
     if (ev.once) p.flags["seen_" + ev.id] = p.age;
-    S.addLog(ev.text, "event");
+    p.withNpc = null;
+    if (ev.with) G.people.bindEvent(p, ev);
+    S.addLog(G.people.fill(p, ev.text), "event");
   }
 
   // Probability of one outcome: base chance + stat scaling + conditional bonuses.
@@ -131,8 +133,13 @@
     return 0;
   }
 
+  // An outcome's "npc" changes ride along with its effects.
+  const applyOutcome = (p, o) => applyEffects(p, o.npc ? Object.assign({}, o.effects, { npc: o.npc }) : o.effects, o.text);
+
   function applyEffects(p, fx, text) {
     fx = fx || {};
+    if (fx.meet) G.people.meet(p, fx.meet);
+    text = G.people.fill(p, text);
     const deltas = {};
     const promoBefore = X.promotion(p);
     const family = [];
@@ -143,6 +150,7 @@
       if (fx[k] === undefined || (k === "merit" && !p.sect) || (k === "bond" && !p.partner)) continue;
       let amount = resolveValue(fx[k], p, k);
       if (k === "karma" && amount) amount = G.karma.flow(amount);
+      if (k === "merit" && amount > 0 && p.onMission) amount = Math.max(1, Math.round(amount * B.sect.missionMerit));
       if (k === "qi" && amount > 0 && !T.equipped(p).length) amount = 0; // no method, nothing to absorb it
       if (k === "health" && amount < 0) amount = -guarded(p, -amount);
       const before = current(p, k);
@@ -174,8 +182,17 @@
     }
     if (fx.setFlags) fx.setFlags.forEach(f => (p.flags[f] = p.age));
     if (fx.sect && fx.sect !== p.sect) X.join(p, fx.sect);
+    if (fx.audition && !p.sect) {
+      const name = typeof fx.audition === "string" ? fx.audition : fx.audition.sect, bonus = typeof fx.audition === "string" ? 0 : fx.audition.bonus || 0;
+      const r = X.audition(p, name), chance = U.clamp(r.chance + bonus, 0.03, 0.97);
+      if (U.random() < chance) { X.join(p, name); family.push("Accepted by the " + name + " (" + Math.round(chance * 100) + "% chance)"); }
+      else { p.flags["rejected_" + name] = p.age; family.push("Turned away by the " + name + (r.why.length ? ", who noted " + r.why[0] : "") + " (" + Math.round(chance * 100) + "% chance)"); }
+    }
     if (fx.leaveSect) X.leave(p);
     if (fx.losePartner && p.partner) { family.push(p.partner.name + " is gone"); p.partner = null; p.flags.widowed = p.age; }
+    if (fx.npc) G.people.apply(p, fx.npc).forEach(s => family.push(s));
+    if (fx.meet && p.withNpc) { const n = G.people.cur(p); if (n) family.push("You meet " + n.name + " (" + G.data.people.relations[n.rel].label.toLowerCase() + ")"); }
+    if (fx.next && p.alive && !fx.die) p.queued = fx.next;
     if (fx.die) p.deathCause = fx.die;
 
     const keys = Object.keys(deltas);
@@ -199,14 +216,21 @@
   /* ---------- time ---------- */
   // Advances one year. Returns the event that triggered (not yet shown), if any.
   function advanceYear(p, secluded, eventChance) {
+    const dutyUndone = p.sect && X.dutyUndone(p);
     p.age++;
-    p.meditated = false; p.duty = false;
+    p.meditated = false; p.duty = false; p.social = 0;
     const gain = Math.round(passiveQi(p) * (secluded ? B.seclusion.qiBonus : 1));
     p.qi += gain;
     const stipend = X.stipend(p);
     p.gold += stipend;
+    if (dutyUndone) {
+      const lost = Math.min(p.merit || 0, B.sect.dutyMerit + B.sect.dutyPerRank * X.rank(p));
+      p.merit -= lost;
+      S.addLog("You neglected your compulsory sect duty this year.", "bad", lost ? "Merit -" + lost : "");
+    }
     const bereaved = F.yearly(p);
     if (bereaved) S.addLog(bereaved, "bad");
+    G.people.yearly(p).forEach(l => S.addLog(l.text, l.cls));
     const old = p.age > p.lifespan * B.oldAge.start;
     const change = old
       ? -Math.round(U.rand(B.oldAge.drainMin, B.oldAge.drainMax) * (1 - I.mod(p, "vitality")))
@@ -285,14 +309,18 @@
     if (!c || !C.testAll(p, c.if)) return;
     const o = resolveOutcome(p, c);
     p.pending = null;
-    applyEffects(p, o.effects, o.text);
-    checkDeath(); nextQueued(p); S.save();
+    applyOutcome(p, o);
+    checkDeath();
+    if (!p.pending) p.withNpc = null;
+    nextQueued(p);
+    if (!p.pending) p.onMission = false;
+    S.save();
   }
 
   /* ---------- battles ---------- */
   // Called by Game.battle when a fight ends. The outcome comes from the event that started it.
   function finishBattle(p, result, b) {
-    const sp = b.spec, foeD = G.battle.enemyDef(b.foe.id), name = b.foe.name;
+    const sp = b.spec, foeD = G.battle.foeDefOf(b), name = b.foe.name;
     if (result === "lose") p.stats.health = sp.lethal ? 0 : Math.min(p.stats.health, B.battle.loseHealth);
     else p.stats.health = U.clamp(Math.round(b.me.startHealth * (1 - (1 - Math.min(1, b.me.hp / b.me.startHp)) * B.battle.woundShare)), 1, 100); // only part of the battle damage lasts
     p.pending = null;
@@ -309,8 +337,10 @@
     } else {
       applyEffects(p, sp.flee && sp.flee.effects, (sp.flee && sp.flee.text) || "You get away, hurt and out of breath.");
     }
-    p.battle = null;
-    checkDeath(); nextQueued(p); S.save();
+    p.battle = null; p.withNpc = null;
+    checkDeath(); nextQueued(p);
+    if (!p.pending) p.onMission = false;
+    S.save();
   }
 
   function battleAct(action) {
@@ -326,21 +356,44 @@
     G.battle.auto(p);
   }
 
+  /* ---------- people ---------- */
+  // Spend some of this year's time on a person. `actionId` comes from data/people.json.
+  function social(id, actionId) {
+    const p = S.p;
+    if (!p.alive || p.pending) return;
+    const info = G.people.actions(p, id).find(x => x.a.id === actionId);
+    if (!info || !info.ok) return;
+    const a = info.a;
+    p.withNpc = id;
+    if (a.gold) p.gold -= a.gold;
+    if (a.item) I.add(p, a.item, -1);
+    p.social = (p.social || 0) + 1;
+    const o = resolveOutcome(p, a);
+    applyOutcome(p, o);
+    checkDeath();
+    if (!p.pending) p.withNpc = null;
+    S.save();
+  }
+
   /* ---------- sect missions and promotion ---------- */
   const canSectAct = p => p.alive && !p.pending && !!X.current(p);
 
-  // Spend a year on a mission from this year's board. No random event rolls that year: the mission is the event.
+  // Take a mission from this year's board. Missions do not use up the year: you may take up to
+  // balance.sect.missionsPerYear of them, and one is compulsory (skipping it costs merit when the year ends).
+  // A mission is either a single roll ("outcomes") or an event chain ("event", see data/events/missions.json).
   function doMission(id) {
     const p = S.p;
     if (!canSectAct(p) || !X.board(p).some(m => m.id === id)) return;
     const m = X.missionById(id);
-    const r = advanceYear(p, false, 0);
-    p.meditated = true; p.duty = true; // the year belongs to the sect: no time left to meditate
-    logLevelUps(r.ups);
-    S.addLog("Mission: " + m.name + ".", "dim", [r.gain ? "Qi +" + r.gain : "", r.stipend ? "Gold +" + r.stipend + " (stipend)" : ""].filter(Boolean).join(", "));
-    const o = resolveOutcome(p, m);
-    applyEffects(p, o.effects, o.text);
-    checkDeath(); S.save();
+    p.board.done.push(id);
+    p.meditated = true; p.duty = true; // the mission takes the time you would have meditated
+    p.onMission = true;
+    S.addLog("Mission: " + m.name + (p.board.duty === id ? " (compulsory)" : "") + ".", "dim");
+    if (m.event && eventById(m.event)) startEvent(p, eventById(m.event));
+    else { const o = resolveOutcome(p, m); applyOutcome(p, o); }
+    checkDeath();
+    if (!p.pending) p.onMission = false;
+    S.save();
   }
 
   // Spend a year on the trial for the next rank.
@@ -501,7 +554,7 @@
 
   G.engine = {
     finishBattle, battleAct, battleAuto, passiveQi, breakChance, breakCap, canMeditate, failDamageRange, bestPill, isBreakthroughReady, breakthroughIsRisky, canSeclude, eventById, eligibleEvents,
-    ageUp, seclude, meditate, choose, breakthrough, checkDeath, retire,
+    ageUp, seclude, meditate, choose, social, breakthrough, checkDeath, retire,
     useItem, equipItem, unequipSlot, buyItem, canBuy,
     equipTechnique, unequipTechnique, buyTechnique, canBuyTechnique,
     doMission, promotionTrial, canSectAct

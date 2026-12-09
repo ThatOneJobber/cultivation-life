@@ -21,9 +21,11 @@
 
   /* ---------- enemies ---------- */
   const enemyDef = id => (G.data.enemies || []).find(e => e.id === id) || null;
+  const foeDefOf = b => b.foe.def || enemyDef(b.foe.id); // people you fight carry their own definition
 
   // Picks an enemy for an event: an id, a list of ids, or { kind, offset }.
   function pickEnemy(p, spec) {
+    if (spec && spec.npc) return G.people.fightDef(p);
     const list = G.data.enemies || [];
     if (typeof spec === "string") return enemyDef(spec);
     if (Array.isArray(spec)) return enemyDef(U.pick(spec));
@@ -107,7 +109,7 @@
     const myEn = maxEnOf(p.realm, G.cond.value(p, "intelligence"));
     p.battle = {
       spec: { lethal: !!spec.lethal, canFlee: spec.canFlee !== false, win: spec.win || null, lose: spec.lose || null, flee: spec.flee || null },
-      foe: { id: def.id, name: def.name, realm: er, hp: maxHpOf(er, def.hp), max: maxHpOf(er, def.hp), en: maxEnOf(er, 30), enMax: maxEnOf(er, 30), fx: newFx() },
+      foe: { id: def.id, def: def.npc ? def : undefined, name: def.name, realm: er, hp: maxHpOf(er, def.hp), max: maxHpOf(er, def.hp), en: maxEnOf(er, 30), enMax: maxEnOf(er, 30), fx: newFx() },
       me: { realm: p.realm, hp: myHp, max: myMax, startHp: myHp, startHealth: health, en: myEn, enMax: myEn, fx: newFx() },
       turn: 1, over: null, log: [(def.intro || def.name + " stands in your way.")]
     };
@@ -170,7 +172,7 @@
 
   // One combatant takes an action. action: { type:"strike"|"defend"|"skill"|"item", id }
   function doAction(p, who, action) {
-    const b = p.battle, foeD = enemyDef(b.foe.id);
+    const b = p.battle, foeD = foeDefOf(b);
     const a = who === "me" ? b.me : b.foe, t = who === "me" ? b.foe : b.me;
     const aInfo = who === "me" ? meInfo(p) : foeInfo(b, foeD), tInfo = who === "me" ? foeInfo(b, foeD) : meInfo(p);
     if (a.fx.stun) { delete a.fx.stun; line(b, aInfo.name + (who === "me" ? " are" : " is") + " stunned and lose" + (who === "me" ? "" : "s") + " the turn."); return; }
@@ -218,7 +220,7 @@
 
   // The enemy decides what to do.
   function foeChoice(p) {
-    const b = p.battle, def = enemyDef(b.foe.id), f = b.foe, sks = foeSkills(def, f.realm);
+    const b = p.battle, def = foeDefOf(b), f = b.foe, sks = foeSkills(def, f.realm);
     const hpR = f.hp / f.max;
     const usable = sks.filter(s => s.cost <= f.en);
     const heal = usable.find(s => s.kind === "heal" || (s.heal && s.kind !== "attack"));
@@ -294,5 +296,5 @@
     G.engine.finishBattle(p, result, b);
   }
 
-  G.battle = { start, act, auto, autoChoice, skillsFor, healItems, fleeChance, enemyDef, scaleOf, maxHpOf, PENDING };
+  G.battle = { start, act, auto, autoChoice, skillsFor, healItems, fleeChance, enemyDef, foeDefOf, scaleOf, maxHpOf, PENDING };
 })();

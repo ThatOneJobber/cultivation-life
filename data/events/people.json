@@ -1,0 +1,3235 @@
+[
+ {
+  "id": "parent_illness",
+  "text": "{name} has fallen ill, and the fever will not break.",
+  "minAge": 14,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Nurse {name} day and night",
+    "outcomes": [
+     {
+      "chance": 0.62,
+      "scale": {
+       "luck": 0.003
+      },
+      "text": "You barely sleep for weeks. At last the fever breaks, and {name} presses your hand.",
+      "effects": {
+       "karma": 2,
+       "health": -3
+      },
+      "npc": {
+       "bond": [
+        8,
+        14
+       ]
+      }
+     },
+     {
+      "text": "You do everything you can, but the illness takes {name} anyway.",
+      "effects": {
+       "karma": 1,
+       "luck": -2
+      },
+      "npc": {
+       "die": "Died of illness"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pay for the best healer (60 gold)",
+    "if": [
+     "gold>=60"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.85,
+      "text": "The healer's remedies work. {name} sits up and asks for soup.",
+      "effects": {
+       "gold": -60,
+       "karma": 1
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ]
+      }
+     },
+     {
+      "text": "The healer shakes their head. It was too late.",
+      "effects": {
+       "gold": -60,
+       "luck": -1
+      },
+      "npc": {
+       "die": "Died of illness"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Give {name} a healing pill",
+    "if": [
+     "item:healing_pill"
+    ],
+    "outcomes": [
+     {
+      "text": "The pill spreads warmth through {name}'s frail body. By morning, the colour is back in {his} cheeks.",
+      "effects": {
+       "items": {
+        "healing_pill": -1
+       },
+       "karma": 2
+      },
+      "npc": {
+       "bond": [
+        8,
+        12
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "You are too busy to visit",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "You send word and carry on. Someone else nurses {name} through it.",
+      "effects": {
+       "karma": -2
+      },
+      "npc": {
+       "bond": -12
+      }
+     },
+     {
+      "text": "{name} does not recover. You were not there.",
+      "effects": {
+       "karma": -4
+      },
+      "npc": {
+       "die": "Died of illness, with no child at the bedside"
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "parent",
+   "if": [
+    "npcAge>=45"
+   ]
+  }
+ },
+ {
+  "id": "parent_last_words",
+  "text": "{name} is dying, and asks for you.",
+  "minAge": 18,
+  "weight": 6,
+  "choices": [
+   {
+    "label": "Sit with {name} to the end",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "if": [
+       "npc:cultivator"
+      ],
+      "text": "{name} presses an old, hand-copied manual into your hand. \"This was my father's. Take it. Be careful.\"",
+      "effects": {
+       "karma": 4,
+       "learnRandom": {
+        "grade": [
+         1,
+         2
+        ]
+       }
+      },
+      "npc": {
+       "die": "Passed away peacefully"
+      }
+     },
+     {
+      "text": "{name} speaks quietly of the past, and of what {he} hopes for you. Then {he} is gone.",
+      "effects": {
+       "karma": 4,
+       "luck": 2,
+       "gold": [
+        15,
+        70
+       ]
+      },
+      "npc": {
+       "die": "Passed away peacefully"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Say your goodbyes and leave quickly",
+    "outcomes": [
+     {
+      "text": "It is too hard to watch. You will think about this for a long time.",
+      "effects": {
+       "karma": -2
+      },
+      "npc": {
+       "die": "Passed away"
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "parent",
+   "if": [
+    "npcAge>=62",
+    "npcBond>=15"
+   ]
+  }
+ },
+ {
+  "id": "parent_debt",
+  "text": "Men come to your door, looking for {name}. There is a debt.",
+  "minAge": 16,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Pay the debt (60 gold)",
+    "if": [
+     "gold>=60"
+    ],
+    "outcomes": [
+     {
+      "text": "The men leave. {name} is ashamed, and grateful.",
+      "effects": {
+       "gold": -60,
+       "karma": 1
+      },
+      "npc": {
+       "bond": [
+        5,
+        9
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Drive the collectors off",
+    "outcomes": [
+     {
+      "text": "You step outside and look at them. Things get physical.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": 0
+        },
+        "win": {
+         "text": "They run, and do not return.",
+         "effects": {
+          "karma": 2
+         }
+        },
+        "lose": {
+         "text": "They take what they came for and leave you bruised.",
+         "effects": {
+          "gold": "-all"
+         }
+        },
+        "flee": {
+         "text": "You slip away, and they wreck the house."
+        }
+       }
+      },
+      "npc": {
+       "bond": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Let {name} deal with it",
+    "outcomes": [
+     {
+      "text": "You keep out of it. {name} sells a few things to settle the matter.",
+      "effects": {
+       "karma": -1
+      },
+      "npc": {
+       "bond": -8
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "parent",
+   "if": [
+    "npcAge>=40"
+   ]
+  }
+ },
+ {
+  "id": "parent_advice",
+  "text": "{name} sits you down for a serious talk about what you are doing with your life.",
+  "minAge": 14,
+  "maxAge": 45,
+  "weight": 7,
+  "choices": [
+   {
+    "label": "Listen carefully",
+    "outcomes": [
+     {
+      "text": "It stings, and it helps. {name} has seen more than you.",
+      "effects": {
+       "intelligence": 2,
+       "karma": 1
+      },
+      "npc": {
+       "bond": [
+        3,
+        6
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Argue back",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "The talk becomes a shouting match. Neither of you backs down.",
+      "effects": {
+       "karma": -1
+      },
+      "npc": {
+       "bond": -6
+      }
+     },
+     {
+      "text": "{name} slowly lets out a breath. \"You are your father's child,\" {he} says, and almost smiles.",
+      "effects": {
+       "luck": 1
+      },
+      "npc": {
+       "bond": 2
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "parent",
+   "if": [
+    "npcAge>=35",
+    "npcBond>=10"
+   ]
+  }
+ },
+ {
+  "id": "parent_visit_gift",
+  "text": "{name} turns up unannounced, carrying a bundle.",
+  "minAge": 16,
+  "weight": 6,
+  "choices": [
+   {
+    "label": "Welcome {name} in",
+    "outcomes": [
+     {
+      "text": "It is food, of course. And a few coins sewn into a sleeve, when you are not looking.",
+      "effects": {
+       "gold": [
+        10,
+        40
+       ],
+       "health": 3
+      },
+      "npc": {
+       "bond": [
+        4,
+        8
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Say you are busy",
+    "outcomes": [
+     {
+      "text": "{name} leaves the bundle at the door and goes.",
+      "effects": {
+       "karma": -1,
+       "gold": [
+        5,
+        20
+       ]
+      },
+      "npc": {
+       "bond": -5
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "parent",
+   "if": [
+    "npcBond>=35"
+   ]
+  }
+ },
+ {
+  "id": "sibling_loan",
+  "text": "{name} comes to you, embarrassed. \"I need money, just for a while.\"",
+  "minAge": 16,
+  "weight": 6,
+  "choices": [
+   {
+    "label": "Lend 40 gold",
+    "if": [
+     "gold>=40"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "text": "{name} promises to pay you back. {he} does, eventually.",
+      "effects": {
+       "gold": -40,
+       "karma": 2
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ]
+      }
+     },
+     {
+      "text": "The money vanishes along with {name}'s promises.",
+      "effects": {
+       "gold": -40
+      },
+      "npc": {
+       "bond": -4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Refuse",
+    "outcomes": [
+     {
+      "text": "{name} nods and goes. The silence between you is long.",
+      "effects": {
+       "karma": -1
+      },
+      "npc": {
+       "bond": -10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Offer advice instead",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "You talk about how to earn rather than borrow. It sinks in, a little.",
+      "effects": {
+       "intelligence": 1
+      },
+      "npc": {
+       "bond": [
+        1,
+        4
+       ]
+      }
+     },
+     {
+      "text": "\"Keep your advice,\" says {name}.",
+      "npc": {
+       "bond": -3
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "sibling",
+   "if": [
+    "npcAge>=16"
+   ]
+  }
+ },
+ {
+  "id": "sibling_fight",
+  "text": "{name} picks a fight with you over something small, and it escalates fast.",
+  "minAge": 8,
+  "maxAge": 40,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Fight back",
+    "outcomes": [
+     {
+      "text": "You trade blows.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "npc": true
+        },
+        "win": {
+         "text": "You win. {name} storms off, nursing a bruise and a grievance.",
+         "effects": {
+          "karma": -1
+         }
+        },
+        "lose": {
+         "text": "{name} gets the better of you, and gloats."
+        },
+        "flee": {
+         "text": "You break it up."
+        }
+       }
+      },
+      "npc": {
+       "bond": -3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Walk away",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "You leave. {name} stews for days, then comes to apologise.",
+      "effects": {
+       "karma": 1
+      },
+      "npc": {
+       "bond": [
+        1,
+        4
+       ]
+      }
+     },
+     {
+      "text": "{name} does not come to apologise, and neither do you.",
+      "npc": {
+       "bond": -5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Laugh it off",
+    "outcomes": [
+     {
+      "text": "Your laughter takes the air out of it. Soon you are both laughing.",
+      "effects": {
+       "luck": 1
+      },
+      "npc": {
+       "bond": [
+        3,
+        6
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "sibling",
+   "if": [
+    "npcBond<80"
+   ]
+  }
+ },
+ {
+  "id": "sibling_wants_to_cultivate",
+  "text": "{name} has been watching you practise, and finally asks: \"Can you teach me?\"",
+  "minAge": 12,
+  "minRealm": 0,
+  "weight": 5,
+  "if": [
+   "arts>=1"
+  ],
+  "choices": [
+   {
+    "label": "Teach {name} the basics",
+    "outcomes": [
+     {
+      "chance": 0.45,
+      "scale": {
+       "intelligence": 0.004,
+       "luck": 0.002
+      },
+      "text": "{name} has some talent after all. Within a year, {he} is cultivating too.",
+      "effects": {
+       "karma": 3,
+       "intelligence": 1
+      },
+      "npc": {
+       "bond": [
+        8,
+        12
+       ],
+       "cultivator": true
+      }
+     },
+     {
+      "text": "{name} tries hard, but nothing stirs. {he} is not disappointed. \"At least I tried.\"",
+      "effects": {
+       "karma": 1
+      },
+      "npc": {
+       "bond": [
+        5,
+        8
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Say no. It is too dangerous",
+    "outcomes": [
+     {
+      "text": "{name} is hurt, but understands.",
+      "npc": {
+       "bond": -3
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "sibling",
+   "if": [
+    "!npc:cultivator",
+    "npcAge>=10"
+   ]
+  }
+ },
+ {
+  "id": "sibling_wedding",
+  "text": "{name} is getting married, and wants you at the celebration.",
+  "minAge": 18,
+  "maxAge": 55,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Attend with a gift (30 gold)",
+    "if": [
+     "gold>=30"
+    ],
+    "outcomes": [
+     {
+      "text": "The wedding is lovely, and so is the food. {name} will not forget your gift.",
+      "effects": {
+       "gold": -30,
+       "luck": 1,
+       "karma": 1
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Attend, empty-handed",
+    "outcomes": [
+     {
+      "text": "You are there, and that is what matters. Mostly.",
+      "effects": {
+       "karma": 0
+      },
+      "npc": {
+       "bond": [
+        1,
+        4
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Miss it for your cultivation",
+    "outcomes": [
+     {
+      "text": "{name} says nothing about it. That is worse.",
+      "npc": {
+       "bond": -10
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "sibling",
+   "if": [
+    "npcAge>=20",
+    "npcAge<=45"
+   ]
+  }
+ },
+ {
+  "id": "sibling_injured",
+  "text": "Word comes that {name} has been badly hurt in an accident.",
+  "minAge": 12,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Rush to {name}'s side",
+    "outcomes": [
+     {
+      "text": "You arrive in time. Your care speeds the recovery, and your bond.",
+      "effects": {
+       "health": -2,
+       "karma": 2
+      },
+      "npc": {
+       "bond": [
+        8,
+        12
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Send money (50 gold)",
+    "if": [
+     "gold>=50"
+    ],
+    "outcomes": [
+     {
+      "text": "The money pays for a good healer. {name} recovers, with a note of thanks.",
+      "effects": {
+       "gold": -50,
+       "karma": 1
+      },
+      "npc": {
+       "bond": [
+        3,
+        6
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Do nothing",
+    "outcomes": [
+     {
+      "text": "{name} recovers slowly, and remembers who came.",
+      "effects": {
+       "karma": -2
+      },
+      "npc": {
+       "bond": -8
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "sibling"
+  }
+ },
+ {
+  "id": "friend_betrayal",
+  "text": "You discover that {name} has been talking behind your back, and has sold something you told {him} in confidence.",
+  "minAge": 12,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Confront {name}",
+    "outcomes": [
+     {
+      "chance": 0.45,
+      "scale": {
+       "intelligence": 0.002
+      },
+      "text": "{name} breaks down and apologises, and you decide to forgive.",
+      "effects": {
+       "karma": 2
+      },
+      "npc": {
+       "bond": -12
+      }
+     },
+     {
+      "text": "\"So what?\" says {name}. The friendship is over, and something worse begins.",
+      "effects": {
+       "karma": -1
+      },
+      "npc": {
+       "rel": "rival",
+       "bond": -40
+      }
+     }
+    ]
+   },
+   {
+    "label": "Forgive quietly",
+    "outcomes": [
+     {
+      "text": "You say nothing, but {name} knows you know.",
+      "effects": {
+       "karma": 2
+      },
+      "npc": {
+       "bond": -6
+      }
+     }
+    ]
+   },
+   {
+    "label": "Take revenge",
+    "outcomes": [
+     {
+      "text": "You make {name} regret it, publicly.",
+      "effects": {
+       "karma": -4
+      },
+      "npc": {
+       "rel": "rival",
+       "bond": -30
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "friend",
+   "if": [
+    "npcBond<70"
+   ]
+  }
+ },
+ {
+  "id": "friend_in_danger",
+  "text": "{name} stumbles to your door, bloodied. \"They are right behind me.\"",
+  "minAge": 14,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Stand your ground",
+    "outcomes": [
+     {
+      "text": "Three armed men round the corner.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": 0
+        },
+        "win": {
+         "text": "They flee, and {name} weeps with relief.",
+         "effects": {
+          "karma": 3,
+          "gold": [
+           10,
+           60
+          ],
+          "npc": {
+           "bond": 15
+          }
+         }
+        },
+        "lose": {
+         "text": "They beat you both, and leave you in a heap.",
+         "effects": {
+          "karma": 1,
+          "npc": {
+           "bond": 5
+          }
+         }
+        },
+        "flee": {
+         "text": "You run, and {name} is on their own."
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Help {name} escape the city",
+    "if": [
+     "gold>=30"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You smuggle {name} out through the back streets. It costs you, but {name} is alive.",
+      "effects": {
+       "gold": -30,
+       "karma": 3
+      },
+      "npc": {
+       "bond": [
+        10,
+        16
+       ]
+      }
+     },
+     {
+      "text": "You are caught at the gate. The men take {name} away.",
+      "effects": {
+       "karma": -1
+      },
+      "npc": {
+       "die": "Dragged away by pursuers"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Close the door",
+    "outcomes": [
+     {
+      "text": "You bar the door and listen to {name} knock, and plead, and go quiet.",
+      "effects": {
+       "karma": -6
+      },
+      "npc": {
+       "die": "Killed by pursuers outside your door"
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "friend",
+   "if": [
+    "npcBond>=25"
+   ]
+  }
+ },
+ {
+  "id": "friend_slain",
+  "text": "News arrives: {name} was killed on the road, by bandits.",
+  "minAge": 14,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Hunt the killers",
+    "outcomes": [
+     {
+      "text": "You track them to their camp.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": 1
+        },
+        "win": {
+         "text": "The killers fall. It brings no peace, but some justice.",
+         "effects": {
+          "karma": 3,
+          "gold": [
+           20,
+           90
+          ]
+         }
+        },
+        "lose": {
+         "text": "They overpower you.",
+         "effects": {
+          "karma": 1
+         }
+        },
+        "flee": {
+         "text": "You cannot do this. Not yet."
+        }
+       }
+      },
+      "npc": {
+       "die": "Killed by bandits"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Mourn quietly",
+    "outcomes": [
+     {
+      "text": "You light incense for {name} and sit in the quiet for a long time.",
+      "effects": {
+       "karma": 2,
+       "luck": -1
+      },
+      "npc": {
+       "die": "Killed by bandits"
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "friend",
+   "if": [
+    "npcBond>=30"
+   ]
+  }
+ },
+ {
+  "id": "friend_manual_trade",
+  "text": "{name} has a secret to share. \"I got hold of a manual. I want you to read it first.\"",
+  "minAge": 14,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Study it together",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "intelligence": 0.003
+      },
+      "text": "You and {name} spend months deciphering the manual, and both come out wiser.",
+      "effects": {
+       "learnRandom": {
+        "grade": [
+         1,
+         2
+        ]
+       },
+       "intelligence": 1
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ]
+      }
+     },
+     {
+      "text": "The text is hopelessly corrupted. Still, the company is good.",
+      "effects": {
+       "intelligence": 1
+      },
+      "npc": {
+       "bond": [
+        4,
+        6
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Trade one of your own",
+    "if": [
+     "arts>=2"
+    ],
+    "outcomes": [
+     {
+      "text": "{name} copies out one of your arts in exchange, carefully.",
+      "effects": {
+       "karma": 1
+      },
+      "npc": {
+       "bond": [
+        8,
+        12
+       ],
+       "teach": true
+      }
+     }
+    ]
+   },
+   {
+    "label": "Decline politely",
+    "outcomes": [
+     {
+      "text": "{name} shrugs. \"Your loss.\"",
+      "npc": {
+       "bond": -2
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "friend",
+   "if": [
+    "npc:cultivator",
+    "npcBond>=35"
+   ]
+  }
+ },
+ {
+  "id": "friend_wedding_invite",
+  "text": "{name} is getting married, and wants you as a witness.",
+  "minAge": 18,
+  "maxAge": 60,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Be there, with a gift (30 gold)",
+    "if": [
+     "gold>=30"
+    ],
+    "outcomes": [
+     {
+      "text": "A happy day. {name}'s family treats you like one of their own.",
+      "effects": {
+       "gold": -30,
+       "luck": 2
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Be there",
+    "outcomes": [
+     {
+      "text": "You raise a cup, and wish {name} well.",
+      "effects": {
+       "luck": 1
+      },
+      "npc": {
+       "bond": [
+        3,
+        6
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Send regrets",
+    "outcomes": [
+     {
+      "text": "{name} is hurt, but understands.",
+      "npc": {
+       "bond": -6
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "friend",
+   "if": [
+    "npcAge>=18"
+   ]
+  }
+ },
+ {
+  "id": "friend_breakthrough",
+  "text": "{name} bursts in, glowing. \"I broke through!\" {he} says, and wants to celebrate with you.",
+  "minAge": 16,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Celebrate together",
+    "outcomes": [
+     {
+      "text": "You feast on {name}'s good fortune, and it rubs off on you.",
+      "effects": {
+       "luck": 2,
+       "gold": -10
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Congratulate, but feel behind",
+    "outcomes": [
+     {
+      "text": "You smile, and go home to work harder.",
+      "effects": {
+       "qi": {
+        "base": 15,
+        "perRealm": 15
+       }
+      },
+      "npc": {
+       "bond": [
+        2,
+        4
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "friend",
+   "if": [
+    "npc:cultivator",
+    "npcRealm>=1"
+   ]
+  }
+ },
+ {
+  "id": "friend_trouble_gambling",
+  "text": "You hear that {name} has been gambling, and badly.",
+  "minAge": 16,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Pay off {name}'s debts (80 gold)",
+    "if": [
+     "gold>=80"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "text": "{name} swears off dice. You hope it sticks.",
+      "effects": {
+       "gold": -80,
+       "karma": 2
+      },
+      "npc": {
+       "bond": [
+        10,
+        16
+       ]
+      }
+     },
+     {
+      "text": "{name} is back at the tables within a month.",
+      "effects": {
+       "gold": -80
+      },
+      "npc": {
+       "bond": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Lecture {name}",
+    "outcomes": [
+     {
+      "chance": 0.4,
+      "scale": {
+       "intelligence": 0.003
+      },
+      "text": "It lands harder than you expected. {name} takes it to heart.",
+      "effects": {
+       "karma": 1
+      },
+      "npc": {
+       "bond": -2
+      }
+     },
+     {
+      "text": "{name} resents the lecture, and goes to gamble anyway.",
+      "npc": {
+       "bond": -8
+      }
+     }
+    ]
+   },
+   {
+    "label": "Stay out of it",
+    "outcomes": [
+     {
+      "text": "It is not your business, you tell yourself.",
+      "npc": {
+       "bond": -4
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "friend"
+  }
+ },
+ {
+  "id": "rival_ambush",
+  "text": "{name} steps out of the shadows on a lonely road. \"Today we settle this.\"",
+  "minAge": 16,
+  "minRealm": 0,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Fight",
+    "outcomes": [
+     {
+      "text": "{name} comes at you.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "npc": true
+        },
+        "win": {
+         "text": "{name} staggers, and backs away, snarling. You have the upper hand now.",
+         "effects": {
+          "qi": {
+           "base": 15,
+           "perRealm": 18
+          },
+          "karma": 1
+         }
+        },
+        "lose": {
+         "text": "{name} stands over you and takes something as a trophy.",
+         "effects": {
+          "karma": -1,
+          "gold": "-all"
+         }
+        },
+        "flee": {
+         "text": "You flee, and {name} laughs at your back.",
+         "effects": {
+          "luck": -1
+         }
+        }
+       }
+      },
+      "npc": {
+       "bond": -2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Talk it down",
+    "outcomes": [
+     {
+      "chance": 0.4,
+      "scale": {
+       "intelligence": 0.004,
+       "luck": 0.002
+      },
+      "text": "A long, tense conversation. {name} finally lowers {his} hand. \"Not today.\"",
+      "effects": {
+       "karma": 1
+      },
+      "npc": {
+       "bond": 4
+      }
+     },
+     {
+      "text": "Words fail you. {name} attacks.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "npc": true
+        },
+        "win": {
+         "text": "You win, barely.",
+         "effects": {
+          "qi": {
+           "base": 10,
+           "perRealm": 12
+          }
+         }
+        },
+        "lose": {
+         "text": "You are beaten and left bleeding on the road.",
+         "effects": {
+          "karma": -1
+         }
+        },
+        "flee": {
+         "text": "You flee."
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Flee at once",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "luck": 0.002
+      },
+      "text": "You outrun {name}, this time.",
+      "effects": {
+       "luck": -1
+      },
+      "npc": {
+       "bond": -1
+      }
+     },
+     {
+      "text": "{name} catches you, and the beating is thorough.",
+      "effects": {
+       "health": -15,
+       "gold": -15
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "rival",
+   "if": [
+    "npc:cultivator"
+   ]
+  }
+ },
+ {
+  "id": "rival_killed",
+  "text": "A traveller brings news: your old rival {name} has been killed.",
+  "minAge": 18,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Pay your respects",
+    "outcomes": [
+     {
+      "text": "Rivals make each other better. You burn incense, and mean it.",
+      "effects": {
+       "karma": 3
+      },
+      "npc": {
+       "die": "Killed elsewhere"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Feel nothing",
+    "outcomes": [
+     {
+      "text": "You turn the page. It is easier than you thought.",
+      "npc": {
+       "die": "Killed elsewhere"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Celebrate loudly",
+    "outcomes": [
+     {
+      "text": "You drink to {name}'s death in public. People remember.",
+      "effects": {
+       "karma": -3,
+       "luck": 1
+      },
+      "npc": {
+       "die": "Killed elsewhere"
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "rival"
+  }
+ },
+ {
+  "id": "rival_surpasses",
+  "text": "You hear that {name} has broken through, and is now stronger than you.",
+  "minAge": 18,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Redouble your training",
+    "outcomes": [
+     {
+      "text": "You throw yourself into the work. This will not be the end of it.",
+      "effects": {
+       "qi": {
+        "base": 25,
+        "perRealm": 30
+       },
+       "health": -3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sabotage {name} (40 gold)",
+    "if": [
+     "gold>=40"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "text": "A cracked talisman here, a poisoned lamp there. {name}'s next breakthrough goes badly.",
+      "effects": {
+       "gold": -40,
+       "karma": -5
+      },
+      "npc": {
+       "realm": -1
+      }
+     },
+     {
+      "text": "You are caught in the act. {name} is furious.",
+      "effects": {
+       "gold": -40,
+       "karma": -3
+      },
+      "npc": {
+       "bond": -10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Send congratulations",
+    "outcomes": [
+     {
+      "chance": 0.3,
+      "scale": {
+       "intelligence": 0.002,
+       "luck": 0.002
+      },
+      "text": "{name} is startled, then moved. Maybe the rivalry can be something else.",
+      "effects": {
+       "karma": 3
+      },
+      "npc": {
+       "rel": "friend",
+       "bond": 28
+      }
+     },
+     {
+      "text": "{name} takes it as mockery.",
+      "npc": {
+       "bond": -4
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "rival",
+   "if": [
+    "npc:cultivator",
+    "npc:cultivator"
+   ]
+  }
+ },
+ {
+  "id": "rival_offers_truce",
+  "text": "{name} comes to you under a flag of truce. \"I am tired of this.\"",
+  "minAge": 20,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Accept the truce",
+    "outcomes": [
+     {
+      "text": "The two of you share a cup. Old enemies, new allies.",
+      "effects": {
+       "karma": 3,
+       "luck": 1
+      },
+      "npc": {
+       "rel": "friend",
+       "bond": 30
+      }
+     }
+    ]
+   },
+   {
+    "label": "Refuse",
+    "outcomes": [
+     {
+      "text": "You will not forgive so easily. {name} leaves in silence.",
+      "npc": {
+       "bond": -8
+      }
+     }
+    ]
+   },
+   {
+    "label": "Take advantage",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "text": "You strike when {his} guard is down. It is not honourable, but it works.",
+      "effects": {
+       "karma": -6,
+       "gold": [
+        30,
+        100
+       ]
+      },
+      "npc": {
+       "bond": -30
+      }
+     },
+     {
+      "text": "{name} was ready for that. Your treachery costs you.",
+      "effects": {
+       "karma": -6,
+       "health": -12
+      },
+      "npc": {
+       "bond": -20
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "rival",
+   "if": [
+    "npcBond<40"
+   ]
+  }
+ },
+ {
+  "id": "rival_frames_you",
+  "text": "{name} spreads a rumour that you have been stealing from the villagers.",
+  "minAge": 12,
+  "maxAge": 60,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Clear your name",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "You gather witnesses and confront the lie. It works, mostly.",
+      "effects": {
+       "karma": 1
+      },
+      "npc": {
+       "bond": -4
+      }
+     },
+     {
+      "text": "The rumour sticks. People look at you strangely for years.",
+      "effects": {
+       "karma": -2,
+       "luck": -2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ignore it",
+    "outcomes": [
+     {
+      "text": "It blows over, eventually.",
+      "effects": {
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Challenge {name}",
+    "outcomes": [
+     {
+      "text": "You settle it with your fists.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "npc": true
+        },
+        "win": {
+         "text": "{name} publicly retracts the lie.",
+         "effects": {
+          "karma": 2,
+          "luck": 1
+         }
+        },
+        "lose": {
+         "text": "{name} wins, and the rumour spreads further.",
+         "effects": {
+          "karma": -1
+         }
+        },
+        "flee": {
+         "text": "You back down."
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "rival"
+  }
+ },
+ {
+  "id": "mentor_test",
+  "text": "{name} looks you over and says: \"Show me what you have learned.\"",
+  "minAge": 12,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Spar with {name}",
+    "outcomes": [
+     {
+      "text": "{name} gives no quarter, but does not strike to kill.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "npc": true
+        },
+        "win": {
+         "text": "Against all odds, you land a hit. {name} laughs aloud.",
+         "effects": {
+          "intelligence": 3,
+          "qi": {
+           "base": 30,
+           "perRealm": 40
+          }
+         }
+        },
+        "lose": {
+         "text": "{name} puts you down gently and corrects your stance.",
+         "effects": {
+          "intelligence": 2,
+          "qi": {
+           "base": 12,
+           "perRealm": 15
+          }
+         }
+        },
+        "flee": {
+         "text": "You bow out."
+        },
+        "canFlee": false
+       }
+      },
+      "npc": {
+       "bond": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Recite your cultivation insights",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "{name} listens, and nods slowly. \"Better than I expected.\"",
+      "effects": {
+       "intelligence": 2
+      },
+      "npc": {
+       "bond": [
+        4,
+        8
+       ]
+      }
+     },
+     {
+      "text": "\"You have been careless,\" says {name}, and sets you to copying scrolls.",
+      "effects": {
+       "intelligence": 1
+      },
+      "npc": {
+       "bond": -1
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "mentor",
+   "if": [
+    "npc:cultivator"
+   ]
+  }
+ },
+ {
+  "id": "mentor_gift",
+  "text": "{name} hands you something wrapped in cloth. \"You have earned it.\"",
+  "minAge": 14,
+  "weight": 3,
+  "choices": [
+   {
+    "label": "Accept humbly",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "A manual, copied in {name}'s own hand.",
+      "effects": {
+       "learnRandom": {
+        "grade": [
+         2,
+         3
+        ]
+       },
+       "karma": 2
+      },
+      "npc": {
+       "bond": [
+        5,
+        8
+       ]
+      }
+     },
+     {
+      "text": "A small purse, and a pill or two.",
+      "effects": {
+       "gold": [
+        30,
+        80
+       ],
+       "items": {
+        "healing_pill": 1
+       }
+      },
+      "npc": {
+       "bond": [
+        3,
+        6
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "mentor",
+   "if": [
+    "npcBond>=50"
+   ]
+  }
+ },
+ {
+  "id": "mentor_farewell",
+  "text": "{name} is old, and says it is time to go.",
+  "minAge": 30,
+  "weight": 6,
+  "choices": [
+   {
+    "label": "Honour {name}'s last teaching",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "{name} passes on a lifetime of understanding in a single afternoon.",
+      "effects": {
+       "karma": 4,
+       "intelligence": 3,
+       "learnRandom": {
+        "grade": [
+         2,
+         3
+        ]
+       }
+      },
+      "npc": {
+       "die": "Passed away, an old teacher"
+      }
+     },
+     {
+      "text": "{name} passes on what {he} can, and leaves in peace.",
+      "effects": {
+       "karma": 4,
+       "intelligence": 3
+      },
+      "npc": {
+       "die": "Passed away, an old teacher"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Beg {name} to stay",
+    "outcomes": [
+     {
+      "text": "It cannot be helped. {name} smiles, and goes.",
+      "effects": {
+       "karma": 1
+      },
+      "npc": {
+       "die": "Passed away, an old teacher"
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "mentor",
+   "if": [
+    "npcAge>=85",
+    "npcBond>=30"
+   ]
+  }
+ },
+ {
+  "id": "mentor_in_trouble",
+  "text": "{name}'s old enemies have found {him}, and a fight is coming.",
+  "minAge": 18,
+  "minRealm": 1,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Stand with {name}",
+    "outcomes": [
+     {
+      "text": "You and {name} face them together.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": 1
+        },
+        "win": {
+         "text": "Together you drive them off. {name} claps your shoulder, proud.",
+         "effects": {
+          "karma": 3,
+          "intelligence": 1
+         }
+        },
+        "lose": {
+         "text": "They are stronger than you thought. {name} drags you out.",
+         "effects": {
+          "karma": 1
+         }
+        },
+        "flee": {
+         "text": "You flee, ashamed."
+        }
+       }
+      },
+      "npc": {
+       "bond": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Stay out of it",
+    "outcomes": [
+     {
+      "text": "This is {name}'s fight. {name} wins it alone, and remembers.",
+      "effects": {
+       "karma": -2
+      },
+      "npc": {
+       "bond": -20
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "mentor",
+   "if": [
+    "npc:cultivator",
+    "npcBond>=30"
+   ]
+  }
+ },
+ {
+  "id": "pet_sick",
+  "text": "{name} is limp and won't eat.",
+  "minAge": 5,
+  "weight": 6,
+  "choices": [
+   {
+    "label": "Pay for a healer (20 gold)",
+    "if": [
+     "gold>=20"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.85,
+      "text": "The healer works wonders. {name} is on {his} feet in days.",
+      "effects": {
+       "gold": -20
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ]
+      }
+     },
+     {
+      "text": "The healer does what {he} can, but {name} slips away in the night.",
+      "effects": {
+       "gold": -20,
+       "luck": -1
+      },
+      "npc": {
+       "die": "Died of illness"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Feed a qi pill",
+    "if": [
+     "item:qi_pill"
+    ],
+    "outcomes": [
+     {
+      "text": "The pill's warmth works wonders. {name} bounces back, glowing faintly.",
+      "effects": {
+       "items": {
+        "qi_pill": -1
+       }
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ],
+       "level": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Nurse {name} yourself",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "A week of broth and warm blankets. {name} pulls through.",
+      "effects": {
+       "health": -2
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ]
+      }
+     },
+     {
+      "text": "{name} does not recover.",
+      "effects": {
+       "luck": -1
+      },
+      "npc": {
+       "die": "Died of illness"
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "pet"
+  }
+ },
+ {
+  "id": "pet_runs_away",
+  "text": "{name} is gone. The door was open, and there is no sign of {him}.",
+  "minAge": 5,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Search for {name}",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "After two days, you find {name} cold and scared, and bring {him} home.",
+      "effects": {
+       "health": -2
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ]
+      }
+     },
+     {
+      "text": "You never find {name}.",
+      "effects": {
+       "luck": -1
+      },
+      "npc": {
+       "leave": true
+      }
+     }
+    ]
+   },
+   {
+    "label": "Let {name} go",
+    "outcomes": [
+     {
+      "text": "Pets, like people, come and go.",
+      "npc": {
+       "leave": true
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "pet",
+   "if": [
+    "npcBond<45"
+   ]
+  }
+ },
+ {
+  "id": "pet_saves_you",
+  "text": "You are caught off guard by a snake in the grass. {name} leaps between you.",
+  "minAge": 5,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Thank {name}",
+    "outcomes": [
+     {
+      "text": "{name} took the bite meant for you, and recovers. You are never closer.",
+      "effects": {
+       "karma": 2
+      },
+      "npc": {
+       "bond": [
+        10,
+        16
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "pet",
+   "if": [
+    "npcBond>=50"
+   ]
+  }
+ },
+ {
+  "id": "pet_awakens",
+  "text": "Something changes in {name}. {his} eyes glow with a faint inner light.",
+  "minAge": 10,
+  "minRealm": 1,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Nurture {name}'s awakening",
+    "outcomes": [
+     {
+      "text": "{name} has begun to absorb qi. {he} will always be a spirit beast now.",
+      "effects": {
+       "qi": {
+        "base": 10,
+        "perRealm": 10
+       },
+       "karma": 2
+      },
+      "npc": {
+       "bond": 12,
+       "level": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Watch from a distance",
+    "outcomes": [
+     {
+      "text": "{name} goes through the change alone, and comes out the other side.",
+      "npc": {
+       "bond": 4,
+       "level": 1
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "pet",
+   "if": [
+    "npcLevel>=3",
+    "npcBond>=50"
+   ]
+  }
+ },
+ {
+  "id": "pet_trouble",
+  "text": "{name} has been caught raiding someone's larder, and the owner is not amused.",
+  "minAge": 5,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Pay for the damage (15 gold)",
+    "if": [
+     "gold>=15"
+    ],
+    "outcomes": [
+     {
+      "text": "You apologise and pay. {name} looks smug.",
+      "effects": {
+       "gold": -15
+      },
+      "npc": {
+       "bond": [
+        2,
+        4
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Argue with the owner",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "You talk your way out of it.",
+      "npc": {
+       "bond": 2
+      }
+     },
+     {
+      "text": "It ends in a shouting match, and a lot of bad feeling.",
+      "effects": {
+       "luck": -1
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "pet"
+  }
+ },
+ {
+  "id": "partner_cheating",
+  "text": "You hear whispers: {name} has been seen with someone else.",
+  "minAge": 22,
+  "maxAge": 70,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Confront {name}",
+    "outcomes": [
+     {
+      "chance": 0.4,
+      "text": "{name} admits it, tearfully. The two of you talk for days, and decide to try again.",
+      "effects": {
+       "karma": 1
+      },
+      "npc": {
+       "bond": -18
+      }
+     },
+     {
+      "text": "\"What of it?\" says {name}. It does not end well.",
+      "effects": {
+       "luck": -3,
+       "karma": -1
+      },
+      "npc": {
+       "leave": true
+      }
+     }
+    ]
+   },
+   {
+    "label": "Follow {name} in secret",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "You see the truth with your own eyes. It is worse than the rumours.",
+      "effects": {
+       "karma": -1
+      },
+      "npc": {
+       "bond": -25
+      }
+     },
+     {
+      "text": "It was a misunderstanding: a sick relative. You feel awful for doubting {him}.",
+      "effects": {
+       "karma": -1
+      },
+      "npc": {
+       "bond": -4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Say nothing",
+    "outcomes": [
+     {
+      "text": "You carry it silently. The trust never quite recovers.",
+      "effects": {
+       "luck": -1
+      },
+      "npc": {
+       "bond": -8
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "partner",
+   "if": [
+    "npcBond<60"
+   ]
+  }
+ },
+ {
+  "id": "partner_attacked",
+  "text": "A stranger corners {name} in the street, demanding something {he} does not have.",
+  "minAge": 18,
+  "weight": 4,
+  "choices": [
+   {
+    "label": "Step in",
+    "outcomes": [
+     {
+      "text": "The stranger turns on you.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": 0
+        },
+        "win": {
+         "text": "The stranger flees. {name} falls into your arms.",
+         "effects": {
+          "karma": 2,
+          "npc": {
+           "bond": 14
+          }
+         }
+        },
+        "lose": {
+         "text": "They rough you both up and take what they want.",
+         "effects": {
+          "gold": "-all",
+          "npc": {
+           "bond": 4
+          }
+         }
+        },
+        "flee": {
+         "text": "You run, and leave {name} behind."
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pay the stranger off (60 gold)",
+    "if": [
+     "gold>=60"
+    ],
+    "outcomes": [
+     {
+      "text": "Gold changes hands. The stranger vanishes.",
+      "effects": {
+       "gold": -60
+      },
+      "npc": {
+       "bond": [
+        4,
+        8
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Let {name} handle it",
+    "outcomes": [
+     {
+      "text": "{name} cannot, and is badly shaken. {he} will not forget that you stood by.",
+      "effects": {
+       "karma": -4
+      },
+      "npc": {
+       "bond": -25
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "partner"
+  }
+ },
+ {
+  "id": "partner_ill",
+  "text": "{name} falls ill, and weakens day by day.",
+  "minAge": 30,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Care for {name}",
+    "outcomes": [
+     {
+      "chance": 0.75,
+      "text": "You see {name} through the worst of it.",
+      "effects": {
+       "health": -2,
+       "karma": 2
+      },
+      "npc": {
+       "bond": [
+        8,
+        12
+       ]
+      }
+     },
+     {
+      "text": "{name} does not recover.",
+      "effects": {
+       "karma": 1,
+       "luck": -3
+      },
+      "npc": {
+       "die": "Died of illness"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Call an expensive healer (80 gold)",
+    "if": [
+     "gold>=80"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.92,
+      "text": "The healer works miracles. {name} recovers.",
+      "effects": {
+       "gold": -80,
+       "karma": 1
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ]
+      }
+     },
+     {
+      "text": "It is too late.",
+      "effects": {
+       "gold": -80,
+       "luck": -2
+      },
+      "npc": {
+       "die": "Died of illness"
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "partner",
+   "if": [
+    "npcAge>=50"
+   ]
+  }
+ },
+ {
+  "id": "partner_wants_child",
+  "text": "{name} has been quiet lately, and then asks if you are ready for a child.",
+  "minAge": 20,
+  "maxAge": 48,
+  "weight": 5,
+  "if": [
+   "children<3"
+  ],
+  "choices": [
+   {
+    "label": "Yes, let us start a family",
+    "outcomes": [
+     {
+      "text": "Months later, the news arrives. A child, and a cradle.",
+      "effects": {
+       "child": true,
+       "luck": 1
+      },
+      "npc": {
+       "bond": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Not yet",
+    "outcomes": [
+     {
+      "text": "{name} nods, and tries not to look disappointed.",
+      "npc": {
+       "bond": -4
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "partner",
+   "if": [
+    "npcBond>=45"
+   ]
+  }
+ },
+ {
+  "id": "partner_gift",
+  "text": "{name} hands you a small package, wrapped carefully. \"It is nothing, really.\"",
+  "minAge": 20,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Open it",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "A good-luck charm, hand-stitched.",
+      "effects": {
+       "luck": 2
+      },
+      "npc": {
+       "bond": [
+        3,
+        6
+       ]
+      }
+     },
+     {
+      "text": "A pouch of dried herbs, to help with your qi.",
+      "effects": {
+       "qi": {
+        "base": 15,
+        "perRealm": 15
+       }
+      },
+      "npc": {
+       "bond": [
+        3,
+        6
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "partner",
+   "if": [
+    "npcBond>=60"
+   ]
+  }
+ },
+ {
+  "id": "partner_quarrel",
+  "text": "You and {name} have the biggest argument of your lives.",
+  "minAge": 20,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Apologise first",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "text": "It takes courage, and it works. {name} apologises too.",
+      "effects": {
+       "karma": 2
+      },
+      "npc": {
+       "bond": [
+        3,
+        8
+       ]
+      }
+     },
+     {
+      "text": "{name} will not hear it. The cold silence lasts weeks.",
+      "npc": {
+       "bond": -10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Dig in your heels",
+    "outcomes": [
+     {
+      "text": "Neither of you will bend. The quarrel leaves a mark.",
+      "effects": {
+       "karma": -1
+      },
+      "npc": {
+       "bond": -14
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave for a few days",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "Space helps, in the end.",
+      "npc": {
+       "bond": -3
+      }
+     },
+     {
+      "text": "You come back to a cold house.",
+      "effects": {
+       "luck": -1
+      },
+      "npc": {
+       "bond": -10
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "partner",
+   "if": [
+    "npcBond<75"
+   ]
+  }
+ },
+ {
+  "id": "child_sick",
+  "text": "{name} has a fever, and it is rising.",
+  "minAge": 18,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Call a healer (30 gold)",
+    "if": [
+     "gold>=30"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.92,
+      "text": "The medicine works. {name} is soon running around again.",
+      "effects": {
+       "gold": -30
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ]
+      }
+     },
+     {
+      "text": "The fever takes {name}. Nothing could be done.",
+      "effects": {
+       "gold": -30,
+       "luck": -4,
+       "karma": 0
+      },
+      "npc": {
+       "die": "Died of fever"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sit up through the night",
+    "outcomes": [
+     {
+      "chance": 0.8,
+      "text": "You hold {name}'s hand until the fever breaks at dawn.",
+      "effects": {
+       "health": -3,
+       "karma": 2
+      },
+      "npc": {
+       "bond": [
+        8,
+        12
+       ]
+      }
+     },
+     {
+      "text": "{name} does not wake.",
+      "effects": {
+       "luck": -4
+      },
+      "npc": {
+       "die": "Died of fever"
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "child",
+   "if": [
+    "npcAge<12"
+   ]
+  }
+ },
+ {
+  "id": "child_first_steps",
+  "text": "{name} takes {his} first steps, right toward you.",
+  "minAge": 20,
+  "maxAge": 60,
+  "weight": 6,
+  "choices": [
+   {
+    "label": "Catch {name}",
+    "outcomes": [
+     {
+      "text": "{name} giggles and clutches your sleeve. You will remember this forever.",
+      "effects": {
+       "luck": 1,
+       "karma": 1
+      },
+      "npc": {
+       "bond": [
+        5,
+        9
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "child",
+   "if": [
+    "npcAge<=3"
+   ]
+  }
+ },
+ {
+  "id": "child_trouble_school",
+  "text": "{name} has been getting into trouble, and the teacher wants a word.",
+  "minAge": 26,
+  "maxAge": 70,
+  "weight": 6,
+  "choices": [
+   {
+    "label": "Talk with {name} patiently",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You listen. A bully, it turns out. You help {name} stand up for themselves.",
+      "effects": {
+       "karma": 1
+      },
+      "npc": {
+       "bond": [
+        4,
+        8
+       ],
+       "talent": 3
+      }
+     },
+     {
+      "text": "{name} sulks, and says nothing.",
+      "npc": {
+       "bond": -2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Punish {name}",
+    "outcomes": [
+     {
+      "text": "{name} hates it, but behaves.",
+      "npc": {
+       "bond": -8,
+       "talent": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ignore it",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "It resolves itself.",
+      "npc": {
+       "bond": -2
+      }
+     },
+     {
+      "text": "{name} gets worse, and the teacher stops calling.",
+      "npc": {
+       "bond": -6,
+       "talent": -2
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "child",
+   "if": [
+    "npcAge>=6",
+    "npcAge<=15"
+   ]
+  }
+ },
+ {
+  "id": "child_moves_out",
+  "text": "{name} is grown, and says it is time to find {his} own way in the world.",
+  "minAge": 38,
+  "weight": 5,
+  "choices": [
+   {
+    "label": "Give {name} your blessing (30 gold)",
+    "if": [
+     "gold>=30"
+    ],
+    "outcomes": [
+     {
+      "text": "{name} leaves with a bundle and your blessing. Letters will come.",
+      "effects": {
+       "gold": -30,
+       "karma": 2
+      },
+      "npc": {
+       "bond": [
+        6,
+        10
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ask {name} to stay",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "{name} stays another year, resentfully.",
+      "npc": {
+       "bond": -6
+      }
+     },
+     {
+      "text": "{name} goes, and does not look back.",
+      "npc": {
+       "bond": -14
+      }
+     }
+    ]
+   }
+  ],
+  "with": {
+   "rel": "child",
+   "if": [
+    "npcAge>=18",
+    "npcAge<=24"
+   ]
+  }
+ },
+ {
+  "id": "stray_pup",
+  "text": "A scruffy animal follows you home from the market, and will not leave.",
+  "minAge": 5,
+  "maxAge": 70,
+  "weight": 2,
+  "if": [
+   "pets<2"
+  ],
+  "choices": [
+   {
+    "label": "Take it in",
+    "outcomes": [
+     {
+      "text": "You feed it, and it looks up at you with trust. You name it {name}.",
+      "effects": {
+       "karma": 1,
+       "meet": {
+        "rel": "pet",
+        "species": "dog"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Shoo it away",
+    "outcomes": [
+     {
+      "text": "It looks hurt, and trots off.",
+      "effects": {
+       "karma": -1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stray_cat",
+  "text": "A cat has taken up residence on your windowsill. It seems to think the arrangement is permanent.",
+  "minAge": 6,
+  "maxAge": 70,
+  "weight": 2,
+  "if": [
+   "pets<2"
+  ],
+  "choices": [
+   {
+    "label": "Let it stay",
+    "outcomes": [
+     {
+      "text": "The cat accepts this as its due. You name it {name}.",
+      "effects": {
+       "luck": 1,
+       "meet": {
+        "rel": "pet",
+        "species": "cat"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Shoo it away",
+    "outcomes": [
+     {
+      "text": "It gives you a withering look and leaves."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "injured_cub",
+  "text": "You find an injured cub, abandoned beside the road.",
+  "minAge": 8,
+  "maxAge": 70,
+  "weight": 5,
+  "if": [
+   "pets<2"
+  ],
+  "choices": [
+   {
+    "label": "Nurse it back to health",
+    "outcomes": [
+     {
+      "chance": 0.45,
+      "text": "It takes weeks, but the little creature recovers, and will not leave your side. You name it {name}.",
+      "effects": {
+       "karma": 3,
+       "meet": {
+        "rel": "pet",
+        "species": "tiger_cub"
+       }
+      }
+     },
+     {
+      "chance": 0.6,
+      "text": "You nurse a fox kit back to health. It watches you with bright eyes. You name it {name}.",
+      "effects": {
+       "karma": 3,
+       "meet": {
+        "rel": "pet",
+        "species": "fox"
+       }
+      }
+     },
+     {
+      "text": "Despite your care, the little creature does not make it.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it be",
+    "outcomes": [
+     {
+      "text": "Nature must take its course.",
+      "effects": {
+       "karma": -1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pet_spirit_egg",
+  "text": "Deep in the mountains, you find a warm egg nestled in a bed of glowing moss.",
+  "minAge": 20,
+  "minRealm": 3,
+  "weight": 3,
+  "if": [
+   "pets<3",
+   "!flag:eggTaken"
+  ],
+  "choices": [
+   {
+    "label": "Take it home and keep it warm",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "luck": 0.004
+      },
+      "text": "The egg hatches in a flash of light. The hatchling imprints on you at once. You name it {name}.",
+      "effects": {
+       "karma": 2,
+       "meet": {
+        "rel": "pet",
+        "species": "spirit_beast"
+       },
+       "setFlags": [
+        "eggTaken"
+       ]
+      }
+     },
+     {
+      "text": "The egg is cold and lifeless. Whatever was inside is long gone."
+     }
+    ]
+   },
+   {
+    "label": "Leave it",
+    "outcomes": [
+     {
+      "text": "Some things are not yours to take.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_friend",
+  "text": "At the village school, you strike up a friendship with a quiet classmate.",
+  "minAge": 5,
+  "maxAge": 14,
+  "weight": 7,
+  "if": [
+   "friends<2"
+  ],
+  "choices": [
+   {
+    "label": "Share your lunch",
+    "outcomes": [
+     {
+      "text": "It is the start of something lasting. Meet {name}.",
+      "effects": {
+       "luck": 1,
+       "meet": {
+        "rel": "friend",
+        "cultivator": false,
+        "bond": 45
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Keep to yourself",
+    "outcomes": [
+     {
+      "text": "Some doors stay closed."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tavern_friend",
+  "text": "A stranger at the tavern buys you a drink, and the two of you talk until dawn.",
+  "minAge": 15,
+  "maxAge": 80,
+  "weight": 7,
+  "if": [
+   "friends<4"
+  ],
+  "choices": [
+   {
+    "label": "Share another round",
+    "outcomes": [
+     {
+      "text": "You part as friends. Meet {name}.",
+      "effects": {
+       "luck": 1,
+       "gold": -5,
+       "meet": {
+        "rel": "friend",
+        "bond": 40
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Be wary",
+    "outcomes": [
+     {
+      "text": "You never see them again."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rival_appears",
+  "text": "A young cultivator takes an instant dislike to you, and makes no secret of it.",
+  "minAge": 14,
+  "maxAge": 70,
+  "minRealm": 1,
+  "weight": 6,
+  "if": [
+   "rivals<2"
+  ],
+  "choices": [
+   {
+    "label": "Take the challenge",
+    "outcomes": [
+     {
+      "text": "You answer with a smile that is not entirely friendly. This is going to be a long story.",
+      "effects": {
+       "karma": 0,
+       "meet": {
+        "rel": "rival",
+        "cultivator": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Walk away",
+    "outcomes": [
+     {
+      "text": "Some quarrels are not worth having. This one finds you anyway.",
+      "effects": {
+       "karma": 1,
+       "meet": {
+        "rel": "rival",
+        "cultivator": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wandering_elder",
+  "text": "An old cultivator, heading nowhere in particular, watches you practise and clears their throat.",
+  "minAge": 14,
+  "maxAge": 60,
+  "minRealm": 0,
+  "weight": 5,
+  "if": [
+   "mentors<1",
+   "arts>=1"
+  ],
+  "choices": [
+   {
+    "label": "Ask for guidance",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "intelligence": 0.004,
+       "luck": 0.002
+      },
+      "text": "The elder looks you over and decides you are worth the trouble. Meet {name}, your mentor.",
+      "effects": {
+       "karma": 2,
+       "intelligence": 1,
+       "meet": {
+        "rel": "mentor",
+        "cultivator": true,
+        "realm": 2,
+        "bond": 35
+       }
+      }
+     },
+     {
+      "text": "The elder shakes their head. \"Not today, child.\""
+     }
+    ]
+   },
+   {
+    "label": "Bow and walk on",
+    "outcomes": [
+     {
+      "text": "You pass each other like water and stone."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "old_teacher",
+  "text": "A retired village teacher takes an interest in your studies.",
+  "minAge": 6,
+  "maxAge": 30,
+  "weight": 5,
+  "if": [
+   "mentors<1"
+  ],
+  "choices": [
+   {
+    "label": "Accept the teaching",
+    "outcomes": [
+     {
+      "text": "You study under {name} for years. A good influence on your mind.",
+      "effects": {
+       "intelligence": 2,
+       "meet": {
+        "rel": "mentor",
+        "cultivator": false,
+        "bond": 40
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Politely refuse",
+    "outcomes": [
+     {
+      "text": "Perhaps another time."
+     }
+    ]
+   }
+  ]
+ }
+]

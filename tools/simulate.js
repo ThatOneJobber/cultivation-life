@@ -29,7 +29,7 @@ const meditateRate = medArg ? parseFloat(medArg.slice(11)) : 1; // share of year
 
 const ctx = vm.createContext({ console, Math });
 vm.runInContext("globalThis.Game = {}", ctx);
-for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"]) {
+for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js", "js/people.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"]) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 }
 const G = ctx.Game, X = ctx.Game.sects, S = G.state, E = G.engine, C = G.cond, U = G.util, D = G.data, I = G.items, T = G.tech;
@@ -137,9 +137,9 @@ for (let l = 0; l < lives; l++) {
       // a careful-ish player only meditates while healthy, and rests (ages up) before risky breakthroughs
       if (!p.meditated && p.age >= 3 && p.stats.health > 50 && U.chance(meditateRate)) { lastAction = "meditation"; E.meditate(); }
       if (S.p.alive && p.sect && missionRate > 0 && p.stats.health > 50 && X.promotion(p) && X.promotion(p).ready) { lastAction = "promotion trial"; E.promotionTrial(); }
-      else if (S.p.alive && p.sect && missionRate > 0 && p.stats.health > 50 && U.chance(missionRate)) {
-        const b = X.board(p);
-        if (b.length) { const m = b[U.rand(0, b.length - 1)]; lastAction = "mission: " + m.id; missionCount[m.id] = (missionCount[m.id] || 0) + 1; E.doMission(m.id); }
+      else if (S.p.alive && p.sect && missionRate > 0 && p.stats.health > 50 && X.missionsLeft(p) > 0 && U.chance(missionRate)) {
+        const b = X.board(p), duty = b.find(m => m.id === X.dutyId(p));
+        if (b.length) { const m = duty || b[U.rand(0, b.length - 1)]; lastAction = "mission: " + m.id; missionCount[m.id] = (missionCount[m.id] || 0) + 1; E.doMission(m.id); }
         else E.ageUp();
       }
       else if (S.p.alive) { lastAction = "aging"; (U.chance(0.3) && E.canSeclude(S.p) ? E.seclude(10) : E.ageUp()); }

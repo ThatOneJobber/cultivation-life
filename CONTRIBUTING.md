@@ -151,9 +151,10 @@ A sect has a `name` (letters, numbers and spaces only), `alignment` (`righteous`
 
 - `merit` is the total merit needed (the first rank needs 0, and each rank needs more than the one before). `minRealm` is the realm index required too.
 - `stipend` is the gold paid every year. `mods` uses the same bonus keys as equipment and apply only while the rank is held. `reward` uses normal effects and is given when promoted.
-- A new sect also needs recruiting: add a choice with `"sect": "Your Sect"` to an event such as `recruit` and `sect_invitation`.
+- A new sect needs recruiting. Use the **audition** effect in an event outcome: `"audition": "Your Sect"` (or `{ "sect": "Your Sect", "bonus": 0.2 }`). The recruiter judges the player (root, intelligence, luck, arts, realm, karma against the sect's `alignment`, earlier refusals) using `balance.json` `sect.audition`; see `recruiters_visit` in `data/events/sect-life.json`.
+- Joining fills the sect with disciples (`balance.json` `sect.roster`): people of every rank, with realms and arts, who grow, get promoted and die. Their interactions are the `member` actions in `data/people.json`; use `rankGap` (their rank minus yours) in conditions, and `with: { rel: "member" }` in events.
 
-A mission is a one-year job with outcomes, written just like an event choice:
+A mission is a job from the yearly board (up to `missionsPerYear`, one of them compulsory), with outcomes written just like an event choice:
 
 ```json
 { "id": "escort_caravan", "name": "Escort a Caravan", "risk": "medium", "weight": 5, "minRealm": 1,
@@ -166,7 +167,8 @@ A mission is a one-year job with outcomes, written just like an event choice:
 ```
 
 - `risk` is `low`, `medium` or `high` (shown to the player). `sects` (optional) restricts it to those sects, `minRank` and `minRealm` limit who sees it, and `if` takes the usual conditions.
-- Missions replace the random event for that year, so the outcome text is the event. Keep merit rewards roughly: low 8-12, medium 20-25, high 40-55 (plus `perRealm`). Ranks are paced for about 34 missions in a life.
+- Missions do not use up the year and give no random event of their own. Merit from missions is scaled by `sect.missionMerit`. Keep merit rewards roughly: low 8-12, medium 20-25, high 40-55 (plus `perRealm`).
+- **Interactive, long missions**: instead of `outcomes`, give `"event": "mi_your_chain_1"` (and `"long": true`). Mission events live in `data/events/sect-life.json` with `"mission": true` (so they never appear as random events) and chain with the effect `"next": "next_event_id"`, which works inside battle `win`/`lose` effects too. See `escort_pilgrims`.
 - The build checks that every sect has at least two missions at every rank.
 
 ## Battles (`data/enemies.json`)
@@ -190,6 +192,23 @@ An outcome can start a fight with `battle`. The player's equipped arts become th
 - Each enemy may list `loot`, which is paid automatically on a win.
 - Enemy fields: `kind`, `realm`, `hp` and `dmg` (multipliers), `power`, `guard` (0 to 0.6), `arts` (ids from `data/techniques.json`), `moves` (natural attacks: `{ "name": "bites", "mult": 1, "cost": 0, "stun": 0.2, "crit": 0.2, "pierce": true }`) and `intro`.
 - To check the balance after you add an enemy: `node tools/battle-sim.js --kit=good --enemy=your_id`. Aim for about 90% wins for weak foes, 70% for ordinary ones, 50% for elites and 35% for bosses with a character whose arts match their realm.
+
+## People (`data/people.json`)
+
+Everyone around you besides the partner and children is stored in `p.people`; partner and children appear through the same interface. `data/people.json` holds name pools, traits, pets, `config`, and the **social actions** per relation (`father`, `mother`, `sibling`, `partner`, `child`, `friend`, `rival`, `mentor`, `pet`). An action has `id`, `label`, optional `desc`, `if`, `gold` or `item` (the cost) and ordinary `outcomes`. An outcome may add an `"npc"` object that changes the person: `bond`, `talent`, `level`, `realm`, `die` (cause), `leave`, `rel` (friend/rival/mentor), `setFlags`, `teach`, `cultivator`.
+
+Events can be about a person with a `with` clause:
+
+```json
+{ "id": "friend_in_danger", "text": "{name} stumbles to your door, bloodied.",
+  "with": { "rel": "friend", "if": ["npcBond>=25"] }, "choices": [ ... ] }
+```
+
+- `rel` is one relation, a list, `"parent"` or `"any"`. The event is only eligible when such a person exists; one is picked at random.
+- Text, labels and outcome texts may use `{name}`, `{he}`, `{him}`, `{his}`.
+- Conditions: `npc:cultivator|male|female|old|young|<trait>`, `npcBond`, `npcAge`, `npcRealm`, `npcLevel`, `npcArts`, `npcTalent`, plus counts `friends`, `rivals`, `pets`, `siblings`, `mentors`, `parentsAlive`, `npcs`.
+- Effect `"meet": { "rel": "friend|rival|mentor|pet", "cultivator": true, "realm": "same", "species": "dog", "bond": 40 }` creates someone new (they become `{name}` in that outcome's text). Effect `"npc": {...}` (see above) changes the person the event is about.
+- A fight against that person: `"battle": { "enemy": { "npc": true }, ... }`.
 
 ## Achievements (`data/achievements.json`)
 

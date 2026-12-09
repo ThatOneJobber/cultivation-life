@@ -1,212 +1,248 @@
 {
-  "eventChance": 0.9,
-  "regen": {
-    "min": 2,
-    "max": 5,
-    "perRealm": 1
+ "eventChance": 0.9,
+ "regen": {
+  "min": 2,
+  "max": 5,
+  "perRealm": 1
+ },
+ "oldAge": {
+  "start": 0.8,
+  "drainMin": 1,
+  "drainMax": 5
+ },
+ "seclusion": {
+  "qiBonus": 1.5,
+  "eventChance": 0.25,
+  "stopBelowHealth": 30
+ },
+ "meditation": {
+  "riskChance": 0.1,
+  "riskDamageMin": 8,
+  "riskDamageMax": 22
+ },
+ "breakthrough": {
+  "base": 0.35,
+  "failDamageMin": 10,
+  "failDamageMax": 25,
+  "successHeal": 0,
+  "capBase": 0.9,
+  "capPerRealm": 0.05,
+  "capMin": 0.35,
+  "floor": 0.05,
+  "raw": 0.05,
+  "pillDecay": 0.1,
+  "pillMin": 0.25,
+  "failDamagePerRealm": 3,
+  "failQiLoss": 0.3,
+  "failQiLossPerRealm": 0.04,
+  "failQiLossMax": 0.7,
+  "failLifeLoss": [
+   2,
+   8
+  ],
+  "failLifePerRealm": 0.5,
+  "heartDemon": {
+   "minRealm": 4,
+   "chance": 0.08,
+   "perRealm": 0.03,
+   "loss": [
+    3,
+    8
+   ]
+  }
+ },
+ "techniques": {
+  "starter": [],
+  "slots": [
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   6
+  ],
+  "masteryYears": [
+   0,
+   12,
+   40
+  ],
+  "levelMult": [
+   1,
+   1.5,
+   2
+  ],
+  "levelNames": [
+   "Initiate",
+   "Adept",
+   "Master"
+  ],
+  "affinity": {
+   "match": 1.3,
+   "mismatch": 0.7
   },
-  "oldAge": {
-    "start": 0.8,
-    "drainMin": 1,
-    "drainMax": 5
+  "practice": {
+   "year": 1,
+   "meditate": 2,
+   "seclusion": 2
   },
-  "seclusion": {
-    "qiBonus": 1.5,
-    "eventChance": 0.25,
-    "stopBelowHealth": 30
+  "grades": [
+   "Yellow",
+   "Mystic",
+   "Earth",
+   "Heaven",
+   "Divine",
+   "Primordial"
+  ],
+  "types": {
+   "cultivation": "Cultivation",
+   "vitality": "Vitality",
+   "attack": "Attack",
+   "defense": "Defense",
+   "support": "Support"
   },
-  "meditation": {
-    "riskChance": 0.1,
-    "riskDamageMin": 8,
-    "riskDamageMax": 22
-  },
-  "breakthrough": {
-    "base": 0.35,
-    "failDamageMin": 10,
-    "failDamageMax": 25,
-    "successHeal": 0,
-    "capBase": 0.9,
-    "capPerRealm": 0.05,
-    "capMin": 0.35,
-    "floor": 0.05,
-    "raw": 0.05,
-    "pillDecay": 0.1,
-    "pillMin": 0.25,
-    "failDamagePerRealm": 3,
-    "failQiLoss": 0.3,
-    "failQiLossPerRealm": 0.04,
-    "failQiLossMax": 0.7,
-    "failLifeLoss": [
-      2,
-      8
-    ],
-    "failLifePerRealm": 0.5,
-    "heartDemon": {
-      "minRealm": 4,
-      "chance": 0.08,
-      "perRealm": 0.03,
-      "loss": [
-        3,
-        8
-      ]
+  "birth": {
+   "backgrounds": [
+    {
+     "id": "commoner",
+     "name": "a family of poor farmers",
+     "share": 0.85,
+     "chance": 0.03,
+     "maxGrade": 1,
+     "secret": true
+    },
+    {
+     "id": "merchant",
+     "name": "a well-off merchant family",
+     "share": 0.1,
+     "chance": 0.18,
+     "maxGrade": 1,
+     "secret": true,
+     "gold": [
+      50,
+      120
+     ]
+    },
+    {
+     "id": "cultivator",
+     "name": "a minor cultivating clan",
+     "share": 0.05,
+     "chance": 0.55,
+     "maxGrade": 2,
+     "secret": false,
+     "gold": [
+      20,
+      60
+     ],
+     "intelligence": 5
     }
+   ]
   },
-  "techniques": {
-    "starter": [],
-    "slots": [
-      2,
-      2,
-      3,
-      3,
-      4,
-      4,
-      5,
-      5,
-      6,
-      6,
-      6
-    ],
-    "masteryYears": [
-      0,
-      12,
-      40
-    ],
-    "levelMult": [
-      1,
-      1.5,
-      2
-    ],
-    "levelNames": [
-      "Initiate",
-      "Adept",
-      "Master"
-    ],
-    "affinity": {
-      "match": 1.3,
-      "mismatch": 0.7
-    },
-    "practice": {
-      "year": 1,
-      "meditate": 2,
-      "seclusion": 2
-    },
-    "grades": [
-      "Yellow",
-      "Mystic",
-      "Earth",
-      "Heaven",
-      "Divine",
-      "Primordial"
-    ],
-    "types": {
-      "cultivation": "Cultivation",
-      "vitality": "Vitality",
-      "attack": "Attack",
-      "defense": "Defense",
-      "support": "Support"
-    },
-    "birth": {
-      "backgrounds": [
-        {
-          "id": "commoner",
-          "name": "a family of poor farmers",
-          "share": 0.85,
-          "chance": 0.03,
-          "maxGrade": 1,
-          "secret": true
-        },
-        {
-          "id": "merchant",
-          "name": "a well-off merchant family",
-          "share": 0.1,
-          "chance": 0.18,
-          "maxGrade": 1,
-          "secret": true,
-          "gold": [
-            50,
-            120
-          ]
-        },
-        {
-          "id": "cultivator",
-          "name": "a minor cultivating clan",
-          "share": 0.05,
-          "chance": 0.55,
-          "maxGrade": 2,
-          "secret": false,
-          "gold": [
-            20,
-            60
-          ],
-          "intelligence": 5
-        }
-      ]
-    },
-    "chosenLuck": 0.0025
+  "chosenLuck": 0.0025
+ },
+ "sect": {
+  "boardSize": 3,
+  "trial": {
+   "base": 0.5,
+   "intelligence": 0.003,
+   "power": 0.008,
+   "luck": 0.002
   },
-  "sect": {
-    "boardSize": 3,
-    "trial": {
-      "base": 0.5,
-      "intelligence": 0.003,
-      "power": 0.008,
-      "luck": 0.002
-    },
-    "failHealthMin": 10,
-    "failHealthMax": 25,
-    "failMeritLoss": 0.15
+  "failHealthMin": 10,
+  "failHealthMax": 25,
+  "failMeritLoss": 0.15,
+  "missionsPerYear": 3,
+  "missionMerit": 0.6,
+  "dutyMerit": 20,
+  "dutyPerRank": 10,
+  "audition": {
+   "base": 0.22,
+   "root": 0.2,
+   "intelligence": 0.003,
+   "luck": 0.002,
+   "art": 0.07,
+   "realm": 0.08,
+   "aligned": 0.15,
+   "misaligned": -0.2,
+   "min": 0.05,
+   "max": 0.92,
+   "retryYears": 2,
+   "invited": 0.3
   },
-  "family": {
-    "startBond": 45,
-    "mortalLifespanMin": 65,
-    "mortalLifespanMax": 85,
-    "cultivatorLifespan": 140,
-    "maxChildren": 3,
-    "bondPerk": 70,
-    "perkLuck": 2,
-    "perkQi": 0.02,
-    "heir": {
-      "goldShare": 0.5,
-      "goldCap": 200,
-      "intelligencePerTalent": 0.2,
-      "luckPerTalent": 0.1
-    }
+  "roster": {
+   "perRank": [
+    4,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "promoteChance": 0.04,
+   "recruitChance": 0.25,
+   "maxMembers": 16,
+   "backerMerit": [
+    2,
+    6
+   ]
+  }
+ },
+ "family": {
+  "startBond": 45,
+  "mortalLifespanMin": 65,
+  "mortalLifespanMax": 85,
+  "cultivatorLifespan": 140,
+  "maxChildren": 3,
+  "bondPerk": 70,
+  "perkLuck": 2,
+  "perkQi": 0.02,
+  "heir": {
+   "goldShare": 0.5,
+   "goldCap": 200,
+   "intelligencePerTalent": 0.2,
+   "luckPerTalent": 0.1
+  }
+ },
+ "battle": {
+  "hpBase": 60,
+  "hpPerRealm": 40,
+  "healthFloor": 0.35,
+  "energyBase": 30,
+  "energyPerRealm": 10,
+  "energyInt": 0.25,
+  "energyRegen": 3,
+  "realmScale": 0.6,
+  "strike": 9,
+  "strikeEnergy": 4,
+  "defendReduce": 0.6,
+  "defendEnergy": 6,
+  "skill": {
+   "base": 12,
+   "perGrade": 4,
+   "costBase": 4,
+   "costPerGrade": 3
   },
-  "battle": {
-    "hpBase": 60,
-    "hpPerRealm": 40,
-    "healthFloor": 0.35,
-    "energyBase": 30,
-    "energyPerRealm": 10,
-    "energyInt": 0.25,
-    "energyRegen": 3,
-    "realmScale": 0.6,
-    "strike": 9,
-    "strikeEnergy": 4,
-    "defendReduce": 0.6,
-    "defendEnergy": 6,
-    "skill": {
-      "base": 12,
-      "perGrade": 4,
-      "costBase": 4,
-      "costPerGrade": 3
-    },
-    "crit": {
-      "base": 0.08,
-      "luck": 0.002,
-      "mult": 1.6
-    },
-    "foeMastery": 1.15,
-    "fleeBase": 0.45,
-    "fleeLuck": 0.003,
-    "fleePerRealmGap": 0.12,
-    "turnLimit": 40,
-    "loseHealth": 25,
-    "powerCap": 80,
-    "powerDiv": 130,
-    "guardCap": 0.45,
-    "guardShare": 0.75,
-    "woundShare": 0.6
+  "crit": {
+   "base": 0.08,
+   "luck": 0.002,
+   "mult": 1.6
   },
-  "secondEventChance": 0.35
+  "foeMastery": 1.15,
+  "fleeBase": 0.45,
+  "fleeLuck": 0.003,
+  "fleePerRealmGap": 0.12,
+  "turnLimit": 40,
+  "loseHealth": 25,
+  "powerCap": 80,
+  "powerDiv": 130,
+  "guardCap": 0.45,
+  "guardShare": 0.75,
+  "woundShare": 0.6
+ },
+ "secondEventChance": 0.35
 }

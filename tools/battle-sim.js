@@ -10,7 +10,7 @@ const opt = (k, d) => { const a = args.find(x => x.startsWith("--" + k + "=")); 
 const N = parseInt(opt("n", "300"), 10), seed = parseInt(opt("seed", "1"), 10), kit = opt("kit", "basic"), health = parseInt(opt("health", "80"), 10), only = opt("enemy", null);
 const ctx = vm.createContext({ console, Math });
 vm.runInContext("globalThis.Game = {}", ctx);
-for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"])
+for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js", "js/people.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"])
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 const G = ctx.Game, U = G.util, S = G.state;
 let a = seed >>> 0;

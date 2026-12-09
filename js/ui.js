@@ -199,7 +199,7 @@
     if (p.pending) {
       const ev = E.eventById(p.pending);
       a.appendChild(el("div", "prompt", "What do you do?"));
-      ev.choices.forEach((c, i) => addBtn(a, c.label, act(() => E.choose(i)), "choice", !C.testAll(p, c.if)));
+      ev.choices.forEach((c, i) => addBtn(a, G.people.fill(p, c.label), act(() => E.choose(i)), "choice", !C.testAll(p, c.if)));
       return;
     }
     if (E.isBreakthroughReady(p)) {
@@ -217,7 +217,7 @@
       addBtn(a, pr && pr.ready ? "🎖 Promotion trial available · " + pr.next.name : "📋 Sect Missions", () => openBag("sect"), pr && pr.ready ? "gold" : "");
     }
     if (p.children.length && p.age >= 30) addBtn(a, "👪 Retire and pass on the legacy", () => { if (confirm("Retire from the world? Your life ends here and one of your children continues the bloodline, with your best equipment as an heirloom.")) { E.retire(); render(); } });
-    addBtn(a, "Age Up ▶", act(E.ageUp), "primary");
+    addBtn(a, X.dutyUndone(p) ? "Age Up ▶ (duty undone)" : "Age Up ▶", act(E.ageUp), "primary");
   }
 
   /* ---------- bag and market ---------- */
@@ -250,9 +250,9 @@
     const p = S.p, card = $("bagCard");
     card.innerHTML = "";
     if (bagTab === "sect" && !p.sect) bagTab = "bag";
-    if (bagTab === "family" && !hasFamily(p)) bagTab = "bag";
+    
     const tabs = el("div", "tabs");
-    [["bag", "🎒 Bag"], ["arts", "📜 Arts"], ["sect", "🏯 Sect"], ["family", "👪 Family"], ["karma", "☯ Karma"], ["feats", "🏆 Feats"], ["market", "🏮 Market"]].filter(t => (t[0] !== "sect" || p.sect) && (t[0] !== "family" || hasFamily(p))).forEach(([id, label]) => {
+    [["bag", "🎒 Bag"], ["arts", "📜 Arts"], ["sect", "🏯 Sect"], ["family", "👪 People"], ["karma", "☯ Karma"], ["feats", "🏆 Feats"], ["market", "🏮 Market"]].filter(t => t[0] !== "sect" || p.sect).forEach(([id, label]) => {
       const b = el("button", bagTab === id ? "active" : "", label);
       b.onclick = () => { bagTab = id; renderBag(); };
       tabs.appendChild(b);
@@ -434,33 +434,48 @@
   /* ---------- family ---------- */
   const hasFamily = p => !!p.partner || p.children.length > 0;
 
-  function renderFamily(card, p) {
-    card.appendChild(el("h3", "", "Partner"));
-    const pt = p.partner;
-    if (!pt) card.appendChild(el("div", "note", p.flags.widowed !== undefined ? "You are alone now. Someone new may cross your path." : "You have no partner."));
-    else {
-      const row = el("div", "irow"), info = el("div", "info");
-      const nm = el("div", "nm", pt.name);
-      nm.appendChild(el("i", "", pt.cultivator ? " · dao companion" : " · mortal"));
-      info.appendChild(nm);
-      info.appendChild(el("div", "ds", "Bond " + pt.bond + "/100 · age " + pt.age + (pt.cultivator ? "" : " (mortal lives to about " + pt.lifespan + ")")));
-      const f = D.balance.family;
-      info.appendChild(el("div", "ds fxline", pt.bond >= f.bondPerk ? "Their love brings you +" + f.perkLuck + " luck" + (pt.cultivator ? " and +" + Math.round(f.perkQi * 100) + "% qi" : "") : "Reach a bond of " + f.bondPerk + " for a bonus"));
-      row.appendChild(info);
-      card.appendChild(row);
+  const openPeople = {};
+  function personRow(card, p, n) {
+    const PP = G.people;
+    const row = el("div", "irow person"), info = el("div", "info");
+    const rl = n.rel === "member" ? X.current(p).ranks[n.rank].name + (n.flags && n.flags.backer ? " · your backer" : "") : D.people.relations[n.rel].label;
+    const nm = el("div", "nm", n.name);
+    nm.appendChild(el("i", "", " · " + rl + (n.cultivator ? " · " + D.realms[n.realm].name : n.rel === "pet" ? " · " + (D.people.pets.find(x => x.id === n.species) || {}).name : n.rel === "child" || n.rel === "pet" ? "" : " · mortal")));
+    info.appendChild(nm);
+    let ds = "Bond " + n.bond + "/100 · age " + n.age;
+    if (n.rel === "child") ds = D.roots[p.children[+n.id.split(":")[1]].root].name + " root · talent " + n.talent + "/100 · " + ds;
+    if (n.rel === "pet" && n.level) ds += " · level " + n.level;
+    info.appendChild(el("div", "ds", ds + (n.trait ? " · " + n.trait.replace("_", "-") : "")));
+    if (n.cultivator && n.arts && n.arts.length) info.appendChild(el("div", "ds", "Arts: " + n.arts.map(id => G.tech.def(id).name).join(", ")));
+    const bar = el("div", "bondbar"); const fill = el("div", "bondfill"); fill.style.width = n.bond + "%"; bar.appendChild(fill); info.appendChild(bar);
+    row.appendChild(info);
+    const open = !!openPeople[n.id];
+    row.appendChild(button(open ? "Close" : "Interact", () => { openPeople[n.id] = !open; renderBag(); }));
+    card.appendChild(row);
+    if (open) {
+      const box = el("div", "actbox");
+      PP.actions(p, n.id).forEach(x => {
+        const cost = x.a.gold ? " (" + x.a.gold + " gold)" : x.a.item ? " (1 " + G.items.def(x.a.item).name + ")" : "";
+        const b = button(x.label + cost, () => { E.social(n.id, x.a.id); closeBag(); render(); }, !x.ok);
+        if (x.desc || x.why) b.title = x.why || x.desc;
+        const line = el("div", "actline"); line.appendChild(b);
+        if (x.why) line.appendChild(el("span", "note", " " + x.why)); else if (x.desc) line.appendChild(el("span", "note", " " + x.desc));
+        box.appendChild(line);
+      });
+      card.appendChild(box);
     }
-    card.appendChild(el("h3", "", "Children (" + p.children.length + "/" + D.balance.family.maxChildren + ")"));
-    if (!p.children.length) card.appendChild(el("div", "note", "No children yet."));
-    p.children.forEach(c => {
-      const row = el("div", "irow"), info = el("div", "info");
-      const nm = el("div", "nm", c.name);
-      nm.appendChild(el("i", "", " · age " + (p.age - c.born)));
-      info.appendChild(nm);
-      info.appendChild(el("div", "ds", D.roots[c.root].name + " root · talent " + c.talent + "/100"));
-      row.appendChild(info);
-      card.appendChild(row);
+  }
+
+  function renderFamily(card, p) {
+    const PP = G.people;
+    card.appendChild(el("div", "note", "Time with people: " + PP.budget(p) + " of " + D.people.config.actionsPerYear + " this year left. Each person you spend time with changes how they feel about you."));
+    const groups = PP.groups(p);
+    if (!groups.length) card.appendChild(el("div", "note", "You are alone. Friends, rivals, mentors and pets may cross your path."));
+    groups.forEach(g => {
+      card.appendChild(el("h3", "", g.name + " (" + g.people.length + ")"));
+      g.people.forEach(n => personRow(card, p, n));
     });
-    card.appendChild(el("div", "note", "When you die, one of your children can carry on your bloodline. They inherit their root, a gift for the mind and luck from their talent, some of your gold and your best art. Teach and raise them well."));
+    card.appendChild(el("div", "note", "When you die, one of your children can carry on your bloodline. They inherit their root, a gift for the mind and luck from their talent, some of your gold and your best art. Teach and raise them well. Your brothers and sisters, and the surviving parent, stay in your heir's life too."));
   }
 
   /* ---------- sect ---------- */
@@ -498,21 +513,28 @@
       card.appendChild(row);
     }
 
+    const slots = X.missionsLeft(p), dutyId = X.dutyId(p), dutyUndone = X.dutyUndone(p);
     card.appendChild(el("h3", "", "Mission board"));
     const board = X.board(p);
-    if (!board.length) card.appendChild(el("div", "note", "No missions are posted for you right now."));
-    card.appendChild(el("div", "note", "A mission takes a year. You still gain qi and your stipend, but no other event happens. The board changes every year." + (p.pending ? " Finish what you are doing first." : "")));
+    card.appendChild(el("div", "note", "You can take " + slots + " more mission" + (slots === 1 ? "" : "s") + " this year (up to " + D.balance.sect.missionsPerYear + "). Missions do not use up the year, but they take the time you would have meditated. One is compulsory: skip it and the sect takes merit when the year ends." + (p.pending ? " Finish what you are doing first." : "")));
+    if (!board.length) card.appendChild(el("div", "note", "No missions are left on the board this year."));
     board.forEach(m => {
       const row = el("div", "irow");
       const left3 = el("div", "info");
       const n = el("div", "nm", m.name);
-      n.appendChild(el("i", "risk-" + m.risk, " · " + RISK_LABEL[m.risk]));
+      n.appendChild(el("i", "risk-" + m.risk, " · " + RISK_LABEL[m.risk] + (m.long ? " · long" : "")));
+      if (m.id === dutyId) n.appendChild(el("i", "risk-high", " · compulsory"));
       left3.appendChild(n);
       left3.appendChild(el("div", "ds", m.desc));
       row.appendChild(left3);
       row.appendChild(button("Accept", takeSect(() => E.doMission(m.id)), busy));
       card.appendChild(row);
     });
+
+    const roster = G.people.members(p);
+    card.appendChild(el("h3", "", "Members (" + roster.length + ")"));
+    card.appendChild(el("div", "note", "Seniors can teach and sponsor you; juniors can be mentored or bullied. Offend a senior and you may end up in a mock battle to the death."));
+    roster.forEach(n => personRow(card, p, n));
 
     card.appendChild(el("h3", "", "Ranks"));
     sect.ranks.forEach((r, i) => {

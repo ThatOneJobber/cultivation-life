@@ -584,5 +584,65 @@
    "flag:giantslayer"
   ],
   "reward": 15
+ },
+ {
+  "id": "good_company",
+  "cat": "People",
+  "name": "Good Company",
+  "desc": "Have three friends at once.",
+  "if": [
+   "friends>=3"
+  ],
+  "reward": 10
+ },
+ {
+  "id": "loyal_companion",
+  "cat": "People",
+  "name": "Loyal Companion",
+  "desc": "Keep a pet.",
+  "if": [
+   "pets>=1"
+  ],
+  "reward": 5
+ },
+ {
+  "id": "guided",
+  "cat": "People",
+  "name": "Guided",
+  "desc": "Find a mentor.",
+  "if": [
+   "mentors>=1"
+  ],
+  "reward": 8
+ },
+ {
+  "id": "nemesis",
+  "cat": "People",
+  "name": "Nemesis",
+  "desc": "Make an enemy who will not leave you alone.",
+  "if": [
+   "rivals>=1"
+  ],
+  "reward": 5
+ },
+ {
+  "id": "blood_on_hands",
+  "cat": "People",
+  "name": "Blood on Your Hands",
+  "desc": "Kill a rival.",
+  "if": [
+   "flag:rivalSlain"
+  ],
+  "reward": 10
+ },
+ {
+  "id": "wide_circle",
+  "cat": "People",
+  "name": "Full House",
+  "desc": "Have at least eight living people in your life.",
+  "if": [
+   "npcs>=8"
+  ],
+  "reward": 15
  }
 ]

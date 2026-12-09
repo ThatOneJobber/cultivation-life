@@ -37,7 +37,7 @@
     const heavenly = D.roots.length - 1;
     // Half the time the child takes after you, otherwise a fresh roll.
     const root = U.random() < 0.5 ? p.root : (U.random() < 0.05 ? heavenly : U.rand(0, heavenly - 1));
-    const child = { name: U.pick(D.flavor.childNames), born: p.age, root, talent: U.rand(20, 60) + (root === heavenly ? 20 : 0) };
+    const child = { name: U.pick(D.flavor.childNames), born: p.age, root, talent: U.rand(20, 60) + (root === heavenly ? 20 : 0), bond: 50 };
     p.children.push(child);
     return child;
   }
@@ -75,7 +75,11 @@
     // A parent who retires on their own hands down their finest piece of equipment too.
     let item = null, price = -1;
     if (p.retired) I_equipped(p).forEach(d => { const v = (d.price || 0) + (d.mods ? Object.values(d.mods).reduce((a, b) => a + Math.abs(b), 0) * 100 : 0); if (v > price) { price = v; item = d.id; } });
-    return { parent: p.name, generation: p.generation || 1, gold: p.gold, art, item };
+    return {
+      parent: p.name, generation: p.generation || 1, gold: p.gold, art, item, age: p.age,
+      partner: p.partner ? { name: p.partner.name, age: p.partner.age, lifespan: p.partner.lifespan, cultivator: !!p.partner.cultivator, gender: p.partner.gender } : null,
+      children: p.children.map(c => c.name)
+    };
   }
 
   const I_equipped = p => G.items.equippedIds(p).map(G.items.def).filter(Boolean);

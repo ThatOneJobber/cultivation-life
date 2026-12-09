@@ -20,6 +20,11 @@
      "item:antidote"         you own at least one Antidote
      "item:healing_pill>=3"  you own three or more Healing Pills
      "tech:blazing_palm"     you know the Blazing Palm technique
+     People (see data/people.json). In an event with a "with" clause, or a social action, these describe the person it is about:
+     "npc:cultivator", "npc:male", "npc:female", "npc:old", "npc:young", "npc:proud" (a trait)
+     "npcBond>=50", "npcAge>=60", "npcRealm>=2", "npcLevel<10", "npcArts<3", "npcTalent>=40"
+     "rankGap>=1" (a sect member who outranks you by at least one rank), "npcRank>=3"
+     "friends>=2", "rivals>=1", "pets>=1", "siblings>=1", "mentors>=1", "parentsAlive>=1", "npcs>=3"   counts of living people
    Stat names (health, luck, ...) include equipment bonuses. "power" is the total
    fighting bonus from equipment.
 */
@@ -28,8 +33,13 @@
   const U = G.util;
 
   const STAT_NAMES = ["health", "intelligence", "luck", "karma"];
-  const NUM_NAMES = STAT_NAMES.concat(["gold", "qi", "power", "age", "realm", "lifespan", "ageRatio", "qiRatio", "rank", "merit", "bond", "children", "partnerAge", "generation", "highest", "lives", "totalKarma", "arts", "masters", "retired", "alive", "wins"]);
+  const NUM_NAMES = STAT_NAMES.concat(["gold", "qi", "power", "age", "realm", "lifespan", "ageRatio", "qiRatio", "rank", "merit", "bond", "children", "partnerAge", "generation", "highest", "lives", "totalKarma", "arts", "masters", "retired", "alive", "wins",
+    "friends", "rivals", "pets", "siblings", "mentors", "parentsAlive", "npcs", "npcAge", "npcBond", "npcRealm", "npcLevel", "npcArts", "npcTalent", "npcRank", "rankGap"]);
   const RE = /^(!?)([A-Za-z]+)(?::([A-Za-z0-9_ ]+?))?\s*(?:(>=|<=|==|!=|>|<)\s*(-?\d+(?:\.\d+)?))?$/;
+
+  const NPC_ARGS = ["cultivator", "male", "female", "old", "young", "backer"];
+  let npcTraits = [];
+  const setTraits = t => { npcTraits = t; };
 
   function parse(expr) {
     const m = RE.exec(String(expr).trim());
@@ -69,6 +79,8 @@
       case "retired": return p.retired ? 1 : 0;
       case "alive": return p.alive ? 1 : 0;
       case "wins": return p.wins || 0;
+      case "friends": case "rivals": case "pets": case "siblings": case "mentors": case "parentsAlive": case "npcs":
+      case "npcAge": case "npcBond": case "npcRealm": case "npcLevel": case "npcArts": case "npcTalent": case "npcRank": case "rankGap": return G.people ? G.people.value(p, name) : 0;
       case "ageRatio": return p.age / p.lifespan;
       case "qiRatio": {
         const need = G.data.realms[p.realm].need;
@@ -91,6 +103,7 @@
       case "partner": r = e.arg === "cultivator" ? !!(p.partner && p.partner.cultivator) : e.arg === "mortal" ? !!(p.partner && !p.partner.cultivator) : !!p.partner; break;
       case "item": { const n = G.items.count(p, e.arg); r = e.op ? compare(n, e.op, e.num) : n > 0; break; }
       case "tech": r = G.tech.known(p, e.arg); break;
+      case "npc": r = G.people ? G.people.test(p, e.arg) : false; break;
       default: r = e.op ? compare(value(p, e.name), e.op, e.num) : !!value(p, e.name);
     }
     return e.neg ? !r : r;
@@ -112,6 +125,7 @@
       case "sect": return !e.arg || !sectNames || sectNames.includes(e.arg) ? null : "unknown sect \"" + e.arg + "\" (see data/sects.json)";
       case "item": return itemIds.includes(e.arg) ? null : "unknown item \"" + e.arg + "\" (see data/items.json)";
       case "tech": return techIds.includes(e.arg) ? null : "unknown technique \"" + e.arg + "\" (see data/techniques.json)";
+      case "npc": return e.arg && !e.op && (NPC_ARGS.includes(e.arg) || npcTraits.includes(e.arg)) ? null : "npc: needs one of " + NPC_ARGS.concat(npcTraits).join(", ") + " (e.g. npc:cultivator)";
       default:
         if (!NUM_NAMES.includes(e.name)) return "unknown name \"" + e.name + "\" in \"" + expr + "\"";
         if (e.arg) return "\"" + e.name + "\" does not take a :argument";
@@ -125,5 +139,5 @@
     return e && (e.name === "flag" || e.name === "since") ? e.arg : null;
   }
 
-  G.cond = { parse, test, testAll, value, validate, referencedFlag, NUM_NAMES, STAT_NAMES };
+  G.cond = { setTraits, parse, test, testAll, value, validate, referencedFlag, NUM_NAMES, STAT_NAMES };
 })();

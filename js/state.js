@@ -38,7 +38,9 @@
     G.karma.applyStart(p);
     D.balance.techniques.starter.forEach(id => G.tech.learn(p, id));
     const born = heir ? null : rollBackground(p);
-    if (heir) inherit(p, heir);
+    if (heir) { inherit(p, heir); G.people.heirFamily(p, heir); }
+    else G.people.birthFamily(p, born && born.bg.id === "cultivator", born && born.art);
+    G.people.ensure(p);
     const r = D.roots[root].name;
     S.addLog("Born to " + (born ? born.bg.name : "a line of heirs") + ", " + p.name + " opens their eyes. Spiritual root: " + r + (root === heavenlyIdx ? " (a legendary talent!)" : "") + ".", "sys");
     if (born && born.art) S.addLog(born.bg.secret ? "By luck, a battered cultivation manual came into your family's hands: the " + G.tech.def(born.art).name + ". Keep it secret. Those who covet manuals kill for them." : "Your clan has taught you the " + G.tech.def(born.art).name + " since you could walk.", "sys");
@@ -124,6 +126,12 @@
     if (p.partner && typeof p.partner.bond !== "number") p.partner = null;
     if (!p.partner) p.partner = null;
     if (!(p.generation >= 1)) p.generation = 1;
+    if (!Array.isArray(p.people)) { // v0.12 and older: no people yet. Give the character the parents they would have had.
+      p.people = []; p.nextNpc = 1; p.social = 0;
+      ["father", "mother"].forEach(rel => { const n = G.people.make(p, rel, { age: p.age + U.rand(20, 32), bond: U.rand(40, 65) }); if (n.age >= n.lifespan) p.people.pop(); });
+    }
+    G.people.ensure(p);
+    if (p.sect && !p.people.some(n => n.rel === "member")) G.people.sectRoster(p);
   }
 
   function isValidSave(d) {

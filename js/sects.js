@@ -32,9 +32,26 @@
   // Joining (or switching) always starts at the bottom.
   function join(p, name) {
     p.sect = name; p.sectRank = 0; p.merit = 0; p.board = null;
+    if (G.people) G.people.sectRoster(p);
   }
   function leave(p) {
+    if (G.people) G.people.clearRoster(p);
     p.sect = null; p.sectRank = 0; p.merit = 0; p.board = null;
+  }
+
+  // The recruiter's judgement: chance of being accepted, and why. Righteous sects want a clean name,
+  // demonic ones a ruthless one; everyone likes talent, learning and a method of cultivation.
+  function audition(p, name) {
+    const a = G.data.balance.sect.audition, s = def(name), C = G.cond, why = [];
+    let c = a.base + (G.data.roots[p.root].mult - 1) * a.root + C.value(p, "intelligence") * a.intelligence + C.value(p, "luck") * a.luck;
+    const arts = Math.min(3, Object.keys(p.tech).filter(id => !G.data.balance.techniques.starter.includes(id)).length);
+    c += arts * a.art + p.realm * a.realm;
+    if (!G.tech.equipped(p).length) { c -= 0.15; why.push("no method of cultivation"); }
+    const k = C.value(p, "karma");
+    if (s.alignment === "righteous") { if (k >= 50) c += a.aligned; else { c += a.misaligned; why.push("a stained reputation"); } }
+    else if (s.alignment === "demonic") { if (k <= 45) c += a.aligned; else { c += a.misaligned / 2; why.push("a soft heart"); } }
+    if (p.flags["rejected_" + name] !== undefined && p.age - p.flags["rejected_" + name] < a.retryYears) { c -= 0.25; why.push("a recent refusal"); }
+    return { chance: U.clamp(c, a.min, a.max), why };
   }
 
   // Bonuses from the current rank, using the same keys as equipment (see items.js).
@@ -69,22 +86,32 @@
 
   const missionById = id => (G.data.missions || []).find(m => m.id === id) || null;
 
-  // The board for this age: a few weighted random missions, kept for the whole year.
-  function board(p) {
-    if (!current(p)) return [];
-    if (!p.board || p.board.age !== p.age) {
+  // The board for this age: a few weighted random missions, kept for the whole year. One is
+  // compulsory (the least risky of them). Missions you took are removed from the board.
+  function ensureBoard(p) {
+    if (!p.board || p.board.age !== p.age || !p.board.done) {
       const pool = eligibleMissions(p), ids = [];
-      const size = Math.min(G.data.balance.sect.boardSize, pool.length);
+      const size = Math.min(G.data.balance.sect.missionsPerYear, pool.length);
       while (ids.length < size) {
         let r = U.random() * pool.reduce((s, m) => s + (m.weight || 1), 0), pick = pool[pool.length - 1];
         for (const m of pool) { r -= m.weight || 1; if (r <= 0) { pick = m; break; } }
         ids.push(pick.id);
         pool.splice(pool.indexOf(pick), 1);
       }
-      p.board = { age: p.age, ids };
+      const order = { low: 0, medium: 1, high: 2 };
+      const duty = ids.slice().sort((a, b) => order[missionById(a).risk] - order[missionById(b).risk])[0] || null;
+      p.board = { age: p.age, ids, duty, done: [] };
     }
-    return p.board.ids.map(missionById).filter(Boolean);
+    return p.board;
   }
+  function board(p) {
+    if (!current(p)) return [];
+    const b = ensureBoard(p);
+    return b.ids.filter(id => !b.done.includes(id)).map(missionById).filter(Boolean);
+  }
+  const missionsLeft = p => (current(p) ? G.data.balance.sect.missionsPerYear - ensureBoard(p).done.length : 0);
+  const dutyUndone = p => { if (!current(p)) return false; const b = ensureBoard(p); return !!b.duty && !b.done.includes(b.duty); };
+  const dutyId = p => (current(p) ? ensureBoard(p).duty : null);
 
-  G.sects = { def, all, names, current, rank, rankDef, rankName, nextRank, join, leave, mod, stipend, promotion, trialChance, eligibleMissions, missionById, board };
+  G.sects = { audition, def, all, names, current, rank, rankDef, rankName, nextRank, join, leave, mod, stipend, promotion, trialChance, eligibleMissions, missionById, board, missionsLeft, dutyUndone, dutyId };
 })();

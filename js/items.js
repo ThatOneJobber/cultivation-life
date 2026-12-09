@@ -44,7 +44,7 @@
 
   // Total bonus for a key from worn equipment, equipped techniques AND sect rank.
   function mod(p, key) {
-    let sum = (G.tech ? G.tech.mod(p, key) : 0) + (G.sects ? G.sects.mod(p, key) : 0) + (G.family ? G.family.mod(p, key) : 0) + (G.karma ? G.karma.mod(p, key) : 0);
+    let sum = (G.tech ? G.tech.mod(p, key) : 0) + (G.sects ? G.sects.mod(p, key) : 0) + (G.family ? G.family.mod(p, key) : 0) + (G.people ? G.people.mod(p, key) : 0) + (G.karma ? G.karma.mod(p, key) : 0);
     for (const id of equippedIds(p)) {
       const d = def(id);
       if (d && d.mods && d.mods[key]) sum += d.mods[key];

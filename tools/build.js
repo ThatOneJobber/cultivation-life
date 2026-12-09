@@ -30,6 +30,7 @@ const missions = readJson("data/missions.json");
 const karma = readJson("data/karma.json");
 const achievements = readJson("data/achievements.json");
 const enemies = readJson("data/enemies.json");
+const people = readJson("data/people.json");
 const eventFiles = fs.readdirSync(path.join(ROOT, "data/events")).filter(f => f.endsWith(".json")).sort();
 const events = [];
 const eventFileOf = {};
@@ -47,6 +48,7 @@ for (const f of ["js/util.js", "js/items.js", "js/conditions.js"]) vm.runInConte
 const cond = ctx.Game.cond;
 const SLOTS = ctx.Game.items.SLOTS;
 const MOD_KEYS = ctx.Game.items.MOD_KEYS;
+if (people && Array.isArray(people.traits)) cond.setTraits(people.traits);
 const rootNames = roots.map(r => r.name);
 const sectNames = Array.isArray(sects) ? sects.map(s => s && s.name) : [];
 
@@ -186,15 +188,18 @@ else techniques.forEach(t => {
 }
 
 /* ---------- validate events ---------- */
-const EVENT_KEYS = ["id", "text", "minAge", "maxAge", "minRealm", "maxRealm", "weight", "once", "if", "choices"];
+const EVENT_KEYS = ["id", "text", "minAge", "maxAge", "minRealm", "maxRealm", "weight", "once", "if", "with", "mission", "choices"];
 const CHOICE_KEYS = ["label", "if", "outcomes"];
-const OUTCOME_KEYS = ["chance", "scale", "bonus", "if", "text", "effects"];
-const EFFECT_KEYS = EFFECT_NUM.concat(["merit", "bond", "partner", "child", "trainChild", "losePartner", "items", "learn", "learnRandom", "forget", "battle", "setFlags", "sect", "leaveSect", "die"]);
+const OUTCOME_KEYS = ["chance", "scale", "bonus", "if", "text", "effects", "npc"];
+const EFFECT_KEYS = EFFECT_NUM.concat(["merit", "bond", "partner", "child", "trainChild", "losePartner", "items", "learn", "learnRandom", "forget", "battle", "setFlags", "sect", "leaveSect", "die", "meet", "npc", "next", "audition"]);
+const REL_IDS = people && people.relations ? Object.keys(people.relations) : [];
+const NPC_OPS = ["bond", "talent", "level", "realm", "die", "leave", "rel", "setFlags", "teach", "cultivator"];
 const SCALE_KEYS = cond.NUM_NAMES;
 
 const seenIds = new Set();
 const setFlags = new Set();
 const flagRefs = [];
+const nextRefs = [];
 
 function checkConds(list, where) {
   if (list === undefined) return;
@@ -235,8 +240,9 @@ function checkEffects(fx, ow) {
       if (typeof en === "string") { if (!ids.includes(en)) err(bw, "unknown enemy \"" + en + "\" (see data/enemies.json)"); }
       else if (Array.isArray(en)) { if (!en.length || !en.every(x => ids.includes(x))) err(bw, "enemy list must hold ids from data/enemies.json"); }
       else if (en && typeof en === "object") {
-        checkUnknown(en, ["kind", "offset"], bw + " enemy");
-        if (en.kind !== undefined && !(enemies || []).some(e => e.kind === en.kind)) err(bw, "no enemy of kind \"" + en.kind + "\"");
+        checkUnknown(en, ["kind", "offset", "npc"], bw + " enemy");
+        if (en.npc !== undefined && en.npc !== true) err(bw, "enemy.npc must be true (fight the person this event or action is about)");
+        if (en.kind !== undefined && !en.npc && !(enemies || []).some(e => e.kind === en.kind)) err(bw, "no enemy of kind \"" + en.kind + "\"");
         if (en.offset !== undefined && !Number.isInteger(en.offset)) err(bw, "enemy.offset must be a whole number");
       } else err(bw, "needs \"enemy\": an id, a list of ids, or { \"kind\": \"beast\", \"offset\": 0 }");
       if (bt.realm !== undefined && !Number.isInteger(bt.realm)) err(bw, "realm must be a whole number (raises or lowers the enemy's realm)");
@@ -270,6 +276,36 @@ function checkEffects(fx, ow) {
   if (fx.child !== undefined && fx.child !== true) err(ow, "child must be true");
   if (fx.losePartner !== undefined && fx.losePartner !== true) err(ow, "losePartner must be true");
   if (fx.trainChild !== undefined && !Number.isFinite(fx.trainChild)) err(ow, "trainChild must be a number");
+  if (fx.meet !== undefined) {
+    const m = fx.meet;
+    if (!m || typeof m !== "object" || Array.isArray(m)) err(ow, "meet must be an object like { \"rel\": \"friend\" }");
+    else {
+      checkUnknown(m, ["rel", "cultivator", "realm", "species", "bond"], ow + " meet");
+      if (!["friend", "rival", "mentor", "pet"].includes(m.rel)) err(ow, "meet.rel must be friend, rival, mentor or pet");
+      if (m.species !== undefined && !(people.pets || []).some(x => x.id === m.species)) err(ow, "meet.species: unknown pet \"" + m.species + "\"");
+      if (m.realm !== undefined && m.realm !== "same" && !Number.isInteger(m.realm)) err(ow, "meet.realm must be \"same\" or a whole number offset");
+    }
+  }
+  if (fx.npc !== undefined) {
+    const n = fx.npc;
+    if (!n || typeof n !== "object" || Array.isArray(n)) err(ow, "npc must be an object like { \"bond\": 5 }");
+    else {
+      checkUnknown(n, NPC_OPS, ow + " npc");
+      if (n.bond !== undefined) checkValue(n.bond, "bond", ow + " npc");
+      if (n.rel !== undefined && !["friend", "rival", "mentor"].includes(n.rel)) err(ow, "npc.rel must be friend, rival or mentor");
+      for (const k of ["die", "leave", "teach", "cultivator"]) if (n[k] !== undefined && (k === "die" ? typeof n[k] !== "string" : n[k] !== true)) err(ow, "npc." + k + (k === "die" ? " must be text (the cause)" : " must be true"));
+      for (const k of ["level", "realm"]) if (n[k] !== undefined && !Number.isInteger(n[k])) err(ow, "npc." + k + " must be a whole number");
+      if (n.talent !== undefined) checkValue(n.talent, "talent", ow + " npc");
+      if (n.setFlags !== undefined && !(Array.isArray(n.setFlags) && n.setFlags.every(s => typeof s === "string"))) err(ow, "npc.setFlags must be an array of strings");
+    }
+  }
+  if (fx.next !== undefined && typeof fx.next !== "string") err(ow, "next must be an event id");
+  else if (fx.next !== undefined) nextRefs.push({ id: fx.next, where: ow });
+  if (fx.audition !== undefined) {
+    const au = fx.audition, nm = typeof au === "string" ? au : au && au.sect;
+    if (!sectNames.includes(nm)) err(ow, "audition: unknown sect \"" + nm + "\"");
+    if (typeof au === "object" && au.bonus !== undefined && !Number.isFinite(au.bonus)) err(ow, "audition.bonus must be a number");
+  }
   if (fx.leaveSect !== undefined && fx.leaveSect !== true) err(ow, "leaveSect must be true");
   if (fx.die !== undefined && typeof fx.die !== "string") err(ow, "die must be a string (the cause of death)");
 }
@@ -294,6 +330,7 @@ function checkOutcomes(outcomes, cw) {
     checkConds(o.if, ow);
     if (typeof o.text !== "string" || !o.text) err(ow, "needs \"text\"");
     checkEffects(o.effects || {}, ow);
+    if (o.npc !== undefined) checkEffects({ npc: o.npc }, ow);
   });
   const last = outcomes[outcomes.length - 1];
   if (last.chance !== undefined || last.if !== undefined) err(cw, "the LAST outcome must be a fallback: no \"chance\" and no \"if\"");
@@ -312,7 +349,16 @@ for (const ev of events) {
   if (ev.minRealm !== undefined && ev.maxRealm !== undefined && ev.minRealm > ev.maxRealm) err(w, "minRealm is greater than maxRealm");
   for (const k of ["minRealm", "maxRealm"]) if (ev[k] !== undefined && (ev[k] < 0 || ev[k] >= realms.length)) err(w, k + " is not a valid realm index");
   checkConds(ev.if, w);
-
+  if (ev.with !== undefined) {
+    const wi = ev.with;
+    if (!wi || typeof wi !== "object" || Array.isArray(wi)) err(w, "\"with\" must be { \"rel\": ..., \"if\": [...] }");
+    else {
+      checkUnknown(wi, ["rel", "if"], w + " with");
+      const rels = Array.isArray(wi.rel) ? wi.rel : [wi.rel];
+      if (!rels.length || !rels.every(r => ["any", "parent"].concat(REL_IDS).includes(r))) err(w, "with.rel must be any, parent or one of: " + REL_IDS.join(", "));
+      checkConds(wi.if, w + " with");
+    }
+  } else if ((JSON.stringify(ev.choices) || "").match(/"npc"|npc[A-Z:]/) || (!JSON.stringify(ev.choices).includes("\"meet\"") && (JSON.stringify(ev.choices) || "").includes("{name}"))) err(w, "uses {name} or npc conditions/effects but has no \"with\" clause");
   if (!Array.isArray(ev.choices) || !ev.choices.length) { err(w, "needs at least one choice"); continue; }
   ev.choices.forEach((c, ci) => {
     const cw = w + " choice " + (ci + 1);
@@ -322,6 +368,49 @@ for (const ev of events) {
     if (!Array.isArray(c.outcomes) || !c.outcomes.length) { err(cw, "needs at least one outcome"); return; }
     checkOutcomes(c.outcomes, cw);
   });
+}
+
+for (const r of nextRefs) if (!events.some(e => e && e.id === r.id)) err(r.where, "next: unknown event \"" + r.id + "\"");
+/* ---------- validate people ---------- */
+if (!people || typeof people !== "object") err("data/people.json", "must be an object");
+else {
+  const pw = "data/people.json";
+  const c = people.config || {};
+  for (const k of ["actionsPerYear", "driftYears", "npcGrowth"]) if (!Number.isFinite(c[k])) err(pw, "config." + k + " must be a number");
+  if (!Array.isArray(c.parentBond) || c.parentBond.length !== 2) err(pw, "config.parentBond must be [min, max]");
+  if (!Array.isArray(c.siblingWeights) || !c.siblingWeights.length) err(pw, "config.siblingWeights must be a list of weights for 0, 1, 2... siblings");
+  if (!c.maxPerRel || typeof c.maxPerRel !== "object") err(pw, "config.maxPerRel must map relations to limits");
+  const nm = people.names || {};
+  for (const k of ["male", "female", "family"]) if (!Array.isArray(nm[k]) || !nm[k].length) err(pw, "names." + k + " must be a non-empty list");
+  if (!Array.isArray(people.traits) || !people.traits.every(t => /^[a-z_]+$/.test(t))) err(pw, "traits must be a list of lowercase words (letters and underscores)");
+  const petIds = new Set();
+  (people.pets || []).forEach(x => {
+    const w2 = pw + " pet \"" + (x && x.id) + "\"";
+    if (!x.id || petIds.has(x.id)) err(w2, "needs a unique id");
+    petIds.add(x.id);
+    if (!x.name || !Array.isArray(x.names) || !x.names.length) err(w2, "needs name and names");
+    if (!Array.isArray(x.lifespan) || x.lifespan.length !== 2) err(w2, "lifespan must be [min, max]");
+    if (!x.mods || typeof x.mods !== "object") err(w2, "needs mods"); else checkUnknown(x.mods, MOD_KEYS, w2 + " mods");
+  });
+  if (!petIds.size) err(pw, "needs at least one pet");
+  const rel = people.relations || {};
+  for (const need of ["father", "mother", "sibling", "partner", "child", "friend", "rival", "mentor", "pet"]) if (!rel[need]) err(pw, "relations." + need + " is missing");
+  for (const r of Object.keys(rel)) {
+    const rw = pw + " relation \"" + r + "\"";
+    if (!rel[r].label || !["Family", "Friends", "Rivals", "Mentors", "Pets", "Sect"].includes(rel[r].group)) err(rw, "needs a label and a group (Family, Friends, Rivals, Mentors or Pets)");
+    const ids = new Set();
+    (rel[r].actions || []).forEach(a => {
+      const aw = rw + " action \"" + (a && a.id) + "\"";
+      checkUnknown(a, ["id", "label", "desc", "if", "gold", "item", "outcomes"], aw);
+      if (!/^[a-z_]+$/.test(a.id || "") || ids.has(a.id)) err(aw, "needs a unique lowercase id");
+      ids.add(a.id);
+      if (!a.label) err(aw, "needs a label");
+      if (a.gold !== undefined && !(Number.isInteger(a.gold) && a.gold > 0)) err(aw, "gold must be a positive whole number");
+      if (a.item !== undefined && !itemIds.includes(a.item)) err(aw, "unknown item \"" + a.item + "\"");
+      checkConds(a.if, aw);
+      if (!Array.isArray(a.outcomes) || !a.outcomes.length) err(aw, "needs outcomes"); else checkOutcomes(a.outcomes, aw);
+    });
+  }
 }
 
 /* ---------- validate enemies ---------- */
@@ -447,7 +536,7 @@ const missionIds = new Set();
 if (!Array.isArray(missions)) err("data/missions.json", "must be an array");
 else missions.forEach(m => {
   const w = "mission \"" + (m && m.id) + "\" (data/missions.json)";
-  checkUnknown(m, ["id", "name", "desc", "risk", "sects", "minRank", "minRealm", "if", "weight", "outcomes"], w);
+  checkUnknown(m, ["id", "name", "desc", "risk", "sects", "minRank", "minRealm", "if", "weight", "outcomes", "event", "long"], w);
   if (typeof m.id !== "string" || !/^[a-z0-9_]+$/.test(m.id)) err(w, "\"id\" must be lowercase letters/numbers/underscores");
   else if (missionIds.has(m.id)) err(w, "duplicate id");
   missionIds.add(m.id);
@@ -457,7 +546,11 @@ else missions.forEach(m => {
   if (m.sects !== undefined && (!Array.isArray(m.sects) || !m.sects.length || !m.sects.every(n => sectNames.includes(n)))) err(w, "\"sects\" must list sect names from data/sects.json");
   for (const k of ["minRank", "minRealm", "weight"]) if (m[k] !== undefined && typeof m[k] !== "number") err(w, "\"" + k + "\" must be a number");
   checkConds(m.if, w);
-  if (!Array.isArray(m.outcomes) || !m.outcomes.length) err(w, "needs at least one outcome");
+  if (m.event !== undefined) {
+    const me = events.find(e => e && e.id === m.event);
+    if (!me) err(w, "event \"" + m.event + "\" does not exist (see data/events/missions.json)");
+    else if (!me.mission) err(w, "event \"" + m.event + "\" must have \"mission\": true so it is not drawn as a random event");
+  } else if (!Array.isArray(m.outcomes) || !m.outcomes.length) err(w, "needs at least one outcome (or an \"event\" to run)");
   else checkOutcomes(m.outcomes, w);
 });
 /* every sect needs missions it can be offered at every rank */
@@ -504,7 +597,7 @@ function done() {
     console.error("\nbundle.js was NOT updated.");
     process.exit(1);
   }
-  const data = { realms, roots, flavor, balance, items, techniques, sects, missions, karma, achievements, enemies, events };
+  const data = { realms, roots, flavor, balance, items, techniques, sects, missions, karma, achievements, enemies, people, events };
   const out = "/* AUTO-GENERATED by tools/build.js from the files in data/. Do not edit by hand. */\n" +
     "globalThis.Game = globalThis.Game || {};\nGame.data = " + JSON.stringify(data) + ";\n";
   fs.writeFileSync(path.join(ROOT, "data/bundle.js"), out);

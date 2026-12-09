@@ -1,0 +1,2193 @@
+{
+ "config": {
+  "actionsPerYear": 3,
+  "driftYears": 6,
+  "parentBond": [
+   40,
+   70
+  ],
+  "siblingWeights": [
+   4,
+   4,
+   2
+  ],
+  "mentorLifespanBonus": 40,
+  "npcGrowth": 0.03,
+  "maxPerRel": {
+   "friend": 8,
+   "rival": 4,
+   "mentor": 3,
+   "pet": 3,
+   "member": 30
+  }
+ },
+ "names": {
+  "male": [
+   "Wei",
+   "Jun",
+   "Hao",
+   "Chen",
+   "Lei",
+   "Tao",
+   "Feng",
+   "Bo",
+   "Qiang",
+   "Yu",
+   "Ming",
+   "Han",
+   "Zhen",
+   "Rui",
+   "Kai",
+   "Long",
+   "Shen",
+   "Xun",
+   "Bin",
+   "Heng"
+  ],
+  "female": [
+   "Mei",
+   "Lan",
+   "Xia",
+   "Yan",
+   "Ling",
+   "Qing",
+   "Hua",
+   "Rong",
+   "Shu",
+   "Ning",
+   "Fang",
+   "Zhi",
+   "Jia",
+   "Yue",
+   "Ying",
+   "Nuan",
+   "Su",
+   "Dan",
+   "Rou",
+   "Wen"
+  ],
+  "family": [
+   "Li",
+   "Wang",
+   "Zhang",
+   "Liu",
+   "Chen",
+   "Yang",
+   "Zhao",
+   "Huang",
+   "Zhou",
+   "Wu",
+   "Xu",
+   "Sun",
+   "Ma",
+   "Zhu",
+   "Hu",
+   "Guo",
+   "He",
+   "Lin",
+   "Gao",
+   "Luo"
+  ]
+ },
+ "traits": [
+  "kind",
+  "stern",
+  "greedy",
+  "proud",
+  "cheerful",
+  "secretive",
+  "loyal",
+  "hot_tempered",
+  "clever",
+  "timid"
+ ],
+ "pets": [
+  {
+   "id": "dog",
+   "name": "Dog",
+   "lifespan": [
+    10,
+    16
+   ],
+   "mods": {
+    "vitality": 0.02
+   },
+   "power": 2,
+   "names": [
+    "Rusty",
+    "Biscuit",
+    "Tiger",
+    "Dumpling",
+    "Shadow"
+   ],
+   "hint": "loyal"
+  },
+  {
+   "id": "cat",
+   "name": "Cat",
+   "lifespan": [
+    12,
+    18
+   ],
+   "mods": {
+    "luck": 1
+   },
+   "power": 1,
+   "names": [
+    "Whisker",
+    "Jade",
+    "Mochi",
+    "Soot",
+    "Pearl"
+   ],
+   "hint": "lucky"
+  },
+  {
+   "id": "crane",
+   "name": "Crane",
+   "lifespan": [
+    25,
+    40
+   ],
+   "mods": {
+    "intelligence": 1
+   },
+   "power": 2,
+   "names": [
+    "Snowfeather",
+    "Mist",
+    "Cloud",
+    "Silverwing"
+   ],
+   "hint": "graceful"
+  },
+  {
+   "id": "fox",
+   "name": "Fox",
+   "lifespan": [
+    14,
+    20
+   ],
+   "mods": {
+    "luck": 1,
+    "safety": 0.005
+   },
+   "power": 3,
+   "names": [
+    "Ember",
+    "Little Red",
+    "Ash",
+    "Flicker"
+   ],
+   "hint": "cunning"
+  },
+  {
+   "id": "tiger_cub",
+   "name": "Tiger cub",
+   "lifespan": [
+    18,
+    26
+   ],
+   "mods": {
+    "power": 3
+   },
+   "power": 5,
+   "names": [
+    "Stripe",
+    "Whiskers",
+    "Thunder",
+    "Amber"
+   ],
+   "hint": "fierce"
+  },
+  {
+   "id": "spirit_beast",
+   "name": "Spirit beast",
+   "lifespan": [
+    60,
+    120
+   ],
+   "mods": {
+    "qiMult": 0.02,
+    "guard": 0.03
+   },
+   "power": 6,
+   "names": [
+    "Lingguang",
+    "Xuanyu",
+    "Baize",
+    "Qiongqi"
+   ],
+   "hint": "awakened"
+  }
+ ],
+ "relations": {
+  "father": {
+   "label": "Father",
+   "group": "Family",
+   "actions": [
+    {
+     "id": "spend_time",
+     "label": "Spend time together",
+     "desc": "A slow afternoon.",
+     "outcomes": [
+      {
+       "text": "You sit with {name} and talk about nothing in particular, which is the best kind of talk.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         3,
+         7
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gift",
+     "label": "Give a gift",
+     "gold": 20,
+     "desc": "Money, wrapped with care.",
+     "outcomes": [
+      {
+       "text": "{name} is touched by the gift.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         6,
+         12
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "advice",
+     "label": "Ask {name} for advice",
+     "desc": "Get a little wiser.",
+     "outcomes": [
+      {
+       "text": "{name} shares what a long life has taught.",
+       "effects": {
+        "intelligence": 1,
+        "luck": 1
+       },
+       "npc": {
+        "bond": [
+         1,
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "ask_money",
+     "label": "Ask {name} for money",
+     "if": [
+      "npcBond>=25"
+     ],
+     "desc": "It will cost some affection.",
+     "outcomes": [
+      {
+       "chance": 0.7,
+       "scale": {
+        "luck": 0.002
+       },
+       "text": "{name} sighs and presses some coins into your hand.",
+       "effects": {
+        "gold": [
+         10,
+         40
+        ]
+       },
+       "npc": {
+        "bond": -4
+       }
+      },
+      {
+       "text": "\"You are old enough to earn your own.\"",
+       "npc": {
+        "bond": -2
+       }
+      }
+     ]
+    },
+    {
+     "id": "ask_taught",
+     "label": "Ask {name} to teach you a manual",
+     "if": [
+      "npc:cultivator",
+      "npcBond>=40"
+     ],
+     "desc": "Cultivator parents may hold a family manual.",
+     "outcomes": [
+      {
+       "chance": 0.5,
+       "scale": {
+        "luck": 0.003
+       },
+       "text": "{name} considers you for a long time, then takes down an old, much-copied scroll.",
+       "effects": {
+        "learnRandom": {
+         "grade": [
+          1,
+          2
+         ]
+        }
+       },
+       "npc": {
+        "bond": 4
+       }
+      },
+      {
+       "text": "\"Not yet,\" says {name}. \"When you are ready.\"",
+       "npc": {
+        "bond": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "care",
+     "label": "Look after {name}",
+     "gold": 15,
+     "if": [
+      "npcAge>=55"
+     ],
+     "desc": "Doctors and warm blankets.",
+     "outcomes": [
+      {
+       "text": "You see to {name}'s needs, small and large.",
+       "effects": {
+        "karma": 2
+       },
+       "npc": {
+        "bond": [
+         8,
+         14
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "mother": {
+   "label": "Mother",
+   "group": "Family",
+   "actions": [
+    {
+     "id": "spend_time",
+     "label": "Spend time together",
+     "desc": "A slow afternoon.",
+     "outcomes": [
+      {
+       "text": "You sit with {name} and talk about nothing in particular, which is the best kind of talk.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         3,
+         7
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gift",
+     "label": "Give a gift",
+     "gold": 20,
+     "desc": "Money, wrapped with care.",
+     "outcomes": [
+      {
+       "text": "{name} is touched by the gift.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         6,
+         12
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "advice",
+     "label": "Ask {name} for advice",
+     "desc": "Get a little wiser.",
+     "outcomes": [
+      {
+       "text": "{name} shares what a long life has taught.",
+       "effects": {
+        "intelligence": 1,
+        "luck": 1
+       },
+       "npc": {
+        "bond": [
+         1,
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "ask_money",
+     "label": "Ask {name} for money",
+     "if": [
+      "npcBond>=25"
+     ],
+     "desc": "It will cost some affection.",
+     "outcomes": [
+      {
+       "chance": 0.7,
+       "scale": {
+        "luck": 0.002
+       },
+       "text": "{name} sighs and presses some coins into your hand.",
+       "effects": {
+        "gold": [
+         10,
+         40
+        ]
+       },
+       "npc": {
+        "bond": -4
+       }
+      },
+      {
+       "text": "\"You are old enough to earn your own.\"",
+       "npc": {
+        "bond": -2
+       }
+      }
+     ]
+    },
+    {
+     "id": "ask_taught",
+     "label": "Ask {name} to teach you a manual",
+     "if": [
+      "npc:cultivator",
+      "npcBond>=40"
+     ],
+     "desc": "Cultivator parents may hold a family manual.",
+     "outcomes": [
+      {
+       "chance": 0.5,
+       "scale": {
+        "luck": 0.003
+       },
+       "text": "{name} considers you for a long time, then takes down an old, much-copied scroll.",
+       "effects": {
+        "learnRandom": {
+         "grade": [
+          1,
+          2
+         ]
+        }
+       },
+       "npc": {
+        "bond": 4
+       }
+      },
+      {
+       "text": "\"Not yet,\" says {name}. \"When you are ready.\"",
+       "npc": {
+        "bond": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "care",
+     "label": "Look after {name}",
+     "gold": 15,
+     "if": [
+      "npcAge>=55"
+     ],
+     "desc": "Doctors and warm blankets.",
+     "outcomes": [
+      {
+       "text": "You see to {name}'s needs, small and large.",
+       "effects": {
+        "karma": 2
+       },
+       "npc": {
+        "bond": [
+         8,
+         14
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "sibling": {
+   "label": "Sibling",
+   "group": "Family",
+   "actions": [
+    {
+     "id": "spend_time",
+     "label": "Spend time together",
+     "desc": "A slow afternoon.",
+     "outcomes": [
+      {
+       "text": "You and {name} trade old childhood stories until it is dark.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         3,
+         7
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gift",
+     "label": "Give a gift",
+     "gold": 15,
+     "desc": "Money, wrapped with care.",
+     "outcomes": [
+      {
+       "text": "{name} is touched by the gift.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         5,
+         10
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "borrow",
+     "label": "Borrow money from {name}",
+     "if": [
+      "npcBond>=30"
+     ],
+     "outcomes": [
+      {
+       "chance": 0.65,
+       "text": "{name} gives you a loan, with a look.",
+       "effects": {
+        "gold": [
+         10,
+         30
+        ]
+       },
+       "npc": {
+        "bond": -3
+       }
+      },
+      {
+       "text": "{name} has nothing to spare.",
+       "npc": {
+        "bond": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "train_together",
+     "label": "Train together",
+     "if": [
+      "npc:cultivator"
+     ],
+     "outcomes": [
+      {
+       "text": "You and {name} drill until you both collapse laughing.",
+       "effects": {
+        "qi": {
+         "base": 6,
+         "perRealm": 6
+        },
+        "health": 1
+       },
+       "npc": {
+        "bond": [
+         3,
+         6
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "spar",
+     "label": "Friendly spar",
+     "if": [
+      "npc:cultivator"
+     ],
+     "outcomes": [
+      {
+       "text": "You and {name} square up.",
+       "effects": {
+        "battle": {
+         "enemy": {
+          "npc": true
+         },
+         "canFlee": false,
+         "win": {
+          "text": "You win. {name} grins and asks for a rematch.",
+          "effects": {
+           "qi": {
+            "base": 5,
+            "perRealm": 6
+           }
+          }
+         },
+         "lose": {
+          "text": "{name} wins and, magnanimously, helps you up."
+         },
+         "flee": {
+          "text": "You call it a draw."
+         }
+        }
+       },
+       "npc": {
+        "bond": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "teach",
+     "label": "Teach {name} what you know",
+     "if": [
+      "arts>=1",
+      "!npc:cultivator"
+     ],
+     "desc": "Share an art with them.",
+     "outcomes": [
+      {
+       "text": "You go over your techniques with {name}, patiently.",
+       "effects": {
+        "karma": 2
+       },
+       "npc": {
+        "bond": [
+         8,
+         14
+        ],
+        "teach": true
+       }
+      }
+     ]
+    },
+    {
+     "id": "teach_cult",
+     "label": "Share an art with {name}",
+     "if": [
+      "arts>=1",
+      "npc:cultivator",
+      "npcArts<3"
+     ],
+     "desc": "They learn one of your arts.",
+     "outcomes": [
+      {
+       "text": "You trade insights, and {name} learns something new from you.",
+       "effects": {
+        "karma": 2
+       },
+       "npc": {
+        "bond": [
+         6,
+         10
+        ],
+        "teach": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "partner": {
+   "label": "Partner",
+   "group": "Family",
+   "actions": [
+    {
+     "id": "date",
+     "label": "Go on a date",
+     "gold": 10,
+     "outcomes": [
+      {
+       "text": "You and {name} wander the night market, sharing skewers.",
+       "effects": {
+        "luck": 1
+       },
+       "npc": {
+        "bond": [
+         5,
+         10
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gift",
+     "label": "Give a gift",
+     "gold": 30,
+     "desc": "Money, wrapped with care.",
+     "outcomes": [
+      {
+       "text": "{name} is touched by the gift.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         8,
+         14
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "cultivate_together",
+     "label": "Cultivate together",
+     "if": [
+      "npc:cultivator"
+     ],
+     "desc": "Dual cultivation.",
+     "outcomes": [
+      {
+       "text": "You and {name} sit back to back, your qi in step.",
+       "effects": {
+        "qi": {
+         "base": 25,
+         "perRealm": 30
+        }
+       },
+       "npc": {
+        "bond": [
+         4,
+         7
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "insights",
+     "label": "Share your insights",
+     "if": [
+      "!npc:cultivator",
+      "arts>=1"
+     ],
+     "outcomes": [
+      {
+       "text": "You explain what you have learned. {name} listens, truly listens.",
+       "effects": {
+        "intelligence": 1
+       },
+       "npc": {
+        "bond": [
+         5,
+         8
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "child",
+     "label": "Talk about having a child",
+     "if": [
+      "npcBond>=50",
+      "children<3"
+     ],
+     "desc": "Grow the family.",
+     "outcomes": [
+      {
+       "chance": 0.45,
+       "scale": {
+        "luck": 0.002
+       },
+       "text": "Months later, there is good news.",
+       "effects": {
+        "child": true,
+        "luck": 1
+       },
+       "npc": {
+        "bond": 10
+       }
+      },
+      {
+       "text": "It does not happen yet. You are patient with each other.",
+       "npc": {
+        "bond": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "apologize",
+     "label": "Apologize and make up",
+     "if": [
+      "npcBond<70"
+     ],
+     "outcomes": [
+      {
+       "chance": 0.65,
+       "scale": {
+        "luck": 0.002
+       },
+       "text": "{name} forgives you. It takes a while, but it works.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": 12
+       }
+      },
+      {
+       "text": "\"Not yet,\" says {name}, turning away.",
+       "npc": {
+        "bond": -3
+       }
+      }
+     ]
+    },
+    {
+     "id": "travel",
+     "label": "Travel together",
+     "gold": 25,
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "A beautiful road, a lovely view and a happy partner.",
+       "effects": {
+        "luck": 2
+       },
+       "npc": {
+        "bond": [
+         6,
+         10
+        ]
+       }
+      },
+      {
+       "text": "The road is long and the inns are bad.",
+       "effects": {
+        "health": -6
+       },
+       "npc": {
+        "bond": 4
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "child": {
+   "label": "Child",
+   "group": "Family",
+   "actions": [
+    {
+     "id": "spend_time",
+     "label": "Spend time together",
+     "outcomes": [
+      {
+       "text": "You teach {name} to fish, or perhaps {name} teaches you.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         4,
+         8
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gift",
+     "label": "Give a gift",
+     "gold": 15,
+     "desc": "Money, wrapped with care.",
+     "outcomes": [
+      {
+       "text": "{name} is touched by the gift.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         5,
+         9
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "train",
+     "label": "Train {name}",
+     "gold": 10,
+     "desc": "Raise their talent.",
+     "outcomes": [
+      {
+       "text": "{name} listens, and tries.",
+       "npc": {
+        "bond": 2,
+        "talent": 5
+       }
+      }
+     ]
+    },
+    {
+     "id": "teach",
+     "label": "Teach {name} an art",
+     "if": [
+      "arts>=1"
+     ],
+     "outcomes": [
+      {
+       "text": "{name} copies each movement with fierce concentration.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         6,
+         10
+        ],
+        "talent": 3,
+        "teach": true
+       }
+      }
+     ]
+    },
+    {
+     "id": "praise",
+     "label": "Praise {name}",
+     "outcomes": [
+      {
+       "text": "{name} beams all week.",
+       "npc": {
+        "bond": [
+         5,
+         9
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "scold",
+     "label": "Scold {name} for slacking",
+     "if": [
+      "npcBond>=20"
+     ],
+     "outcomes": [
+      {
+       "text": "It stings, and it works, a little.",
+       "npc": {
+        "bond": -4,
+        "talent": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "friend": {
+   "label": "Friend",
+   "group": "Friends",
+   "actions": [
+    {
+     "id": "spend_time",
+     "label": "Spend time together",
+     "desc": "A slow afternoon.",
+     "outcomes": [
+      {
+       "text": "You and {name} spend a good evening doing very little.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         3,
+         7
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gift",
+     "label": "Give a gift",
+     "gold": 20,
+     "desc": "Money, wrapped with care.",
+     "outcomes": [
+      {
+       "text": "{name} is touched by the gift.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         6,
+         12
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "drink",
+     "label": "Share a drink",
+     "gold": 8,
+     "outcomes": [
+      {
+       "chance": 0.2,
+       "text": "A few cups in, a stranger at the next table has a friendly face.",
+       "effects": {
+        "meet": {
+         "rel": "friend"
+        },
+        "luck": 1
+       },
+       "npc": {
+        "bond": [
+         3,
+         6
+        ]
+       }
+      },
+      {
+       "text": "You and {name} drink and put the world to rights.",
+       "effects": {
+        "luck": 1
+       },
+       "npc": {
+        "bond": [
+         3,
+         6
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "favor",
+     "label": "Ask {name} for a favor",
+     "if": [
+      "npcBond>=45"
+     ],
+     "outcomes": [
+      {
+       "chance": 0.65,
+       "text": "{name} comes through for you.",
+       "effects": {
+        "gold": [
+         15,
+         50
+        ]
+       },
+       "npc": {
+        "bond": -5
+       }
+      },
+      {
+       "text": "{name} cannot help this time.",
+       "npc": {
+        "bond": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "study",
+     "label": "Study together",
+     "outcomes": [
+      {
+       "text": "You compare notes until the candle gutters.",
+       "effects": {
+        "intelligence": 1
+       },
+       "npc": {
+        "bond": [
+         3,
+         5
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "spar",
+     "label": "Friendly spar",
+     "if": [
+      "npc:cultivator"
+     ],
+     "outcomes": [
+      {
+       "text": "You and {name} square up, laughing.",
+       "effects": {
+        "battle": {
+         "enemy": {
+          "npc": true
+         },
+         "canFlee": false,
+         "win": {
+          "text": "You win, and pay for dinner anyway.",
+          "effects": {
+           "qi": {
+            "base": 4,
+            "perRealm": 6
+           }
+          }
+         },
+         "lose": {
+          "text": "{name} wins and you pay for dinner."
+         },
+         "flee": {
+          "text": "You call it even."
+         }
+        }
+       },
+       "npc": {
+        "bond": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "adventure",
+     "label": "Go on an adventure together",
+     "if": [
+      "npcBond>=40"
+     ],
+     "outcomes": [
+      {
+       "chance": 0.45,
+       "scale": {
+        "luck": 0.003
+       },
+       "text": "You and {name} find something in the hills that was worth the trip.",
+       "effects": {
+        "gold": [
+         20,
+         60
+        ],
+        "qi": {
+         "base": 6,
+         "perRealm": 8
+        }
+       },
+       "npc": {
+        "bond": [
+         5,
+         8
+        ]
+       }
+      },
+      {
+       "chance": 0.5,
+       "text": "A tangle of thorns and a thin trail. You come back scratched, still friends.",
+       "effects": {
+        "health": -5
+       },
+       "npc": {
+        "bond": [
+         2,
+         4
+        ]
+       }
+      },
+      {
+       "text": "Danger finds you both on the way back.",
+       "effects": {
+        "battle": {
+         "enemy": {
+          "kind": "beast"
+         },
+         "win": {
+          "text": "You and {name} fight back to back, and win.",
+          "effects": {
+           "karma": 2
+          }
+         },
+         "lose": {
+          "text": "You are both hurt, and {name} drags you to safety.",
+          "effects": {
+           "karma": 1
+          }
+         },
+         "flee": {
+          "text": "You run, together."
+         }
+        }
+       },
+       "npc": {
+        "bond": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "teach",
+     "label": "Teach {name} what you know",
+     "if": [
+      "arts>=1",
+      "!npc:cultivator"
+     ],
+     "desc": "Share an art with them.",
+     "outcomes": [
+      {
+       "text": "You go over your techniques with {name}, patiently.",
+       "effects": {
+        "karma": 2
+       },
+       "npc": {
+        "bond": [
+         8,
+         14
+        ],
+        "teach": true
+       }
+      }
+     ]
+    },
+    {
+     "id": "teach_cult",
+     "label": "Share an art with {name}",
+     "if": [
+      "arts>=1",
+      "npc:cultivator",
+      "npcArts<3"
+     ],
+     "desc": "They learn one of your arts.",
+     "outcomes": [
+      {
+       "text": "You trade insights, and {name} learns something new from you.",
+       "effects": {
+        "karma": 2
+       },
+       "npc": {
+        "bond": [
+         6,
+         10
+        ],
+        "teach": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "rival": {
+   "label": "Rival",
+   "group": "Rivals",
+   "actions": [
+    {
+     "id": "taunt",
+     "label": "Taunt {name}",
+     "desc": "It is just words.",
+     "outcomes": [
+      {
+       "text": "You rub it in. {name} fumes.",
+       "effects": {
+        "karma": -1
+       },
+       "npc": {
+        "bond": [
+         -6,
+         -2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "duel",
+     "label": "Challenge {name} to a duel",
+     "desc": "A fair fight. No one dies.",
+     "outcomes": [
+      {
+       "text": "You meet at dawn, as is proper.",
+       "effects": {
+        "battle": {
+         "enemy": {
+          "npc": true
+         },
+         "canFlee": false,
+         "win": {
+          "text": "You win. {name} is humbled, and respects you a little more for it.",
+          "effects": {
+           "qi": {
+            "base": 10,
+            "perRealm": 12
+           },
+           "luck": 1
+          }
+         },
+         "lose": {
+          "text": "{name} wins, and the whole district hears of it.",
+          "effects": {
+           "karma": -1
+          }
+         },
+         "flee": {
+          "text": "You withdraw."
+         }
+        }
+       },
+       "npc": {
+        "bond": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "duel_death",
+     "label": "Fight {name} to the death",
+     "desc": "One of you will not leave.",
+     "outcomes": [
+      {
+       "text": "The seconds before the first strike last forever.",
+       "effects": {
+        "battle": {
+         "enemy": {
+          "npc": true
+         },
+         "lethal": true,
+         "canFlee": false,
+         "win": {
+          "text": "{name} falls. It does not feel the way you thought it would.",
+          "effects": {
+           "karma": -8,
+           "qi": {
+            "base": 20,
+            "perRealm": 25
+           },
+           "setFlags": [
+            "rivalSlain"
+           ],
+           "npc": {
+            "die": "Slain by you in a duel"
+           }
+          }
+         },
+         "lose": {
+          "text": "{name} stands over you."
+         },
+         "flee": {
+          "text": "You withdraw."
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "peace",
+     "label": "Offer to make peace",
+     "desc": "It might work, or it might not.",
+     "outcomes": [
+      {
+       "chance": 0.3,
+       "scale": {
+        "intelligence": 0.003,
+        "luck": 0.002
+       },
+       "text": "{name} eyes you a long time, then takes your hand. Old enemies, new friends.",
+       "effects": {
+        "karma": 4
+       },
+       "npc": {
+        "rel": "friend",
+        "bond": 30
+       }
+      },
+      {
+       "text": "\"After everything?\" {name} spits on the ground.",
+       "npc": {
+        "bond": -3
+       }
+      }
+     ]
+    },
+    {
+     "id": "assassin",
+     "label": "Hire an assassin to remove {name}",
+     "gold": 120,
+     "desc": "Cold, costly, and quiet.",
+     "outcomes": [
+      {
+       "chance": 0.55,
+       "text": "A coin changes hands. A week later, {name} is found dead.",
+       "effects": {
+        "karma": -12,
+        "setFlags": [
+         "rivalSlain"
+        ]
+       },
+       "npc": {
+        "die": "Assassinated by a rival's hired blade"
+       }
+      },
+      {
+       "text": "The assassin takes your coin and vanishes. {name} will hear of this.",
+       "effects": {
+        "karma": -4
+       },
+       "npc": {
+        "bond": -10
+       }
+      }
+     ]
+    },
+    {
+     "id": "sabotage",
+     "label": "Sabotage {name}'s cultivation",
+     "gold": 40,
+     "if": [
+      "npc:cultivator",
+      "npcRealm>=1"
+     ],
+     "outcomes": [
+      {
+       "chance": 0.55,
+       "text": "A poisoned lamp, a cracked talisman. {name}'s next breakthrough goes badly.",
+       "effects": {
+        "karma": -5
+       },
+       "npc": {
+        "realm": -1
+       }
+      },
+      {
+       "text": "You are caught in the act. {name} is furious.",
+       "effects": {
+        "karma": -3
+       },
+       "npc": {
+        "bond": -8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "mentor": {
+   "label": "Mentor",
+   "group": "Mentors",
+   "actions": [
+    {
+     "id": "tea",
+     "label": "Serve tea",
+     "outcomes": [
+      {
+       "text": "{name} accepts the cup, and the company.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         4,
+         8
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "training",
+     "label": "Request training",
+     "if": [
+      "npcBond>=15",
+      "npc:cultivator"
+     ],
+     "desc": "Free cultivation lessons.",
+     "outcomes": [
+      {
+       "text": "{name} puts you through a gruelling session.",
+       "effects": {
+        "qi": {
+         "base": 30,
+         "perRealm": 35
+        },
+        "intelligence": 1,
+        "health": -2
+       },
+       "npc": {
+        "bond": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "manual",
+     "label": "Ask {name} for a manual",
+     "if": [
+      "npcBond>=40",
+      "npc:cultivator"
+     ],
+     "desc": "Mentors keep better manuals.",
+     "outcomes": [
+      {
+       "chance": 0.35,
+       "scale": {
+        "luck": 0.003
+       },
+       "text": "{name} hesitates, then fetches a worn volume. \"Do not waste it.\"",
+       "effects": {
+        "learnRandom": {
+         "grade": [
+          2,
+          3
+         ]
+        }
+       },
+       "npc": {
+        "bond": 4
+       }
+      },
+      {
+       "text": "\"You are not ready yet.\"",
+       "npc": {
+        "bond": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "pill",
+     "label": "Ask {name} for pills",
+     "if": [
+      "npcBond>=30",
+      "npc:cultivator"
+     ],
+     "outcomes": [
+      {
+       "chance": 0.5,
+       "text": "{name} tosses you a small jade bottle.",
+       "effects": {
+        "items": {
+         "healing_pill": 1,
+         "qi_pill": 1
+        }
+       },
+       "npc": {
+        "bond": -3
+       }
+      },
+      {
+       "text": "\"Pills are not candy.\"",
+       "npc": {
+        "bond": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "breakthrough",
+     "label": "Seek advice on breakthrough",
+     "if": [
+      "npcBond>=50",
+      "npc:cultivator"
+     ],
+     "outcomes": [
+      {
+       "text": "{name} talks you through the bottleneck, and something clicks.",
+       "effects": {
+        "qi": {
+         "base": 40,
+         "perRealm": 50
+        },
+        "intelligence": 2
+       },
+       "npc": {
+        "bond": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "gift",
+     "label": "Give a gift",
+     "gold": 30,
+     "desc": "Money, wrapped with care.",
+     "outcomes": [
+      {
+       "text": "{name} is touched by the gift.",
+       "effects": {
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         8,
+         14
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "spar",
+     "label": "Ask {name} for a spar",
+     "if": [
+      "npc:cultivator"
+     ],
+     "outcomes": [
+      {
+       "text": "{name} bows lightly. \"Show me.\"",
+       "effects": {
+        "battle": {
+         "enemy": {
+          "npc": true
+         },
+         "canFlee": false,
+         "win": {
+          "text": "Against all odds, you win. {name} laughs aloud.",
+          "effects": {
+           "intelligence": 3,
+           "qi": {
+            "base": 30,
+            "perRealm": 40
+           }
+          }
+         },
+         "lose": {
+          "text": "{name} puts you down gently and corrects your stance.",
+          "effects": {
+           "intelligence": 1,
+           "qi": {
+            "base": 8,
+            "perRealm": 10
+           }
+          }
+         },
+         "flee": {
+          "text": "You bow out."
+         }
+        }
+       },
+       "npc": {
+        "bond": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "pet": {
+   "label": "Pet",
+   "group": "Pets",
+   "actions": [
+    {
+     "id": "feed",
+     "label": "Feed {name}",
+     "gold": 3,
+     "outcomes": [
+      {
+       "text": "{name} wolfs it down and leans into you.",
+       "npc": {
+        "bond": [
+         3,
+         6
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "play",
+     "label": "Play with {name}",
+     "outcomes": [
+      {
+       "text": "{name} bounces about, delighted.",
+       "effects": {
+        "karma": 1,
+        "luck": 1
+       },
+       "npc": {
+        "bond": [
+         4,
+         8
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "train",
+     "label": "Train {name}",
+     "gold": 5,
+     "if": [
+      "npcLevel<10"
+     ],
+     "outcomes": [
+      {
+       "text": "{name} learns a trick, a very impressive one.",
+       "npc": {
+        "bond": 2,
+        "level": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "spirit_feed",
+     "label": "Feed {name} a qi pill",
+     "item": "qi_pill",
+     "if": [
+      "npcLevel<10"
+     ],
+     "outcomes": [
+      {
+       "text": "{name}'s eyes glow for a moment as the pill takes hold.",
+       "npc": {
+        "bond": [
+         6,
+         10
+        ],
+        "level": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "hunt",
+     "label": "Go hunting with {name}",
+     "if": [
+      "npcBond>=30"
+     ],
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "{name} flushes out game and you split the haul.",
+       "effects": {
+        "gold": [
+         5,
+         25
+        ],
+        "qi": {
+         "base": 3,
+         "perRealm": 4
+        }
+       },
+       "npc": {
+        "bond": [
+         3,
+         5
+        ]
+       }
+      },
+      {
+       "text": "A bad fall, and a long limp home. {name} stays by your side.",
+       "effects": {
+        "health": -5
+       },
+       "npc": {
+        "bond": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "release",
+     "label": "Let {name} go",
+     "desc": "They will be happy, probably.",
+     "outcomes": [
+      {
+       "text": "You open the door and look away. {name} lingers a long time before leaving.",
+       "effects": {
+        "karma": 2
+       },
+       "npc": {
+        "die": "Gone to the wild"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "member": {
+   "label": "Sect member",
+   "group": "Sect",
+   "actions": [
+    {
+     "id": "chat",
+     "label": "Chat with {name}",
+     "outcomes": [
+      {
+       "text": "You talk shop with {name}: the sect, the elders, the weather.",
+       "effects": {
+        "karma": 0
+       },
+       "npc": {
+        "bond": [
+         3,
+         6
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gift",
+     "label": "Give a gift",
+     "gold": 25,
+     "outcomes": [
+      {
+       "text": "{name} accepts, with the proper show of reluctance.",
+       "effects": {
+        "karma": 0
+       },
+       "npc": {
+        "bond": [
+         6,
+         12
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "pointers",
+     "label": "Ask {name} for pointers",
+     "if": [
+      "rankGap>=1",
+      "npcBond>=20"
+     ],
+     "desc": "Seniors know more than you.",
+     "outcomes": [
+      {
+       "chance": 0.7,
+       "scale": {
+        "luck": 0.003
+       },
+       "text": "{name} takes the time to correct your form and your breathing.",
+       "effects": {
+        "qi": {
+         "base": 25,
+         "perRealm": 30
+        },
+        "intelligence": 1
+       },
+       "npc": {
+        "bond": [
+         2,
+         4
+        ]
+       }
+      },
+      {
+       "text": "\"Not now,\" says {name}, busy.",
+       "npc": {
+        "bond": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "arts",
+     "label": "Ask about {name}'s arts",
+     "if": [
+      "rankGap>=1",
+      "npcBond>=45"
+     ],
+     "desc": "Sect secrets are not shared with just anyone.",
+     "outcomes": [
+      {
+       "chance": 0.4,
+       "scale": {
+        "luck": 0.003
+       },
+       "text": "After a long talk, {name} lends you a worn copy of a manual.",
+       "effects": {
+        "learnRandom": {
+         "grade": [
+          1,
+          3
+         ]
+        }
+       },
+       "npc": {
+        "bond": 3
+       }
+      },
+      {
+       "text": "{name} politely changes the subject.",
+       "npc": {
+        "bond": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "flatter",
+     "label": "Flatter {name}",
+     "if": [
+      "rankGap>=1",
+      "!npc:backer"
+     ],
+     "desc": "Win a backer, or lose face.",
+     "outcomes": [
+      {
+       "chance": 0.4,
+       "scale": {
+        "intelligence": 0.003,
+        "luck": 0.002
+       },
+       "text": "{name} is pleased, and takes you under {his} wing. A powerful backer, at last.",
+       "effects": {
+        "karma": -1
+       },
+       "npc": {
+        "bond": 12,
+        "setFlags": [
+         "backer"
+        ]
+       }
+      },
+      {
+       "text": "{name} sees right through it.",
+       "npc": {
+        "bond": -5
+       }
+      }
+     ]
+    },
+    {
+     "id": "mock",
+     "label": "Ask {name} for a mock battle",
+     "desc": "A practice duel, not to the death.",
+     "outcomes": [
+      {
+       "text": "You bow and square up.",
+       "effects": {
+        "battle": {
+         "enemy": {
+          "npc": true
+         },
+         "canFlee": false,
+         "win": {
+          "text": "You win the bout. Word of it reaches the elders.",
+          "effects": {
+           "merit": {
+            "base": 10,
+            "perRealm": 4
+           },
+           "qi": {
+            "base": 10,
+            "perRealm": 12
+           }
+          }
+         },
+         "lose": {
+          "text": "{name} wins, but nods approvingly.",
+          "effects": {
+           "qi": {
+            "base": 4,
+            "perRealm": 6
+           }
+          }
+         },
+         "flee": {
+          "text": "You yield."
+         }
+        }
+       },
+       "npc": {
+        "bond": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "offend",
+     "label": "Speak out of turn to {name}",
+     "if": [
+      "rankGap>=1"
+     ],
+     "desc": "Ill-advised. Possibly lethal.",
+     "outcomes": [
+      {
+       "chance": 0.3,
+       "text": "\"Insolence,\" says {name}, going cold. \"A mock battle, then. We will see what you are made of.\"",
+       "effects": {
+        "battle": {
+         "enemy": {
+          "npc": true
+         },
+         "lethal": true,
+         "canFlee": false,
+         "win": {
+          "text": "{name} falls. The sect hears of it, and no one says a word.",
+          "effects": {
+           "karma": -8,
+           "merit": {
+            "base": -20,
+            "perRealm": 0
+           },
+           "qi": {
+            "base": 25,
+            "perRealm": 30
+           },
+           "npc": {
+            "die": "Killed in a mock battle by a junior"
+           }
+          }
+         },
+         "lose": {
+          "text": "{name} was not holding back."
+         },
+         "flee": {
+          "text": "You yield."
+         }
+        }
+       }
+      },
+      {
+       "chance": 0.4,
+       "text": "{name} has you flogged for the insult.",
+       "effects": {
+        "health": -10,
+        "merit": -15
+       },
+       "npc": {
+        "bond": -12
+       }
+      },
+      {
+       "text": "{name} lets it pass, for now.",
+       "npc": {
+        "bond": -8
+       }
+      }
+     ]
+    },
+    {
+     "id": "drink",
+     "label": "Share a drink with {name}",
+     "gold": 10,
+     "if": [
+      "npcBond>=40",
+      "rankGap<=1"
+     ],
+     "outcomes": [
+      {
+       "chance": 0.35,
+       "text": "A few cups in, you realise you actually like {name}. You are friends now.",
+       "effects": {
+        "luck": 1
+       },
+       "npc": {
+        "rel": "friend",
+        "bond": 20
+       }
+      },
+      {
+       "text": "A pleasant evening, if not a profound one.",
+       "npc": {
+        "bond": [
+         4,
+         8
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "teach_jr",
+     "label": "Show {name} the ropes",
+     "if": [
+      "rankGap<=-1"
+     ],
+     "outcomes": [
+      {
+       "text": "{name} learns fast, and is grateful. Your name carries weight now.",
+       "effects": {
+        "karma": 2,
+        "merit": {
+         "base": 5,
+         "perRealm": 2
+        }
+       },
+       "npc": {
+        "bond": [
+         8,
+         12
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "bully",
+     "label": "Bully {name}",
+     "if": [
+      "rankGap<=-1"
+     ],
+     "desc": "The weak are easy prey. Karma frowns.",
+     "outcomes": [
+      {
+       "text": "You take what {name} has, and make a point of it.",
+       "effects": {
+        "karma": -3,
+        "gold": [
+         5,
+         25
+        ]
+       },
+       "npc": {
+        "bond": -12
+       }
+      }
+     ]
+    },
+    {
+     "id": "favor",
+     "label": "Ask {name} for a favour",
+     "if": [
+      "rankGap>=1",
+      "npcBond>=40"
+     ],
+     "outcomes": [
+      {
+       "chance": 0.5,
+       "text": "{name} slips you a small bag of pills.",
+       "effects": {
+        "items": {
+         "qi_pill": 1
+        }
+       },
+       "npc": {
+        "bond": -3
+       }
+      },
+      {
+       "text": "\"I cannot help you with that.\"",
+       "npc": {
+        "bond": -1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
