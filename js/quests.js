@@ -35,11 +35,24 @@
     return pick;
   }
 
+  // Plain-language text for a goal condition such as "arts>=2".
+  const NAMES = { arts: "Know {n} art(s)", friends: "Have {n} friend(s)", mentors: "Have a mentor", pets: "Have a pet", children: "Have {n} child(ren)", gold: "Hold {n} gold", intelligence: "Intelligence {n}", luck: "Luck {n}", karma: "Karma {n}", health: "Health {n}", lifespan: "Lifespan {n}", age: "Reach age {n}", masters: "Master an art", rank: "Reach sect rank {n}", wins: "Win {n} battles" };
+  function describe(expr) {
+    const e = G.cond.parse(expr);
+    if (!e) return expr;
+    if (e.name === "sect" && !e.neg) return "Join a sect";
+    if (e.name === "partner" && !e.neg) return "Find a partner";
+    if (e.name === "realm") return "Reach the " + D.realms[Math.min(e.num, D.realms.length - 1)].name + " realm";
+    if (e.name === "qiRatio") return "Fill your qi bar";
+    const t = NAMES[e.name];
+    return t ? t.replace("{n}", e.num).replace("(s)", e.num === 1 ? "" : "s").replace("(ren)", e.num === 1 ? "" : "ren") : expr;
+  }
+
   // How far along a quest is: [{ label, done }]
   function progress(p, a) {
     const q = def(a.id), rows = [];
-    Object.keys(q.delta || {}).forEach(k => { const have = Math.max(0, G.cond.value(p, k) - a.base[k]); rows.push({ label: k + " " + Math.min(have, q.delta[k]) + "/" + q.delta[k], done: have >= q.delta[k] }); });
-    (q.goal || []).forEach(g => rows.push({ label: g, done: G.cond.test(p, g) }));
+    Object.keys(q.delta || {}).forEach(k => { const have = Math.max(0, G.cond.value(p, k) - a.base[k]); rows.push({ label: ({ wins: "Battles won", merit: "Merit earned" }[k] || k) + " " + Math.min(have, q.delta[k]) + "/" + q.delta[k], done: have >= q.delta[k] }); });
+    (q.goal || []).forEach(g => rows.push({ label: describe(g), done: G.cond.test(p, g) }));
     return rows;
   }
   const complete = (p, a) => progress(p, a).every(r => r.done);
