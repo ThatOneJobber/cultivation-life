@@ -32,6 +32,8 @@ const achievements = readJson("data/achievements.json");
 const enemies = readJson("data/enemies.json");
 const people = readJson("data/people.json");
 const activities = readJson("data/activities.json");
+const talents = readJson("data/talents.json");
+const quests = readJson("data/quests.json");
 const eventFiles = fs.readdirSync(path.join(ROOT, "data/events")).filter(f => f.endsWith(".json")).sort();
 const events = [];
 const eventFileOf = {};
@@ -50,6 +52,7 @@ const cond = ctx.Game.cond;
 const SLOTS = ctx.Game.items.SLOTS;
 const MOD_KEYS = ctx.Game.items.MOD_KEYS;
 if (people && Array.isArray(people.traits)) cond.setTraits(people.traits);
+if (talents && Array.isArray(talents.talents)) cond.setTalents(talents.talents.map(t => t.id));
 const rootNames = roots.map(r => r.name);
 const sectNames = Array.isArray(sects) ? sects.map(s => s && s.name) : [];
 
@@ -135,7 +138,7 @@ const techIds = [];
 if (!Array.isArray(techniques)) err("data/techniques.json", "must be an array");
 else techniques.forEach(t => {
   const w = "technique \"" + (t && t.id) + "\" (data/techniques.json)";
-  checkUnknown(t, ["id", "name", "desc", "grade", "type", "sub", "element", "mods", "price", "minRealm", "chosen"], w);
+  checkUnknown(t, ["id", "name", "desc", "grade", "type", "sub", "element", "mods", "price", "minRealm", "chosen", "talent"], w);
   const tcfg = balance.techniques || {};
   if (!Number.isInteger(t.grade) || t.grade < 1 || t.grade > (tcfg.grades || []).length) err(w, "\"grade\" must be 1 to " + (tcfg.grades || []).length + " (see balance.json techniques.grades)");
   if (!tcfg.types || !Object.prototype.hasOwnProperty.call(tcfg.types, t.type)) err(w, "\"type\" must be one of: " + Object.keys(tcfg.types || {}).join(", "));
@@ -192,9 +195,9 @@ else techniques.forEach(t => {
 const EVENT_KEYS = ["id", "text", "minAge", "maxAge", "minRealm", "maxRealm", "weight", "once", "if", "with", "mission", "choices"];
 const CHOICE_KEYS = ["label", "if", "outcomes"];
 const OUTCOME_KEYS = ["chance", "scale", "bonus", "if", "text", "effects", "npc"];
-const EFFECT_KEYS = EFFECT_NUM.concat(["merit", "bond", "partner", "child", "trainChild", "losePartner", "items", "learn", "learnRandom", "forget", "battle", "setFlags", "sect", "leaveSect", "die", "meet", "npc", "next", "audition"]);
+const EFFECT_KEYS = EFFECT_NUM.concat(["merit", "bond", "partner", "child", "trainChild", "losePartner", "items", "learn", "learnRandom", "forget", "battle", "setFlags", "sect", "leaveSect", "die", "meet", "npc", "next", "audition", "offers"]);
 const REL_IDS = people && people.relations ? Object.keys(people.relations) : [];
-const NPC_OPS = ["bond", "talent", "level", "realm", "die", "leave", "rel", "setFlags", "teach", "cultivator"];
+const NPC_OPS = ["bond", "talent", "level", "realm", "die", "leave", "rel", "setFlags", "teach", "cultivator", "marry"];
 const SCALE_KEYS = cond.NUM_NAMES;
 
 const seenIds = new Set();
@@ -294,7 +297,7 @@ function checkEffects(fx, ow) {
       checkUnknown(n, NPC_OPS, ow + " npc");
       if (n.bond !== undefined) checkValue(n.bond, "bond", ow + " npc");
       if (n.rel !== undefined && !["friend", "rival", "mentor"].includes(n.rel)) err(ow, "npc.rel must be friend, rival or mentor");
-      for (const k of ["die", "leave", "teach", "cultivator"]) if (n[k] !== undefined && (k === "die" ? typeof n[k] !== "string" : n[k] !== true)) err(ow, "npc." + k + (k === "die" ? " must be text (the cause)" : " must be true"));
+      for (const k of ["die", "leave", "teach", "cultivator", "marry"]) if (n[k] !== undefined && (k === "die" ? typeof n[k] !== "string" : n[k] !== true)) err(ow, "npc." + k + (k === "die" ? " must be text (the cause)" : " must be true"));
       for (const k of ["level", "realm"]) if (n[k] !== undefined && !Number.isInteger(n[k])) err(ow, "npc." + k + " must be a whole number");
       if (n.talent !== undefined) checkValue(n.talent, "talent", ow + " npc");
       if (n.setFlags !== undefined && !(Array.isArray(n.setFlags) && n.setFlags.every(s => typeof s === "string"))) err(ow, "npc.setFlags must be an array of strings");
@@ -302,6 +305,7 @@ function checkEffects(fx, ow) {
   }
   if (fx.next !== undefined && typeof fx.next !== "string") err(ow, "next must be an event id");
   else if (fx.next !== undefined) nextRefs.push({ id: fx.next, where: ow });
+  if (fx.offers !== undefined && !(Number.isInteger(fx.offers) && fx.offers >= 1 && fx.offers <= 5)) err(ow, "offers must be a placement from 1 to 5");
   if (fx.audition !== undefined) {
     const au = fx.audition, nm = typeof au === "string" ? au : au && au.sect;
     if (!sectNames.includes(nm)) err(ow, "audition: unknown sect \"" + nm + "\"");
@@ -372,6 +376,46 @@ for (const ev of events) {
 }
 
 for (const r of nextRefs) if (!events.some(e => e && e.id === r.id)) err(r.where, "next: unknown event \"" + r.id + "\"");
+/* ---------- validate quests ---------- */
+if (!quests || !Array.isArray(quests.quests)) err("data/quests.json", "must have a quests list");
+else {
+  const qw = "data/quests.json", seenQ = new Set();
+  quests.quests.forEach(q => {
+    const w = qw + " quest " + q.id;
+    if (!q.id || seenQ.has(q.id)) err(w, "id missing or duplicated");
+    seenQ.add(q.id);
+    if (!q.name || !q.desc) err(w, "needs name and desc");
+    if (!Number.isFinite(q.years) || q.years <= 0) err(w, "years must be positive");
+    if (!Number.isFinite(q.weight) || q.weight <= 0) err(w, "weight must be positive");
+    if (!(q.goal && q.goal.length) && !q.delta) err(w, "needs a goal or a delta");
+    [...(q.if || []), ...(q.goal || [])].forEach(c => { const m = cond.validate(c, rootNames, items.map(i => i && i.id), techniques.map(t => t && t.id), sectNames); if (m) err(w, "condition '" + c + "': " + m); });
+    Object.keys((q.reward && q.reward.effects && q.reward.effects.items) || {}).forEach(id => { if (!items.some(i => i && i.id === id)) err(w, "reward item '" + id + "' unknown"); });
+    Object.keys(q.delta || {}).forEach(k => { if (!cond.NUM_NAMES.includes(k)) err(w, "delta '" + k + "' is not a numeric name"); });
+    if (!q.reward || !q.reward.text) err(w, "needs reward.text");
+  });
+}
+
+/* ---------- validate talents ---------- */
+if (!talents || !Array.isArray(talents.talents)) err("data/talents.json", "must have a talents list");
+else {
+  const tw = "data/talents.json";
+  const c = talents.config || {};
+  if (!Array.isArray(c.count) || !c.count.length || !c.count.every(Number.isFinite)) err(tw, "config.count must be a list of chances for 0, 1, 2... talents");
+  if (!Number.isFinite(c.heirInherit)) err(tw, "config.heirInherit must be a number");
+  const seenT = new Set();
+  talents.talents.forEach(t => {
+    const w2 = tw + " talent \"" + (t && t.id) + "\"";
+    checkUnknown(t, ["id", "name", "rarity", "weight", "desc", "mods", "flavor"], w2);
+    if (!/^[a-z_]+$/.test(t.id || "") || seenT.has(t.id)) err(w2, "needs a unique lowercase id");
+    seenT.add(t.id);
+    if (!t.name || !t.desc) err(w2, "needs name and desc");
+    if (!["common", "rare", "epic", "legendary"].includes(t.rarity)) err(w2, "rarity must be common, rare, epic or legendary");
+    if (!(t.weight > 0)) err(w2, "weight must be above 0");
+    if (!t.mods || typeof t.mods !== "object") err(w2, "needs mods"); else checkUnknown(t.mods, MOD_KEYS, w2 + " mods");
+  });
+  techniques.forEach(t => { if (t && t.talent !== undefined && !seenT.has(t.talent)) err("data/techniques.json technique \"" + t.id + "\"", "talent \"" + t.talent + "\" does not exist"); });
+}
+
 /* ---------- validate activities ---------- */
 if (!activities || typeof activities !== "object") err("data/activities.json", "must be an object");
 else {
@@ -606,7 +650,7 @@ if (Array.isArray(sects) && Array.isArray(missions)) for (const sc of sects) {
 /* Flags: catch typos like flag:savedStanger. A flag is fine if some effect sets it,
    or it is the automatic "seen_<id>" flag of a one-time event. */
 for (const { flag, where } of flagRefs) {
-  const seenOf = flag.startsWith("seen_") && seenIds.has(flag.slice(5));
+  const seenOf = (flag.startsWith("seen_") && seenIds.has(flag.slice(5))) || ["hunted", "married", "declinedOffers"].includes(flag); // these flags are set by the engine
   if (!setFlags.has(flag) && !seenOf) err(where, "flag \"" + flag + "\" is checked but never set by any outcome (typo?)");
 }
 
@@ -619,7 +663,7 @@ function done() {
     console.error("\nbundle.js was NOT updated.");
     process.exit(1);
   }
-  const data = { realms, roots, flavor, balance, items, techniques, sects, missions, karma, achievements, enemies, people, activities, events };
+  const data = { realms, roots, flavor, balance, items, techniques, sects, missions, karma, achievements, enemies, people, activities, talents, quests, events };
   const out = "/* AUTO-GENERATED by tools/build.js from the files in data/. Do not edit by hand. */\n" +
     "globalThis.Game = globalThis.Game || {};\nGame.data = " + JSON.stringify(data) + ";\n";
   fs.writeFileSync(path.join(ROOT, "data/bundle.js"), out);

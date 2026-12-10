@@ -1,0 +1,213 @@
+{
+ "config": {
+  "count": [
+   0.45,
+   0.4,
+   0.12,
+   0.03
+  ],
+  "heirInherit": 0.5,
+  "rarityWeight": {
+   "common": 1,
+   "rare": 1,
+   "epic": 1,
+   "legendary": 1
+  }
+ },
+ "talents": [
+  {
+   "id": "blood_affinity",
+   "name": "Blood Affinity",
+   "rarity": "common",
+   "weight": 6,
+   "desc": "Your blood hums with spare vitality. Blood arts come easily, and wounds close faster.",
+   "mods": {
+    "vitality": 0.04,
+    "regen": 1
+   },
+   "flavor": "Hungry, in the way a river is hungry for the sea."
+  },
+  {
+   "id": "beast_whisperer",
+   "name": "Beast Whisperer",
+   "rarity": "common",
+   "weight": 6,
+   "desc": "Animals trust you at once, and wild beasts hesitate before they strike.",
+   "mods": {
+    "luck": 2,
+    "safety": 0.01
+   },
+   "flavor": "Strays follow you home."
+  },
+  {
+   "id": "sword_bone",
+   "name": "Sword Bone",
+   "rarity": "common",
+   "weight": 6,
+   "desc": "Your bones sing near a blade. Swordsmanship will come naturally.",
+   "mods": {
+    "power": 3
+   },
+   "flavor": "You hold a stick like a sword before you can walk."
+  },
+  {
+   "id": "alchemist_nose",
+   "name": "Alchemist's Nose",
+   "rarity": "common",
+   "weight": 6,
+   "desc": "You can smell a pill's quality from across the room. Herbs and furnaces favour you.",
+   "mods": {
+    "breakBonus": 0.02,
+    "intelligence": 3
+   },
+   "flavor": "You can tell any herb by smell."
+  },
+  {
+   "id": "formation_mind",
+   "name": "Formation Mind",
+   "rarity": "common",
+   "weight": 5,
+   "desc": "Patterns and arrays unfold in your mind as easily as breathing.",
+   "mods": {
+    "intelligence": 6,
+    "safety": 0.01
+   },
+   "flavor": "You draw perfect circles in the dust."
+  },
+  {
+   "id": "poison_body",
+   "name": "Ten Thousand Poison Body",
+   "rarity": "rare",
+   "weight": 3,
+   "desc": "Venoms slide off you, and your blood is a poison in its own right.",
+   "mods": {
+    "vitality": 0.06,
+    "guard": 0.03
+   },
+   "flavor": "Snakes turn away from you."
+  },
+  {
+   "id": "thunder_affinity",
+   "name": "Thunder Affinity",
+   "rarity": "rare",
+   "weight": 3,
+   "desc": "Lightning loves you. Storms feel like home.",
+   "mods": {
+    "power": 4,
+    "qiMult": 0.04
+   },
+   "flavor": "Your hair stands up in a gathering storm, and you grin."
+  },
+  {
+   "id": "vajra_body",
+   "name": "Vajra Body",
+   "rarity": "rare",
+   "weight": 3,
+   "desc": "Your frame is dense and unyielding, a natural body cultivator.",
+   "mods": {
+    "guard": 0.07,
+    "vitality": 0.05
+   },
+   "flavor": "You broke your first toy with your bare hands."
+  },
+  {
+   "id": "spirit_eyes",
+   "name": "Spirit Eyes",
+   "rarity": "rare",
+   "weight": 3,
+   "desc": "Your eyes see qi, and the weak points of things.",
+   "mods": {
+    "luck": 3,
+    "intelligence": 4,
+    "power": 1
+   },
+   "flavor": "You stare at empty rooms and describe what is in them."
+  },
+  {
+   "id": "soul_sea",
+   "name": "Vast Soul Sea",
+   "rarity": "rare",
+   "weight": 3,
+   "desc": "Your spiritual sense is vast and deep. You comprehend what others cannot.",
+   "mods": {
+    "intelligence": 10,
+    "meditation": 0.1
+   },
+   "flavor": "You remember dreams in perfect detail."
+  },
+  {
+   "id": "quick_mind",
+   "name": "Quick Comprehension",
+   "rarity": "common",
+   "weight": 6,
+   "desc": "What takes others a year takes you a month.",
+   "mods": {
+    "intelligence": 6,
+    "meditation": 0.05
+   },
+   "flavor": "You learned to read in a week."
+  },
+  {
+   "id": "iron_will",
+   "name": "Iron Will",
+   "rarity": "common",
+   "weight": 5,
+   "desc": "Fear and doubt slide off you. Few things shake your heart.",
+   "mods": {
+    "safety": 0.03
+   },
+   "flavor": "You do not cry when you are hurt."
+  },
+  {
+   "id": "fortunes_child",
+   "name": "Child of Fortune",
+   "rarity": "epic",
+   "weight": 1.2,
+   "desc": "Heaven keeps a thumb on the scale for you.",
+   "mods": {
+    "luck": 8,
+    "safety": 0.02
+   },
+   "flavor": "Coins appear where you walk."
+  },
+  {
+   "id": "dual_physique",
+   "name": "Dual Cultivation Physique",
+   "rarity": "epic",
+   "weight": 1,
+   "desc": "Your qi harmonises effortlessly with another's.",
+   "mods": {
+    "qiMult": 0.05,
+    "regen": 1,
+    "luck": 2
+   },
+   "flavor": "Strangers confide in you within minutes."
+  },
+  {
+   "id": "pure_yang",
+   "name": "Pure Yang Body",
+   "rarity": "epic",
+   "weight": 1,
+   "desc": "A furnace burns in your dantian. Qi accumulates twice as fast.",
+   "mods": {
+    "qiMult": 0.1,
+    "regen": 1
+   },
+   "flavor": "Frost melts around your feet."
+  },
+  {
+   "id": "dragon_blood",
+   "name": "Ancient Dragon Bloodline",
+   "rarity": "legendary",
+   "weight": 0.35,
+   "desc": "The blood of ancient dragons stirs in your veins.",
+   "mods": {
+    "power": 5,
+    "guard": 0.08,
+    "qiMult": 0.1,
+    "vitality": 0.05
+   },
+   "flavor": "Beasts bow their heads when you pass."
+  }
+ ]
+}

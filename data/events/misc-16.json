@@ -1,0 +1,326 @@
+[
+ {
+  "id": "hunter_arrives",
+  "text": "A figure in a plain cloak waits where the road bends. 'The sect says you owe them a debt,' it says, and does not say what kind.",
+  "weight": 30,
+  "minAge": 18,
+  "once": true,
+  "if": [
+   "flag:hunted"
+  ],
+  "choices": [
+   {
+    "label": "Fight",
+    "outcomes": [
+     {
+      "text": "You drive the hunter off.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": 0
+        },
+        "win": {
+         "text": "The hunter flees, and does not return."
+        },
+        "lose": {
+         "text": "The hunter leaves you in the mud with a warning."
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pay them off",
+    "outcomes": [
+     {
+      "text": "You pay, and the hunter takes a long time to count it.",
+      "effects": {
+       "gold": "-all",
+       "karma": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Run",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "You lose them in the hills.",
+      "effects": {
+       "luck": -1
+      }
+     },
+     {
+      "text": "They catch you before dawn.",
+      "effects": {
+       "health": -12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "old_flame",
+  "text": "Someone you had stopped thinking about sits at the next table, older, and still smiles the same way.",
+  "weight": 3,
+  "minAge": 20,
+  "once": true,
+  "choices": [
+   {
+    "label": "Say hello",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "You talk until the lamps burn low. You part as friends.",
+      "effects": {
+       "meet": {
+        "rel": "friend",
+        "bond": 35
+       },
+       "luck": 1
+      }
+     },
+     {
+      "text": "You talk about the weather. It stays that way."
+     }
+    ]
+   },
+   {
+    "label": "Leave quietly",
+    "outcomes": [
+     {
+      "text": "You pay and slip out. The night air does not help.",
+      "effects": {
+       "karma": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wedding_invite",
+  "text": "A friend's wedding invitation arrives with a note: 'Bring someone. Or don't. Come anyway.'",
+  "weight": 3,
+  "minAge": 18,
+  "if": [
+   "friends>=1"
+  ],
+  "choices": [
+   {
+    "label": "Go",
+    "outcomes": [
+     {
+      "chance": 0.4,
+      "text": "You dance badly and meet someone you like.",
+      "effects": {
+       "meet": {
+        "rel": "friend",
+        "bond": 25
+       },
+       "luck": 1
+      }
+     },
+     {
+      "text": "You eat three bowls of noodles and leave happy.",
+      "effects": {
+       "health": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Send a gift",
+    "outcomes": [
+     {
+      "text": "You send a good gift and a poor excuse.",
+      "effects": {
+       "gold": -20,
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "contract_dispute",
+  "text": "The sect steward comes to you with a ledger. 'A small discrepancy in your contract,' he says, 'entirely in our favour.'",
+  "weight": 6,
+  "minAge": 19,
+  "once": true,
+  "if": [
+   "sect",
+   "gold>=30"
+  ],
+  "choices": [
+   {
+    "label": "Argue the point",
+    "outcomes": [
+     {
+      "chance": 0.4,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "You find the clause that saves you. The steward sulks.",
+      "effects": {
+       "gold": 30,
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The steward is more patient than you. You pay.",
+      "effects": {
+       "gold": -25
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pay quietly",
+    "outcomes": [
+     {
+      "text": "You pay. It is the easiest way.",
+      "effects": {
+       "gold": -15
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rival_sect_envoy",
+  "text": "An envoy from a rival sect offers to buy out your contract if you will 'reconsider your loyalties'.",
+  "weight": 4,
+  "minAge": 20,
+  "once": true,
+  "if": [
+   "sect",
+   "rank>=1"
+  ],
+  "choices": [
+   {
+    "label": "Hear them out",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "They offer gold for your trouble, and you walk away richer.",
+      "effects": {
+       "gold": [
+        40,
+        100
+       ],
+       "karma": -1
+      }
+     },
+     {
+      "text": "It is a trap. Your own sect hears of the meeting.",
+      "effects": {
+       "karma": -2,
+       "health": -5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Refuse",
+    "outcomes": [
+     {
+      "text": "You send the envoy away. Your sect hears of it, and is pleased.",
+      "effects": {
+       "karma": 2,
+       "luck": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "street_proposal",
+  "text": "A street fortune-teller grabs your sleeve. 'You will marry within the year,' she says. 'For a small fee, I can say whom.'",
+  "weight": 3,
+  "minAge": 16,
+  "if": [
+   "!partner"
+  ],
+  "choices": [
+   {
+    "label": "Pay her (15 gold)",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "She names a face you recognise from somewhere. Interesting.",
+      "effects": {
+       "gold": -15,
+       "luck": 2
+      }
+     },
+     {
+      "text": "She names a cousin of hers.",
+      "effects": {
+       "gold": -15
+      }
+     }
+    ],
+    "if": [
+     "gold>=15"
+    ]
+   },
+   {
+    "label": "Walk on",
+    "outcomes": [
+     {
+      "text": "You walk on, doubtful, and a little curious.",
+      "effects": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tournament_spectator",
+  "text": "A traveller tells the story of the open tournament, and how the champion later became a legend. Or a bandit. Stories vary.",
+  "weight": 4,
+  "minAge": 10,
+  "maxAge": 17,
+  "choices": [
+   {
+    "label": "Listen",
+    "outcomes": [
+     {
+      "text": "You listen to the whole tale, twice, and take notes.",
+      "effects": {
+       "intelligence": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "beast_valley_visit",
+  "text": "A traveller from Hundred Beasts Valley offers you a drink and a talk about animals, which you have not asked for.",
+  "weight": 3,
+  "minAge": 12,
+  "choices": [
+   {
+    "label": "Ask about taming",
+    "outcomes": [
+     {
+      "text": "Hours later you know a little more about beasts, and how to not be eaten.",
+      "effects": {
+       "intelligence": 1,
+       "luck": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

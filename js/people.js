@@ -31,7 +31,7 @@
   // A cultivator NPC knows a couple of arts fit for their realm.
   function randomArts(realm) {
     const top = Math.min(4, 1 + Math.floor(realm / 2) + (realm ? 1 : 0));
-    const pool = G.tech.all().filter(d => d.grade <= top && !d.chosen);
+    const pool = G.tech.all().filter(d => d.grade <= top && !d.chosen && !d.talent);
     const arts = [];
     for (let i = 0; i < (realm >= 3 ? 3 : realm >= 1 ? 2 : 1) && pool.length; i++) {
       const d = U.pick(pool);
@@ -290,6 +290,13 @@
     if (ops.realm && n.cultivator) { n.realm = U.clamp(n.realm + ops.realm, 0, D.realms.length - 1); parts.push(n.name + (ops.realm > 0 ? " advances" : " is set back") + " (" + D.realms[n.realm].name + ")"); }
     if (ops.cultivator && !n.cultivator) { n.cultivator = true; n.realm = Math.max(1, n.realm); n.arts = randomArts(n.realm); n.lifespan += 60; parts.push(n.name + " begins to cultivate"); }
     if (ops.rel) { n.rel = ops.rel; parts.push(n.name + " is now your " + P().relations[ops.rel].label.toLowerCase()); }
+    if (ops.marry && !p.partner) {
+      p.partner = { name: n.name, bond: Math.max(60, n.bond), cultivator: !!n.cultivator, age: n.age, lifespan: n.lifespan, gender: n.gender, trait: n.trait, flags: n.flags || {} };
+      p.people = p.people.filter(x => x.id !== n.id);
+      p.flags.married = p.age;
+      parts.push(n.name + " is now your partner");
+      return parts;
+    }
     if (ops.setFlags) ops.setFlags.forEach(f => (n.flags[f] = p.age));
     if (ops.teach && n.cultivator) {
       const mine = Object.keys(p.tech).filter(id => !G.data.balance.techniques.starter.includes(id) && !n.arts.includes(id));

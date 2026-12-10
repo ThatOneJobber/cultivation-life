@@ -1,0 +1,604 @@
+{
+ "config": {
+  "maxActive": 3,
+  "offerChance": 0.45,
+  "failKarma": 0
+ },
+ "quests": [
+  {
+   "id": "first_breath",
+   "name": "First Breath",
+   "desc": "Open your qi gate and reach Qi Condensation (realm 1).",
+   "if": [
+    "realm<1",
+    "arts>=1"
+   ],
+   "goal": [
+    "realm>=1"
+   ],
+   "years": 12,
+   "weight": 6,
+   "reward": {
+    "text": "The System acknowledges your first step on the path.",
+    "effects": {
+     "qi": 20,
+     "luck": 2,
+     "items": {
+      "qi_pill": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "foundation",
+   "name": "Lay the Foundation",
+   "desc": "Reach Foundation Establishment (realm 2).",
+   "if": [
+    "realm==1"
+   ],
+   "goal": [
+    "realm>=2"
+   ],
+   "years": 15,
+   "weight": 5,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "intelligence": 2,
+     "items": {
+      "healing_pill": 2
+     },
+     "gold": 40
+    }
+   }
+  },
+  {
+   "id": "core_forming",
+   "name": "Core Forming",
+   "desc": "Reach realm 3.",
+   "if": [
+    "realm==2"
+   ],
+   "goal": [
+    "realm>=3"
+   ],
+   "years": 20,
+   "weight": 5,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "lifespan": 8,
+     "luck": 2,
+     "items": {
+      "qi_pill": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "find_a_method",
+   "name": "Find a Method",
+   "desc": "Obtain a cultivation art, by any means.",
+   "if": [
+    "arts<2",
+    "age>=8"
+   ],
+   "goal": [
+    "arts>=2"
+   ],
+   "years": 20,
+   "weight": 4,
+   "reward": {
+    "text": "Where there is a will, there is a manual.",
+    "effects": {
+     "intelligence": 2,
+     "luck": 2
+    }
+   }
+  },
+  {
+   "id": "win_three",
+   "name": "Prove Your Strength",
+   "desc": "Win 3 battles.",
+   "if": [
+    "arts>=1"
+   ],
+   "goal": [],
+   "delta": {
+    "wins": 3
+   },
+   "years": 12,
+   "weight": 4,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "gold": 40,
+     "qi": 15,
+     "luck": 1
+    }
+   }
+  },
+  {
+   "id": "win_ten",
+   "name": "Veteran",
+   "desc": "Win 10 battles.",
+   "if": [
+    "wins>=3"
+   ],
+   "goal": [],
+   "delta": {
+    "wins": 10
+   },
+   "years": 25,
+   "weight": 3,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "gold": 120,
+     "items": {
+      "healing_pill": 2
+     },
+     "luck": 2
+    }
+   }
+  },
+  {
+   "id": "make_friend",
+   "name": "Not Alone",
+   "desc": "Make a friend.",
+   "if": [
+    "friends<1",
+    "age>=8"
+   ],
+   "goal": [
+    "friends>=1"
+   ],
+   "years": 10,
+   "weight": 5,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "luck": 2,
+     "karma": 1
+    }
+   }
+  },
+  {
+   "id": "good_company",
+   "name": "Good Company",
+   "desc": "Have three friends at once.",
+   "if": [
+    "friends>=1",
+    "friends<3"
+   ],
+   "goal": [
+    "friends>=3"
+   ],
+   "years": 20,
+   "weight": 3,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "luck": 3,
+     "gold": 50
+    }
+   }
+  },
+  {
+   "id": "find_mentor",
+   "name": "Seek a Teacher",
+   "desc": "Find a mentor.",
+   "if": [
+    "mentors<1",
+    "age>=12"
+   ],
+   "goal": [
+    "mentors>=1"
+   ],
+   "years": 20,
+   "weight": 3,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "intelligence": 3,
+     "luck": 1
+    }
+   }
+  },
+  {
+   "id": "take_a_pet",
+   "name": "A Loyal Companion",
+   "desc": "Gain a pet.",
+   "if": [
+    "pets<1",
+    "age>=6"
+   ],
+   "goal": [
+    "pets>=1"
+   ],
+   "years": 15,
+   "weight": 3,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "luck": 2,
+     "karma": 2
+    }
+   }
+  },
+  {
+   "id": "find_partner",
+   "name": "Someone to Share With",
+   "desc": "Find a partner.",
+   "if": [
+    "!partner",
+    "age>=18"
+   ],
+   "goal": [
+    "partner"
+   ],
+   "years": 20,
+   "weight": 3,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "luck": 3,
+     "karma": 2,
+     "gold": 30
+    }
+   }
+  },
+  {
+   "id": "start_family",
+   "name": "A Cradle",
+   "desc": "Have a child.",
+   "if": [
+    "partner",
+    "children<1"
+   ],
+   "goal": [
+    "children>=1"
+   ],
+   "years": 20,
+   "weight": 3,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "luck": 2,
+     "karma": 2,
+     "lifespan": 2
+    }
+   }
+  },
+  {
+   "id": "earn_gold",
+   "name": "Pocket Change",
+   "desc": "Hold 200 gold.",
+   "if": [
+    "gold<100",
+    "age>=14"
+   ],
+   "goal": [
+    "gold>=200"
+   ],
+   "years": 12,
+   "weight": 3,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "luck": 1,
+     "items": {
+      "healing_pill": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "get_rich",
+   "name": "A Fortune",
+   "desc": "Hold 1000 gold.",
+   "if": [
+    "gold>=300",
+    "gold<1000"
+   ],
+   "goal": [
+    "gold>=1000"
+   ],
+   "years": 25,
+   "weight": 2,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "luck": 3,
+     "karma": 0,
+     "items": {
+      "lucky_charm": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "smart_cookie",
+   "name": "Sharpen the Mind",
+   "desc": "Reach 60 intelligence.",
+   "if": [
+    "intelligence<60"
+   ],
+   "goal": [
+    "intelligence>=60"
+   ],
+   "years": 20,
+   "weight": 3,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "intelligence": 2,
+     "luck": 1
+    }
+   }
+  },
+  {
+   "id": "lucky_streak",
+   "name": "Heaven's Favour",
+   "desc": "Reach 60 luck.",
+   "if": [
+    "luck<60"
+   ],
+   "goal": [
+    "luck>=60"
+   ],
+   "years": 25,
+   "weight": 2,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "karma": 2,
+     "gold": 40
+    }
+   }
+  },
+  {
+   "id": "clean_name",
+   "name": "A Clean Name",
+   "desc": "Raise your karma to 70 or more.",
+   "if": [
+    "karma<60",
+    "age>=14"
+   ],
+   "goal": [
+    "karma>=70"
+   ],
+   "years": 20,
+   "weight": 2,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "luck": 3,
+     "qi": 20
+    }
+   }
+  },
+  {
+   "id": "join_sect",
+   "name": "Find a Home",
+   "desc": "Join a sect.",
+   "if": [
+    "!sect",
+    "age>=16"
+   ],
+   "goal": [
+    "sect"
+   ],
+   "years": 20,
+   "weight": 4,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "gold": 50,
+     "items": {
+      "healing_pill": 2
+     },
+     "luck": 2
+    }
+   }
+  },
+  {
+   "id": "inner_disciple",
+   "name": "Rise Through the Ranks",
+   "desc": "Reach rank 1 in your sect.",
+   "if": [
+    "sect",
+    "rank<1"
+   ],
+   "goal": [
+    "rank>=1"
+   ],
+   "years": 25,
+   "weight": 4,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "items": {
+      "breakthrough_pill": 1
+     },
+     "luck": 2
+    }
+   }
+  },
+  {
+   "id": "earn_merit",
+   "name": "Serve the Sect",
+   "desc": "Earn 100 merit.",
+   "if": [
+    "sect"
+   ],
+   "goal": [],
+   "delta": {
+    "merit": 100
+   },
+   "years": 15,
+   "weight": 4,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "gold": 60,
+     "luck": 1,
+     "qi": {
+      "base": 20,
+      "perRealm": 15
+     }
+    }
+   }
+  },
+  {
+   "id": "master_an_art",
+   "name": "Mastery",
+   "desc": "Raise an art to level 3.",
+   "if": [
+    "arts>=1",
+    "masters<1"
+   ],
+   "goal": [
+    "masters>=1"
+   ],
+   "years": 25,
+   "weight": 3,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "intelligence": 2,
+     "luck": 1,
+     "qi": 25
+    }
+   }
+  },
+  {
+   "id": "third_art",
+   "name": "Many Paths",
+   "desc": "Learn three arts.",
+   "if": [
+    "arts>=2",
+    "arts<3"
+   ],
+   "goal": [
+    "arts>=3"
+   ],
+   "years": 30,
+   "weight": 2,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "intelligence": 2,
+     "luck": 2
+    }
+   }
+  },
+  {
+   "id": "survive_thirty",
+   "name": "Survive",
+   "desc": "Live to see age 30.",
+   "if": [
+    "age<28",
+    "age>=12"
+   ],
+   "goal": [
+    "age>=30"
+   ],
+   "years": 30,
+   "weight": 3,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "lifespan": 2,
+     "luck": 1
+    }
+   }
+  },
+  {
+   "id": "survive_sixty",
+   "name": "Old Bones",
+   "desc": "Live to see age 60.",
+   "if": [
+    "age>=45",
+    "age<58"
+   ],
+   "goal": [
+    "age>=60"
+   ],
+   "years": 30,
+   "weight": 3,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "lifespan": 3,
+     "luck": 2
+    }
+   }
+  },
+  {
+   "id": "heal_up",
+   "name": "Rest and Recover",
+   "desc": "Bring your health to 90 or higher.",
+   "if": [
+    "health<70"
+   ],
+   "goal": [
+    "health>=90"
+   ],
+   "years": 6,
+   "weight": 4,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "intelligence": 1,
+     "luck": 1
+    }
+   }
+  },
+  {
+   "id": "break_pending",
+   "name": "Break the Bottleneck",
+   "desc": "Reach 100% of the qi needed for your realm.",
+   "if": [
+    "arts>=1",
+    "qiRatio<1",
+    "realm>=1"
+   ],
+   "goal": [
+    "qiRatio>=1"
+   ],
+   "years": 12,
+   "weight": 3,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "luck": 2,
+     "items": {
+      "qi_pill": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "long_life",
+   "name": "Defy the Heavens",
+   "desc": "Extend your lifespan beyond 120.",
+   "if": [
+    "realm>=3",
+    "lifespan<120"
+   ],
+   "goal": [
+    "lifespan>=120"
+   ],
+   "years": 40,
+   "weight": 2,
+   "reward": {
+    "text": "Quest complete.",
+    "effects": {
+     "luck": 3,
+     "karma": 3
+    }
+   }
+  }
+ ]
+}

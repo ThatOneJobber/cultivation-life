@@ -1293,6 +1293,71 @@
        }
       }
      ]
+    },
+    {
+     "id": "propose",
+     "label": "Propose",
+     "desc": "Ask {name} to share your life. Only the bond decides how it goes.",
+     "if": [
+      "!partner",
+      "npcAge>=16",
+      "npcBond>=45",
+      "age>=16"
+     ],
+     "outcomes": [
+      {
+       "if": [
+        "npcBond>=85"
+       ],
+       "text": "{name} laughs, cries a little, and says yes before you finish the question.",
+       "effects": {
+        "karma": 2,
+        "luck": 2
+       },
+       "npc": {
+        "marry": true
+       }
+      },
+      {
+       "if": [
+        "npcBond>=65"
+       ],
+       "chance": 0.6,
+       "text": "{name} takes a long breath and says yes. Something in your chest finally unclenches.",
+       "effects": {
+        "karma": 2,
+        "luck": 1
+       },
+       "npc": {
+        "marry": true
+       }
+      },
+      {
+       "if": [
+        "npcBond>=50"
+       ],
+       "chance": 0.25,
+       "text": "{name} stares at you, then nods, almost against {his} own better judgement. Yes.",
+       "effects": {
+        "luck": 1
+       },
+       "npc": {
+        "marry": true
+       }
+      },
+      {
+       "text": "{name} is kind about it, which makes it worse. The friendship survives, but with a dent.",
+       "effects": {
+        "karma": 0
+       },
+       "npc": {
+        "bond": [
+         -12,
+         -5
+        ]
+       }
+      }
+     ]
     }
    ]
   },
@@ -2183,6 +2248,71 @@
        "text": "\"I cannot help you with that.\"",
        "npc": {
         "bond": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "propose",
+     "label": "Propose",
+     "desc": "Ask {name} to share your life. Only the bond decides how it goes.",
+     "if": [
+      "!partner",
+      "npcAge>=16",
+      "npcBond>=45",
+      "age>=16"
+     ],
+     "outcomes": [
+      {
+       "if": [
+        "npcBond>=85"
+       ],
+       "text": "{name} laughs, cries a little, and says yes before you finish the question.",
+       "effects": {
+        "karma": 2,
+        "luck": 2
+       },
+       "npc": {
+        "marry": true
+       }
+      },
+      {
+       "if": [
+        "npcBond>=65"
+       ],
+       "chance": 0.6,
+       "text": "{name} takes a long breath and says yes. Something in your chest finally unclenches.",
+       "effects": {
+        "karma": 2,
+        "luck": 1
+       },
+       "npc": {
+        "marry": true
+       }
+      },
+      {
+       "if": [
+        "npcBond>=50"
+       ],
+       "chance": 0.25,
+       "text": "{name} stares at you, then nods, almost against {his} own better judgement. Yes.",
+       "effects": {
+        "luck": 1
+       },
+       "npc": {
+        "marry": true
+       }
+      },
+      {
+       "text": "{name} is kind about it, which makes it worse. The friendship survives, but with a dent.",
+       "effects": {
+        "karma": 0
+       },
+       "npc": {
+        "bond": [
+         -12,
+         -5
+        ]
        }
       }
      ]

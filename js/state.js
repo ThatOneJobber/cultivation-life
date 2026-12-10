@@ -8,8 +8,10 @@
 
   const S = (G.state = { p: null, meta: { karma: 0, lives: 0, spent: 0, upgrades: {}, achievements: {} } });
 
-  S.addLog = function (text, cls, fx) {
-    S.p.log.push({ age: S.p.age, text, cls: cls || "", fx: fx || "" });
+  S.addLog = function (text, cls, fx, report) {
+    const e = { age: S.p.age, text, cls: cls || "", fx: fx || "" };
+    if (report && report.length) e.report = report;
+    S.p.log.push(e);
   };
 
   // `heir` (optional): { child, legacy } continues a bloodline. See Game.family.
@@ -35,6 +37,7 @@
       meditated: false, pending: null, alive: true,
       deathCause: null, retired: false, eventCount: 0
     });
+    p.talents = G.talents.roll(heir);
     G.karma.applyStart(p);
     D.balance.techniques.starter.forEach(id => G.tech.learn(p, id));
     const born = heir ? null : rollBackground(p);
@@ -46,6 +49,7 @@
     if (born && born.art) S.addLog(born.bg.secret ? "By luck, a battered cultivation manual came into your family's hands: the " + G.tech.def(born.art).name + ". Keep it secret. Those who covet manuals kill for them." : "Your clan has taught you the " + G.tech.def(born.art).name + " since you could walk.", "sys");
     else if (born) S.addLog("Nobody around you knows anything about cultivation. Without a manual, your qi will not stir.", "sys");
     if (heir) S.addLog("You are the child of " + heir.legacy.parent + ", generation " + p.generation + " of your bloodline." + (p.inheritance ? " " + p.inheritance : ""), "sys");
+    p.talents.forEach(id => { const t = G.talents.def(id); S.addLog("Talent: " + t.name + " (" + G.talents.RARITY[t.rarity] + "). " + t.desc, "sys"); });
     if (meta.karma > 0) S.addLog("Karma from past lives gently shapes your fate.", "sys");
     S.save();
     return p;
@@ -131,6 +135,10 @@
       ["father", "mother"].forEach(rel => { const n = G.people.make(p, rel, { age: p.age + U.rand(20, 32), bond: U.rand(40, 65) }); if (n.age >= n.lifespan) p.people.pop(); });
     }
     if (!(p.acts >= 0)) p.acts = 0;
+    if (!Array.isArray(p.talents)) p.talents = [];
+    G.quests.ensure(p);
+    if (p.contract === undefined) p.contract = null;
+    if (p.pending === "__offers__" && !(p.offers && p.offers.length)) p.pending = null;
     G.people.ensure(p);
     if (p.sect && !p.people.some(n => n.rel === "member")) G.people.sectRoster(p);
   }

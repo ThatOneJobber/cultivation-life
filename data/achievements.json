@@ -664,5 +664,35 @@
    "flag:tamed"
   ],
   "reward": 8
+ },
+ {
+  "id": "arena_champion",
+  "cat": "Deeds",
+  "name": "Arena Champion",
+  "desc": "Win the age-18 sect tournament.",
+  "if": [
+   "flag:t_champion"
+  ],
+  "reward": 15
+ },
+ {
+  "id": "tourney_finalist",
+  "cat": "Deeds",
+  "name": "Always the Bridesmaid",
+  "desc": "Reach the final of the age-18 tournament.",
+  "if": [
+   "flag:t_finalist"
+  ],
+  "reward": 6
+ },
+ {
+  "id": "just_married",
+  "cat": "Family",
+  "name": "Yes",
+  "desc": "Have a proposal accepted.",
+  "if": [
+   "flag:married"
+  ],
+  "reward": 5
  }
 ]

@@ -20,6 +20,7 @@
      "item:antidote"         you own at least one Antidote
      "item:healing_pill>=3"  you own three or more Healing Pills
      "tech:blazing_palm"     you know the Blazing Palm technique
+     "talent:blood_affinity" you were born with that talent (see data/talents.json)
      People (see data/people.json). In an event with a "with" clause, or a social action, these describe the person it is about:
      "npc:cultivator", "npc:male", "npc:female", "npc:old", "npc:young", "npc:proud" (a trait)
      "npcBond>=50", "npcAge>=60", "npcRealm>=2", "npcLevel<10", "npcArts<3", "npcTalent>=40"
@@ -39,6 +40,8 @@
 
   const NPC_ARGS = ["cultivator", "male", "female", "old", "young", "backer"];
   let npcTraits = [];
+  let talentIds = [];
+  const setTalents = t => { talentIds = t; };
   const setTraits = t => { npcTraits = t; };
 
   function parse(expr) {
@@ -103,6 +106,7 @@
       case "partner": r = e.arg === "cultivator" ? !!(p.partner && p.partner.cultivator) : e.arg === "mortal" ? !!(p.partner && !p.partner.cultivator) : !!p.partner; break;
       case "item": { const n = G.items.count(p, e.arg); r = e.op ? compare(n, e.op, e.num) : n > 0; break; }
       case "tech": r = G.tech.known(p, e.arg); break;
+      case "talent": r = G.talents.has(p, e.arg); break;
       case "npc": r = G.people ? G.people.test(p, e.arg) : false; break;
       default: r = e.op ? compare(value(p, e.name), e.op, e.num) : !!value(p, e.name);
     }
@@ -124,6 +128,7 @@
       case "partner": return !e.arg || e.arg === "mortal" || e.arg === "cultivator" ? null : "partner:" + e.arg + " must be partner:mortal or partner:cultivator";
       case "sect": return !e.arg || !sectNames || sectNames.includes(e.arg) ? null : "unknown sect \"" + e.arg + "\" (see data/sects.json)";
       case "item": return itemIds.includes(e.arg) ? null : "unknown item \"" + e.arg + "\" (see data/items.json)";
+      case "talent": return talentIds.includes(e.arg) ? null : "unknown talent \"" + e.arg + "\" (see data/talents.json)";
       case "tech": return techIds.includes(e.arg) ? null : "unknown technique \"" + e.arg + "\" (see data/techniques.json)";
       case "npc": return e.arg && !e.op && (NPC_ARGS.includes(e.arg) || npcTraits.includes(e.arg)) ? null : "npc: needs one of " + NPC_ARGS.concat(npcTraits).join(", ") + " (e.g. npc:cultivator)";
       default:
@@ -139,5 +144,5 @@
     return e && (e.name === "flag" || e.name === "since") ? e.arg : null;
   }
 
-  G.cond = { setTraits, parse, test, testAll, value, validate, referencedFlag, NUM_NAMES, STAT_NAMES };
+  G.cond = { setTalents, setTraits, parse, test, testAll, value, validate, referencedFlag, NUM_NAMES, STAT_NAMES };
 })();

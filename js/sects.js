@@ -31,10 +31,11 @@
 
   // Joining (or switching) always starts at the bottom.
   function join(p, name) {
-    p.sect = name; p.sectRank = 0; p.merit = 0; p.board = null;
+    p.sect = name; p.sectRank = 0; p.merit = 0; p.board = null; p.contract = null;
     if (G.people) G.people.sectRoster(p);
   }
   function leave(p) {
+    if (G.tournament) G.tournament.breakContract(p);
     if (G.people) G.people.clearRoster(p);
     p.sect = null; p.sectRank = 0; p.merit = 0; p.board = null;
   }
@@ -60,7 +61,7 @@
     return r && r.mods && r.mods[key] || 0;
   }
 
-  const stipend = p => { const r = rankDef(p); return r ? r.stipend || 0 : 0; };
+  const stipend = p => { const r = rankDef(p); return r ? Math.round((r.stipend || 0) * (p.contract ? p.contract.stipendMult : 1)) : 0; };
 
   // What is needed for the next promotion: { next, meritOk, realmOk, ready }
   function promotion(p) {

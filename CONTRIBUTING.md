@@ -214,6 +214,18 @@ Events can be about a person with a `with` clause:
 
 The **Do** tab. `config.perYear` limits how many a player can take per year, `groups` is the list of headings. Each activity has `id`, `group`, `label`, `desc`, optional `if`, `gold` or `item` (the cost, taken before the roll) and ordinary `outcomes`, so everything an event can do (battles, `meet`, `learnRandom`, items, flags) works here. Outcome text may use `{name}` after a `meet`. Keep rewards modest: qi from an activity should be well under a year of meditation.
 
+## Talents (`data/talents.json`)
+
+Each talent has `id`, `name`, `rarity` (common, rare, epic, legendary), `weight`, `desc` and `mods` (the same modifier keys as items). Arts in `data/techniques.json` can carry `"talent": "id"` so only people with that talent can learn or buy them. In conditions use `talent:id`.
+
+## Quests (`data/quests.json`)
+
+The System offers these. Fields: `id`, `name`, `desc`, `if` (when it can be offered), `goal` (conditions that must all hold to finish), `delta` (counters that must rise by an amount since acceptance, e.g. `{"wins": 3}`), `years` (time allowed), `weight`, `reward` `{text, effects}` and optional `fail` `{text, effects}`. At most three are active.
+
+## Tournament and contracts
+
+The age-18 tournament lives in `data/events/tournament.json` (a chain of events using `next`). The effect `"offers": 1-5` (placement, 1 = champion) makes recruiters offer contracts. The terms per sect alignment and tier are in `js/tournament.js`. Sects added to `data/sects.json` are automatically included.
+
 ## Achievements (`data/achievements.json`)
 
 ```json

@@ -68,8 +68,13 @@
   // A random art within the given grades (not yet known, and not already tried this call).
   function randomArt(p, spec) {
     const lo = spec.grade ? spec.grade[0] : 1, hi = spec.grade ? spec.grade[1] : 6;
-    const pool = all().filter(d => d.grade >= lo && d.grade <= hi && !known(p, d.id) && (!spec.type || d.type === spec.type));
-    return pool.length ? U.pick(pool).id : null;
+    const pool = all().filter(d => d.grade >= lo && d.grade <= hi && !known(p, d.id) && (!spec.type || d.type === spec.type) && (!d.talent || G.talents.has(p, d.talent)));
+    if (!pool.length) return null;
+    // an art that suits your talent is much more likely to find you
+    const weights = pool.map(d => (d.talent ? 5 : 1));
+    let r = U.random() * weights.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < pool.length; i++) { r -= weights[i]; if (r <= 0) return pool[i].id; }
+    return pool[pool.length - 1].id;
   }
 
   // Learn an art (equips it automatically if a slot is free). Returns false if already known.

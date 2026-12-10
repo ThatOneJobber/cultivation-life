@@ -14,7 +14,7 @@
   ];
   const prev = {};
   let deathShownFor = null; // the life object whose death screen has been shown
-  let bagTab = "bag";
+  let bagTab = "system";
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function el(tag, cls, text) {
@@ -79,6 +79,9 @@
     bagBtn.onclick = () => openBag("bag");
     const artsBtn = el("button", "", "📜 Arts (" + T.equipped(p).length + "/" + T.slots(p) + ")");
     artsBtn.onclick = () => openBag("arts");
+    const sysBtn = el("button", "sysbtn", "🖥 System" + ((p.quests || []).length ? " (" + p.quests.length + ")" : ""));
+    sysBtn.onclick = () => openBag("system");
+    btns.appendChild(sysBtn);
     btns.appendChild(bagBtn);
     btns.appendChild(artsBtn);
     if (p.sect) {
@@ -103,6 +106,13 @@
       d.appendChild(el("span", "age", "Age " + e.age));
       d.appendChild(document.createTextNode(e.text));
       if (e.fx) d.appendChild(el("span", "fx", e.fx));
+      if (e.report) {
+        const det = document.createElement("details");
+        det.className = "report";
+        det.appendChild(el("summary", "", "Battle report"));
+        e.report.forEach(t => det.appendChild(el("div", "", t)));
+        d.appendChild(det);
+      }
       log.appendChild(d);
     });
     log.scrollTop = log.scrollHeight;
@@ -150,42 +160,6 @@
 
   const act = fn => () => { fn(); render(); };
 
-  /* ---------- battle ---------- */
-  function battleBar(label, cur, max, color, extra) {
-    const r = el("div", "row");
-    r.innerHTML = "<span>" + label + '</span><div class="bar"><div class="fill" style="width:' + Math.max(0, Math.min(100, cur / max * 100)) + "%;background:" + color + '"></div></div><span class="val">' + Math.max(0, Math.round(cur)) + (extra || "") + "</span>";
-    return r;
-  }
-
-  function renderBattle(a) {
-    const p = S.p, b = p.battle, B = G.battle;
-    a.appendChild(el("div", "prompt battle-title", "⚔ " + b.foe.name + " · " + D.realms[b.foe.realm].name + " · round " + b.turn + (b.spec.lethal ? " · to the death" : "")));
-    const box = el("div", "battle");
-    box.appendChild(battleBar(b.foe.name.length > 12 ? "Enemy" : b.foe.name, b.foe.hp, b.foe.max, "#c0504d", " / " + b.foe.max));
-    box.appendChild(battleBar("You", b.me.hp, b.me.max, "#4caf82", " / " + b.me.max));
-    box.appendChild(battleBar("Energy", b.me.en, b.me.enMax, "#5b8dd6", " / " + b.me.enMax));
-    const fxs = c => Object.keys(c.fx).filter(k => c.fx[k]).map(k => ({ guard: "🛡", dodge: "💨", shield: "🔰", buff: "⬆", curse: "⬇", revive: "✦", stun: "💫", free: "∞" }[k] || k)).join(" ");
-    if (fxs(b.me) || fxs(b.foe)) box.appendChild(el("div", "note", "You: " + (fxs(b.me) || "-") + "  ·  " + b.foe.name + ": " + (fxs(b.foe) || "-")));
-    const log = el("div", "blog");
-    b.log.slice(-6).forEach(t => log.appendChild(el("div", "", t)));
-    box.appendChild(log);
-    a.appendChild(box);
-    const go = action => () => { E.battleAct(action); render(); };
-    const row = el("div", "btnrow");
-    addBtn(row, "👊 Strike", go({ type: "strike" }));
-    addBtn(row, "🛡 Defend", go({ type: "defend" }));
-    a.appendChild(row);
-    B.skillsFor(p).forEach(sk => {
-      const free = b.me.fx.free;
-      const cost = free ? 0 : sk.cost;
-      addBtn(a, sk.name + (cost ? " · " + cost + " energy" : "") + " — " + sk.tip, go({ type: "skill", id: sk.id }), "choice", cost > b.me.en);
-    });
-    const row2 = el("div", "btnrow");
-    B.healItems(p).slice(0, 2).forEach(d => addBtn(row2, "💊 " + d.name + " ×" + G.items.count(p, d.id), go({ type: "item", id: d.id })));
-    if (b.spec.canFlee) addBtn(row2, "🏃 Flee (" + Math.round(B.fleeChance(p) * 100) + "%)", go({ type: "flee" }));
-    addBtn(row2, "⏩ Auto", () => { E.battleAuto(); render(); });
-    a.appendChild(row2);
-  }
 
   function renderActions() {
     const p = S.p, a = $("actions");
@@ -195,7 +169,19 @@
       addBtn(a, "Reincarnate", () => reincarnate(), "primary");
       return;
     }
-    if (p.battle) { renderBattle(a); return; }
+    if (p.pending === G.tournament.PENDING) {
+      a.appendChild(el("div", "prompt", "The recruiters make their offers"));
+      p.offers.forEach((o, i) => {
+        const box = el("div", "offer " + o.tier);
+        box.appendChild(el("div", "nm", o.sect + " · " + o.tier + " contract"));
+        box.appendChild(el("div", "ds", G.sects.def(o.sect).desc));
+        o.terms.lines.forEach(l => box.appendChild(el("div", "ds term", "• " + l)));
+        addBtn(box, "Sign with the " + o.sect, act(() => E.acceptOffer(i)), "choice");
+        a.appendChild(box);
+      });
+      addBtn(a, "Decline them all", act(E.declineOffers), "choice");
+      return;
+    }
     if (p.pending) {
       const ev = E.eventById(p.pending);
       a.appendChild(el("div", "prompt", "What do you do?"));
@@ -213,6 +199,7 @@
     addBtn(row, "🏔 Seclude 10 yrs", act(() => E.seclude(10)), "", !E.canSeclude(p));
     a.appendChild(row);
     if (p.sect) {
+      if (p.contract) a.appendChild(el("div", "note", "Contract (" + p.contract.tier + "): " + p.contract.lines.join("; ")));
       const pr = X.promotion(p);
       addBtn(a, pr && pr.ready ? "🎖 Promotion trial available · " + pr.next.name : "📋 Sect Missions", () => openBag("sect"), pr && pr.ready ? "gold" : "");
     }
@@ -252,7 +239,7 @@
     if (bagTab === "sect" && !p.sect) bagTab = "bag";
     
     const tabs = el("div", "tabs");
-    [["bag", "🎒 Bag"], ["arts", "📜 Arts"], ["sect", "🏯 Sect"], ["family", "👪 People"], ["act", "🧭 Do"], ["karma", "☯ Karma"], ["feats", "🏆 Feats"], ["market", "🏮 Market"]].filter(t => t[0] !== "sect" || p.sect).forEach(([id, label]) => {
+    [["system", "🖥 System"], ["bag", "🎒 Bag"], ["arts", "📜 Arts"], ["sect", "🏯 Sect"], ["family", "👪 People"], ["act", "🧭 Do"], ["karma", "☯ Karma"], ["feats", "🏆 Feats"], ["market", "🏮 Market"]].filter(t => t[0] !== "sect" || p.sect).forEach(([id, label]) => {
       const b = el("button", bagTab === id ? "active" : "", label);
       b.onclick = () => { bagTab = id; renderBag(); };
       tabs.appendChild(b);
@@ -262,7 +249,9 @@
     tabs.appendChild(x);
     card.appendChild(tabs);
 
-    if (bagTab === "bag") {
+    if (bagTab === "system") {
+      renderSystem(card, p);
+    } else if (bagTab === "bag") {
       card.appendChild(el("h3", "", "Equipment"));
       I.SLOTS.forEach(slot => {
         const id = p.equip[slot], d = id && I.def(id);
@@ -321,12 +310,74 @@
       const cultivator = p.realm >= 1 || Object.keys(p.tech).length > 0;
       if (!cultivator) card.appendChild(el("div", "note", "Nobody sells cultivation manuals to a mortal. You would have to be introduced, or find one."));
       else card.appendChild(el("div", "note", "Only common manuals are sold. Better ones are found in the world, and the best ones choose who reads them."));
-      T.all().filter(d => d.price && cultivator).sort((a, b) => a.price - b.price).forEach(d => {
+      T.all().filter(d => d.price && cultivator && (!d.talent || G.talents.has(p, d.talent))).sort((a, b) => a.price - b.price).forEach(d => {
         const locked = p.realm < (d.minRealm || 0);
         const label = T.known(p, d.id) ? "Known" : locked ? "Locked" : "Buy · " + d.price + "g";
         card.appendChild(artRow(p, d, button(label, bagAct(() => E.buyTechnique(d.id)), T.known(p, d.id) || locked || !E.canBuyTechnique(p, d)), false));
       });
     }
+  }
+
+  /* ---------- the System (manhwa-style status window) ---------- */
+  function sysBar(label, value, max, color) {
+    const r = el("div", "sysbar");
+    r.innerHTML = "<span>" + label + '</span><div class="bar"><div class="fill" style="width:' + Math.max(0, Math.min(100, max ? value / max * 100 : 0)) + "%;background:" + color + '"></div></div><b>' + Math.round(value) + (max ? " / " + Math.round(max) : "") + "</b>";
+    return r;
+  }
+  function renderSystem(card, p) {
+    const C = G.cond, wrap = el("div", "syswin");
+    wrap.appendChild(el("div", "systitle", "[ STATUS WINDOW ]"));
+    wrap.appendChild(el("div", "sysname", p.name));
+    wrap.appendChild(el("div", "sysline", "Age " + p.age + " / " + p.lifespan + " · " + realmLabel(p) + " · " + D.roots[p.root].name + " Root"));
+    wrap.appendChild(sysBar("HP", p.stats.health, 100, "#e5645a"));
+    const need = D.realms[p.realm].need;
+    if (need != null) wrap.appendChild(sysBar("QI", p.qi, need, "#6fd7ff"));
+    wrap.appendChild(sysBar("INT", C.value(p, "intelligence"), 100, "#b48ee0"));
+    wrap.appendChild(sysBar("LUCK", C.value(p, "luck"), 100, "#ffcf5a"));
+    wrap.appendChild(sysBar("KARMA", p.stats.karma, 100, "#3ddc97"));
+    wrap.appendChild(el("div", "sysline", "Gold " + p.gold + " · Battles won " + (p.wins || 0) + (p.sect ? " · " + p.sect + ", rank " + p.rank : "")));
+    card.appendChild(wrap);
+
+    const sec = t => card.appendChild(el("div", "systitle sub", "[ " + t + " ]"));
+    sec("TALENTS");
+    if (!(p.talents || []).length) card.appendChild(el("div", "note", "No special talent. Ordinary, for now."));
+    (p.talents || []).forEach(id => {
+      const t = G.talents.def(id); if (!t) return;
+      const row = el("div", "irow"), info = el("div", "info");
+      info.appendChild(el("div", "nm", t.name)).appendChild(el("i", "", " · " + G.talents.RARITY[t.rarity]));
+      info.appendChild(el("div", "ds", t.desc));
+      row.appendChild(info); card.appendChild(row);
+    });
+
+    sec("SKILLS");
+    const ids = Object.keys(p.tech);
+    if (!ids.length) card.appendChild(el("div", "note", "No skills learned. Find a manual."));
+    ids.forEach(id => {
+      const d = T.def(id); if (!d) return;
+      const eq = T.equipped(p).includes(id);
+      const row = el("div", "irow" + (eq ? " worn" : "")), info = el("div", "info");
+      info.appendChild(el("div", "nm", d.name)).appendChild(el("i", "", " · " + T.levelName(T.level(p, id)) + (eq ? " · active" : "")));
+      info.appendChild(el("div", "ds", T.typeName(id) + " · " + d.sub));
+      row.appendChild(info); card.appendChild(row);
+    });
+    card.appendChild(el("div", "note", "Battles are fought automatically with the skills you know."));
+
+    sec("QUESTS");
+    const act = p.quests || [];
+    if (!act.length) card.appendChild(el("div", "note", "No active quests. The System will assign one in time."));
+    act.forEach(a => {
+      const q = G.quests.def(a.id); if (!q) return;
+      const row = el("div", "irow"), info = el("div", "info");
+      info.appendChild(el("div", "nm", q.name)).appendChild(el("i", "", " · by age " + a.deadline));
+      info.appendChild(el("div", "ds", q.desc));
+      G.quests.progress(p, a).forEach(r => info.appendChild(el("div", "ds " + (r.done ? "qdone" : ""), (r.done ? "✔ " : "• ") + r.label)));
+      row.appendChild(info); card.appendChild(row);
+    });
+    if ((p.questsDone || []).length) card.appendChild(el("div", "note", "Quests completed this life: " + p.questsDone.length));
+
+    sec("TITLES");
+    const got = AC.all().filter(a => AC.unlocked(S.meta, a.id));
+    card.appendChild(el("div", "note", got.length ? got.map(a => a.name).join(" · ") : "None yet. See Feats."));
   }
 
   // One technique: name, level, effects at the current level, and practice progress.

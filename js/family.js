@@ -78,7 +78,7 @@
     return {
       parent: p.name, generation: p.generation || 1, gold: p.gold, art, item, age: p.age,
       partner: p.partner ? { name: p.partner.name, age: p.partner.age, lifespan: p.partner.lifespan, cultivator: !!p.partner.cultivator, gender: p.partner.gender } : null,
-      children: p.children.map(c => c.name)
+      children: p.children.map(c => c.name), talents: (p.talents || []).slice()
     };
   }
 

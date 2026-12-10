@@ -1,0 +1,521 @@
+[
+ {
+  "id": "blood_hunger",
+  "text": "Your blood sings, urgent, hungry. The Blood Affinity wants something.",
+  "minAge": 12,
+  "maxAge": 200,
+  "weight": 3,
+  "if": [
+   "talent:blood_affinity"
+  ],
+  "choices": [
+   {
+    "label": "Indulge it with a hunt",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "A boar's blood, a rush of vitality. Your qi surges.",
+      "effects": {
+       "qi": {
+        "base": 6,
+        "perRealm": 7
+       },
+       "karma": -1
+      }
+     },
+     {
+      "text": "You lose control for an hour.",
+      "effects": {
+       "health": -8,
+       "karma": -2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Suppress it",
+    "outcomes": [
+     {
+      "text": "Discipline holds. The hunger recedes.",
+      "effects": {
+       "intelligence": 1,
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "beasts_gather",
+  "text": "Wild animals gather outside your home at dawn, as if waiting.",
+  "minAge": 8,
+  "maxAge": 200,
+  "weight": 3,
+  "if": [
+   "talent:beast_whisperer"
+  ],
+  "choices": [
+   {
+    "label": "Feed them",
+    "outcomes": [
+     {
+      "chance": 0.3,
+      "if": [
+       "pets<3"
+      ],
+      "text": "They eat, and linger. One follows you.",
+      "effects": {
+       "karma": 2,
+       "luck": 1,
+       "meet": {
+        "rel": "pet",
+        "species": "dog"
+       }
+      }
+     },
+     {
+      "text": "They eat, and linger.",
+      "effects": {
+       "karma": 2,
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Drive them off",
+    "outcomes": [
+     {
+      "text": "They scatter, and you feel a little ashamed.",
+      "effects": {
+       "karma": -1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sword_resonates",
+  "text": "A passing swordsman's blade hums as you pass, in answer to your Sword Bone.",
+  "minAge": 10,
+  "maxAge": 200,
+  "weight": 3,
+  "if": [
+   "talent:sword_bone"
+  ],
+  "choices": [
+   {
+    "label": "Ask to hold it",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "The sword rings in your hand. He is impressed, and teaches you a stance.",
+      "effects": {
+       "qi": {
+        "base": 5,
+        "perRealm": 6
+       },
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "He refuses, and walks on."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pill_scent",
+  "text": "A strange scent drifts through the market. You know at once: someone is brewing an extraordinary pill.",
+  "minAge": 12,
+  "maxAge": 200,
+  "weight": 3,
+  "if": [
+   "talent:alchemist_nose"
+  ],
+  "choices": [
+   {
+    "label": "Follow the scent",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "An old alchemist is delighted by your nose, and gives you a pill.",
+      "effects": {
+       "items": {
+        "qi_pill": 1
+       },
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "It was only a roast duck. Delicious, though.",
+      "effects": {
+       "health": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "array_in_the_dust",
+  "text": "You spot a half-erased array beneath the dust of a forgotten courtyard.",
+  "minAge": 12,
+  "maxAge": 200,
+  "weight": 3,
+  "if": [
+   "talent:formation_mind"
+  ],
+  "choices": [
+   {
+    "label": "Restore it",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "intelligence": 0.005
+      },
+      "text": "The array flares, then settles. Something shifts beneath it, and you find a cache.",
+      "effects": {
+       "gold": [
+        30,
+        80
+       ],
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The array rejects your repairs.",
+      "effects": {
+       "health": -6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "venom_banquet",
+  "text": "At a banquet, a rival slips poison into your cup.",
+  "minAge": 18,
+  "maxAge": 200,
+  "weight": 2,
+  "if": [
+   "talent:poison_body"
+  ],
+  "choices": [
+   {
+    "label": "Drink it anyway",
+    "outcomes": [
+     {
+      "chance": 0.9,
+      "text": "Your Poison Body savours it. The rival's face falls.",
+      "effects": {
+       "karma": 1,
+       "luck": 1
+      }
+     },
+     {
+      "text": "It is stronger than you expected.",
+      "effects": {
+       "health": -8
+      }
+     }
+    ]
+   },
+   {
+    "label": "Switch cups",
+    "outcomes": [
+     {
+      "text": "The rival sips, and turns green.",
+      "effects": {
+       "karma": -1,
+       "luck": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "storm_calls",
+  "text": "A thunderstorm builds over the mountains, and you cannot sit still.",
+  "minAge": 10,
+  "maxAge": 200,
+  "weight": 3,
+  "if": [
+   "talent:thunder_affinity"
+  ],
+  "choices": [
+   {
+    "label": "Climb to meet it",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "Lightning dances around you. You come down glowing.",
+      "effects": {
+       "qi": {
+        "base": 10,
+        "perRealm": 12
+       },
+       "health": -5
+      }
+     },
+     {
+      "text": "A bolt strikes close. You are lucky to be alive.",
+      "effects": {
+       "health": -16
+      }
+     }
+    ]
+   },
+   {
+    "label": "Watch from home",
+    "outcomes": [
+     {
+      "text": "The thunder rattles in your chest anyway.",
+      "effects": {
+       "qi": {
+        "base": 2,
+        "perRealm": 2
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stone_test",
+  "text": "A mason bets that no one can break his test stone with bare hands.",
+  "minAge": 12,
+  "maxAge": 200,
+  "weight": 3,
+  "if": [
+   "talent:vajra_body"
+  ],
+  "choices": [
+   {
+    "label": "Take the bet",
+    "outcomes": [
+     {
+      "chance": 0.75,
+      "text": "The stone splits. He pays up, and gapes.",
+      "effects": {
+       "gold": [
+        20,
+        50
+       ],
+       "luck": 1
+      }
+     },
+     {
+      "text": "You bruise a knuckle.",
+      "effects": {
+       "health": -3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eyes_see_deep",
+  "text": "Your Spirit Eyes show you a strange glow beneath an old tree.",
+  "minAge": 12,
+  "maxAge": 200,
+  "weight": 3,
+  "if": [
+   "talent:spirit_eyes"
+  ],
+  "choices": [
+   {
+    "label": "Dig",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "A buried jar of coins and a faint medicinal root.",
+      "effects": {
+       "gold": [
+        30,
+        80
+       ],
+       "items": {
+        "healing_pill": 1
+       }
+      }
+     },
+     {
+      "text": "A rotted chest. Nothing left.",
+      "effects": {
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it",
+    "outcomes": [
+     {
+      "text": "Some things should stay buried.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "soul_sea_storm",
+  "text": "A storm rages in your soul sea. Your thoughts churn, loud and dark.",
+  "minAge": 14,
+  "maxAge": 200,
+  "weight": 3,
+  "if": [
+   "talent:soul_sea"
+  ],
+  "choices": [
+   {
+    "label": "Ride it out",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "text": "You emerge changed, clearer than before.",
+      "effects": {
+       "intelligence": 2
+      }
+     },
+     {
+      "text": "It leaves a headache and a lesson.",
+      "effects": {
+       "health": -6,
+       "intelligence": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fortune_smiles",
+  "text": "A string of coincidences leaves you holding something you did not expect.",
+  "minAge": 10,
+  "maxAge": 200,
+  "weight": 3,
+  "if": [
+   "talent:fortunes_child"
+  ],
+  "choices": [
+   {
+    "label": "Accept your luck",
+    "outcomes": [
+     {
+      "text": "A purse lost by a merchant, returned with a reward... which was larger than the purse.",
+      "effects": {
+       "gold": [
+        30,
+        90
+       ],
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pay it forward",
+    "outcomes": [
+     {
+      "text": "You give some away. Heaven notices.",
+      "effects": {
+       "karma": 3,
+       "luck": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dragon_stirs",
+  "text": "Something ancient stirs in your blood, and the creatures of the hills fall silent.",
+  "minAge": 16,
+  "maxAge": 200,
+  "minRealm": 1,
+  "weight": 2,
+  "if": [
+   "talent:dragon_blood"
+  ],
+  "choices": [
+   {
+    "label": "Embrace it",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "A roar rolls out of you. For a moment, the mountains listen.",
+      "effects": {
+       "qi": {
+        "base": 13,
+        "perRealm": 14
+       },
+       "luck": 1
+      }
+     },
+     {
+      "text": "It is too much. You black out.",
+      "effects": {
+       "health": -12
+      }
+     }
+    ]
+   },
+   {
+    "label": "Suppress it",
+    "outcomes": [
+     {
+      "text": "The feeling passes. You feel strangely smaller.",
+      "effects": {
+       "karma": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "yang_furnace",
+  "text": "Midwinter. Snow falls, but your dantian burns like a furnace.",
+  "minAge": 10,
+  "maxAge": 200,
+  "weight": 3,
+  "if": [
+   "talent:pure_yang"
+  ],
+  "choices": [
+   {
+    "label": "Let the fire spread",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "Steam rises from your skin. The qi you absorb is vast.",
+      "effects": {
+       "qi": {
+        "base": 9,
+        "perRealm": 11
+       }
+      }
+     },
+     {
+      "text": "You sweat through your clothes and fall ill.",
+      "effects": {
+       "health": -6
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

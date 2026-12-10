@@ -1,0 +1,259 @@
+[
+ {
+  "id": "tourney_start",
+  "text": "This year the great sects hold their open tournament in the valley below the market town. Every eighteen-year-old with a pulse and a little nerve may enter, and recruiters in robes of every colour sit on the high stand: white and silver, gold, green and fur, and a few in black who say nothing at all. It is your one chance to be seen.",
+  "minAge": 18,
+  "maxAge": 18,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Enter the tournament",
+    "outcomes": [
+     {
+      "text": "You give your name to the registrar. Three rounds, single elimination.",
+      "effects": {
+       "setFlags": [
+        "tourney"
+       ],
+       "next": "tourney_r1"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Watch from the crowd",
+    "outcomes": [
+     {
+      "text": "You watch the bouts from the back, and pretend you were never tempted.",
+      "effects": {
+       "setFlags": [
+        "tourney"
+       ],
+       "luck": -1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tourney_r1",
+  "text": "First round. Your opponent is a broad-shouldered farm boy who has clearly been told he will win.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Step into the ring",
+    "outcomes": [
+     {
+      "text": "The gong sounds.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": 0
+        },
+        "canFlee": false,
+        "win": {
+         "text": "The crowd roars as your opponent yields.",
+         "effects": {
+          "setFlags": [
+           "t_r1w"
+          ],
+          "next": "tourney_r2"
+         }
+        },
+        "lose": {
+         "text": "You are carried off the platform.",
+         "effects": {
+          "next": "tourney_end5"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tourney_r2",
+  "text": "Second round. The crowd has grown, and so has the quality of the fighters.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Step into the ring",
+    "outcomes": [
+     {
+      "text": "The gong sounds.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": 0
+        },
+        "canFlee": false,
+        "win": {
+         "text": "The crowd roars as your opponent yields.",
+         "effects": {
+          "setFlags": [
+           "t_r2w"
+          ],
+          "next": "tourney_r3"
+         }
+        },
+        "lose": {
+         "text": "You are carried off the platform.",
+         "effects": {
+          "next": "tourney_end4"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tourney_r3",
+  "text": "The final. The stand falls quiet. Your opponent is the favourite of two different sects.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Step into the ring",
+    "outcomes": [
+     {
+      "text": "The gong sounds.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": 0
+        },
+        "canFlee": false,
+        "win": {
+         "text": "The crowd roars as your opponent yields.",
+         "effects": {
+          "setFlags": [
+           "t_r3w"
+          ],
+          "next": "tourney_end1"
+         }
+        },
+        "lose": {
+         "text": "You are carried off the platform.",
+         "effects": {
+          "next": "tourney_end2"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tourney_end1",
+  "text": "You are the champion. Every recruiter on the stand is on their feet.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Hear the offers",
+    "outcomes": [
+     {
+      "text": "The recruiters step down from the stand and gather round.",
+      "effects": {
+       "offers": 1,
+       "karma": 1,
+       "gold": 80,
+       "setFlags": [
+        "t_champion"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tourney_end2",
+  "text": "You lost the final, narrowly, and the crowd applauds you anyway.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Hear the offers",
+    "outcomes": [
+     {
+      "text": "The recruiters step down from the stand and gather round.",
+      "effects": {
+       "offers": 2,
+       "gold": 40,
+       "setFlags": [
+        "t_finalist"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tourney_end4",
+  "text": "You win a round and lose the next. The recruiters note it, politely.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Hear the offers",
+    "outcomes": [
+     {
+      "text": "The recruiters step down from the stand and gather round.",
+      "effects": {
+       "offers": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tourney_end5",
+  "text": "You are knocked out in the first round. A few recruiters keep watching you anyway.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Hear the offers",
+    "outcomes": [
+     {
+      "text": "The recruiters step down from the stand and gather round.",
+      "effects": {
+       "offers": 5
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

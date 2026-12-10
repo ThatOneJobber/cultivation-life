@@ -6,7 +6,8 @@
   "Wilderness",
   "Town",
   "Shops",
-  "Dark deeds"
+  "Dark deeds",
+  "Talent"
  ],
  "activities": [
   {
@@ -183,6 +184,23 @@
     "pets<3"
    ],
    "outcomes": [
+    {
+     "chance": 0.6,
+     "if": [
+      "talent:beast_whisperer"
+     ],
+     "text": "The beast looks into your eyes, and lowers its head. It follows you home. You name it {name}.",
+     "effects": {
+      "meet": {
+       "rel": "pet",
+       "species": "tiger_cub"
+      },
+      "setFlags": [
+       "tamed"
+      ],
+      "karma": 1
+     }
+    },
     {
      "chance": 0.5,
      "text": "A wild creature stares you down.",
@@ -1059,6 +1077,636 @@
      "effects": {
       "karma": -10,
       "health": -8
+     }
+    }
+   ]
+  },
+  {
+   "id": "refine_blood",
+   "group": "Talent",
+   "label": "Refine your blood essence",
+   "desc": "Draw on your Blood Affinity. It leaves you drained, but potent.",
+   "if": [
+    "talent:blood_affinity"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "Your blood burns bright, and qi follows.",
+     "effects": {
+      "qi": {
+       "base": 11,
+       "perRealm": 13
+      },
+      "health": -6
+     }
+    },
+    {
+     "text": "The refinement overreaches.",
+     "effects": {
+      "health": -14,
+      "karma": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "beast_rapport",
+   "group": "Talent",
+   "label": "Spend time with the wild beasts",
+   "desc": "Your Beast Whisperer talent opens doors.",
+   "if": [
+    "talent:beast_whisperer"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.2,
+     "if": [
+      "pets<3"
+     ],
+     "text": "A creature of the hills decides you are its friend. You name it {name}.",
+     "effects": {
+      "meet": {
+       "rel": "pet",
+       "species": "fox"
+      },
+      "setFlags": [
+       "tamed"
+      ]
+     }
+    },
+    {
+     "chance": 0.6,
+     "text": "The beasts gather around you, calm. You emerge refreshed.",
+     "effects": {
+      "qi": {
+       "base": 4,
+       "perRealm": 5
+      },
+      "health": 3
+     }
+    },
+    {
+     "text": "A wary stag keeps its distance.",
+     "effects": {
+      "luck": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sword_rain",
+   "group": "Talent",
+   "label": "Practise sword forms in the rain",
+   "desc": "Your Sword Bone is at its best on wet days.",
+   "if": [
+    "talent:sword_bone"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.6,
+     "text": "Rain and steel. Your forms sharpen.",
+     "effects": {
+      "qi": {
+       "base": 9,
+       "perRealm": 11
+      },
+      "intelligence": 1
+     }
+    },
+    {
+     "text": "You slip, cut yourself and catch a cold.",
+     "effects": {
+      "health": -6
+     }
+    }
+   ]
+  },
+  {
+   "id": "brew_pills",
+   "group": "Talent",
+   "label": "Brew pills at home (25 gold)",
+   "desc": "Your Alchemist's Nose does the rest.",
+   "if": [
+    "talent:alchemist_nose"
+   ],
+   "gold": 25,
+   "outcomes": [
+    {
+     "chance": 0.4,
+     "text": "A flawless batch.",
+     "effects": {
+      "items": {
+       "qi_pill": 1,
+       "healing_pill": 1
+      }
+     }
+    },
+    {
+     "chance": 0.4,
+     "text": "A decent batch.",
+     "effects": {
+      "items": {
+       "healing_pill": 1
+      }
+     }
+    },
+    {
+     "text": "The furnace smokes and the batch is ruined.",
+     "effects": {
+      "health": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "study_formation",
+   "group": "Talent",
+   "label": "Study a local formation",
+   "desc": "Your Formation Mind sees patterns others miss.",
+   "if": [
+    "talent:formation_mind"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.4,
+     "scale": {
+      "intelligence": 0.004
+     },
+     "text": "You decode the formation, and a hidden stash rewards you.",
+     "effects": {
+      "gold": [
+       25,
+       70
+      ],
+      "intelligence": 1
+     }
+    },
+    {
+     "text": "A day of pleasant study.",
+     "effects": {
+      "intelligence": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "collect_venom",
+   "group": "Talent",
+   "label": "Collect venom from snakes",
+   "desc": "Your Ten Thousand Poison Body shrugs off the bites.",
+   "if": [
+    "talent:poison_body"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.6,
+     "text": "You milk the snakes, and sell the venom.",
+     "effects": {
+      "gold": [
+       20,
+       60
+      ],
+      "qi": {
+       "base": 3,
+       "perRealm": 4
+      }
+     }
+    },
+    {
+     "text": "One bite too many. Even you feel it.",
+     "effects": {
+      "health": -8
+     }
+    }
+   ]
+  },
+  {
+   "id": "stand_thunder",
+   "group": "Talent",
+   "label": "Stand in a thunderstorm",
+   "desc": "Thunder Affinity loves a good storm.",
+   "if": [
+    "talent:thunder_affinity"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.6,
+     "text": "Lightning crackles through your meridians.",
+     "effects": {
+      "qi": {
+       "base": 13,
+       "perRealm": 14
+      },
+      "health": -6
+     }
+    },
+    {
+     "text": "A bolt grazes you.",
+     "effects": {
+      "health": -14,
+      "qi": {
+       "base": 4,
+       "perRealm": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "temper_stone",
+   "group": "Talent",
+   "label": "Temper your body against stone",
+   "desc": "Vajra Body thrives on punishment.",
+   "if": [
+    "talent:vajra_body"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "Your skin tightens, bone by bone.",
+     "effects": {
+      "health": 3,
+      "qi": {
+       "base": 5,
+       "perRealm": 6
+      },
+      "karma": 0
+     }
+    },
+    {
+     "text": "Bloody knuckles, but progress.",
+     "effects": {
+      "health": -3,
+      "qi": {
+       "base": 3,
+       "perRealm": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dive_soul_sea",
+   "group": "Talent",
+   "label": "Dive into your soul sea",
+   "desc": "The Vast Soul Sea is deep, and not entirely friendly.",
+   "if": [
+    "talent:soul_sea"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.55,
+     "text": "You surface with a sharper mind.",
+     "effects": {
+      "intelligence": 2,
+      "qi": {
+       "base": 4,
+       "perRealm": 5
+      }
+     }
+    },
+    {
+     "text": "The sea pulls you under. You wake with a headache.",
+     "effects": {
+      "health": -8,
+      "intelligence": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "read_veins",
+   "group": "Talent",
+   "label": "Read the veins of the land",
+   "desc": "Spirit Eyes see where the qi runs.",
+   "if": [
+    "talent:spirit_eyes"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "scale": {
+      "luck": 0.004
+     },
+     "text": "You find a spirit vein outcrop, and a few stones from it.",
+     "effects": {
+      "gold": [
+       30,
+       90
+      ],
+      "qi": {
+       "base": 4,
+       "perRealm": 4
+      }
+     }
+    },
+    {
+     "text": "Nothing underfoot but rock.",
+     "effects": {
+      "luck": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "quick_study",
+   "group": "Talent",
+   "label": "Quickly study a manual (30 gold)",
+   "desc": "Quick Comprehension makes short work of dull books.",
+   "if": [
+    "talent:quick_mind"
+   ],
+   "gold": 30,
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "You digest it in days.",
+     "effects": {
+      "intelligence": 2
+     }
+    },
+    {
+     "text": "A lot of boring pages.",
+     "effects": {
+      "intelligence": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "lucky_wander",
+   "group": "Talent",
+   "label": "Wander aimlessly",
+   "desc": "Child of Fortune finds things.",
+   "if": [
+    "talent:fortunes_child"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.35,
+     "text": "You stumble over a hidden cache.",
+     "effects": {
+      "gold": [
+       40,
+       120
+      ]
+     }
+    },
+    {
+     "chance": 0.3,
+     "text": "A stranger gives you a gift for no reason.",
+     "effects": {
+      "items": {
+       "healing_pill": 1
+      }
+     }
+    },
+    {
+     "text": "A pleasant walk, and a lucky find.",
+     "effects": {
+      "luck": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "harmonize",
+   "group": "Talent",
+   "label": "Meditate in harmony",
+   "desc": "Dual Cultivation Physique responds to a partner's qi.",
+   "if": [
+    "talent:dual_physique"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.8,
+     "if": [
+      "partner:cultivator"
+     ],
+     "text": "Qi flows between you and your partner.",
+     "effects": {
+      "qi": {
+       "base": 12,
+       "perRealm": 14
+      },
+      "bond": 6
+     }
+    },
+    {
+     "text": "Your qi hums, waiting for company. A modest result.",
+     "effects": {
+      "qi": {
+       "base": 4,
+       "perRealm": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sun_bask",
+   "group": "Talent",
+   "label": "Bask in the sun at noon",
+   "desc": "Pure Yang Body drinks in the heat.",
+   "if": [
+    "talent:pure_yang"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "The sun's heat pours into your dantian.",
+     "effects": {
+      "qi": {
+       "base": 12,
+       "perRealm": 14
+      }
+     }
+    },
+    {
+     "text": "A sunburn, and a little qi.",
+     "effects": {
+      "qi": {
+       "base": 4,
+       "perRealm": 5
+      },
+      "health": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "dragon_call",
+   "group": "Talent",
+   "label": "Call on your dragon blood",
+   "desc": "The Ancient Dragon Bloodline answers, sometimes.",
+   "if": [
+    "talent:dragon_blood"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.6,
+     "text": "The dragon in you awakens, briefly. Power surges.",
+     "effects": {
+      "qi": {
+       "base": 18,
+       "perRealm": 22
+      },
+      "health": -5
+     }
+    },
+    {
+     "text": "The dragon is not in the mood.",
+     "effects": {
+      "qi": {
+       "base": 4,
+       "perRealm": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "iron_vigil",
+   "group": "Talent",
+   "label": "Hold a night vigil in a haunted place",
+   "desc": "Iron Will does not flinch.",
+   "if": [
+    "talent:iron_will"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "You face the dark, and the dark blinks first.",
+     "effects": {
+      "intelligence": 1,
+      "qi": {
+       "base": 4,
+       "perRealm": 5
+      },
+      "karma": 1
+     }
+    },
+    {
+     "text": "Something nasty brushes your sleeve, but you hold.",
+     "effects": {
+      "health": -3,
+      "intelligence": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "matchmaker",
+   "group": "Town",
+   "label": "Visit the matchmaker (40 gold)",
+   "desc": "She knows everyone, and everyone's mother.",
+   "if": [
+    "!partner",
+    "age>=16"
+   ],
+   "gold": 40,
+   "outcomes": [
+    {
+     "chance": 0.55,
+     "text": "The matchmaker produces a promising prospect and a lot of opinions. You meet {name}.",
+     "effects": {
+      "meet": {
+       "rel": "friend",
+       "bond": 20
+      }
+     }
+    },
+    {
+     "text": "The matchmaker's list is full of people who are either unsuitable or taken."
+    }
+   ]
+  },
+  {
+   "id": "write_letters",
+   "group": "Town",
+   "label": "Write to old friends",
+   "desc": "Paper and ink, and a little honesty.",
+   "if": [
+    "friends>=1"
+   ],
+   "outcomes": [
+    {
+     "text": "A reply comes back warm and quick. {name} has not forgotten you.",
+     "effects": {
+      "karma": 1
+     },
+     "npc": {
+      "bond": [
+       3,
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sect_gossip",
+   "group": "Town",
+   "label": "Listen to tavern gossip",
+   "desc": "The loudest tables know the most.",
+   "outcomes": [
+    {
+     "chance": 0.25,
+     "text": "A drunk recruiter lets slip where a forgotten manual is kept. You find it, a little damp.",
+     "effects": {
+      "learnRandom": {
+       "grade": [
+        1,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "chance": 0.4,
+     "text": "You overhear a trader's secret and use it. Gold, quietly.",
+     "effects": {
+      "gold": [
+       10,
+       40
+      ]
+     }
+    },
+    {
+     "text": "Mostly complaints about the weather and the price of rice.",
+     "effects": {
+      "luck": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "charity_work",
+   "group": "Town",
+   "label": "Give alms at the temple",
+   "desc": "A little given with no thought of return.",
+   "if": [
+    "gold>=10"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.3,
+     "text": "An old monk blesses you and presses a pill into your hand.",
+     "effects": {
+      "gold": -10,
+      "karma": 3,
+      "items": {
+       "healing_pill": 1
+      }
+     }
+    },
+    {
+     "text": "You give, and are quietly glad you did.",
+     "effects": {
+      "gold": -10,
+      "karma": 2,
+      "luck": 1
      }
     }
    ]

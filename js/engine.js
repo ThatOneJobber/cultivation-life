@@ -133,6 +133,30 @@
     return 0;
   }
 
+  // The System: finish, expire and offer quests once a year.
+  function yearlyQuests(p) {
+    const Qs = G.quests;
+    Qs.ensure(p);
+    p.quests = p.quests.filter(a => {
+      const q = Qs.def(a.id);
+      if (!q) return false;
+      if (Qs.complete(p, a)) {
+        p.questsDone.push(a.id);
+        S.addLog("[System] Quest complete: " + q.name + ". " + q.reward.text, "system");
+        applyEffects(p, q.reward.effects, "");
+        return false;
+      }
+      if (p.age >= a.deadline) {
+        S.addLog("[System] Quest failed: " + q.name + ".", "system");
+        if (q.fail) applyEffects(p, q.fail.effects, q.fail.text);
+        return false;
+      }
+      return true;
+    });
+    const nq = Qs.offer(p);
+    if (nq) S.addLog("[System] New quest: " + nq.name + ". " + nq.desc, "system");
+  }
+
   // An outcome's "npc" changes ride along with its effects.
   const applyOutcome = (p, o) => applyEffects(p, o.npc ? Object.assign({}, o.effects, { npc: o.npc }) : o.effects, o.text);
 
@@ -188,6 +212,7 @@
       if (U.random() < chance) { X.join(p, name); family.push("Accepted by the " + name + " (" + Math.round(chance * 100) + "% chance)"); }
       else { p.flags["rejected_" + name] = p.age; family.push("Turned away by the " + name + (r.why.length ? ", who noted " + r.why[0] : "") + " (" + Math.round(chance * 100) + "% chance)"); }
     }
+    if (fx.offers) G.tournament.makeOffers(p, fx.offers);
     if (fx.leaveSect) X.leave(p);
     if (fx.losePartner && p.partner) { family.push(p.partner.name + " is gone"); p.partner = null; p.flags.widowed = p.age; }
     if (fx.npc) G.people.apply(p, fx.npc).forEach(s => family.push(s));
@@ -207,7 +232,7 @@
       .concat(refused.map(n => n + " did not choose you"))
       .concat(forgot.map(n => "Lost " + n));
     S.addLog(text || "Nothing much happens.", cls, parts.join(", "));
-    if (fx.battle && p.alive && !fx.die) G.battle.start(p, fx.battle);
+    if (fx.battle && p.alive && !fx.die) { G.battle.start(p, fx.battle); G.battle.auto(p); } // battles always play out by themselves, using your learned skills
     const promoAfter = X.promotion(p);
     if (promoAfter && promoAfter.ready && !(promoBefore && promoBefore.ready && promoBefore.next === promoAfter.next))
       S.addLog("You are ready for promotion to " + promoAfter.next.name + ". Open the Sect tab to take the trial.", "good");
@@ -231,13 +256,15 @@
     const bereaved = F.yearly(p);
     if (bereaved) S.addLog(bereaved, "bad");
     G.people.yearly(p).forEach(l => S.addLog(l.text, l.cls));
+    yearlyQuests(p);
+    G.tournament.yearly(p);
     const old = p.age > p.lifespan * B.oldAge.start;
     const change = old
       ? -Math.round(U.rand(B.oldAge.drainMin, B.oldAge.drainMax) * (1 - I.mod(p, "vitality")))
       : U.rand(B.regen.min, B.regen.max) + Math.round(p.realm * B.regen.perRealm);
     p.stats.health = U.clamp(p.stats.health + change + I.mod(p, "regen"), 0, 100);
     const ups = T.practice(p, secluded ? B.techniques.practice.seclusion : B.techniques.practice.year);
-    const ev = U.chance(eventChance !== undefined ? eventChance : secluded ? B.seclusion.eventChance : B.eventChance) ? pickEvent(p) : null;
+    const ev = G.tournament.due(p) ? eventById("tourney_start") : U.chance(eventChance !== undefined ? eventChance : secluded ? B.seclusion.eventChance : B.eventChance) ? pickEvent(p) : null;
     return { gain, stipend, event: ev, ups };
   }
 
@@ -302,7 +329,7 @@
   function choose(i) {
     const p = S.p;
     if (!p.alive || !p.pending) return;
-    if (p.pending === G.battle.PENDING) return; // a battle must be fought first
+    if (p.pending === G.battle.PENDING || p.pending === G.tournament.PENDING) return; // a battle or an offer must be settled first
     const ev = eventById(p.pending);
     if (!ev) { p.pending = null; return; }
     const c = ev.choices[i];
@@ -324,7 +351,7 @@
     if (result === "lose") p.stats.health = sp.lethal ? 0 : Math.min(p.stats.health, B.battle.loseHealth);
     else p.stats.health = U.clamp(Math.round(b.me.startHealth * (1 - (1 - Math.min(1, b.me.hp / b.me.startHp)) * B.battle.woundShare)), 1, 100); // only part of the battle damage lasts
     p.pending = null;
-    S.addLog("Battle with " + name + " (" + b.turn + " round" + (b.turn > 1 ? "s" : "") + "): " + (result === "win" ? "victory" : result === "lose" ? "defeat" : "you got away") + ".", "dim");
+    S.addLog("⚔ Battle with " + name + " (" + b.turn + " round" + (b.turn > 1 ? "s" : "") + "): " + (result === "win" ? "victory" : result === "lose" ? "defeat" : "you got away") + ".", "dim", "", b.log.slice());
     if (result === "win") {
       p.wins = (p.wins || 0) + 1;
       if (b.foe.realm > b.me.realm) p.flags.giantslayer = p.age;
@@ -576,6 +603,8 @@
     ageUp, seclude, meditate, choose, social, activity, breakthrough, checkDeath, retire,
     useItem, equipItem, unequipSlot, buyItem, canBuy,
     equipTechnique, unequipTechnique, buyTechnique, canBuyTechnique,
+    acceptOffer: i => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.accept(p, i); S.save(); } },
+    declineOffers: () => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.decline(p); S.save(); } },
     doMission, promotionTrial, canSectAct
   };
 })();

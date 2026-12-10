@@ -851,5 +851,144 @@
     "luck>=65"
    ]
   }
+ },
+ {
+  "id": "blood_refining_scripture",
+  "name": "Blood Refining Scripture",
+  "desc": "Turns your own blood into a furnace for qi. Only those born to blood can bear it.",
+  "grade": 2,
+  "type": "cultivation",
+  "sub": "refining",
+  "talent": "blood_affinity",
+  "mods": {
+   "qiMult": 0.08,
+   "vitality": 0.03
+  },
+  "price": 220
+ },
+ {
+  "id": "crimson_rain_blade",
+  "name": "Crimson Rain Blade",
+  "desc": "A blade art that draws on your blood for terrible speed.",
+  "grade": 3,
+  "type": "attack",
+  "sub": "blade",
+  "talent": "blood_affinity",
+  "mods": {
+   "power": 6,
+   "vitality": -0.02
+  },
+  "price": 460
+ },
+ {
+  "id": "hundred_beasts_primer",
+  "name": "Hundred Beasts Primer",
+  "desc": "A primer on speaking with beasts, from the soft cry of a pup to the bellow of a tiger.",
+  "grade": 2,
+  "type": "support",
+  "sub": "blessing",
+  "talent": "beast_whisperer",
+  "mods": {
+   "luck": 4,
+   "power": 2
+  },
+  "price": 210
+ },
+ {
+  "id": "beast_soul_resonance",
+  "name": "Beast Soul Resonance",
+  "desc": "Share a beast's strength through resonance of the soul.",
+  "grade": 3,
+  "type": "support",
+  "sub": "blessing",
+  "talent": "beast_whisperer",
+  "mods": {
+   "power": 5,
+   "guard": 0.04
+  },
+  "price": 440
+ },
+ {
+  "id": "sword_heart_sutra",
+  "name": "Sword Heart Sutra",
+  "desc": "The blade is the heart; the heart, the blade.",
+  "grade": 3,
+  "type": "attack",
+  "sub": "blade",
+  "talent": "sword_bone",
+  "mods": {
+   "power": 7
+  },
+  "price": 470
+ },
+ {
+  "id": "nine_furnace_refinement",
+  "name": "Nine Furnace Refinement",
+  "desc": "Nine passes through the furnace, nine refinements of body.",
+  "grade": 2,
+  "type": "support",
+  "sub": "alchemy",
+  "talent": "alchemist_nose",
+  "mods": {
+   "breakBonus": 0.04,
+   "intelligence": 4
+  },
+  "price": 230
+ },
+ {
+  "id": "myriad_venom_scripture",
+  "name": "Myriad Venom Scripture",
+  "desc": "Brews venom in your blood, and curses in your breath.",
+  "grade": 2,
+  "type": "support",
+  "sub": "curse",
+  "talent": "poison_body",
+  "mods": {
+   "power": 4,
+   "guard": 0.04
+  },
+  "price": 240
+ },
+ {
+  "id": "thunder_palm",
+  "name": "Thunder Palm",
+  "desc": "A palm that calls the lightning down.",
+  "grade": 3,
+  "type": "attack",
+  "sub": "spell",
+  "talent": "thunder_affinity",
+  "mods": {
+   "power": 7,
+   "qiMult": 0.03
+  },
+  "price": 480
+ },
+ {
+  "id": "vajra_body_scripture",
+  "name": "Vajra Body Scripture",
+  "desc": "Temper the body as a diamond is tempered.",
+  "grade": 3,
+  "type": "defense",
+  "sub": "body",
+  "talent": "vajra_body",
+  "mods": {
+   "guard": 0.1,
+   "vitality": 0.06
+  },
+  "price": 450
+ },
+ {
+  "id": "soul_piercing_needle",
+  "name": "Soul Piercing Needle",
+  "desc": "A needle of pure spirit that pierces thought itself.",
+  "grade": 3,
+  "type": "attack",
+  "sub": "soul",
+  "talent": "soul_sea",
+  "mods": {
+   "power": 6,
+   "intelligence": 4
+  },
+  "price": 460
  }
 ]
