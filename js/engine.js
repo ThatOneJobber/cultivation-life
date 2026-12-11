@@ -219,6 +219,9 @@
     }
     if (fx.offers) G.tournament.makeOffers(p, fx.offers);
     if (fx.estate) { p.estate = p.estate || { land: 0, disciples: 0 }; p.estate.land = Math.max(0, p.estate.land + (fx.estate.land || 0)); p.estate.disciples = Math.max(0, p.estate.disciples + (fx.estate.disciples || 0)); }
+    if (fx.learnStrategy) G.strategies.learn(p, fx.learnStrategy);
+    if (fx.raid && p.alive && !fx.die) G.raids.start(p, fx.raid);
+    if (fx.raidStep) G.raids.step(p, fx.raidStep);
     if (fx.status) G.status.add(p, fx.status);
     if (fx.cureStatus) { if (fx.cureStatus === "all") (p.status || []).slice().forEach(s => G.status.remove(p, s.id)); else G.status.remove(p, fx.cureStatus); }
     if (fx.detox) p.toxin = Math.max(0, (p.toxin || 0) - fx.detox);
@@ -312,6 +315,8 @@
     const ups = T.practice(p, secluded ? B.techniques.practice.seclusion : B.techniques.practice.year);
     G.paths.yearly(p, secluded);
     G.status.yearly(p);
+    G.strategies.yearly(p);
+    if (G.raids && !p.pending && !p.raid && p.age >= 14 && U.chance(G.data.dungeons.config.gateChance) && G.raids.eligible(p, true).length) G.raids.start(p, "gate");
     estateYearly(p);
     const ev = p.dutyEvent && p.sect ? eventById(p.dutyEvent) : G.tournament.due(p) ? eventById("tourney_start") : U.chance(eventChance !== undefined ? eventChance : secluded ? B.seclusion.eventChance : B.eventChance) ? pickEvent(p) : null;
     return { gain, stipend, event: ev, ups };
@@ -379,7 +384,7 @@
   function choose(i) {
     const p = S.p;
     if (!p.alive || !p.pending) return;
-    if (p.pending === G.battle.PENDING || p.pending === G.tournament.PENDING) return; // a battle or an offer must be settled first
+    if (p.pending === G.battle.PENDING || p.pending === G.tournament.PENDING || p.pending === G.raids.PENDING) return; // a battle or an offer must be settled first
     const ev = eventById(p.pending);
     if (!ev) { p.pending = null; return; }
     const c = ev.choices[i];
@@ -414,6 +419,7 @@
     } else {
       applyEffects(p, sp.flee && sp.flee.effects, (sp.flee && sp.flee.text) || "You get away, hurt and out of breath.");
     }
+    G.strategies.afterBattle(p, result, b.foe.realm);
     p.battle = null; p.withNpc = null;
     checkDeath(); nextQueued(p);
     if (!p.pending) p.onMission = false;
@@ -605,6 +611,37 @@
     S.save();
   }
 
+  function refineItem(id) {
+    const p = S.p, d = I.def(id), R = B.equipment.refine;
+    if (!p.alive || p.pending || !d || d.type !== "equipment" || I.count(p, id) < 1) return;
+    p.refine = p.refine || {};
+    const lv = I.refineLevel(p, id), cost = I.refineCost(p, id);
+    if (lv >= R.max || p.gold < cost) return;
+    p.gold -= cost;
+    if (U.chance(I.refineChance(p, id))) { p.refine[id] = lv + 1; S.addLog("The smith works the " + d.name + " to +" + (lv + 1) + ".", "good", "Gold -" + cost); }
+    else S.addLog("The refining fails; the metal is spoiled but not lost. (" + cost + " gold)", "bad");
+    S.save();
+  }
+
+  function sellItem(id) {
+    const p = S.p, d = I.def(id);
+    if (!p.alive || p.pending || !d || d.type !== "equipment" || I.count(p, id) < 1) return;
+    if (I.count(p, id) === 1 && p.equip[d.slot] === id) return;
+    const g = Math.floor((d.price || 20) * B.equipment.refine.sellShare * (1 + 0.5 * I.refineLevel(p, id)));
+    I.add(p, id, -1); p.gold += g;
+    if (!I.count(p, id) && p.refine) delete p.refine[id];
+    S.addLog("You sell the " + d.name + " for " + g + " gold.", "dim");
+    S.save();
+  }
+
+  function equipBest() {
+    const p = S.p;
+    if (!p.alive) return;
+    I.SLOTS.forEach(slot => { const id = I.bestFor(p, slot); if (id) p.equip[slot] = id; });
+    S.addLog("You put on your best gear.", "dim");
+    S.save();
+  }
+
   const canBuy = (p, d) => !!d && p.alive && !p.pending && d.price > 0 && p.gold >= d.price && p.realm >= (d.minRealm || 0) && !(d.type === "equipment" && I.count(p, d.id) > 0);
 
   function buyItem(id) {
@@ -682,6 +719,11 @@
     ageUp, seclude, meditate, choose, social, activity, breakthrough, checkDeath, retire,
     useItem, equipItem, unequipSlot, buyItem, canBuy,
     equipTechnique, unequipTechnique, buyTechnique, canBuyTechnique,
+    refineItem, sellItem, equipBest,
+    strategyToggle: id => { const p = S.p; if (!p.alive || p.pending) return; if (G.strategies.equipped(p).includes(id)) G.strategies.unequip(p, id); else G.strategies.equip(p, id); S.save(); },
+    skillToggle: id => { const p = S.p; if (!p.alive) return; G.strategies.toggleSkill(p, id); S.save(); },
+    raidPress: () => { const p = S.p; if (p.alive && p.raid && p.pending === G.raids.PENDING) { G.raids.press(p); checkDeath(); if (p.alive && p.raid && !p.pending && !p.battle) p.pending = G.raids.PENDING; S.save(); } },
+    raidRetreat: () => { const p = S.p; if (p.alive && p.raid && p.pending === G.raids.PENDING) { G.raids.retreat(p); S.save(); } },
     acceptOffer: i => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.accept(p, i); S.save(); } },
     declineOffers: () => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.decline(p); S.save(); } },
     negotiate, applyEffects, buyPath, canBuyPath, pickPathSkill, mergePaths, cureStatus,

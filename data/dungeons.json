@@ -1,0 +1,680 @@
+{
+ "config": {
+  "fightWeight": 5,
+  "trapWeight": 2,
+  "treasureWeight": 2,
+  "shrineWeight": 1.5,
+  "trapHealth": [
+   6,
+   16
+  ],
+  "fightRealmOffset": 0,
+  "bossOffset": 0,
+  "gateChance": 0.012,
+  "retreatKeep": 1.0,
+  "failKeep": 0.0,
+  "failHealthMax": 18,
+  "shrineHeal": [
+   10,
+   25
+  ],
+  "shrineQi": [
+   10,
+   30
+  ]
+ },
+ "dungeons": [
+  {
+   "id": "wolf_den",
+   "name": "Wolf Den Cave",
+   "world": false,
+   "minRealm": 0,
+   "floors": [
+    2,
+    3
+   ],
+   "enemy": {
+    "kind": "beast",
+    "maxRealm": 0
+   },
+   "boss": [
+    "wild_boar"
+   ],
+   "intro": "A cave in the hills, scratched with claw marks. Villagers say wolves den here, and something older.",
+   "text": {
+    "fight": [
+     "A wolf lunges from the dark.",
+     "Yellow eyes glint ahead."
+    ],
+    "trap": [
+     "You step on loose scree and slide.",
+     "A tripwire of old bone rattles."
+    ],
+    "treasure": [
+     "A dead hunter's pouch lies in the straw.",
+     "Glittering stones in a crack."
+    ],
+    "shrine": [
+     "A trickle of clean spring water.",
+     "A hermit's old sleeping mat is still warm with qi."
+    ]
+   },
+   "gold": [
+    10,
+    40
+   ],
+   "items": [
+    "healing_pill",
+    "qi_pill"
+   ],
+   "clear": {
+    "gold": [
+     40,
+     90
+    ],
+    "qi": 20,
+    "items": {
+     "healing_pill": 1
+    }
+   },
+   "status": null,
+   "rule": ""
+  },
+  {
+   "id": "bandit_fort",
+   "name": "Abandoned Bandit Fort",
+   "world": false,
+   "minRealm": 0,
+   "floors": [
+    3,
+    4
+   ],
+   "enemy": {
+    "kind": "human",
+    "maxRealm": 1
+   },
+   "boss": [
+    "bandit_chief"
+   ],
+   "intro": "A timber fort the army never bothered to burn. Smoke still rises from one tower.",
+   "text": {
+    "fight": [
+     "Lookouts spot you and shout.",
+     "A drunk guard reaches for his blade."
+    ],
+    "trap": [
+     "A pit trap hidden under straw.",
+     "A crossbow clicks somewhere above."
+    ],
+    "treasure": [
+     "A strongbox, badly hidden.",
+     "The chief's old gambling table, still stacked with coin."
+    ],
+    "shrine": [
+     "A shrine to a forgotten road god.",
+     "A bandit's herbs, neatly bundled."
+    ]
+   },
+   "gold": [
+    30,
+    90
+   ],
+   "items": [
+    "healing_pill",
+    "iron_sword",
+    "leather_vest"
+   ],
+   "clear": {
+    "gold": [
+     120,
+     260
+    ],
+    "merit": 0,
+    "items": {
+     "healing_pill": 2
+    }
+   },
+   "status": null,
+   "rule": ""
+  },
+  {
+   "id": "miasma_swamp",
+   "name": "Miasma Swamp Ruins",
+   "world": false,
+   "minRealm": 1,
+   "floors": [
+    3,
+    4
+   ],
+   "enemy": {
+    "kind": "spirit",
+    "maxRealm": 2
+   },
+   "boss": [
+    "blood_wraith"
+   ],
+   "intro": "Half-sunk towers of a drowned cultivator city, wrapped in green mist.",
+   "text": {
+    "fight": [
+     "A restless thing rises from the water.",
+     "The mist takes a shape."
+    ],
+    "trap": [
+     "The mist thickens and burns your lungs.",
+     "The floor gives way into mud."
+    ],
+    "treasure": [
+     "A sealed jar, still dry.",
+     "A rotted chest with a good lock."
+    ],
+    "shrine": [
+     "A lotus blooms in the dead water.",
+     "An altar, oddly clean."
+    ]
+   },
+   "gold": [
+    40,
+    120
+   ],
+   "items": [
+    "antidote",
+    "clarity_pill",
+    "qi_pill"
+   ],
+   "clear": {
+    "gold": [
+     150,
+     320
+    ],
+    "qi": 50,
+    "items": {
+     "clarity_pill": 1,
+     "antidote": 1
+    }
+   },
+   "status": "miasma_sickness",
+   "rule": ""
+  },
+  {
+   "id": "sunken_vault",
+   "name": "Sunken Sect Vault",
+   "world": false,
+   "minRealm": 2,
+   "floors": [
+    4,
+    5
+   ],
+   "enemy": {
+    "kind": "construct",
+    "maxRealm": 4
+   },
+   "boss": [
+    "formation_guardian",
+    "stone_giant"
+   ],
+   "intro": "A sect's treasury, flooded when its mountain split. The formations still hum.",
+   "text": {
+    "fight": [
+     "A guardian puppet turns its head.",
+     "Stone and steel move together."
+    ],
+    "trap": [
+     "A formation flares to life.",
+     "Sealed doors close behind you."
+    ],
+    "treasure": [
+     "A vault shelf, untouched for centuries.",
+     "A jade case beside a skeleton."
+    ],
+    "shrine": [
+     "A quiet courtyard where qi pools.",
+     "The old sect's meditation stones."
+    ]
+   },
+   "gold": [
+    80,
+    220
+   ],
+   "items": [
+    "greater_qi_pill",
+    "greater_healing_pill",
+    "cold_iron_saber",
+    "mirror_of_clarity"
+   ],
+   "clear": {
+    "gold": [
+     300,
+     600
+    ],
+    "learnRandom": {
+     "grade": [
+      2,
+      3
+     ]
+    },
+    "items": {
+     "greater_qi_pill": 1
+    }
+   },
+   "status": null,
+   "rule": ""
+  },
+  {
+   "id": "blood_cathedral",
+   "name": "Blood Cathedral",
+   "world": false,
+   "minRealm": 3,
+   "floors": [
+    4,
+    6
+   ],
+   "enemy": {
+    "kind": "human",
+    "maxRealm": 5
+   },
+   "boss": [
+    "demonic_elder",
+    "heretic_patriarch"
+   ],
+   "intro": "Red windows, black stone. A demonic sect's tomb that never stopped breathing.",
+   "text": {
+    "fight": [
+     "Acolytes chant, then charge.",
+     "A blood puppet drags itself up."
+    ],
+    "trap": [
+     "Blood sigils drink your qi.",
+     "The pews shift and snap shut."
+    ],
+    "treasure": [
+     "A reliquary of sealed pills.",
+     "A fallen elder's ring."
+    ],
+    "shrine": [
+     "A bone altar offers a bargain in silence.",
+     "A quiet cell for the dying."
+    ]
+   },
+   "gold": [
+    150,
+    400
+   ],
+   "items": [
+    "greater_healing_pill",
+    "marrow_pill",
+    "blackiron_plate",
+    "serenity_ring"
+   ],
+   "clear": {
+    "gold": [
+     500,
+     1000
+    ],
+    "learnPath": {
+     "grade": [
+      1,
+      3
+     ]
+    },
+    "karma": -3
+   },
+   "status": "blood_curse",
+   "rule": ""
+  },
+  {
+   "id": "dragon_tomb",
+   "name": "Tomb of the Dragon Sovereign",
+   "world": false,
+   "minRealm": 5,
+   "floors": [
+    5,
+    7
+   ],
+   "enemy": {
+    "kind": "beast",
+    "maxRealm": 8
+   },
+   "boss": [
+    "dragon_spawn",
+    "ancient_sovereign"
+   ],
+   "intro": "A burial mountain, every stair carved with scales. The air tastes of thunder.",
+   "text": {
+    "fight": [
+     "Guardians of bone and scale unfold.",
+     "Something ancient opens one eye."
+    ],
+    "trap": [
+     "Thunder qi crashes through the hall.",
+     "The stair vanishes under your boot."
+    ],
+    "treasure": [
+     "A dragon's hoard, a small piece of it.",
+     "An heir's chest, unopened."
+    ],
+    "shrine": [
+     "A pool of sleeping dragon-qi.",
+     "A carved scripture on the wall."
+    ]
+   },
+   "gold": [
+    300,
+    900
+   ],
+   "items": [
+    "greater_breakthrough_pill",
+    "heavenly_tear",
+    "dragon_bone_ring",
+    "dragonscale_armor"
+   ],
+   "clear": {
+    "gold": [
+     1500,
+     3000
+    ],
+    "learnPath": {
+     "grade": [
+      3,
+      5
+     ]
+    },
+    "lifespan": 8,
+    "items": {
+     "greater_breakthrough_pill": 1
+    }
+   },
+   "status": "scorch",
+   "rule": ""
+  },
+  {
+   "id": "frozen_world",
+   "name": "The Endless Winter",
+   "world": true,
+   "minRealm": 1,
+   "floors": [
+    3,
+    4
+   ],
+   "enemy": {
+    "kind": "beast",
+    "maxRealm": 3
+   },
+   "boss": [
+    "ice_qilin"
+   ],
+   "intro": "The gate opens onto a white world where the sun never rises. Your breath freezes in the air.",
+   "text": {
+    "fight": [
+     "A white predator pads out of the storm.",
+     "Something shapes itself from the snow."
+    ],
+    "trap": [
+     "A blizzard strikes without warning.",
+     "The ice cracks underfoot."
+    ],
+    "treasure": [
+     "A frozen caravan, its goods intact.",
+     "A glacier-locked chest."
+    ],
+    "shrine": [
+     "A fire that burns without fuel.",
+     "An old hermit's cairn."
+    ]
+   },
+   "gold": [
+    60,
+    200
+   ],
+   "items": [
+    "qi_pill",
+    "ginseng_root",
+    "vitality_dew"
+   ],
+   "clear": {
+    "gold": [
+     200,
+     400
+    ],
+    "qi": 80,
+    "intelligence": 2
+   },
+   "status": "frostbite",
+   "rule": "Cold world: foes are hardier, but qi is dense."
+  },
+  {
+   "id": "ghost_hell",
+   "name": "Hell of Hungry Ghosts",
+   "world": true,
+   "minRealm": 2,
+   "floors": [
+    4,
+    5
+   ],
+   "enemy": {
+    "kind": "spirit",
+    "maxRealm": 5
+   },
+   "boss": [
+    "heart_demon",
+    "blood_wraith"
+   ],
+   "intro": "The gate yawns open on a plain of ash. A million hands reach up from the ground.",
+   "text": {
+    "fight": [
+     "The dead remember hunger.",
+     "A ghost with your face drifts toward you."
+    ],
+    "trap": [
+     "The ash drags at your feet.",
+     "A thousand whispers say your name."
+    ],
+    "treasure": [
+     "A beggar-ghost's offering.",
+     "Coins buried in ash."
+    ],
+    "shrine": [
+     "A candle that burns without a flame.",
+     "A calm lake of tears."
+    ]
+   },
+   "gold": [
+    80,
+    260
+   ],
+   "items": [
+    "clarity_pill",
+    "lotus_of_remembrance",
+    "calming_incense"
+   ],
+   "clear": {
+    "gold": [
+     300,
+     600
+    ],
+    "karma": 4,
+    "luck": 2
+   },
+   "status": "heart_demon",
+   "rule": "Spirit world: ghosts are many, mortals few."
+  },
+  {
+   "id": "clockwork_heaven",
+   "name": "The Clockwork Heaven",
+   "world": true,
+   "minRealm": 3,
+   "floors": [
+    4,
+    5
+   ],
+   "enemy": {
+    "kind": "construct",
+    "maxRealm": 6
+   },
+   "boss": [
+    "stone_giant",
+    "formation_guardian"
+   ],
+   "intro": "The gate leads to a heaven of gears. Cranes of brass wheel overhead, counting.",
+   "text": {
+    "fight": [
+     "A brass sentinel unfolds.",
+     "Gears grind and a blade swings."
+    ],
+    "trap": [
+     "A pendulum sweeps the corridor.",
+     "The floor tilts like a scale."
+    ],
+    "treasure": [
+     "A drawer of mechanical pills.",
+     "A tinker-god's workshop."
+    ],
+    "shrine": [
+     "A clock ticks calmly in the dust.",
+     "A mirror shows you what time you have left."
+    ]
+   },
+   "gold": [
+    120,
+    380
+   ],
+   "items": [
+    "greater_qi_pill",
+    "mirror_of_clarity",
+    "fate_coin_charm"
+   ],
+   "clear": {
+    "gold": [
+     500,
+     900
+    ],
+    "intelligence": 3,
+    "learnRandom": {
+     "grade": [
+      2,
+      3
+     ]
+    }
+   },
+   "status": null,
+   "rule": "Construct world: no mercy, great rewards."
+  },
+  {
+   "id": "beast_primeval",
+   "name": "The Primeval Wilds",
+   "world": true,
+   "minRealm": 4,
+   "floors": [
+    4,
+    6
+   ],
+   "enemy": {
+    "kind": "beast",
+    "maxRealm": 7
+   },
+   "boss": [
+    "chaos_behemoth",
+    "void_roc"
+   ],
+   "intro": "Beyond the gate: ferns tall as pagodas, beasts older than sects. Everything here hunts.",
+   "text": {
+    "fight": [
+     "A thing with too many teeth.",
+     "The treeline moves, then charges."
+    ],
+    "trap": [
+     "A spore cloud blooms.",
+     "Roots coil around your legs."
+    ],
+    "treasure": [
+     "A nest of spirit eggs.",
+     "The bones of a great beast, still ringed with cores."
+    ],
+    "shrine": [
+     "A sleeping giant's warm side makes a good rest.",
+     "A spring that smells of lightning."
+    ]
+   },
+   "gold": [
+    150,
+    500
+   ],
+   "items": [
+    "beast_core",
+    "bone_marrow_elixir",
+    "thousand_year_ginseng"
+   ],
+   "clear": {
+    "gold": [
+     600,
+     1200
+    ],
+    "lifespan": 5,
+    "learnPath": {
+     "grade": [
+      2,
+      4
+     ]
+    }
+   },
+   "status": "poisoned",
+   "rule": "Primeval world: beasts are plentiful and huge."
+  },
+  {
+   "id": "mirror_court",
+   "name": "The Court of Mirrors",
+   "world": true,
+   "minRealm": 6,
+   "floors": [
+    5,
+    7
+   ],
+   "enemy": {
+    "kind": "human",
+    "maxRealm": 8
+   },
+   "boss": [
+    "sword_hermit",
+    "ancient_sovereign"
+   ],
+   "intro": "A palace of mirrors where every reflection is a stronger version of you. They have been waiting.",
+   "text": {
+    "fight": [
+     "Your reflection steps out and draws.",
+     "A mirrored sovereign nods and strikes."
+    ],
+    "trap": [
+     "The corridor folds on itself.",
+     "A reflection pulls you through the glass."
+    ],
+    "treasure": [
+     "A treasure only your reflection could reach.",
+     "A mirror full of coins."
+    ],
+    "shrine": [
+     "A mirror that shows what you could become.",
+     "A pool that stills the heart."
+    ]
+   },
+   "gold": [
+    400,
+    1000
+   ],
+   "items": [
+    "heavenly_dao_pill",
+    "elixir_of_life",
+    "heaven_pearl"
+   ],
+   "clear": {
+    "gold": [
+     2000,
+     4000
+    ],
+    "lifespan": 10,
+    "intelligence": 4,
+    "luck": 4
+   },
+   "status": null,
+   "rule": "A world of reflections: every foe is your equal."
+  }
+ ]
+}

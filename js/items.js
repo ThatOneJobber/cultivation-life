@@ -3,12 +3,13 @@
 
    A character has:
      p.inv   = { itemId: count }            everything owned
-     p.equip = { weapon, armor, talisman, ring }  itemId currently worn in each slot
+     p.equip = { weapon, armor, helm, boots, talisman, ring }
+     p.refine = { itemId: level }   how far each piece has been refined  itemId currently worn in each slot
 */
 (function () {
   const G = (globalThis.Game = globalThis.Game || {});
 
-  const SLOTS = ["weapon", "armor", "talisman", "ring"];
+  const SLOTS = ["weapon", "armor", "helm", "boots", "talisman", "ring"];
   // Bonuses equipment can give (the "mods" of an item):
   //   power       added to fight chances        guard      fraction of damage ignored (max 0.6)
   //   regen       extra health healed per year  qiMult     extra fraction of qi gained
@@ -40,6 +41,34 @@
     return after - before;
   }
 
+  const EQ = () => G.data.balance.equipment;
+  const refineLevel = (p, id) => (p.refine && p.refine[id]) || 0;
+  const refineMult = (p, id) => 1 + EQ().refine.bonus * refineLevel(p, id);
+  const refineCost = (p, id) => Math.round(EQ().refine.costBase * Math.pow(refineLevel(p, id) + 1, EQ().refine.costPow) * (1 + (def(id).price || 0) / 600));
+  const refineChance = (p, id) => Math.max(0.2, 1 - EQ().refine.failBase - EQ().refine.failPerLevel * refineLevel(p, id));
+
+  // Set bonuses from worn pieces: { sets: [{ id, name, n, total, bonus }], mods }
+  function setBonus(p) {
+    const cfg = EQ().sets || {}, out = { sets: [], mods: {} }, worn = {};
+    equippedIds(p).forEach(id => { const d = def(id); if (d && d.set) worn[d.set] = (worn[d.set] || 0) + 1; });
+    Object.keys(worn).forEach(sid => {
+      const c = cfg[sid], n = worn[sid];
+      const total = (G.data.items || []).filter(x => x.set === sid).length;
+      const bonus = n >= 3 ? c.three : n >= 2 ? c.two : null;
+      out.sets.push({ id: sid, name: c.name, n, total, bonus });
+      if (bonus) Object.keys(bonus).forEach(k => { out.mods[k] = (out.mods[k] || 0) + bonus[k]; });
+    });
+    return out;
+  }
+  // A rough single number for "which piece is better", used for comparisons and Equip best.
+  const W = { power: 1, guard: 60, regen: 2, qiMult: 100, breakBonus: 150, luck: 1.5, intelligence: 1.5, meditation: 80, safety: 150, vitality: 60 };
+  const rating = (p, id) => { const d = def(id); return d && d.mods ? Object.keys(d.mods).reduce((s, k) => s + d.mods[k] * (W[k] || 1) * refineMult(p, id), 0) : 0; };
+  function bestFor(p, slot) {
+    let best = null, v = -1;
+    Object.keys(p.inv).forEach(id => { const d = def(id); if (d && d.type === "equipment" && d.slot === slot && rating(p, id) > v) { v = rating(p, id); best = id; } });
+    return best;
+  }
+
   const equippedIds = p => SLOTS.map(s => p.equip[s]).filter(id => id && count(p, id) > 0);
 
   // Total bonus for a key from worn equipment, equipped techniques AND sect rank.
@@ -47,8 +76,10 @@
     let sum = (G.tech ? G.tech.mod(p, key) : 0) + (G.sects ? G.sects.mod(p, key) : 0) + (G.family ? G.family.mod(p, key) : 0) + (G.people ? G.people.mod(p, key) : 0) + (G.talents ? G.talents.mod(p, key) : 0) + (G.paths ? G.paths.mod(p, key) : 0) + (G.status ? G.status.mod(p, key) : 0) + (G.karma ? G.karma.mod(p, key) : 0);
     for (const id of equippedIds(p)) {
       const d = def(id);
-      if (d && d.mods && d.mods[key]) sum += d.mods[key];
+      if (d && d.mods && d.mods[key]) sum += d.mods[key] * refineMult(p, id);
     }
+    const sb = setBonus(p);
+    if (sb.mods[key]) sum += sb.mods[key];
     return CAPS[key] !== undefined ? Math.min(sum, CAPS[key]) : sum;
   }
 
@@ -82,5 +113,5 @@
   };
   const modText = (mods, scale) => Object.keys(mods).map(k => { const v = mods[k] * (scale || 1); return v < 0 ? NEG[k](-v) : FMT[k](v); }).join(", ");
 
-  G.items = { SLOTS, MOD_KEYS, def, count, total, add, mod, modText, equippedIds, all: () => G.data.items || [] };
+  G.items = { refineLevel, refineMult, refineCost, refineChance, setBonus, rating, bestFor, SLOTS, MOD_KEYS, def, count, total, add, mod, modText, equippedIds, all: () => G.data.items || [] };
 })();

@@ -2358,6 +2358,53 @@
      }
     }
    ]
+  },
+  {
+   "id": "delve_dungeon",
+   "group": "Wilderness",
+   "label": "Delve a dungeon",
+   "desc": "Pick a ruin or lair fit for your realm and go in, floor by floor. Retreat any time with your loot; fall, and it is gone.",
+   "if": [
+    "age>=14",
+    "health>=50",
+    "arts>=1"
+   ],
+   "outcomes": [
+    {
+     "text": "You gather your gear and go in.",
+     "effects": {
+      "raid": "random"
+     }
+    }
+   ]
+  },
+  {
+   "id": "study_war_texts",
+   "group": "Town",
+   "label": "Study war texts (60 gold)",
+   "desc": "Buy copies of the old masters, Eastern and Western, and read them closely.",
+   "if": [
+    "age>=12",
+    "gold>=60",
+    "intelligence>=35"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.55,
+     "text": "A passage clicks into place. A new strategy is yours.",
+     "effects": {
+      "learnStrategy": "random",
+      "intelligence": 1
+     }
+    },
+    {
+     "text": "You read until the candle dies. Nothing new, but your mind is sharper.",
+     "effects": {
+      "intelligence": 1
+     }
+    }
+   ],
+   "gold": 60
   }
  ]
 }

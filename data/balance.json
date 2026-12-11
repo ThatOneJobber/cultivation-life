@@ -245,5 +245,48 @@
   "guardShare": 0.75,
   "woundShare": 0.6
  },
- "secondEventChance": 0.35
+ "secondEventChance": 0.35,
+ "equipment": {
+  "refine": {
+   "max": 5,
+   "bonus": 0.12,
+   "costBase": 60,
+   "costPow": 1.7,
+   "failBase": 0.05,
+   "failPerLevel": 0.07,
+   "sellShare": 0.4
+  },
+  "sets": {
+   "thunder": {
+    "name": "Stormcaller",
+    "two": {
+     "power": 6
+    },
+    "three": {
+     "qiMult": 0.08,
+     "power": 6
+    }
+   },
+   "dragon": {
+    "name": "Dragonblood",
+    "two": {
+     "guard": 0.05
+    },
+    "three": {
+     "vitality": 0.2,
+     "guard": 0.05
+    }
+   },
+   "sage": {
+    "name": "Sage's Regalia",
+    "two": {
+     "intelligence": 4
+    },
+    "three": {
+     "meditation": 0.1,
+     "breakBonus": 0.03
+    }
+   }
+  }
+ }
 }

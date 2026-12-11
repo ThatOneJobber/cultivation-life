@@ -1,0 +1,181 @@
+[
+ {
+  "id": "gate_opens",
+  "text": "The air tears like silk above the market square. A gate of cold light hangs there, and through it you can see another sky.",
+  "choices": [
+   {
+    "label": "Step through",
+    "outcomes": [
+     {
+      "text": "You step through without looking back.",
+      "effects": {
+       "raid": "gate"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Throw a stone in first",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "The stone comes back as ash. You step through anyway, ready.",
+      "effects": {
+       "raid": "gate",
+       "luck": 1
+      }
+     },
+     {
+      "text": "It does not return. The gate closes with a sigh.",
+      "effects": {
+       "intelligence": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Walk away",
+    "outcomes": [
+     {
+      "text": "You walk away. Behind you, the gate closes quietly.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ],
+  "minAge": 16,
+  "minRealm": 1,
+  "weight": 0.5,
+  "once": false
+ },
+ {
+  "id": "war_scroll",
+  "text": "In a dead general's trunk you find a roll of bamboo slips, still tied in cord. Another scroll in a foreign hand lies under it.",
+  "choices": [
+   {
+    "label": "Read the bamboo slips",
+    "outcomes": [
+     {
+      "text": "Old strategy, hard won. You study it for a week.",
+      "effects": {
+       "learnStrategy": "random",
+       "intelligence": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Read the foreign scroll",
+    "outcomes": [
+     {
+      "text": "It is a strange tongue, but the diagrams speak.",
+      "effects": {
+       "learnStrategy": "random",
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sell both (80 gold)",
+    "outcomes": [
+     {
+      "text": "A scholar pays well.",
+      "effects": {
+       "gold": 80
+      }
+     }
+    ]
+   }
+  ],
+  "minAge": 14,
+  "weight": 0.6
+ },
+ {
+  "id": "veteran_teaches",
+  "text": "A scarred old soldier drinks at a roadside inn. He says he has fought in three wars and lost every one but the last.",
+  "choices": [
+   {
+    "label": "Ask him to teach you (30 gold)",
+    "if": [
+     "gold>=30"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "He draws a map in spilled wine and explains it, move by move.",
+      "effects": {
+       "gold": -30,
+       "learnStrategy": "random"
+      }
+     },
+     {
+      "text": "He talks all night. You remember very little of it.",
+      "effects": {
+       "gold": -30,
+       "intelligence": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Listen quietly",
+    "outcomes": [
+     {
+      "text": "You pick up one useful idea.",
+      "effects": {
+       "intelligence": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave him to it",
+    "outcomes": [
+     {
+      "text": "You leave him to his wine.",
+      "effects": {}
+     }
+    ]
+   }
+  ],
+  "minAge": 14,
+  "weight": 0.8
+ },
+ {
+  "id": "old_ruin_door",
+  "text": "A rockfall exposes an iron door set into the hillside, warm to the touch. Qi leaks from the seams.",
+  "choices": [
+   {
+    "label": "Force it open",
+    "outcomes": [
+     {
+      "text": "The door gives way with a groan.",
+      "effects": {
+       "raid": "random"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Mark the spot and leave",
+    "outcomes": [
+     {
+      "text": "You mark the place on your map.",
+      "effects": {
+       "luck": 1
+      }
+     }
+    ]
+   }
+  ],
+  "minAge": 15,
+  "minRealm": 1,
+  "weight": 0.7,
+  "if": [
+   "health>=50"
+  ]
+ }
+]

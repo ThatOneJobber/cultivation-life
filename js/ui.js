@@ -171,6 +171,16 @@
       addBtn(a, "Reincarnate", () => reincarnate(), "primary");
       return;
     }
+    if (p.pending === G.raids.PENDING && p.raid) {
+      const rc = G.raids.current(p), nm = rc.d.name;
+      a.appendChild(el("div", "prompt", (rc.d.world ? "Another world: " : "Raid: ") + nm + " · floor " + (p.raid.floor + 1) + " of " + rc.total));
+      a.appendChild(el("div", "ds", rc.d.rule || rc.d.intro));
+      a.appendChild(el("div", "ds term", "Loot so far: " + rc.loot + " (lost if you fall)"));
+      a.appendChild(el("div", "ds", (rc.next === "boss" ? "The master of this place waits." : "The passage continues.") + " Health " + p.stats.health + "."));
+      addBtn(a, p.raid.floor + 1 >= rc.total ? "⚔ Face the master" : "➡ Press on", act(E.raidPress), "gold");
+      addBtn(a, "🏃 Retreat with the loot", act(E.raidRetreat), "choice");
+      return;
+    }
     if (p.pending === G.tournament.PENDING) {
       a.appendChild(el("div", "prompt", "The recruiters make their offers"));
       p.offers.forEach((o, i) => {
@@ -257,17 +267,26 @@
       renderSystem(card, p);
     } else if (bagTab === "bag") {
       card.appendChild(el("h3", "", "Equipment"));
+      const hb = el("div", "btnrow");
+      hb.appendChild(button("⚙ Equip best", bagAct(E.equipBest)));
+      card.appendChild(hb);
       I.SLOTS.forEach(slot => {
         const id = p.equip[slot], d = id && I.def(id);
         const row = el("div", "irow");
         row.appendChild(el("span", "slot", slot));
         const info = el("div", "info");
-        info.appendChild(el("div", "nm", d ? d.name : "(empty)"));
-        if (d) info.appendChild(el("div", "ds", d.desc));
-        row.appendChild(info);
-        if (d) row.appendChild(button("Remove", bagAct(() => E.unequipSlot(slot))));
+        const lv = d ? I.refineLevel(p, id) : 0;
+        info.appendChild(el("div", "nm", d ? d.name + (lv ? " +" + lv : "") : "(empty)"));
+        if (d) {
+          info.appendChild(el("div", "ds", d.desc + (lv ? " Refined: effects ×" + I.refineMult(p, id).toFixed(2) + "." : "") + (d.set ? " (" + D.balance.equipment.sets[d.set].name + " set)" : "")));
+          if (lv < D.balance.equipment.refine.max) row.appendChild(button("Refine " + I.refineCost(p, id) + "g (" + Math.round(I.refineChance(p, id) * 100) + "%)", bagAct(() => E.refineItem(id)), p.gold < I.refineCost(p, id)));
+          row.appendChild(button("Remove", bagAct(() => E.unequipSlot(slot))));
+        }
+        row.insertBefore(info, row.children[1] || null);
         card.appendChild(row);
       });
+      const sb = I.setBonus(p);
+      sb.sets.forEach(s => card.appendChild(el("div", "note", "✦ " + s.name + " " + s.n + "/" + s.total + (s.bonus ? ": " + I.modText(s.bonus) : ": wear 2 pieces for a bonus"))));
 
       card.appendChild(el("h3", "", "Items"));
       // Worn gear is already shown under Equipment, so only list spares here.
@@ -282,8 +301,14 @@
         else {
           const worn = p.equip[d.slot] === d.id;
           btns.push(button(worn ? "Worn" : "Equip", bagAct(() => E.equipItem(d.id)), worn));
+          if (!(p.equip[d.slot] === d.id && p.inv[d.id] === 1)) btns.push(button("Sell", bagAct(() => E.sellItem(d.id))));
         }
-        card.appendChild(itemRow(d, p.inv[d.id], btns));
+        const row = itemRow(d, p.inv[d.id], btns);
+        if (d.type === "equipment" && p.equip[d.slot] !== d.id) {
+          const cur = p.equip[d.slot], diff = Math.round(I.rating(p, d.id) - (cur ? I.rating(p, cur) : 0));
+          row.querySelector(".info").appendChild(el("div", "ds term", (cur ? "Compared with your " + I.def(cur).name + ": " : "Slot is empty: ") + (diff > 0 ? "better (+" + diff + ")" : diff < 0 ? "worse (" + diff + ")" : "about equal")));
+        }
+        card.appendChild(row);
       });
       const bonus = I.mod(p, "power");
       if (bonus) card.appendChild(el("div", "note", "Fighting power from equipment: +" + bonus));
@@ -487,6 +512,31 @@
   const PA_has = (p, id) => G.paths.has(p, id);
   const T_NAMES = { attack: "Attack", defense: "Defense", support: "Support", vitality: "Vitality" };
 
+  function renderStrategies(card, p) {
+    const SG = G.strategies, eq = SG.equipped(p), slots = SG.slots(p);
+    card.appendChild(el("h3", "", "Battle strategies"));
+    card.appendChild(el("div", "note", "Battles play out on their own, but you decide how your character fights. Equipped " + eq.length + " of " + slots + " strategy slots. Strategies are learned over time (insight, study, victories) and grow stronger with use."));
+    const known = SG.all().filter(d => SG.known(p, d.id));
+    known.forEach(d => {
+      const worn = eq.includes(d.id), row = el("div", "irow" + (worn ? " worn" : "")), info = el("div", "info");
+      const nm = el("div", "nm", d.name); nm.appendChild(el("i", "", " · " + d.culture + " · level " + SG.level(p, d.id)));
+      info.appendChild(nm);
+      info.appendChild(el("div", "ds", d.desc));
+      info.appendChild(el("div", "ds term", d.source));
+      row.appendChild(info);
+      row.appendChild(worn ? button("Set aside", bagAct(() => E.strategyToggle(d.id))) : button(eq.length >= slots ? "No slot" : "Use", bagAct(() => E.strategyToggle(d.id)), eq.length >= slots));
+      card.appendChild(row);
+    });
+    if (!known.length) card.appendChild(el("div", "note", "You know no strategies yet. Insight comes with age and intelligence; you can also study war texts from the Do tab."));
+    const sks = T.equipped(p).map(T.def).filter(Boolean);
+    if (sks.length) {
+      card.appendChild(el("div", "note", "Skills you bring to battle (tap to keep one out of fights):"));
+      const r = el("div", "btnrow");
+      sks.forEach(d => { const off = (p.skillOff || []).includes(d.id); r.appendChild(button((off ? "✗ " : "✓ ") + d.name, bagAct(() => E.skillToggle(d.id)))); });
+      card.appendChild(r);
+    }
+  }
+
   function renderArts(card, p) {
     renderPaths(card, p);
     card.appendChild(el("h3", "", "Arts"));
@@ -502,6 +552,7 @@
       if (worn) row.classList.add("worn");
       card.appendChild(row);
     });
+    renderStrategies(card, p);
     card.appendChild(el("div", "note", known.length ? "Find more arts in sect pavilions and rare events, or buy common manuals at the Market." : "You know no arts. A mortal cannot cultivate without a manual. Someone may take an interest in you, or you may find one by chance."));
   }
 

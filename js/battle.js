@@ -82,7 +82,8 @@
   }
 
   function playerSkills(p) {
-    return G.tech.equipped(p).map(id => skillOf(G.tech.def(id), G.tech.scale(p, id), p.realm)).concat(G.paths.battleDefs(p).map(b => skillOf(b.def, b.scale, p.realm)));
+    const off = p.skillOff || [];
+    return G.tech.equipped(p).map(id => skillOf(G.tech.def(id), G.tech.scale(p, id), p.realm)).concat(G.paths.battleDefs(p).map(b => skillOf(b.def, b.scale, p.realm))).filter(s => !off.includes(s.id));
   }
 
   function foeSkills(def, realm) {
@@ -113,6 +114,8 @@
       me: { realm: p.realm, hp: myHp, max: myMax, startHp: myHp, startHealth: health, en: myEn, enMax: myEn, fx: newFx() },
       turn: 1, over: null, log: [(def.intro || def.name + " stands in your way.")]
     };
+    const eq = G.strategies.equipped(p);
+    if (eq.length) p.battle.log.push("Strategy: " + eq.map(id => G.strategies.def(id).name).join(", ") + ".");
     p.pending = PENDING;
     return true;
   }
@@ -124,11 +127,12 @@
   function strike(b, who, a, t, aInfo, tInfo, base, sk) {
     const c = cfg();
     const dodge = t.fx.dodge;
+    if (!dodge && tInfo.dodgeAdd && U.random() < tInfo.dodgeAdd) { line(b, tInfo.name + " read the blow and slip away."); return 0; }
     if (dodge && U.random() < dodge.chance) { line(b, tInfo.name + " slips away from " + (sk ? sk.name : "the blow") + "."); return 0; }
     let dmg = base * (1 + Math.min(aInfo.power, c.powerCap) / c.powerDiv) * (0.9 + U.random() * 0.2);
     if (a.fx.buff) dmg *= a.fx.buff.mult;
     if (a.fx.curse) dmg *= a.fx.curse.mult;
-    const critP = c.crit.base + aInfo.luck * c.crit.luck + (sk && sk.crit ? sk.crit : 0);
+    const critP = c.crit.base + aInfo.luck * c.crit.luck + (sk && sk.crit ? sk.crit : 0) + (aInfo.critAdd || 0);
     let crit = false;
     if (U.random() < critP) { dmg *= c.crit.mult; crit = true; }
     let red = 0;
@@ -162,10 +166,11 @@
     if (sk.revive) c.fx.revive = sk.revive;
   }
 
-  const meInfo = p => ({ name: "You", power: G.items.mod(p, "power"), luck: G.cond.value(p, "luck"), guard: Math.min(cfg().guardCap, G.items.mod(p, "guard") * cfg().guardShare), dmgMult: 1 });
-  const foeInfo = (b, def) => ({ name: def.name, power: def.power || 0, luck: def.luck || 10, guard: def.guard || 0, dmgMult: def.dmg || 1 });
+  const meInfo = p => { const m = G.strategies.mods(p, p.battle); return { name: "You", power: G.items.mod(p, "power"), luck: G.cond.value(p, "luck"), guard: Math.max(0, Math.min(cfg().guardCap + 0.15, G.items.mod(p, "guard") * cfg().guardShare + m.guard)), dmgMult: 1 + m.dmg, critAdd: m.crit, dodgeAdd: m.dodge }; };
+  const foeInfo = (b, def, p) => ({ name: def.name, power: def.power || 0, luck: def.luck || 10, guard: def.guard || 0, dmgMult: (def.dmg || 1) * (1 + (p ? G.strategies.mods(p, b).foeDmg : 0)) });
 
-  function tick(c) {
+  function tick(c, extra) {
+    if (extra) { c.en = Math.max(0, Math.min(c.enMax, c.en + (extra.en || 0))); if (extra.heal) c.hp = Math.min(c.max, c.hp + Math.round(c.max * extra.heal)); }
     ["guard", "dodge", "buff", "curse"].forEach(k => { if (c.fx[k] && --c.fx[k].turns <= 0) delete c.fx[k]; });
     c.en = Math.min(c.enMax, c.en + cfg().energyRegen);
   }
@@ -174,7 +179,7 @@
   function doAction(p, who, action) {
     const b = p.battle, foeD = foeDefOf(b);
     const a = who === "me" ? b.me : b.foe, t = who === "me" ? b.foe : b.me;
-    const aInfo = who === "me" ? meInfo(p) : foeInfo(b, foeD), tInfo = who === "me" ? foeInfo(b, foeD) : meInfo(p);
+    const aInfo = who === "me" ? meInfo(p) : foeInfo(b, foeD, p), tInfo = who === "me" ? foeInfo(b, foeD, p) : meInfo(p);
     if (a.fx.stun) { delete a.fx.stun; line(b, aInfo.name + (who === "me" ? " are" : " is") + " stunned and lose" + (who === "me" ? "" : "s") + " the turn."); return; }
     const c = cfg();
     if (action.type === "defend") {
@@ -215,7 +220,7 @@
 
   function fleeChance(p) {
     const b = p.battle, c = cfg();
-    return U.clamp(c.fleeBase + G.cond.value(p, "luck") * c.fleeLuck - (b.foe.realm - p.realm) * c.fleePerRealmGap, 0.1, 0.9);
+    return U.clamp(c.fleeBase + G.cond.value(p, "luck") * c.fleeLuck - (b.foe.realm - p.realm) * c.fleePerRealmGap + G.strategies.mods(p, b).flee, 0.05, 0.95);
   }
 
   // The enemy decides what to do.
@@ -280,7 +285,8 @@
     doAction(p, "foe", foeChoice(p));
     if (b.me.hp <= 0) return end(p, "lose");
     if (b.foe.hp <= 0) return end(p, "win");
-    tick(b.me); tick(b.foe);
+    const sm = G.strategies.mods(p, b);
+    tick(b.me, { en: sm.regen, heal: sm.heal }); tick(b.foe, { en: -sm.foeEn });
     b.turn++;
     if (b.turn > cfg().turnLimit) { line(b, "Both of you are spent. The fight ends in a draw and you part ways."); end(p, "flee"); }
   }

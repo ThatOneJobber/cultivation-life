@@ -135,7 +135,8 @@
   "mods": {
    "intelligence": 8,
    "breakBonus": 0.05
-  }
+  },
+  "set": "sage"
  },
  {
   "id": "cold_iron_saber",
@@ -159,7 +160,8 @@
    "power": 22
   },
   "price": 650,
-  "minRealm": 3
+  "minRealm": 3,
+  "set": "thunder"
  },
  {
   "id": "void_splitter",
@@ -205,7 +207,8 @@
    "regen": 2
   },
   "price": 900,
-  "minRealm": 3
+  "minRealm": 3,
+  "set": "dragon"
  },
  {
   "id": "starfall_vestments",
@@ -309,7 +312,8 @@
   "mods": {
    "power": 12,
    "guard": 0.1
-  }
+  },
+  "set": "dragon"
  },
  {
   "id": "greater_healing_pill",
@@ -636,5 +640,131 @@
    "luck": 14
   },
   "price": 1100
+ },
+ {
+  "id": "iron_cap",
+  "name": "Iron Cap",
+  "type": "equipment",
+  "slot": "helm",
+  "desc": "Reduces damage by 4%.",
+  "mods": {
+   "guard": 0.04
+  },
+  "price": 70,
+  "minRealm": 0
+ },
+ {
+  "id": "hunters_boots",
+  "name": "Hunter's Boots",
+  "type": "equipment",
+  "slot": "boots",
+  "desc": "A little luck on the road: +2 luck.",
+  "mods": {
+   "luck": 2
+  },
+  "price": 80,
+  "minRealm": 0
+ },
+ {
+  "id": "stone_greaves",
+  "name": "Stone Greaves",
+  "type": "equipment",
+  "slot": "boots",
+  "desc": "Reduces damage by 6%.",
+  "mods": {
+   "guard": 0.06
+  },
+  "price": 220,
+  "minRealm": 1
+ },
+ {
+  "id": "jade_circlet",
+  "name": "Jade Circlet",
+  "type": "equipment",
+  "slot": "helm",
+  "desc": "+3 intelligence.",
+  "mods": {
+   "intelligence": 3
+  },
+  "price": 300,
+  "minRealm": 2
+ },
+ {
+  "id": "wind_boots",
+  "name": "Boots of Wind",
+  "type": "equipment",
+  "slot": "boots",
+  "desc": "+3 luck and a little extra power.",
+  "mods": {
+   "luck": 3,
+   "power": 3
+  },
+  "price": 420,
+  "minRealm": 2
+ },
+ {
+  "id": "storm_crown",
+  "name": "Storm Crown",
+  "type": "equipment",
+  "slot": "helm",
+  "desc": "Stormcaller set. +4 power.",
+  "mods": {
+   "power": 4
+  },
+  "price": 900,
+  "minRealm": 3,
+  "set": "thunder"
+ },
+ {
+  "id": "thunder_greaves",
+  "name": "Thunder Greaves",
+  "type": "equipment",
+  "slot": "boots",
+  "desc": "Stormcaller set. +3% qi gain.",
+  "mods": {
+   "qiMult": 0.03
+  },
+  "price": 900,
+  "minRealm": 3,
+  "set": "thunder"
+ },
+ {
+  "id": "dragon_helm",
+  "name": "Dragonhorn Helm",
+  "type": "equipment",
+  "slot": "helm",
+  "desc": "Dragonblood set. 6% less damage.",
+  "mods": {
+   "guard": 0.06
+  },
+  "price": 1500,
+  "minRealm": 4,
+  "set": "dragon"
+ },
+ {
+  "id": "sage_crown",
+  "name": "Sage's Crown",
+  "type": "equipment",
+  "slot": "helm",
+  "desc": "Sage's Regalia set. +3 intelligence.",
+  "mods": {
+   "intelligence": 3
+  },
+  "price": 1200,
+  "minRealm": 4,
+  "set": "sage"
+ },
+ {
+  "id": "sage_sandals",
+  "name": "Sage's Sandals",
+  "type": "equipment",
+  "slot": "boots",
+  "desc": "Sage's Regalia set. Safer meditation.",
+  "mods": {
+   "safety": 0.02
+  },
+  "price": 1200,
+  "minRealm": 4,
+  "set": "sage"
  }
 ]

@@ -31,7 +31,7 @@ const meditateRate = medArg ? parseFloat(medArg.slice(11)) : 1; // share of year
 
 const ctx = vm.createContext({ console, Math });
 vm.runInContext("globalThis.Game = {}", ctx);
-for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js", "js/people.js", "js/activities.js", "js/talents.js", "js/paths.js", "js/status.js", "js/quests.js", "js/tournament.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"]) {
+for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js", "js/people.js", "js/activities.js", "js/talents.js", "js/paths.js", "js/status.js", "js/strategies.js", "js/raids.js", "js/quests.js", "js/tournament.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"]) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 }
 const G = ctx.Game, X = ctx.Game.sects, S = G.state, E = G.engine, C = G.cond, U = G.util, D = G.data, I = G.items, T = G.tech;
@@ -119,6 +119,7 @@ function startLife() {
   for (const id of grant) T.learn(S.p, id); }
 
 const pathStats = { n: 0, tier: 0, evolved: 0, ids: {} };
+const raidStats = { n: 0, out: 0, clear: 0 };
 const offerStats = { n: 0, signed: 0 };
 startLife();
 for (let l = 0; l < lives; l++) {
@@ -130,6 +131,7 @@ for (let l = 0; l < lives; l++) {
     if (!S.p.alive) break;
     if (p.battle) { battleStats.n++; G.battle.auto(p); }
     else if (p.pending === G.tournament.PENDING) { offerStats.n++; if (U.chance(0.6)) { offerStats.signed++; E.acceptOffer(U.rand(0, p.offers.length - 1)); } else E.declineOffers(); }
+    else if (p.pending === G.raids.PENDING) { raidStats.n++; const hp = p.stats.health; if (hp < 45 || (p.raid.floor >= 1 && U.chance(0.2))) { E.raidRetreat(); raidStats.out++; } else E.raidPress(); if (!p.raid && p.alive && p.flags.raided === p.age) raidStats.clear++; }
     else if (p.pending) {
       eventCount[p.pending] = (eventCount[p.pending] || 0) + 1;
       const ev = E.eventById(p.pending);
@@ -204,6 +206,7 @@ Object.entries(sectStats).sort((x, y) => y[1].n - x[1].n).forEach(([k, st]) =>
   console.log("  " + k.padEnd(24) + String(st.n).padStart(5) + "  " + pct(st.n).padStart(6) + "   realm "+DEEP+"+ " + (st.asc / st.n * 100).toFixed(1).padStart(5) + "%" + (k === "(no sect)" ? "" : "   final ranks " + st.rank.join("/"))));
 const mTotal = Object.values(missionCount).reduce((a, b) => a + b, 0);
 if (mTotal) console.log("Missions taken: " + mTotal + " (" + (mTotal / lives).toFixed(1) + "/life). Least taken: " + Object.entries(missionCount).sort((x, y) => x[1] - y[1]).slice(0, 3).map(([k, v]) => k + " (" + v + ")").join(", "));
+console.log("Raid floors played: " + raidStats.n + ", retreats " + raidStats.out + ", clears " + raidStats.clear + ".");
 console.log("Tournament offers answered: " + offerStats.n + ", contracts signed: " + offerStats.signed);
 
 console.log("\nFamily: " + (famStats.partner / lives * 100).toFixed(1) + "% had a partner, " + (famStats.withKids / lives * 100).toFixed(1) + "% had children (" + (famStats.kids / lives).toFixed(2) + " per life)." +

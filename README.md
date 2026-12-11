@@ -133,6 +133,12 @@ Requires [Node.js](https://nodejs.org) 16 or newer for the tools. The game itsel
 - Recruiters score you by cultivation, wealth, talent, placing, stats and fighting record (`scout` in `js/tournament.js`).
 - Genetics: children mix parents' stats, roots and talents; partners have rich profiles.
 
+## v0.20 highlights
+
+- Dungeon raids and gates to other worlds (`data/dungeons.json`, `js/raids.js`): floor-by-floor runs with push-on/retreat choices.
+- Battle strategies (`data/strategies.json`, `js/strategies.js`): 20 Chinese and European strategies, learned over time and equipped in slots; skills can be toggled off.
+- Equipment: helm and boots slots, refinement, set bonuses, comparison, sell and Equip best (`balance.json` > `equipment`).
+
 ## Roadmap
 
 - [x] Playable core loop, 29 events, 3 story chains, realms, reincarnation

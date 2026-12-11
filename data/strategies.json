@@ -1,0 +1,364 @@
+{
+ "config": {
+  "baseSlots": 1,
+  "slotRealms": [
+   3,
+   6
+  ],
+  "levelUses": 5,
+  "maxLevel": 5,
+  "levelBonus": 0.2,
+  "insightChance": 0.06,
+  "studyCost": 60,
+  "winLearnChance": 0.05
+ },
+ "strategies": [
+  {
+   "id": "know_the_enemy",
+   "name": "Know Your Enemy",
+   "culture": "Chinese",
+   "source": "Sun Tzu, The Art of War",
+   "desc": "Study the foe before striking. Your blows find weak points.",
+   "grade": 1,
+   "mods": {
+    "crit": 0.08
+   },
+   "when": {},
+   "learn": {
+    "minInt": 40
+   }
+  },
+  {
+   "id": "strike_unprepared",
+   "name": "Strike Where Unprepared",
+   "culture": "Chinese",
+   "source": "Sun Tzu, The Art of War",
+   "desc": "Open with a blow when the enemy has not settled.",
+   "grade": 1,
+   "mods": {
+    "dmg": 0.3
+   },
+   "when": {
+    "turnMax": 3
+   },
+   "learn": {
+    "minInt": 35
+   }
+  },
+  {
+   "id": "hide_dagger",
+   "name": "The Dagger Behind the Smile",
+   "culture": "Chinese",
+   "source": "Thirty-Six Stratagems",
+   "desc": "A friendly face, then one terrible first strike.",
+   "grade": 2,
+   "mods": {
+    "dmg": 0.7,
+    "crit": 0.25
+   },
+   "when": {
+    "turnMax": 1
+   },
+   "learn": {
+    "minInt": 50,
+    "minWins": 3
+   }
+  },
+  {
+   "id": "feign_weakness",
+   "name": "Feign Weakness",
+   "culture": "Chinese",
+   "source": "Thirty-Six Stratagems",
+   "desc": "Look beaten, then turn. Stronger when hurt.",
+   "grade": 2,
+   "mods": {
+    "dmg": 0.25,
+    "guard": 0.1
+   },
+   "when": {
+    "hpBelow": 0.5
+   },
+   "learn": {
+    "minInt": 45,
+    "minWins": 2
+   }
+  },
+  {
+   "id": "besiege_wei",
+   "name": "Besiege Wei, Rescue Zhao",
+   "culture": "Chinese",
+   "source": "Thirty-Six Stratagems",
+   "desc": "Against a stronger foe, strike where they are thin.",
+   "grade": 2,
+   "mods": {
+    "guard": 0.12,
+    "dmg": 0.15
+   },
+   "when": {
+    "foeStronger": 1
+   },
+   "learn": {
+    "minInt": 50,
+    "minRealm": 1
+   }
+  },
+  {
+   "id": "startle_snake",
+   "name": "Beat the Grass, Startle the Snake",
+   "culture": "Chinese",
+   "source": "Thirty-Six Stratagems",
+   "desc": "Rattle the foe and bleed their energy every round.",
+   "grade": 1,
+   "mods": {
+    "foeEn": 3
+   },
+   "when": {},
+   "learn": {
+    "minInt": 40
+   }
+  },
+  {
+   "id": "empty_city",
+   "name": "The Empty Fortress",
+   "culture": "Chinese",
+   "source": "Thirty-Six Stratagems",
+   "desc": "A calm face in ruin. Easier to flee, harder to hit when near defeat.",
+   "grade": 2,
+   "mods": {
+    "flee": 0.25,
+    "guard": 0.2
+   },
+   "when": {
+    "hpBelow": 0.35
+   },
+   "learn": {
+    "minInt": 55
+   }
+  },
+  {
+   "id": "loot_burning",
+   "name": "Loot a Burning House",
+   "culture": "Chinese",
+   "source": "Thirty-Six Stratagems",
+   "desc": "When the foe is failing, strike harder to finish.",
+   "grade": 2,
+   "mods": {
+    "dmg": 0.35
+   },
+   "when": {
+    "foeHpBelow": 0.35
+   },
+   "learn": {
+    "minInt": 45,
+    "minWins": 4
+   }
+  },
+  {
+   "id": "burn_boats",
+   "name": "Burn the Boats",
+   "culture": "Chinese",
+   "source": "Xiang Yu, Battle of Julu",
+   "desc": "No retreat. Fierce when near death, reckless always.",
+   "grade": 3,
+   "mods": {
+    "dmg": 0.6,
+    "guard": -0.1,
+    "flee": -0.4
+   },
+   "when": {
+    "hpBelow": 0.3
+   },
+   "learn": {
+    "minInt": 35,
+    "minRealm": 2
+   }
+  },
+  {
+   "id": "racehorses",
+   "name": "Tian Ji's Racehorses",
+   "culture": "Chinese",
+   "source": "Sun Bin, Art of War",
+   "desc": "Spend your weaker strength first, keep the best for last: energy returns faster.",
+   "grade": 3,
+   "mods": {
+    "regen": 2.5
+   },
+   "when": {},
+   "learn": {
+    "minInt": 60,
+    "minRealm": 2
+   }
+  },
+  {
+   "id": "phalanx",
+   "name": "The Shield Wall",
+   "culture": "European",
+   "source": "Greek hoplite phalanx",
+   "desc": "Hold the line. Damage is blunted all fight.",
+   "grade": 1,
+   "mods": {
+    "guard": 0.12
+   },
+   "when": {},
+   "learn": {
+    "minInt": 30
+   }
+  },
+  {
+   "id": "fabian_delay",
+   "name": "Fabian Delay",
+   "culture": "European",
+   "source": "Fabius Maximus, Punic Wars",
+   "desc": "Never meet strength with strength. Wear them down and slip away.",
+   "grade": 1,
+   "mods": {
+    "heal": 0.02,
+    "flee": 0.15,
+    "dmg": -0.05
+   },
+   "when": {},
+   "learn": {
+    "minInt": 40
+   }
+  },
+  {
+   "id": "oblique_order",
+   "name": "The Oblique Order",
+   "culture": "European",
+   "source": "Epaminondas, Leuctra",
+   "desc": "Mass your strength on one wing. Powerful against a stronger foe.",
+   "grade": 2,
+   "mods": {
+    "dmg": 0.3
+   },
+   "when": {
+    "foeStronger": 1
+   },
+   "learn": {
+    "minInt": 55,
+    "minRealm": 1
+   }
+  },
+  {
+   "id": "cannae",
+   "name": "The Double Envelopment",
+   "culture": "European",
+   "source": "Hannibal, Cannae",
+   "desc": "Let them push, then close the jaws. Lethal from the fourth round.",
+   "grade": 3,
+   "mods": {
+    "dmg": 0.45,
+    "crit": 0.1
+   },
+   "when": {
+    "turnMin": 4
+   },
+   "learn": {
+    "minInt": 65,
+    "minRealm": 2,
+    "minWins": 5
+   }
+  },
+  {
+   "id": "legion_drill",
+   "name": "Legion Drill",
+   "culture": "European",
+   "source": "Vegetius, De Re Militari",
+   "desc": "Discipline and rotation. Tireless, and hard to rattle.",
+   "grade": 1,
+   "mods": {
+    "regen": 1.5,
+    "guard": 0.05
+   },
+   "when": {},
+   "learn": {
+    "minInt": 35
+   }
+  },
+  {
+   "id": "prince_cunning",
+   "name": "The Fox and the Lion",
+   "culture": "European",
+   "source": "Machiavelli, The Prince",
+   "desc": "Be a fox to see the snares, a lion to frighten wolves. Cunning wins.",
+   "grade": 2,
+   "mods": {
+    "crit": 0.1,
+    "dmg": 0.15
+   },
+   "when": {},
+   "learn": {
+    "minInt": 60
+   }
+  },
+  {
+   "id": "interior_lines",
+   "name": "Interior Lines",
+   "culture": "European",
+   "source": "Napoleon's campaigns",
+   "desc": "Strike one enemy, then the other, before they unite. Quick starts and sudden finishes.",
+   "grade": 2,
+   "mods": {
+    "dmg": 0.25
+   },
+   "when": {
+    "turnMax": 2
+   },
+   "learn": {
+    "minInt": 50,
+    "minRealm": 1
+   }
+  },
+  {
+   "id": "center_gravity",
+   "name": "The Centre of Gravity",
+   "culture": "European",
+   "source": "Clausewitz, On War",
+   "desc": "Find the one thing the enemy cannot lose, and strike it. Always stronger, always sharper.",
+   "grade": 3,
+   "mods": {
+    "dmg": 0.2,
+    "crit": 0.1,
+    "guard": 0.05
+   },
+   "when": {},
+   "learn": {
+    "minInt": 75,
+    "minRealm": 3,
+    "minWins": 8
+   }
+  },
+  {
+   "id": "fog_of_war",
+   "name": "Fog of War",
+   "culture": "European",
+   "source": "Clausewitz, On War",
+   "desc": "Embrace uncertainty: a chance to dodge any blow.",
+   "grade": 2,
+   "mods": {
+    "dodge": 0.1
+   },
+   "when": {},
+   "learn": {
+    "minInt": 55
+   }
+  },
+  {
+   "id": "art_of_no_war",
+   "name": "To Win Without Fighting",
+   "culture": "Chinese",
+   "source": "Sun Tzu, The Art of War",
+   "desc": "The supreme excellence. Foes strike with less conviction.",
+   "grade": 3,
+   "mods": {
+    "foeDmg": -0.18,
+    "flee": 0.2
+   },
+   "when": {},
+   "learn": {
+    "minInt": 70,
+    "minRealm": 3
+   }
+  }
+ ]
+}

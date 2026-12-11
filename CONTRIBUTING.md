@@ -311,3 +311,10 @@ Give the follow-up a high `weight` and `once: true` so it shows up reasonably so
 Only submit assets you made yourself or that are CC0 / CC-BY, and credit the author in `CREDITS.md`.
 
 The game currently ships no audio or image files: sounds and music are generated in `js/audio.js`, and the app icon (`icons/icon.svg`) is plain geometry. If you change the icon, re-render the PNGs from the SVG at 180, 192 and 512 px (plus a maskable 512 with 20% padding). Keep the sound code small and quiet by default.
+
+
+## Dungeons, worlds and strategies
+
+- `data/dungeons.json`: each dungeon has `floors` [min, max], `enemy` {kind, maxRealm}, a `boss` list of enemy ids, flavour `text` for fight/trap/treasure/shrine, `gold`, loot `items`, `clear` effects and an optional `status`. Set `"world": true` for a gate world. Start one from any outcome with the effect `"raid": "random" | "gate" | "<dungeon id>"`.
+- `data/strategies.json`: `mods` (dmg, guard, crit, regen, heal, foeDmg, foeEn, flee, dodge), optional `when` (turnMax, turnMin, hpBelow, foeStronger, foeHpBelow) and `learn` requirements. Teach one with the effect `"learnStrategy": "random" | "<id>"`.
+- Equipment sets: give an item `"set": "<id>"` and define the set in `balance.json` under `equipment.sets`.

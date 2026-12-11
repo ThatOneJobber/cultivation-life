@@ -39,7 +39,7 @@
       deathCause: null, retired: false, eventCount: 0
     });
     p.talents = G.talents.roll(heir);
-    p.paths = []; p.pathsEver = 0; p.ethos = []; p.status = []; p.customArts = {}; p.estate = { land: 0, disciples: 0 };
+    p.paths = []; p.pathsEver = 0; p.ethos = []; p.status = []; p.refine = {}; p.strats = {}; p.stratEquip = []; p.skillOff = []; p.raid = null; p.customArts = {}; p.estate = { land: 0, disciples: 0 };
     G.karma.applyStart(p);
     D.balance.techniques.starter.forEach(id => G.tech.learn(p, id));
     const born = heir ? null : rollBackground(p);
@@ -144,6 +144,11 @@
     G.quests.ensure(p);
     G.paths.ensure(p);
     G.status.ensure(p);
+    G.strategies.ensure(p);
+    if (!p.refine) p.refine = {};
+    G.items.SLOTS.forEach(sl => { if (p.equip[sl] === undefined) p.equip[sl] = null; });
+    if (p.pending === "__raid__" && !p.raid) p.pending = null;
+    if (p.raid && !G.raids.def(p.raid.id)) { p.raid = null; if (p.pending === "__raid__") p.pending = null; }
     if (p.negotiate === undefined) p.negotiate = null;
     if (!p.sect) p.negotiate = null;
     if (!p.customArts) p.customArts = {};
