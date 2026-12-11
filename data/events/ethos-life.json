@@ -1,0 +1,1066 @@
+[
+ {
+  "id": "ethos_beggar",
+  "text": "A beggar at the crossroads holds out a bowl. His eyes follow your purse.",
+  "weight": 3,
+  "minAge": 10,
+  "choices": [
+   {
+    "label": "Give a coin",
+    "outcomes": [
+     {
+      "text": "He bows three times and tells you your future is bright. He is probably lying.",
+      "effects": {
+       "gold": -2,
+       "karma": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Walk past",
+    "outcomes": [
+     {
+      "text": "You pass, and the bowl stays out behind you.",
+      "effects": {
+       "karma": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Give him your meal",
+    "outcomes": [
+     {
+      "text": "He eats slowly, and says a prayer for you that you do not quite catch. You feel lighter.",
+      "effects": {
+       "karma": 3,
+       "luck": 2
+      }
+     }
+    ],
+    "if": [
+     "ethos:compassionate"
+    ]
+   },
+   {
+    "label": "Take his bowl",
+    "outcomes": [
+     {
+      "text": "You take what he has with a smile. The street is very quiet.",
+      "effects": {
+       "gold": 3,
+       "karma": -4
+      }
+     }
+    ],
+    "if": [
+     "ethos:predatory"
+    ]
+   },
+   {
+    "label": "Pay him to run an errand",
+    "outcomes": [
+     {
+      "text": "He turns out to know everyone in town. You gain a very cheap informant.",
+      "effects": {
+       "gold": -3,
+       "luck": 2,
+       "intelligence": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:calculating"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ethos_toll",
+  "text": "Men with clubs block the bridge. 'A toll,' says the largest. 'Twenty gold. Or a lesson.'",
+  "weight": 3,
+  "minAge": 14,
+  "choices": [
+   {
+    "label": "Pay the toll",
+    "outcomes": [
+     {
+      "text": "You pay, and they let you pass with a yawn.",
+      "effects": {
+       "gold": -20
+      }
+     }
+    ]
+   },
+   {
+    "label": "Argue it down",
+    "outcomes": [
+     {
+      "text": "After a lot of talking you pay ten and a bad mood.",
+      "effects": {
+       "gold": -10,
+       "intelligence": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Break the first one's nose",
+    "outcomes": [
+     {
+      "text": "The first falls over, and the rest remember something important elsewhere.",
+      "effects": {
+       "karma": -1,
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:fierce"
+    ]
+   },
+   {
+    "label": "Crush the whole lot",
+    "outcomes": [
+     {
+      "text": "You leave them in a heap and cross with a straight back. Word will spread.",
+      "effects": {
+       "karma": -3,
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:domineering"
+    ]
+   },
+   {
+    "label": "Put them to sleep with a pinch of powder",
+    "outcomes": [
+     {
+      "text": "They wake at dusk with soft heads and empty pockets.",
+      "effects": {
+       "gold": 30,
+       "karma": -2
+      }
+     }
+    ],
+    "if": [
+     "ethos:cunning"
+    ]
+   },
+   {
+    "label": "Slip past unseen",
+    "outcomes": [
+     {
+      "text": "You cross the river a mile downstream and they never knew.",
+      "effects": {
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:secretive"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ethos_dying_cultivator",
+  "text": "A wounded cultivator crawls out of the trees and grips your ankle. 'Take it,' he says, pressing a pouch into your hand. 'Don't let them get it.'",
+  "weight": 3,
+  "minAge": 16,
+  "choices": [
+   {
+    "label": "Help him",
+    "outcomes": [
+     {
+      "text": "You carry him to the next village. He dies before dawn, and the pouch stays with you.",
+      "effects": {
+       "karma": 2,
+       "gold": 20
+      }
+     }
+    ]
+   },
+   {
+    "label": "Take the pouch and leave",
+    "outcomes": [
+     {
+      "text": "You walk on. Behind you he curses once, and then does not.",
+      "effects": {
+       "gold": 40,
+       "karma": -3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Devour what's left of his soul",
+    "outcomes": [
+     {
+      "text": "His soul comes away like warm milk. You feel stronger, and foul.",
+      "effects": {
+       "qi": {
+        "base": 40,
+        "perRealm": 40
+       },
+       "karma": -6
+      }
+     }
+    ],
+    "if": [
+     "ethos:ravenous"
+    ]
+   },
+   {
+    "label": "Drink his blood",
+    "outcomes": [
+     {
+      "text": "You drink before the last breath goes. Strength floods in, and a little of his memories.",
+      "effects": {
+       "health": 25,
+       "karma": -5,
+       "intelligence": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:predatory"
+    ]
+   },
+   {
+    "label": "Pray over him",
+    "outcomes": [
+     {
+      "text": "You sit with him to the end. His pouch contains a small blessing.",
+      "effects": {
+       "karma": 4,
+       "luck": 2,
+       "items": {
+        "healing_pill": 1
+       }
+      }
+     }
+    ],
+    "if": [
+     "ethos:compassionate"
+    ]
+   },
+   {
+    "label": "Raise him after he dies",
+    "outcomes": [
+     {
+      "text": "His corpse walks beside you for a while, and eats nothing.",
+      "effects": {
+       "karma": -3,
+       "gold": 30
+      }
+     }
+    ],
+    "if": [
+     "ethos:morbid"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ethos_duel_challenge",
+  "text": "A cultivator in a bright robe challenges you in the market, loudly, before an audience. He wants a witness more than a fight.",
+  "weight": 3,
+  "minAge": 16,
+  "choices": [
+   {
+    "label": "Decline politely",
+    "outcomes": [
+     {
+      "text": "The crowd boos softly. You pay for a round of tea to calm them.",
+      "effects": {
+       "gold": -5,
+       "karma": 0
+      }
+     }
+    ]
+   },
+   {
+    "label": "Accept",
+    "outcomes": [
+     {
+      "text": "You fight. It is not very long.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": 0
+        },
+        "win": {
+         "text": "You win to scattered applause."
+        },
+        "lose": {
+         "text": "You lose in public."
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "End it in one cut",
+    "outcomes": [
+     {
+      "text": "He blinks. His sash falls apart. He bows.",
+      "effects": {
+       "karma": 2,
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:resolute"
+    ]
+   },
+   {
+    "label": "Make an example of him",
+    "outcomes": [
+     {
+      "text": "You put him in the dust and stand over him until he says your name.",
+      "effects": {
+       "karma": -2,
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:domineering"
+    ]
+   },
+   {
+    "label": "Convince him you're not worth it",
+    "outcomes": [
+     {
+      "text": "He leaves convinced he had the better of you. You smile and sell him a medicinal root.",
+      "effects": {
+       "gold": 15,
+       "karma": -1
+      }
+     }
+    ],
+    "if": [
+     "ethos:cunning"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ethos_lost_child",
+  "text": "A child sits crying beside a ditch, far from any village. 'I can't find my mother,' she says.",
+  "weight": 2,
+  "minAge": 14,
+  "choices": [
+   {
+    "label": "Take her to the nearest village",
+    "outcomes": [
+     {
+      "text": "You walk four hours. The mother is waiting at the gate.",
+      "effects": {
+       "karma": 3,
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ignore her",
+    "outcomes": [
+     {
+      "text": "You tell yourself someone else will come along.",
+      "effects": {
+       "karma": -2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Carry her all the way home",
+    "outcomes": [
+     {
+      "text": "The mother weeps and gives you everything she has, which is a pot of honey and her blessing.",
+      "effects": {
+       "karma": 5,
+       "luck": 3,
+       "health": 5
+      }
+     }
+    ],
+    "if": [
+     "ethos:compassionate"
+    ]
+   },
+   {
+    "label": "Make her sing to pass the time",
+    "outcomes": [
+     {
+      "text": "She sings, you walk, and you remember a good song of your own.",
+      "effects": {
+       "karma": 2,
+       "intelligence": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:serene"
+    ]
+   },
+   {
+    "label": "Feed her to the thing in the woods",
+    "outcomes": [
+     {
+      "text": "You hand the child to the dark. What you receive afterwards leaves you ashamed.",
+      "effects": {
+       "qi": {
+        "base": 30,
+        "perRealm": 30
+       },
+       "karma": -12
+      }
+     }
+    ],
+    "if": [
+     "ethos:ravenous"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ethos_poisoned_well",
+  "text": "The village well tastes of almonds. Three children have been sick. Nobody knows who did it.",
+  "weight": 2,
+  "minAge": 12,
+  "choices": [
+   {
+    "label": "Raise the alarm",
+    "outcomes": [
+     {
+      "text": "The village is saved, and you are thanked in cold porridge.",
+      "effects": {
+       "karma": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Stay out of it",
+    "outcomes": [
+     {
+      "text": "You drink from the stream instead.",
+      "effects": {
+       "karma": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Identify the poison",
+    "outcomes": [
+     {
+      "text": "It's a common herb in the wrong dose. You tell the village, and the culprit makes a fast exit.",
+      "effects": {
+       "karma": 2,
+       "intelligence": 2
+      }
+     }
+    ],
+    "if": [
+     "ethos:cunning"
+    ]
+   },
+   {
+    "label": "Tell it from the taste",
+    "outcomes": [
+     {
+      "text": "You taste the water slowly, name the herb, and name the antidote.",
+      "effects": {
+       "karma": 3,
+       "intelligence": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:patient"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ethos_sect_insult",
+  "text": "A senior disciple of a nearby sect laughs at your robes in front of his friends. 'A rootless dog in borrowed finery,' he says.",
+  "weight": 2.5,
+  "minAge": 16,
+  "choices": [
+   {
+    "label": "Ignore it",
+    "outcomes": [
+     {
+      "text": "You walk on. It lands on you a little later, like a thrown stone.",
+      "effects": {
+       "karma": 0,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Answer coolly",
+    "outcomes": [
+     {
+      "text": "You say something so calm that his friends stop laughing. He doesn't know why.",
+      "effects": {
+       "karma": 1,
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:serene"
+    ]
+   },
+   {
+    "label": "Answer with a fist",
+    "outcomes": [
+     {
+      "text": "You hit him once. He sits down hard.",
+      "effects": {
+       "karma": -1,
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:fierce"
+    ]
+   },
+   {
+    "label": "Say nothing, but remember",
+    "outcomes": [
+     {
+      "text": "You note his name, his routine, and which of his friends are afraid of him.",
+      "effects": {
+       "intelligence": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:secretive"
+    ]
+   },
+   {
+    "label": "Laugh and let it go",
+    "outcomes": [
+     {
+      "text": "'Everything gets what is coming,' you say. His smile falters.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:fatalistic"
+    ]
+   },
+   {
+    "label": "Cut him down to size",
+    "outcomes": [
+     {
+      "text": "Your words are quieter and sharper than his. He leaves.",
+      "effects": {
+       "karma": 0,
+       "luck": 2
+      }
+     }
+    ],
+    "if": [
+     "ethos:resolute"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ethos_merchant_cheat",
+  "text": "A merchant has weighed your herbs on a rigged scale. You can tell by the way the pans hang.",
+  "weight": 2,
+  "minAge": 14,
+  "choices": [
+   {
+    "label": "Accept the price",
+    "outcomes": [
+     {
+      "text": "You accept, and feel the loss in your belly.",
+      "effects": {
+       "gold": -10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Point it out",
+    "outcomes": [
+     {
+      "text": "He argues, then gives in and pays you fairly.",
+      "effects": {
+       "gold": 5,
+       "karma": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Replace the weights with your own",
+    "outcomes": [
+     {
+      "text": "You make the swap while he turns for the receipt. The scale, now honest, favours you.",
+      "effects": {
+       "gold": 25,
+       "karma": -2
+      }
+     }
+    ],
+    "if": [
+     "ethos:cunning"
+    ]
+   },
+   {
+    "label": "Cow him with your gaze",
+    "outcomes": [
+     {
+      "text": "He doubles your price on the spot, and apologises twice.",
+      "effects": {
+       "gold": 30,
+       "karma": -2
+      }
+     }
+    ],
+    "if": [
+     "ethos:domineering"
+    ]
+   },
+   {
+    "label": "Pay him double, and leave a lesson",
+    "outcomes": [
+     {
+      "text": "You overpay in good faith and explain what he should have done. He weeps.",
+      "effects": {
+       "gold": -10,
+       "karma": 4,
+       "luck": 2
+      }
+     }
+    ],
+    "if": [
+     "ethos:compassionate"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ethos_thunder_night",
+  "text": "A storm rolls over your village and tears the roof off a neighbour's house. Lightning dances on the ridge.",
+  "weight": 2,
+  "minAge": 10,
+  "choices": [
+   {
+    "label": "Help rebuild",
+    "outcomes": [
+     {
+      "text": "You spend three days with a hammer and make four friends.",
+      "effects": {
+       "karma": 3,
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Wait it out",
+    "outcomes": [
+     {
+      "text": "You sit up till dawn, and nothing happens to you.",
+      "effects": {
+       "luck": 0
+      }
+     }
+    ]
+   },
+   {
+    "label": "Walk into the storm",
+    "outcomes": [
+     {
+      "text": "You walk to the ridge and let the sky strike. It hurts, and something else wakes.",
+      "effects": {
+       "health": -10,
+       "qi": {
+        "base": 30,
+        "perRealm": 30
+       },
+       "luck": 2
+      }
+     }
+    ],
+    "if": [
+     "ethos:unyielding"
+    ]
+   },
+   {
+    "label": "Read the storm",
+    "outcomes": [
+     {
+      "text": "You map the lightning's pattern across the sky and notice it follows a rule.",
+      "effects": {
+       "intelligence": 3
+      }
+     }
+    ],
+    "if": [
+     "ethos:scholarly"
+    ]
+   },
+   {
+    "label": "Bind a lightning rod",
+    "outcomes": [
+     {
+      "text": "You craft a rod and a ground wire in the dark and the roof survives the second strike.",
+      "effects": {
+       "karma": 2,
+       "intelligence": 1,
+       "gold": 10
+      }
+     }
+    ],
+    "if": [
+     "ethos:patient"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ethos_graveyard_night",
+  "text": "You're caught outside after dark in a hillside graveyard. The mist rises over the stones, and someone nearby is coughing.",
+  "weight": 2,
+  "minAge": 10,
+  "choices": [
+   {
+    "label": "Run for home",
+    "outcomes": [
+     {
+      "text": "You run until your lungs burn and don't look back.",
+      "effects": {
+       "health": -2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Stay still until dawn",
+    "outcomes": [
+     {
+      "text": "You sit between two tombs and hold your breath until the sun comes up.",
+      "effects": {
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Greet the dead",
+    "outcomes": [
+     {
+      "text": "The coughing stops. Something that was not there nods, and you feel oddly welcome.",
+      "effects": {
+       "luck": 2,
+       "qi": {
+        "base": 20,
+        "perRealm": 20
+       }
+      }
+     }
+    ],
+    "if": [
+     "ethos:morbid"
+    ]
+   },
+   {
+    "label": "Take their grave-goods",
+    "outcomes": [
+     {
+      "text": "You find a good ring in a freshly dug grave. Something in the dark makes a note.",
+      "effects": {
+       "gold": 60,
+       "karma": -4
+      }
+     }
+    ],
+    "if": [
+     "ethos:cunning"
+    ]
+   },
+   {
+    "label": "Pray for the dead",
+    "outcomes": [
+     {
+      "text": "You say the old words for every stone you can see. The mist thins.",
+      "effects": {
+       "karma": 4,
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:compassionate"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ethos_beast_encounter",
+  "text": "A starving wolf stands in the road, ribs showing, snarling more from fear than anger.",
+  "weight": 2,
+  "minAge": 10,
+  "choices": [
+   {
+    "label": "Back away",
+    "outcomes": [
+     {
+      "text": "You edge away and the wolf lets you go.",
+      "effects": {
+       "luck": 0
+      }
+     }
+    ]
+   },
+   {
+    "label": "Throw it your meat",
+    "outcomes": [
+     {
+      "text": "It snatches and bolts. You go hungry.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Speak to it",
+    "outcomes": [
+     {
+      "text": "You crouch and breathe, and it lies down at your feet. You walk together for an hour.",
+      "effects": {
+       "karma": 2,
+       "luck": 2
+      }
+     }
+    ],
+    "if": [
+     "ethos:wild"
+    ]
+   },
+   {
+    "label": "Break its neck",
+    "outcomes": [
+     {
+      "text": "One twist. You eat well that night.",
+      "effects": {
+       "health": 5,
+       "karma": -1
+      }
+     }
+    ],
+    "if": [
+     "ethos:fierce"
+    ]
+   },
+   {
+    "label": "Take its measure",
+    "outcomes": [
+     {
+      "text": "You circle it silently until it flinches. It flees. You file away the posture.",
+      "effects": {
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:predatory"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ethos_temptation",
+  "text": "A shadowy figure at the inn leans across your table. 'I can tell you want more,' he says. 'I can give you more. For a price you will hardly notice.'",
+  "weight": 2,
+  "minAge": 18,
+  "choices": [
+   {
+    "label": "Refuse",
+    "outcomes": [
+     {
+      "text": "You leave the inn.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Hear him out",
+    "outcomes": [
+     {
+      "text": "He sells you a small thing at a large price.",
+      "effects": {
+       "gold": -30,
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Take his deal",
+    "outcomes": [
+     {
+      "text": "You shake on it. He does not look pleased to find you eager.",
+      "effects": {
+       "gold": -20,
+       "qi": {
+        "base": 40,
+        "perRealm": 40
+       },
+       "karma": -3
+      }
+     }
+    ],
+    "if": [
+     "ethos:domineering"
+    ]
+   },
+   {
+    "label": "Walk him out into the dark",
+    "outcomes": [
+     {
+      "text": "You return alone. He does not.",
+      "effects": {
+       "karma": -1,
+       "luck": 2
+      }
+     }
+    ],
+    "if": [
+     "ethos:resolute"
+    ]
+   },
+   {
+    "label": "Trade him information",
+    "outcomes": [
+     {
+      "text": "You give him three truths and one lie. He pays for the lie.",
+      "effects": {
+       "gold": 50,
+       "karma": -1
+      }
+     }
+    ],
+    "if": [
+     "ethos:secretive"
+    ]
+   },
+   {
+    "label": "Pray at the shrine instead",
+    "outcomes": [
+     {
+      "text": "You spend the night in the little shrine across the road.",
+      "effects": {
+       "karma": 3,
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:compassionate"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ethos_fate_omen",
+  "text": "A flock of white crows lands on your roof and does not leave. Your neighbours cross themselves.",
+  "weight": 2,
+  "minAge": 10,
+  "choices": [
+   {
+    "label": "Shoo them away",
+    "outcomes": [
+     {
+      "text": "They leave, then return at dusk.",
+      "effects": {
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pay no mind",
+    "outcomes": [
+     {
+      "text": "They stay a week and vanish.",
+      "effects": {
+       "luck": 0
+      }
+     }
+    ]
+   },
+   {
+    "label": "Count them and divine",
+    "outcomes": [
+     {
+      "text": "Seventeen. You work out what it means. It's mostly good.",
+      "effects": {
+       "luck": 4,
+       "intelligence": 1
+      }
+     }
+    ],
+    "if": [
+     "ethos:fatalistic"
+    ]
+   },
+   {
+    "label": "Study the signs",
+    "outcomes": [
+     {
+      "text": "You record their positions across the days and notice they are making a calendar.",
+      "effects": {
+       "intelligence": 3
+      }
+     }
+    ],
+    "if": [
+     "ethos:scholarly"
+    ]
+   },
+   {
+    "label": "Feed them",
+    "outcomes": [
+     {
+      "text": "They eat from your hand and one leaves a white feather.",
+      "effects": {
+       "karma": 2,
+       "luck": 2
+      }
+     }
+    ],
+    "if": [
+     "ethos:compassionate"
+    ]
+   }
+  ]
+ }
+]

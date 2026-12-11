@@ -5,9 +5,11 @@
  "groups": [
   "Wilderness",
   "Town",
+  "Love",
   "Shops",
   "Dark deeds",
-  "Talent"
+  "Talent",
+  "Sect"
  ],
  "activities": [
   {
@@ -1707,6 +1709,652 @@
       "gold": -10,
       "karma": 2,
       "luck": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "lantern_festival",
+   "group": "Love",
+   "label": "Lantern festival",
+   "desc": "Couples float lanterns on the river. So do lonely people.",
+   "if": [
+    "!partner",
+    "age>=16"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "text": "You and {name} reach for the same lantern, and neither lets go.",
+     "effects": {
+      "meet": {
+       "rel": "friend",
+       "bond": 32
+      }
+     }
+    },
+    {
+     "chance": 0.2,
+     "text": "Someone steals your lantern. You make a friend of the thief.",
+     "effects": {
+      "meet": {
+       "rel": "friend",
+       "bond": 18
+      }
+     }
+    },
+    {
+     "text": "The lanterns are beautiful. You go home alone, and a little warmer."
+    }
+   ]
+  },
+  {
+   "id": "teahouse_poetry",
+   "group": "Love",
+   "label": "Poetry at the teahouse",
+   "desc": "Bad verse and good tea.",
+   "if": [
+    "!partner",
+    "age>=16",
+    "intelligence>=35"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "text": "A verse of yours wins a wry smile from {name}.",
+     "effects": {
+      "meet": {
+       "rel": "friend",
+       "bond": 30
+      },
+      "intelligence": 1
+     }
+    },
+    {
+     "text": "Your poem is politely received and promptly forgotten.",
+     "effects": {
+      "intelligence": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "cultivator_banquet",
+   "group": "Love",
+   "label": "Attend a cultivators' banquet",
+   "desc": "Spirit wine, speeches, and a lot of sizing up.",
+   "if": [
+    "!partner",
+    "realm>=1",
+    "gold>=20"
+   ],
+   "gold": 20,
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "text": "A fellow cultivator, {name}, matches your wit for three courses.",
+     "effects": {
+      "meet": {
+       "rel": "friend",
+       "bond": 32,
+       "cultivator": true
+      },
+      "gold": -20
+     }
+    },
+    {
+     "text": "The banquet is all boasting. You leave with a headache.",
+     "effects": {
+      "gold": -20
+     }
+    }
+   ]
+  },
+  {
+   "id": "dual_cultivation_circle",
+   "group": "Love",
+   "label": "Visit a dual-cultivation circle",
+   "desc": "A discreet society of partners who share their qi.",
+   "if": [
+    "!partner",
+    "realm>=1",
+    "age>=20"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.4,
+     "text": "You are paired with {name}. The qi is good. So is the talk.",
+     "effects": {
+      "meet": {
+       "rel": "friend",
+       "bond": 36,
+       "cultivator": true
+      },
+      "qi": 15
+     }
+    },
+    {
+     "chance": 0.3,
+     "text": "An awkward pairing. You come away with a little qi and a lot of embarrassment.",
+     "effects": {
+      "qi": 10
+     }
+    },
+    {
+     "text": "Nobody pairs with you tonight."
+    }
+   ]
+  },
+  {
+   "id": "rescue_stranger",
+   "group": "Love",
+   "label": "Walk the roads at dusk",
+   "desc": "Strangers in trouble are common after dark.",
+   "if": [
+    "!partner",
+    "age>=16"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.3,
+     "text": "You drive off bandits harassing a traveller, {name}, who owes you more than a thank-you.",
+     "effects": {
+      "meet": {
+       "rel": "friend",
+       "bond": 40
+      },
+      "karma": 2
+     }
+    },
+    {
+     "chance": 0.3,
+     "text": "You find nobody, but a coin in the gutter.",
+     "effects": {
+      "gold": [
+       2,
+       10
+      ]
+     }
+    },
+    {
+     "text": "A quiet walk. The stars do their usual work."
+    }
+   ]
+  },
+  {
+   "id": "marriage_market",
+   "group": "Love",
+   "label": "Visit the marriage market",
+   "desc": "Parents' notices pinned to the wall, with a humiliating amount of detail.",
+   "if": [
+    "!partner",
+    "age>=18",
+    "gold>=30"
+   ],
+   "gold": 30,
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "text": "A match is arranged with {name}. They are not at all what you expected, which is not bad.",
+     "effects": {
+      "meet": {
+       "rel": "friend",
+       "bond": 28
+      },
+      "gold": -30
+     }
+    },
+    {
+     "text": "The market tells you your price, and it is lower than you hoped.",
+     "effects": {
+      "gold": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "date_night",
+   "group": "Love",
+   "label": "Spend an evening with your partner",
+   "desc": "Noodles, a quiet bench, no cultivation.",
+   "if": [
+    "partner"
+   ],
+   "outcomes": [
+    {
+     "text": "A simple evening reminds you why you chose each other.",
+     "effects": {
+      "bond": [
+       4,
+       8
+      ],
+      "karma": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "couples_cultivation",
+   "group": "Love",
+   "label": "Cultivate together with your partner",
+   "desc": "Two cultivators, one meditation mat.",
+   "if": [
+    "partner:cultivator",
+    "arts>=1"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "Your qi flows in rhythm with theirs.",
+     "effects": {
+      "bond": [
+       3,
+       6
+      ],
+      "qi": {
+       "base": 20,
+       "perRealm": 15
+      }
+     }
+    },
+    {
+     "text": "A disagreement over technique. You make up over tea.",
+     "effects": {
+      "bond": [
+       1,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sect_library",
+   "group": "Sect",
+   "label": "Read in the sect library",
+   "desc": "Common shelves, free to all disciples.",
+   "if": [
+    "sect"
+   ],
+   "outcomes": [
+    {
+     "text": "An old scroll on a low shelf teaches you something useful.",
+     "effects": {
+      "learnRandom": {
+       "grade": [
+        1,
+        1
+       ]
+      },
+      "intelligence": 1
+     },
+     "chance": 0.2
+    },
+    {
+     "text": "You spend a quiet day with the scrolls.",
+     "effects": {
+      "intelligence": 1,
+      "qi": {
+       "base": 8,
+       "perRealm": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sect_errands",
+   "group": "Sect",
+   "label": "Run errands for seniors",
+   "desc": "Someone has to carry the pots.",
+   "if": [
+    "sect"
+   ],
+   "outcomes": [
+    {
+     "text": "The seniors are pleased. Your name is remembered.",
+     "effects": {
+      "merit": [
+       10,
+       25
+      ]
+     },
+     "chance": 0.7
+    },
+    {
+     "text": "You are scolded for dropping a jar.",
+     "effects": {
+      "merit": 3,
+      "gold": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "scripture_pavilion",
+   "group": "Sect",
+   "label": "Browse the Scripture Pavilion (40 merit)",
+   "desc": "Restricted to inner disciples and above.",
+   "if": [
+    "sect",
+    "rank>=1"
+   ],
+   "outcomes": [
+    {
+     "text": "A manual from a high shelf calls to you.",
+     "effects": {
+      "learnRandom": {
+       "grade": [
+        1,
+        2
+       ]
+      },
+      "intelligence": 1
+     },
+     "chance": 0.45
+    },
+    {
+     "text": "You study for a week and take notes.",
+     "effects": {
+      "intelligence": 2,
+      "qi": {
+       "base": 20,
+       "perRealm": 15
+      }
+     }
+    }
+   ],
+   "merit": 40
+  },
+  {
+   "id": "pill_allowance",
+   "group": "Sect",
+   "label": "Draw your pill allowance (30 merit)",
+   "desc": "The sect alchemists supply inner disciples.",
+   "if": [
+    "sect",
+    "rank>=1"
+   ],
+   "outcomes": [
+    {
+     "text": "The pill steward hands over your ration with an air of reluctance.",
+     "effects": {
+      "items": {
+       "qi_pill": 2,
+       "healing_pill": 1
+      }
+     }
+    }
+   ],
+   "merit": 30
+  },
+  {
+   "id": "instruct_juniors",
+   "group": "Sect",
+   "label": "Instruct junior disciples",
+   "desc": "Someone should teach them to stand properly.",
+   "if": [
+    "sect",
+    "rank>=2"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.3,
+     "text": "A promising junior asks to be your friend.",
+     "effects": {
+      "meet": {
+       "rel": "friend",
+       "bond": 25
+      },
+      "merit": 10
+     }
+    },
+    {
+     "text": "You teach until the sun sets. The juniors look at you with new respect.",
+     "effects": {
+      "merit": [
+       20,
+       40
+      ],
+      "karma": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "take_disciple",
+   "group": "Sect",
+   "label": "Take a personal disciple (30 gold)",
+   "desc": "A disciple gives you merit, gifts, and sometimes headaches.",
+   "if": [
+    "sect",
+    "rank>=2",
+    "disciples<3"
+   ],
+   "outcomes": [
+    {
+     "text": "You accept a promising youth as your disciple.",
+     "effects": {
+      "estate": {
+       "disciples": 1
+      },
+      "karma": 1
+     }
+    }
+   ],
+   "gold": 30
+  },
+  {
+   "id": "buy_land",
+   "group": "Sect",
+   "label": "Acquire sect land (120 merit)",
+   "desc": "Fields, orchards and a small spring, held in your name by the sect.",
+   "if": [
+    "sect",
+    "rank>=3",
+    "land<4"
+   ],
+   "outcomes": [
+    {
+     "text": "The sect grants you the lease of a plot of good land.",
+     "effects": {
+      "estate": {
+       "land": 1
+      },
+      "luck": 1
+     }
+    }
+   ],
+   "merit": 120
+  },
+  {
+   "id": "inspect_lands",
+   "group": "Sect",
+   "label": "Inspect your lands",
+   "desc": "Check on tenants, boundaries and bandits.",
+   "if": [
+    "sect",
+    "land>=1"
+   ],
+   "outcomes": [
+    {
+     "text": "The harvest is good. You collect rent and a small gift of grain.",
+     "effects": {
+      "gold": [
+       20,
+       60
+      ]
+     },
+     "chance": 0.6
+    },
+    {
+     "text": "You find a tenant cheating and settle it.",
+     "effects": {
+      "gold": [
+       10,
+       30
+      ],
+      "karma": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "audit_treasury",
+   "group": "Sect",
+   "label": "Oversee the sect treasury",
+   "desc": "Ledgers, receipts, and an overwhelming smell of old paper.",
+   "if": [
+    "sect",
+    "rank>=3"
+   ],
+   "outcomes": [
+    {
+     "text": "You find an error in the sect's favour and report it. The elders notice your honesty.",
+     "effects": {
+      "merit": [
+       40,
+       80
+      ],
+      "karma": 2
+     },
+     "chance": 0.4
+    },
+    {
+     "text": "A routine audit. Nothing wrong.",
+     "effects": {
+      "merit": [
+       15,
+       30
+      ]
+     },
+     "chance": 0.5
+    },
+    {
+     "text": "You find a large discrepancy and bring it to the council.",
+     "effects": {
+      "merit": 60,
+      "luck": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "skim_treasury",
+   "group": "Sect",
+   "label": "Skim a little from the treasury",
+   "desc": "Nobody counts the small coins. Probably.",
+   "if": [
+    "sect",
+    "rank>=3"
+   ],
+   "outcomes": [
+    {
+     "text": "A little here, a little there. Your purse thickens.",
+     "effects": {
+      "gold": [
+       100,
+       220
+      ],
+      "karma": -3
+     },
+     "chance": 0.6
+    },
+    {
+     "text": "An auditor spots the gap. You are fined and humiliated.",
+     "effects": {
+      "merit": -80,
+      "gold": -60,
+      "karma": -3,
+      "health": -8
+     }
+    }
+   ]
+  },
+  {
+   "id": "elders_council",
+   "group": "Sect",
+   "label": "Sit in the elders' council",
+   "desc": "Hours of arguments, mostly about doors.",
+   "if": [
+    "sect",
+    "rank>=4"
+   ],
+   "outcomes": [
+    {
+     "text": "Your suggestion carries the council.",
+     "effects": {
+      "merit": [
+       50,
+       100
+      ],
+      "luck": 1
+     },
+     "chance": 0.5
+    },
+    {
+     "text": "You doze through a vote and wake in a resolved room.",
+     "effects": {
+      "merit": 20
+     }
+    }
+   ]
+  },
+  {
+   "id": "training_drive",
+   "group": "Sect",
+   "label": "Lead a sect-wide training drive",
+   "desc": "A morning-to-night gathering of disciples, led by you.",
+   "if": [
+    "sect",
+    "rank>=4"
+   ],
+   "outcomes": [
+    {
+     "text": "The whole sect trains in unison, and you draw strength from the formation.",
+     "effects": {
+      "qi": {
+       "base": 60,
+       "perRealm": 60
+      },
+      "merit": [
+       30,
+       60
+      ],
+      "karma": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "grand_expedition",
+   "group": "Sect",
+   "label": "Send out a grand expedition (needs disciples)",
+   "desc": "You send your disciples to a ruin. Their loot is partly yours.",
+   "if": [
+    "sect",
+    "rank>=5",
+    "disciples>=1"
+   ],
+   "outcomes": [
+    {
+     "text": "They return with a heavy chest.",
+     "effects": {
+      "gold": [
+       200,
+       500
+      ],
+      "items": {
+       "greater_qi_pill": 1
+      }
+     },
+     "chance": 0.5
+    },
+    {
+     "text": "They return battered and empty-handed.",
+     "effects": {
+      "merit": -10,
+      "karma": -1
      }
     }
    ]

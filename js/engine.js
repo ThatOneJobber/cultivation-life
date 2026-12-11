@@ -16,7 +16,7 @@
 
   /* ---------- derived numbers ---------- */
   function passiveQi(p) {
-    if (p.age < 6 || !T.equipped(p).length) return 0; // with no method at all, nothing stirs
+    if (p.age < 6 || !T.hasMethod(p)) return 0; // with no method at all, nothing stirs
     return Math.round((3 + p.realm * 6) * D.roots[p.root].mult * (1 + eff(p, "intelligence") / 250) * (1 + I.mod(p, "qiMult")));
   }
 
@@ -51,8 +51,8 @@
     return need != null && p.qi >= need;
   }
 
-  const canMeditate = p => p.alive && !p.pending && !p.meditated && p.age >= 3 && T.equipped(p).length > 0;
-  const canSeclude = p => p.alive && !p.pending && p.age >= 6 && !isBreakthroughReady(p) && T.equipped(p).length > 0;
+  const canMeditate = p => p.alive && !p.pending && !p.meditated && p.age >= 3 && T.hasMethod(p);
+  const canSeclude = p => p.alive && !p.pending && p.age >= 6 && !isBreakthroughReady(p) && T.hasMethod(p);
 
   // True when a failed breakthrough could kill the character right now.
   const breakthroughIsRisky = p => p.stats.health <= failDamageRange(p)[1];
@@ -175,7 +175,7 @@
       let amount = resolveValue(fx[k], p, k);
       if (k === "karma" && amount) amount = G.karma.flow(amount);
       if (k === "merit" && amount > 0 && p.onMission) amount = Math.max(1, Math.round(amount * B.sect.missionMerit));
-      if (k === "qi" && amount > 0 && !T.equipped(p).length) amount = 0; // no method, nothing to absorb it
+      if (k === "qi" && amount > 0 && !T.hasMethod(p)) amount = 0; // no method, nothing to absorb it
       if (k === "health" && amount < 0) amount = -guarded(p, -amount);
       const before = current(p, k);
       setValue(p, k, before + amount);
@@ -197,6 +197,11 @@
       if (T.learn(p, id)) learned.push({ name: T.def(id).name, worn: p.techEquip.includes(id) });
     };
     if (fx.learn) fx.learn.forEach(tryLearn);
+    if (fx.learnPath) {
+      const pid = fx.learnPath === "random" ? G.paths.randomPath(p) : typeof fx.learnPath === "object" ? G.paths.randomPath(p, fx.learnPath) : fx.learnPath;
+      if (pid && G.paths.learn(p, pid)) learned.push({ name: G.paths.def(pid).name + " (cultivation path)", worn: true });
+      else if (pid) refused.push(G.paths.def(pid).name + " (" + G.paths.whyNot(p, pid) + ")");
+    }
     if (fx.learnRandom) { const id = T.randomArt(p, fx.learnRandom); if (id) tryLearn(id); }
     const forgot = [];
     if (fx.forget) {
@@ -213,6 +218,10 @@
       else { p.flags["rejected_" + name] = p.age; family.push("Turned away by the " + name + (r.why.length ? ", who noted " + r.why[0] : "") + " (" + Math.round(chance * 100) + "% chance)"); }
     }
     if (fx.offers) G.tournament.makeOffers(p, fx.offers);
+    if (fx.estate) { p.estate = p.estate || { land: 0, disciples: 0 }; p.estate.land = Math.max(0, p.estate.land + (fx.estate.land || 0)); p.estate.disciples = Math.max(0, p.estate.disciples + (fx.estate.disciples || 0)); }
+    if (fx.status) G.status.add(p, fx.status);
+    if (fx.cureStatus) { if (fx.cureStatus === "all") (p.status || []).slice().forEach(s => G.status.remove(p, s.id)); else G.status.remove(p, fx.cureStatus); }
+    if (fx.detox) p.toxin = Math.max(0, (p.toxin || 0) - fx.detox);
     if (fx.leaveSect) X.leave(p);
     if (fx.losePartner && p.partner) { family.push(p.partner.name + " is gone"); p.partner = null; p.flags.widowed = p.age; }
     if (fx.npc) G.people.apply(p, fx.npc).forEach(s => family.push(s));
@@ -229,7 +238,7 @@
       .concat(gained.map(g => (g.n > 0 ? "+" : "") + g.n + " " + g.name))
       .concat(family)
       .concat(learned.map(l => "Learned " + l.name + (l.worn ? "" : " (no free slot, see Arts)")))
-      .concat(refused.map(n => n + " did not choose you"))
+      .concat(refused.map(n => /\(/.test(n) ? n : n + " did not choose you"))
       .concat(forgot.map(n => "Lost " + n));
     S.addLog(text || "Nothing much happens.", cls, parts.join(", "));
     if (fx.battle && p.alive && !fx.die) { G.battle.start(p, fx.battle); G.battle.auto(p); } // battles always play out by themselves, using your learned skills
@@ -240,19 +249,56 @@
 
   /* ---------- time ---------- */
   // Advances one year. Returns the event that triggered (not yet shown), if any.
+  // Neglecting compulsory duties gets worse every year in a row: merit and blood, then a
+  // watchdog, public humiliation, demotion and finally expulsion.
+  function dutyPenalty(p, missed) {
+    const streak = (p.dutyMiss = (p.dutyMiss || 0) + 1), rank = X.rank(p);
+    const lost = Math.min(p.merit || 0, Math.round((B.sect.dutyMerit + B.sect.dutyPerRank * rank) * missed * (1 + 0.5 * (streak - 1))));
+    const hp = Math.min(p.stats.health - 10, Math.min(30, Math.round((2 + rank / 2) * streak * missed)));
+    p.merit -= lost;
+    p.stats.health -= Math.max(0, hp);
+    S.addLog("You neglected your compulsory sect duty" + (missed > 1 ? " (" + missed + " tasks)" : "") + (streak > 1 ? ", " + streak + " years running" : "") + ".", "bad", [lost ? "Merit -" + lost : "", hp > 0 ? "Health -" + hp + " (the sect punishes you)" : ""].filter(Boolean).join(", "));
+    if (streak >= 7) {
+      S.addLog("The sect has had enough. You are stripped of your robes and thrown out.", "bad");
+      X.leave(p);
+      p.dutyMiss = 0;
+    } else if (streak >= 5) {
+      p.sectRank = Math.max(0, p.sectRank - 1);
+      p.merit = Math.min(p.merit, G.sects.current(p).ranks[p.sectRank].merit);
+      S.addLog("You are demoted to " + X.rankName(p) + " for repeated neglect.", "bad");
+      p.dutyEvent = "duty_humiliation";
+    } else if (streak >= 3) p.dutyEvent = "duty_humiliation";
+    else if (streak >= 2) p.dutyEvent = "duty_watchdog";
+  }
+
+  // Land and disciples pay back a little every year, and sometimes cause trouble.
+  function estateYearly(p) {
+    const es = p.estate;
+    if (!p.sect || !es || !(es.land || es.disciples)) return;
+    const gold = es.land * 14, merit = es.land * 2 + es.disciples * 4;
+    p.gold += gold; p.merit += merit;
+    S.addLog("Your holdings pay out: " + [gold ? gold + " gold" : "", merit ? merit + " merit" : ""].filter(Boolean).join(", ") + ".", "good");
+    if (es.disciples && U.chance(0.05 * es.disciples)) {
+      const r = U.random();
+      if (r < 0.4) { es.disciples--; p.stats.karma = U.clamp(p.stats.karma + 2, 0, 100); p.gold += 80; S.addLog("One of your disciples breaks through and leaves to make their name. They send you a generous gift.", "good", "Gold +80, Karma +2"); }
+      else if (r < 0.75) { p.merit += 25; S.addLog("A disciple of yours wins the sect's small tournament, and your name is spoken in praise.", "good", "Merit +25"); }
+      else { es.disciples--; p.merit = Math.max(0, p.merit - 30); S.addLog("A disciple of yours is caught stealing from the sect and runs. You are held responsible.", "bad", "Merit -30"); }
+    }
+    if (es.land && U.chance(0.06 * es.land)) { p.gold = Math.max(0, p.gold - 40); S.addLog("Bandits raid one of your sect farms.", "bad", "Gold -40"); }
+  }
+
   function advanceYear(p, secluded, eventChance) {
-    const dutyUndone = p.sect && X.dutyUndone(p);
+    const missed = p.sect ? X.dutiesUndone(p) : 0, dutyUndone = missed > 0;
     p.age++;
-    p.meditated = false; p.duty = false; p.social = 0; p.acts = 0;
+    p.meditated = false; p.duty = false; p.social = 0; p.acts = 0; p.affairs = 0;
+    if (p.toxin) p.toxin = Math.max(0, p.toxin - 8);
     const gain = Math.round(passiveQi(p) * (secluded ? B.seclusion.qiBonus : 1));
     p.qi += gain;
     const stipend = X.stipend(p);
     p.gold += stipend;
-    if (dutyUndone) {
-      const lost = Math.min(p.merit || 0, B.sect.dutyMerit + B.sect.dutyPerRank * X.rank(p));
-      p.merit -= lost;
-      S.addLog("You neglected your compulsory sect duty this year.", "bad", lost ? "Merit -" + lost : "");
-    }
+    p.dutyEvent = null;
+    if (dutyUndone) dutyPenalty(p, missed);
+    else if (p.sect) p.dutyMiss = 0;
     const bereaved = F.yearly(p);
     if (bereaved) S.addLog(bereaved, "bad");
     G.people.yearly(p).forEach(l => S.addLog(l.text, l.cls));
@@ -264,7 +310,10 @@
       : U.rand(B.regen.min, B.regen.max) + Math.round(p.realm * B.regen.perRealm);
     p.stats.health = U.clamp(p.stats.health + change + I.mod(p, "regen"), 0, 100);
     const ups = T.practice(p, secluded ? B.techniques.practice.seclusion : B.techniques.practice.year);
-    const ev = G.tournament.due(p) ? eventById("tourney_start") : U.chance(eventChance !== undefined ? eventChance : secluded ? B.seclusion.eventChance : B.eventChance) ? pickEvent(p) : null;
+    G.paths.yearly(p, secluded);
+    G.status.yearly(p);
+    estateYearly(p);
+    const ev = p.dutyEvent && p.sect ? eventById(p.dutyEvent) : G.tournament.due(p) ? eventById("tourney_start") : U.chance(eventChance !== undefined ? eventChance : secluded ? B.seclusion.eventChance : B.eventChance) ? pickEvent(p) : null;
     return { gain, stipend, event: ev, ups };
   }
 
@@ -310,7 +359,7 @@
   function meditate() {
     const p = S.p;
     if (!p.alive || p.pending || p.meditated) return;
-    if (!T.equipped(p).length) { S.addLog("You sit and breathe, but without a method of cultivation nothing stirs.", "dim", "You need a manual first"); S.save(); return; }
+    if (!T.hasMethod(p)) { S.addLog("You sit and breathe, but without a method of cultivation nothing stirs.", "dim", "You need a manual first"); S.save(); return; }
     p.meditated = true;
     const gain = Math.round((passiveQi(p) * 2 + U.rand(5, 15)) * (1 + I.mod(p, "meditation")));
     const risk = Math.max(0, B.meditation.riskChance - I.mod(p, "safety"));
@@ -319,6 +368,7 @@
       const dmg = U.rand(B.meditation.riskDamageMin, B.meditation.riskDamageMax), half = Math.round(gain / 2);
       p.qi += half; p.stats.health = U.clamp(p.stats.health - dmg, 0, 100);
       S.addLog("Your qi deviates during meditation!", "bad", "Health -" + dmg + ", Qi +" + half);
+      if (U.chance(0.25)) G.status.add(p, "qi_deviation");
     } else {
       p.qi += gain;
       S.addLog("You meditate deeply and absorb spiritual energy.", "good", "Qi +" + gain);
@@ -393,6 +443,7 @@
     const a = info.a;
     p.withNpc = id;
     if (a.gold) p.gold -= a.gold;
+    if (a.merit) p.merit -= a.merit;
     if (a.item) I.add(p, a.item, -1);
     p.social = (p.social || 0) + 1;
     const o = resolveOutcome(p, a);
@@ -412,7 +463,7 @@
     p.withNpc = null;
     if (a.gold) p.gold -= a.gold;
     if (a.item) I.add(p, a.item, -1);
-    p.acts = (p.acts || 0) + 1;
+    if (a.group === "Sect") p.affairs = (p.affairs || 0) + 1; else p.acts = (p.acts || 0) + 1;
     S.addLog("You decide to: " + a.label.replace(/ \(\d+ gold\)$/, "").toLowerCase() + ".", "dim");
     const o = resolveOutcome(p, a);
     applyOutcome(p, o);
@@ -434,7 +485,7 @@
     p.board.done.push(id);
     p.meditated = true; p.duty = true; // the mission takes the time you would have meditated
     p.onMission = true;
-    S.addLog("Mission: " + m.name + (p.board.duty === id ? " (compulsory)" : "") + ".", "dim");
+    S.addLog("Mission: " + m.name + (X.isDuty(p, id) ? " (compulsory)" : "") + ".", "dim");
     if (m.event && eventById(m.event)) startEvent(p, eventById(m.event));
     else { const o = resolveOutcome(p, m); applyOutcome(p, o); }
     checkDeath();
@@ -455,6 +506,7 @@
     S.addLog("You sit the trial for " + pr.next.name + ".", "dim", r.stipend ? "Gold +" + r.stipend + " (stipend)" : "");
     if (U.random() < chance) {
       p.sectRank++;
+      G.tournament.openWindow(p, "promotion");
       applyEffects(p, pr.next.reward && pr.next.reward.effects, "PROMOTED! You are now " + pr.next.name + " of the " + p.sect + ". " + (pr.next.reward ? pr.next.reward.text : ""));
     } else {
       const dmg = guarded(p, U.rand(bs.failHealthMin, bs.failHealthMax)), lost = Math.round(p.merit * bs.failMeritLoss);
@@ -502,11 +554,38 @@
   }
 
   /* ---------- items ---------- */
+  // Pills are poison in quantity: toxin builds with each pill, fades slowly, and too much kills.
+  function addToxin(p, n) {
+    p.toxin = Math.max(0, (p.toxin || 0) + n);
+    const t = p.toxin;
+    if (t >= 100) {
+      if (U.chance(Math.min(1, (t - 90) / 40))) { p.deathCause = "Overdosed on pills"; S.addLog("Your qi convulses. The pills turn on you, and your body cannot clear them.", "bad"); }
+      else { p.stats.health = Math.max(1, p.stats.health - 30); S.addLog("Your vision whites out. You survive the overdose by sheer luck.", "bad", "Health -30"); }
+    } else if (t >= 70) { p.stats.health = Math.max(1, p.stats.health - 10); S.addLog("Your hands shake and black blood wells under your nails. Too many pills.", "bad", "Health -10"); }
+    else if (t >= 45) S.addLog("Your meridians ache and your tongue tastes of metal. Stop taking pills for a while.", "dim");
+  }
+
+  /* ---------- cultivation paths ---------- */
+  const canBuyPath = (p, id) => { const d = G.paths.def(id); return !!d && p.alive && !p.pending && d.kind === "base" && d.grade <= G.data.paths.config.shopMaxGrade && p.gold >= d.price && p.realm >= 1 && !G.paths.whyNot(p, id); };
+  function buyPath(id) {
+    const p = S.p, d = G.paths.def(id);
+    if (!canBuyPath(p, id)) return;
+    p.gold -= d.price;
+    G.paths.learn(p, id);
+    S.addLog("You buy the " + d.name + " for " + d.price + " gold. It is yours for life.", "good", d.desc);
+    S.save();
+  }
+  function cureStatus(id, i) { const p = S.p; if (p.alive && !p.pending && G.status.cure(p, id, i)) { checkDeath(); S.save(); } else S.save(); }
+  function negotiate(id) { const p = S.p; if (p.alive && !p.pending && p.sect && G.tournament.negotiate(p, id)) { checkDeath(); S.save(); } }
+  function pickPathSkill(i, skillId) { const p = S.p; if (p.alive && G.paths.pick(p, i, skillId)) { checkDeath(); S.save(); } }
+  function mergePaths(hid) { const p = S.p; if (p.alive && !p.pending && G.paths.merge(p, hid)) { checkDeath(); S.save(); } }
+
   function useItem(id) {
     const p = S.p, d = I.def(id);
     if (!p.alive || !d || d.type !== "consumable" || !d.use || I.count(p, id) < 1) return;
     I.add(p, id, -1);
     applyEffects(p, d.use, "You use a " + d.name + ".");
+    if (d.tox) addToxin(p, d.tox);
     checkDeath(); S.save();
   }
 
@@ -552,15 +631,15 @@
     S.save();
   }
 
-  const canBuyTechnique = (p, d) => !!d && p.alive && !p.pending && d.price > 0 && p.gold >= d.price &&
+  const canBuyTechnique = (p, d) => !!d && p.alive && !p.pending && d.price > 0 && p.gold >= T.price(d) &&
     !T.known(p, d.id) && p.realm >= (d.minRealm || 0) && (p.realm >= 1 || Object.keys(p.tech).length > 0); // nobody sells manuals to a bare mortal
 
   function buyTechnique(id) {
     const p = S.p, d = T.def(id);
     if (!canBuyTechnique(p, d)) return;
-    p.gold -= d.price;
+    p.gold -= T.price(d);
     T.learn(p, id);
-    S.addLog("You buy and study the " + d.name + " manual.", "good", "Gold -" + d.price + (p.techEquip.includes(id) ? "" : ", no free slot (see Arts)"));
+    S.addLog("You buy and study the " + d.name + " manual.", "good", "Gold -" + T.price(d) + (p.techEquip.includes(id) ? "" : ", no free slot (see Arts)"));
     S.save();
   }
 
@@ -605,6 +684,7 @@
     equipTechnique, unequipTechnique, buyTechnique, canBuyTechnique,
     acceptOffer: i => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.accept(p, i); S.save(); } },
     declineOffers: () => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.decline(p); S.save(); } },
+    negotiate, applyEffects, buyPath, canBuyPath, pickPathSkill, mergePaths, cureStatus,
     doMission, promotionTrial, canSectAct
   };
 })();

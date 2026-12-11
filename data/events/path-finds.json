@@ -1,0 +1,777 @@
+[
+ {
+  "id": "find_soul_eater",
+  "text": "In a ruined temple you find a lacquered box. Inside, a scroll that whispers when you unroll it, in a voice that sounds almost like yours.",
+  "minAge": 14,
+  "weight": 0.6,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:soul_eater",
+   "age>=14",
+   "talent:soul_sea"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Soul Devouring Canon)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You read until the whispers learn your name. You have found the Soul Devouring Canon.",
+      "effects": {
+       "learnPath": "soul_eater",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The scroll lashes at your mind.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_barbarian",
+  "text": "An old hunter with arms like roots offers to teach you a body art, on the condition that you carry his firewood up the mountain for a year.",
+  "minAge": 14,
+  "weight": 0.6,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:barbarian",
+   "age>=14",
+   "talent:vajra_body"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Wild Titan Body Art)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You carry the wood. You learn the art. You have found the Wild Titan Body Art.",
+      "effects": {
+       "learnPath": "barbarian",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "He teaches you, and the training nearly breaks you.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_vampirism",
+  "text": "A pale stranger collapses at your door and dies by dawn. Under the body you find a thin book bound in something that is not leather.",
+  "minAge": 14,
+  "weight": 0.6,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:vampirism",
+   "age>=14",
+   "talent:blood_affinity"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Crimson Hunger Scripture)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You read the book with the curtains drawn. You have found the Crimson Hunger Scripture.",
+      "effects": {
+       "learnPath": "vampirism",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The book teaches, and the hunger comes with the lessons.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_corpse_king",
+  "text": "Digging a grave for a neighbour, your spade strikes a stone box packed with grave-salt. A manual lies on top, perfectly dry.",
+  "minAge": 14,
+  "weight": 0.32,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:corpse_king",
+   "age>=14"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Nine Graves Corpse Art)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You copy the manual out by lamplight, with the box beside you. You have found the Nine Graves Corpse Art.",
+      "effects": {
+       "learnPath": "corpse_king",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "Something in the box does not like being copied.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_sword_king",
+  "text": "At the bottom of a dry well you find a sword with no hilt and a scroll tied round its blade.",
+  "minAge": 14,
+  "weight": 0.6,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:sword_king",
+   "age>=14",
+   "talent:sword_bone"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Heavenly Sword Canon)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You study the scroll and then the blade. You have found the Heavenly Sword Canon.",
+      "effects": {
+       "learnPath": "sword_king",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The sword's intent cuts at your mind as you read.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_toxic_master",
+  "text": "A herbalist's widow, poisoned by her own medicines, presses a stained book into your hands. 'Better you than the pyre,' she says.",
+  "minAge": 14,
+  "weight": 0.6,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:toxic_master",
+   "age>=14",
+   "talent:poison_body"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Ten Thousand Poisons Manual)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You read it, and then the herbs on her shelves. You have found the Ten Thousand Poisons Manual.",
+      "effects": {
+       "learnPath": "toxic_master",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The very first recipe in the book gets you.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_spirit_sword",
+  "text": "On a cliff at dawn a robed figure sits still while a sword hovers over his knees. When he opens his eyes, the sword drops. He is dead. His scroll remains.",
+  "minAge": 14,
+  "weight": 0.32,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:spirit_sword",
+   "age>=14"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Spirit Sword Heart Scripture)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You sit where he sat and read what he left. You have found the Spirit Sword Heart Scripture.",
+      "effects": {
+       "learnPath": "spirit_sword",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The sword's quiet turns on you as you read.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_beast_sovereign",
+  "text": "A dying beast tamer in a forest trap offers you his manual for a mouthful of water and a promise to bury his hawk.",
+  "minAge": 14,
+  "weight": 0.6,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:beast_sovereign",
+   "age>=14",
+   "talent:beast_whisperer"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Hundred Beasts Pact)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You give water, keep the promise, and take the book. You have found the Hundred Beasts Pact.",
+      "effects": {
+       "learnPath": "beast_sovereign",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The beasts of the forest do not like what you are reading.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_thunder_dao",
+  "text": "After a night of cracking thunder you find a blackened scroll in the crater where lightning struck an oak.",
+  "minAge": 14,
+  "weight": 0.6,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:thunder_dao",
+   "age>=14",
+   "talent:thunder_affinity"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Nine Heavens Thunder Dao)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You read the scroll while the sky mutters. You have found the Nine Heavens Thunder Dao.",
+      "effects": {
+       "learnPath": "thunder_dao",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The scroll is still charged, and so are you.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_formation_grandmaster",
+  "text": "A drunk old man draws a circle in the dust, says 'Step into it,' and when you do, you cannot see the tavern any more. He sells you the secret for a fair price.",
+  "minAge": 14,
+  "weight": 0.6,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:formation_grandmaster",
+   "age>=14",
+   "talent:formation_mind"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Heaven-Locking Formation Canon)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You study the pattern with growing excitement. You have found the Heaven-Locking Formation Canon.",
+      "effects": {
+       "learnPath": "formation_grandmaster",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The array you attempt to copy snaps back.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_alchemy_saint",
+  "text": "An apothecary dying of old age offers you his cauldron manual rather than see it burn with him.",
+  "minAge": 14,
+  "weight": 0.6,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:alchemy_saint",
+   "age>=14",
+   "talent:alchemist_nose"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Nine Cauldron Dan Dao)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You ask him to explain the first line, and the second, and the rest. You have found the Nine Cauldron Dan Dao.",
+      "effects": {
+       "learnPath": "alchemy_saint",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The cauldron recipe makes your head swim.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_shadow_walker",
+  "text": "A man you pass in an alley slips a rolled paper into your sleeve and walks on without a word. It is a manual, and a very old one.",
+  "minAge": 14,
+  "weight": 0.32,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:shadow_walker",
+   "age>=14"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Nightwalker Hidden Art)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You read it in a locked room, with the candle shaded. You have found the Nightwalker Hidden Art.",
+      "effects": {
+       "learnPath": "shadow_walker",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "Whoever wrote this meant it as a trap for thieves.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_heavenly_demon",
+  "text": "A merchant's strongbox falls open as a mule trips. Beneath the coins is a red-lacquered book that feels warm.",
+  "minAge": 14,
+  "weight": 0.2,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:heavenly_demon",
+   "age>=14"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Heavenly Demon Qi Scripture)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You open the book. The warmth spreads. You have found the Heavenly Demon Qi Scripture.",
+      "effects": {
+       "learnPath": "heavenly_demon",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The book argues back.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_diamond_zen",
+  "text": "In a mountain monastery's courtyard an old monk hands you a sutra and a broom. 'Sweep first,' he says. 'Read afterwards.'",
+  "minAge": 14,
+  "weight": 0.32,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:diamond_zen",
+   "age>=14"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Diamond Zen Heart Sutra)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You sweep, and read, and sweep again. You have found the Diamond Zen Heart Sutra.",
+      "effects": {
+       "learnPath": "diamond_zen",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The monk's questions break your sleep for a week.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_puppet_master",
+  "text": "At a fair, a puppeteer's marionette looks at you. His manual, he says, is yours for a good story.",
+  "minAge": 14,
+  "weight": 0.32,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:puppet_master",
+   "age>=14"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Thousand Strings Puppet Art)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You tell your best story and take the book. You have found the Thousand Strings Puppet Art.",
+      "effects": {
+       "learnPath": "puppet_master",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The strings you try wrap around your own wrist.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_fate_weaver",
+  "text": "A blind fortune-teller grabs your wrist: 'You will take this book,' she says. 'You already have. Check your pocket.'",
+  "minAge": 14,
+  "weight": 0.2,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:fate_weaver",
+   "age>=14"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Fate Thread Weaving Art)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You check. It's there. You read it. You have found the Fate Thread Weaving Art.",
+      "effects": {
+       "learnPath": "fate_weaver",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The first lesson shows you your own death date, briefly.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_dragon_blood",
+  "text": "An old grandmother in your village dies and leaves you a bronze scale and a rhyme. The rhyme is a manual in disguise.",
+  "minAge": 14,
+  "weight": 0.24,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:dragon_blood",
+   "age>=14",
+   "talent:dragon_blood"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Dragon Blood Awakening Scripture)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "You say the rhyme and the scale grows warm. You have found the Dragon Blood Awakening Scripture.",
+      "effects": {
+       "learnPath": "dragon_blood",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The scale burns your palm as you say it.",
+      "effects": {
+       "health": -12,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it alone",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

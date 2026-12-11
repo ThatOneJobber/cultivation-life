@@ -17,6 +17,9 @@ No build step is needed to play. **Open `index.html` in any browser.** Your prog
 - **🖥 System:** a manhwa-style status window with your stats, talents, skills and titles. The System also hands out **quests** (reach a realm, make a friend, win battles, join a sect...) with deadlines and rewards.
 - **✨ Talents:** some people are born suited to a path: blood cultivation, beast taming, sword bones, alchemy, formations, poison, thunder, soul and more (common to legendary). Talents give passive bonuses, unlock special arts and special Do activities, and may pass to your heirs.
 - **🏟 The age-18 tournament:** the year you turn 18 (if you have no sect) every sect holds an open tournament. Three automatic rounds decide your placement, and recruiters who like you offer **contracts**. Most are harsh (yearly dues, a cut stipend, being bound for years, and for demonic sects a blood oath that drains your health), because the only thing you really get is a way to cultivate. Place well, or have remarkable talent or a heavenly root, and the terms improve, up to a free **elite** contract. Breaking a contract early costs health and brings hunters.
+- **🐉 Cultivation paths:** great manuals such as Soul Devouring Canon, Crimson Hunger Scripture (vampirism), Nine Graves Corpse Art, Heavenly Sword Canon, Ten Thousand Poisons, Wild Titan Body Art and more (17 paths). You may follow at most **three in a whole life**. Each has five tiers: practice and realm unlock the next tier, each tier is guarded by a **tribulation**, adds lifespan, and lets you choose skills from a list. Certain skill choices secretly **evolve** a path into a higher grade, and two paths at tier 3 can be **merged into a hybrid** by a clever enough cultivator. Paths shape your personality (Ravenous, Resolute, Compassionate...), which opens different choices in events.
+- **☠ Pill toxin:** every pill adds toxin, which fades slowly. Take too many and your hands shake, then you can die of an overdose. Antidotes, purging pills and antitoxin lotus clear it.
+- **⚖ Sect duty:** higher ranks get more missions and more compulsory ones. Neglect them and the sect takes merit and blood, sends a watchdog, humiliates you in public, demotes you, and finally expels you.
 - **💍 Propose** to a friend or sect member once your bond is high enough. The higher the bond, the better your odds.
 - **🧭 Do** is a menu of things to spend spare time on (three a year): practise in the woods, hunt, tame a wild beast, explore ruins, work odd jobs, gamble, visit shops (herbalist, blacksmith, black market, animal market, manual stall), and darker deeds such as stealing, robbing travellers, killing a stranger or seeking a fling. Everything has consequences for karma, health and the people around you.
 - **🏯 Sects**: join one of seven sects (righteous Azure Cloud and Heavenly Sword Pavilion, demonic Blood Moon and Shadow Lotus Cult, the alchemist Verdant Pill Pavilion, the merchant Golden Ledger Guild, and Hundred Beasts Valley) through recruiters who judge you (talent, learning, arts, karma and alignment all count). Each has seven ranks, and a **roster of members** you can befriend, win as backers, learn from or offend (offend a senior and you may face a mock battle to the death). Each year the **mission board** offers up to three missions (low, some or high risk, some long and interactive; one is compulsory) to earn **merit**, then pass a promotion trial to rise. Every rank pays a yearly gold stipend, gives bonuses, and rewards you with items, qi or lifespan. Joining a different sect starts you over at the bottom.
@@ -122,6 +125,13 @@ node tools/simulate.js 1000 --grant=void_meditation   # everyone starts with thi
 Current target (bot that meditates every year): about 12% of lives reach Void Refinement (realm 6) or beyond, deeper realms get rarer, most lives end of old age, and under 10% die young or from danger. A player who meditates less usually peaks around Nascent Soul.
 
 Requires [Node.js](https://nodejs.org) 16 or newer for the tools. The game itself needs only a browser.
+
+## v0.19 highlights
+
+- Status effects (`data/status.json`, `js/status.js`) with cures by item, path or sect service.
+- Sect perks: affairs, land, disciples, personal common manual; contract renegotiation on promotion/expiry.
+- Recruiters score you by cultivation, wealth, talent, placing, stats and fighting record (`scout` in `js/tournament.js`).
+- Genetics: children mix parents' stats, roots and talents; partners have rich profiles.
 
 ## Roadmap
 

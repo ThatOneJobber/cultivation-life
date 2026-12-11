@@ -1,0 +1,124 @@
+[
+ {
+  "id": "duty_watchdog",
+  "text": "A sect enforcer stands in your doorway, grey-robed and unsmiling. 'Two years of unfinished duties,' he says. 'The elders sent me to remind you.' He does not seem to have brought a letter.",
+  "minAge": 10,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Take the beating",
+    "outcomes": [
+     {
+      "text": "It is not quick. He is very thorough, and he leaves a bill.",
+      "effects": {
+       "health": -9,
+       "gold": -20,
+       "karma": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Fight the enforcer",
+    "outcomes": [
+     {
+      "text": "You raise your hands.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": 0
+        },
+        "canFlee": false,
+        "win": {
+         "text": "You beat the enforcer. The elders will hear of this, one way or another.",
+         "effects": {
+          "karma": -2,
+          "luck": -1
+         }
+        },
+        "lose": {
+         "text": "He was better than you, and he explains it to you for some time.",
+         "effects": {
+          "health": -12,
+          "merit": -20
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bribe him (60 gold)",
+    "if": [
+     "gold>=60"
+    ],
+    "outcomes": [
+     {
+      "text": "He weighs the purse in his hand, and finds a reason to be late with his report.",
+      "effects": {
+       "gold": -60
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "duty_humiliation",
+  "text": "The sect assembles in the main courtyard at dawn. Your name is read aloud, with a list of every duty you left undone. Hundreds of disciples listen. Someone laughs, and then many do.",
+  "minAge": 10,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Kneel and bear it",
+    "outcomes": [
+     {
+      "text": "You kneel on the cold stone until the last name is read. The shame sinks in like damp.",
+      "effects": {
+       "karma": 1,
+       "merit": -30,
+       "health": -8,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Stand and stare them down",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "Something in your face stops the laughter. You are still punished, but they remember how you stood.",
+      "effects": {
+       "merit": -20,
+       "karma": 2
+      }
+     },
+     {
+      "text": "They add a night in the penance hall for insolence.",
+      "effects": {
+       "merit": -40,
+       "health": -8
+      }
+     }
+    ]
+   },
+   {
+    "label": "Walk out of the sect",
+    "outcomes": [
+     {
+      "text": "You turn your back on the whole courtyard and leave.",
+      "effects": {
+       "leaveSect": true,
+       "karma": -2
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,404 @@
+{
+ "config": {
+  "services": {
+   "medic": {
+    "label": "Sect medicine hall",
+    "cost": {
+     "merit": 30,
+     "gold": 10
+    },
+    "minRank": 0,
+    "minSev": 1,
+    "maxSev": 3,
+    "sevCostMult": {
+     "1": 1,
+     "2": 2,
+     "3": 5
+    },
+    "chance": {
+     "1": 1,
+     "2": 0.9,
+     "3": 0.6
+    },
+    "desc": "The sect's medicinal elder treats you."
+   },
+   "discipline": {
+    "label": "Hall of Discipline",
+    "cost": {
+     "merit": 40
+    },
+    "minRank": 0,
+    "minSev": 1,
+    "maxSev": 3,
+    "sevCostMult": {
+     "1": 1,
+     "2": 1.5,
+     "3": 3
+    },
+    "chance": {
+     "1": 1,
+     "2": 0.85,
+     "3": 0.5
+    },
+    "desc": "Penance, stillness and a harsh teacher. Costs merit and a year of nothing else."
+   },
+   "darkrite": {
+    "label": "Forbidden rite",
+    "cost": {
+     "merit": 60,
+     "karma": 4
+    },
+    "minRank": 1,
+    "minSev": 2,
+    "maxSev": 3,
+    "sevCostMult": {
+     "2": 1,
+     "3": 2
+    },
+    "chance": {
+     "2": 0.8,
+     "3": 0.6
+    },
+    "desc": "A rite the sect would rather you never mention. Costs karma."
+   }
+  },
+  "resistChance": 0.5,
+  "maxActive": 4
+ },
+ "statuses": [
+  {
+   "id": "miasma_sickness",
+   "name": "Miasma Sickness",
+   "sev": 1,
+   "desc": "A fever from foul air. Passes on its own with rest.",
+   "mods": {
+    "regen": -1
+   },
+   "yearly": {
+    "health": -2
+   },
+   "natural": 0.5,
+   "cure": {
+    "items": [
+     "meridian_salve",
+     "healing_pill",
+     "antidote"
+    ],
+    "services": [
+     "medic"
+    ]
+   }
+  },
+  {
+   "id": "frostbite",
+   "name": "Frost Sickness",
+   "sev": 1,
+   "desc": "Cold qi lodged in the limbs. Strength fades until it thaws.",
+   "mods": {
+    "power": -3,
+    "regen": -1
+   },
+   "yearly": {
+    "health": -1
+   },
+   "natural": 0.4,
+   "cure": {
+    "items": [
+     "meridian_salve",
+     "vitality_dew",
+     "spirit_wine"
+    ],
+    "services": [
+     "medic"
+    ]
+   }
+  },
+  {
+   "id": "scorch",
+   "name": "Flame Scorch",
+   "sev": 1,
+   "desc": "Heat qi scorches your meridians.",
+   "mods": {
+    "qiMult": -0.08
+   },
+   "yearly": {
+    "health": -2
+   },
+   "natural": 0.4,
+   "cure": {
+    "items": [
+     "meridian_salve",
+     "vitality_dew"
+    ],
+    "services": [
+     "medic"
+    ]
+   }
+  },
+  {
+   "id": "exhaustion",
+   "name": "Qi Exhaustion",
+   "sev": 1,
+   "desc": "You pushed too far. Cultivation is sluggish until you recover.",
+   "mods": {
+    "qiMult": -0.12,
+    "meditation": -0.2
+   },
+   "yearly": {},
+   "natural": 0.6,
+   "cure": {
+    "items": [
+     "qi_pill",
+     "spirit_wine",
+     "vitality_dew"
+    ],
+    "services": []
+   }
+  },
+  {
+   "id": "poisoned",
+   "name": "Lingering Poison",
+   "sev": 2,
+   "desc": "A poison that lives in the blood. It saps health every year.",
+   "mods": {
+    "regen": -2,
+    "vitality": -0.06
+   },
+   "yearly": {
+    "health": -4
+   },
+   "natural": 0.12,
+   "cure": {
+    "items": [
+     "antidote",
+     "purging_pill",
+     "lotus_antitoxin"
+    ],
+    "services": [
+     "medic"
+    ],
+    "paths": [
+     "toxic_master",
+     "poison_sovereign",
+     "venom_puppet"
+    ]
+   },
+   "escalate": {
+    "after": 6,
+    "to": "withering"
+   }
+  },
+  {
+   "id": "plague",
+   "name": "Spirit Plague",
+   "sev": 2,
+   "desc": "A contagion that eats at the body and the people near you.",
+   "mods": {
+    "vitality": -0.08,
+    "luck": -2
+   },
+   "yearly": {
+    "health": -6
+   },
+   "natural": 0.15,
+   "cure": {
+    "items": [
+     "antidote",
+     "lotus_antitoxin",
+     "greater_healing_pill"
+    ],
+    "services": [
+     "medic"
+    ],
+    "paths": [
+     "alchemy_saint",
+     "dao_of_elixirs"
+    ]
+   }
+  },
+  {
+   "id": "corpse_qi",
+   "name": "Corpse Qi",
+   "sev": 2,
+   "desc": "Death qi clings to your meridians. Life energy runs thin.",
+   "mods": {
+    "vitality": -0.1,
+    "regen": -1,
+    "luck": -2
+   },
+   "yearly": {
+    "health": -3
+   },
+   "natural": 0.06,
+   "cure": {
+    "items": [
+     "purging_pill",
+     "lotus_antitoxin",
+     "calming_incense"
+    ],
+    "services": [
+     "medic",
+     "discipline"
+    ],
+    "paths": [
+     "diamond_zen",
+     "diamond_arhat",
+     "corpse_king",
+     "undying_corpse_emperor",
+     "death_sovereign"
+    ]
+   }
+  },
+  {
+   "id": "qi_deviation",
+   "name": "Qi Deviation",
+   "sev": 2,
+   "desc": "Your qi runs wrong. Cultivation is crippled until it is set right.",
+   "mods": {
+    "qiMult": -0.25,
+    "meditation": -0.3,
+    "safety": -0.04
+   },
+   "yearly": {
+    "health": -2
+   },
+   "natural": 0.05,
+   "cure": {
+    "items": [
+     "calming_incense",
+     "clarity_pill",
+     "marrow_pill"
+    ],
+    "services": [
+     "medic",
+     "discipline"
+    ],
+    "paths": [
+     "diamond_zen",
+     "diamond_arhat"
+    ]
+   },
+   "escalate": {
+    "after": 5,
+    "to": "heart_demon"
+   }
+  },
+  {
+   "id": "heart_demon",
+   "name": "Heart Demon",
+   "sev": 3,
+   "desc": "A voice in your mind has learned your fears. Only a steadier mind can silence it.",
+   "mods": {
+    "intelligence": -8,
+    "breakBonus": -0.1,
+    "safety": -0.05
+   },
+   "yearly": {
+    "health": -2,
+    "karma": -1
+   },
+   "natural": 0.02,
+   "cure": {
+    "items": [
+     "lotus_of_remembrance"
+    ],
+    "services": [
+     "discipline"
+    ],
+    "paths": [
+     "diamond_zen",
+     "diamond_arhat"
+    ]
+   }
+  },
+  {
+   "id": "soul_wound",
+   "name": "Soul Wound",
+   "sev": 3,
+   "desc": "Your spirit is torn. Thought comes slowly and luck deserts you.",
+   "mods": {
+    "intelligence": -6,
+    "luck": -4
+   },
+   "yearly": {
+    "health": -2
+   },
+   "natural": 0.02,
+   "cure": {
+    "items": [
+     "marrow_pill",
+     "thousand_year_ginseng"
+    ],
+    "services": [
+     "medic",
+     "darkrite"
+    ],
+    "paths": [
+     "soul_eater",
+     "devouring_soul_sovereign",
+     "death_sovereign"
+    ]
+   }
+  },
+  {
+   "id": "blood_curse",
+   "name": "Blood Curse",
+   "sev": 3,
+   "desc": "A curse in your veins. It shortens your life year by year.",
+   "mods": {
+    "luck": -3,
+    "regen": -1
+   },
+   "yearly": {
+    "lifespan": -2,
+    "karma": -1
+   },
+   "natural": 0.02,
+   "cure": {
+    "items": [
+     "lotus_of_remembrance",
+     "elixir_of_life"
+    ],
+    "services": [
+     "darkrite",
+     "discipline"
+    ],
+    "paths": [
+     "vampirism",
+     "blood_monarch",
+     "vitae_alchemy"
+    ]
+   }
+  },
+  {
+   "id": "withering",
+   "name": "Withering",
+   "sev": 3,
+   "desc": "The poison has reached the marrow. Life itself drains away.",
+   "mods": {
+    "vitality": -0.12,
+    "regen": -2,
+    "power": -4
+   },
+   "yearly": {
+    "health": -6,
+    "lifespan": -1
+   },
+   "natural": 0.0,
+   "cure": {
+    "items": [
+     "lotus_antitoxin",
+     "elixir_of_life",
+     "thousand_year_ginseng"
+    ],
+    "services": [
+     "medic"
+    ],
+    "paths": [
+     "poison_sovereign",
+     "dao_of_elixirs"
+    ]
+   }
+  }
+ ]
+}

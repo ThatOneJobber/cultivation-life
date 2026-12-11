@@ -1,0 +1,6864 @@
+{
+ "config": {
+  "maxPaths": 3,
+  "tierNames": [
+   "Initiate",
+   "Adept",
+   "Master",
+   "Grandmaster",
+   "Transcendent"
+  ],
+  "tierYears": [
+   0,
+   8,
+   22,
+   45,
+   80
+  ],
+  "tierRealm": [
+   0,
+   1,
+   2,
+   4,
+   6
+  ],
+  "picks": [
+   1,
+   1,
+   2,
+   2,
+   2
+  ],
+  "tierMult": [
+   1,
+   1.4,
+   1.9,
+   2.5,
+   3.2
+  ],
+  "lifespanPerTier": [
+   0,
+   2,
+   4,
+   6,
+   10
+  ],
+  "trial": {
+   "base": 0.92,
+   "perTier": 0.09,
+   "intelligence": 0.002,
+   "luck": 0.0015,
+   "health": 0.001,
+   "failHealth": [
+    14,
+    22,
+    30,
+    40
+   ],
+   "failYears": 3,
+   "deathBelow": 0
+  },
+  "hybrid": {
+   "minTier": 3,
+   "minIntelligence": 65,
+   "minYears": 30,
+   "chance": 0.55
+  },
+  "yearsPerYear": 1,
+  "yearsMeditate": 2,
+  "shopMaxGrade": 3
+ },
+ "ethos": {
+  "ravenous": {
+   "name": "Ravenous",
+   "desc": "You see lives as meals, and meals as things you are owed."
+  },
+  "fierce": {
+   "name": "Fierce",
+   "desc": "You respect strength and have little patience for talk."
+  },
+  "predatory": {
+   "name": "Predatory",
+   "desc": "You watch people like prey, and they sense it."
+  },
+  "morbid": {
+   "name": "Morbid",
+   "desc": "Death is old company to you."
+  },
+  "resolute": {
+   "name": "Resolute",
+   "desc": "You would rather break than bend."
+  },
+  "cunning": {
+   "name": "Cunning",
+   "desc": "You smile first, and measure the dose after."
+  },
+  "serene": {
+   "name": "Serene",
+   "desc": "You keep your breath slow and your mind slower."
+  },
+  "wild": {
+   "name": "Wild",
+   "desc": "You trust animals more than people, and with reason."
+  },
+  "unyielding": {
+   "name": "Unyielding",
+   "desc": "Heaven strikes, you stand."
+  },
+  "scholarly": {
+   "name": "Scholarly",
+   "desc": "Everything is a pattern waiting to be read."
+  },
+  "patient": {
+   "name": "Patient",
+   "desc": "You have all the time in the world, which is the point."
+  },
+  "secretive": {
+   "name": "Secretive",
+   "desc": "You are never quite where people think you are."
+  },
+  "domineering": {
+   "name": "Domineering",
+   "desc": "The world is a throne, and most people sit on the floor."
+  },
+  "compassionate": {
+   "name": "Compassionate",
+   "desc": "You cannot walk past suffering. It is a flaw and a strength."
+  },
+  "calculating": {
+   "name": "Calculating",
+   "desc": "Every person is a piece, and you are playing."
+  },
+  "fatalistic": {
+   "name": "Fatalistic",
+   "desc": "What is written is written, and you have read ahead."
+  },
+  "proud": {
+   "name": "Proud",
+   "desc": "You are descended from something that never bowed."
+  }
+ },
+ "paths": [
+  {
+   "id": "soul_eater",
+   "name": "Soul Devouring Canon",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Feed on the souls of the slain to sharpen your own. Powerful, and very hungry.",
+   "ethos": "ravenous",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.08,
+    "power": 3
+   },
+   "trial": {
+    "name": "Hunger of the Hundred Souls",
+    "text": "The souls you ate come back to eat at you."
+   },
+   "skills": [
+    {
+     "id": "soul_eater_1a",
+     "name": "Hungry Ghost Bite",
+     "tier": 1,
+     "type": "attack",
+     "sub": "soul",
+     "mods": {
+      "power": 3.4
+     },
+     "desc": "An attack skill (soul)."
+    },
+    {
+     "id": "soul_eater_1b",
+     "name": "Soul Taste",
+     "tier": 1,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.022,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "soul_eater_1c",
+     "name": "Wraith Veil",
+     "tier": 1,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.034
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "soul_eater_1d",
+     "name": "Whisper of the Eaten",
+     "tier": 1,
+     "mods": {
+      "intelligence": 1.5
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "soul_eater_2a",
+     "name": "Spirit Rend",
+     "tier": 2,
+     "type": "attack",
+     "sub": "soul",
+     "mods": {
+      "power": 4.7
+     },
+     "desc": "An attack skill (soul)."
+    },
+    {
+     "id": "soul_eater_2b",
+     "name": "Husk Shroud",
+     "tier": 2,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.045,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "soul_eater_2c",
+     "name": "Murmuring Dirge",
+     "tier": 2,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.047
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "soul_eater_2d",
+     "name": "Grave Appetite",
+     "tier": 2,
+     "mods": {
+      "intelligence": 3.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "soul_eater_3a",
+     "name": "Soul Lash",
+     "tier": 3,
+     "type": "attack",
+     "sub": "soul",
+     "mods": {
+      "power": 6.4
+     },
+     "desc": "An attack skill (soul)."
+    },
+    {
+     "id": "soul_eater_3b",
+     "name": "Phantom Slip",
+     "tier": 3,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.067,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "soul_eater_3c",
+     "name": "Hollow Gaze",
+     "tier": 3,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.064
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "soul_eater_3d",
+     "name": "Devourer's Patience",
+     "tier": 3,
+     "mods": {
+      "intelligence": 4.5
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "soul_eater_4a",
+     "name": "Ten Thousand Wails",
+     "tier": 4,
+     "type": "attack",
+     "sub": "soul",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (soul)."
+    },
+    {
+     "id": "soul_eater_4b",
+     "name": "Soulfire Cloak",
+     "tier": 4,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.09,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "soul_eater_4c",
+     "name": "Fear Sovereign",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "soul_eater_4d",
+     "name": "Endless Feast",
+     "tier": 4,
+     "mods": {
+      "intelligence": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "soul_eater_5a",
+     "name": "Soul Furnace Strike",
+     "tier": 5,
+     "type": "attack",
+     "sub": "soul",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (soul)."
+    },
+    {
+     "id": "soul_eater_5b",
+     "name": "Wraith Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.112,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "soul_eater_5c",
+     "name": "Judgement of the Eaten",
+     "tier": 5,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "soul_eater_5d",
+     "name": "Pact of the Hollow",
+     "tier": 5,
+     "mods": {
+      "intelligence": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 5200,
+   "atk": "soul",
+   "def": "evasion",
+   "sup": "curse",
+   "pas": "intelligence",
+   "evolve": {
+    "to": "devouring_soul_sovereign",
+    "tier": 3,
+    "needs": [
+     "soul_eater_2a",
+     "soul_eater_3c"
+    ]
+   },
+   "talent": "soul_sea",
+   "resist": [
+    "soul_wound"
+   ]
+  },
+  {
+   "id": "barbarian",
+   "name": "Wild Titan Body Art",
+   "kind": "base",
+   "grade": 2,
+   "desc": "Temper your body with raw hardship until fists need no blade. Qi matters less than blood.",
+   "ethos": "fierce",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.04,
+    "power": 5,
+    "vitality": 0.04
+   },
+   "trial": {
+    "name": "Marrow Quench",
+    "text": "Your bones are tested by a storm of pain."
+   },
+   "skills": [
+    {
+     "id": "barbarian_1a",
+     "name": "Stone Fist",
+     "tier": 1,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 3.0
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "barbarian_1b",
+     "name": "Boar Hide",
+     "tier": 1,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.025,
+      "guard": 0.012
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "barbarian_1c",
+     "name": "War Cry",
+     "tier": 1,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.03
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "barbarian_1d",
+     "name": "Iron Gut",
+     "tier": 1,
+     "mods": {
+      "regen": 0.35
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "barbarian_2a",
+     "name": "Mountain Shove",
+     "tier": 2,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 4.2
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "barbarian_2b",
+     "name": "Scar Armour",
+     "tier": 2,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.05,
+      "guard": 0.024
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "barbarian_2c",
+     "name": "Bear Stance",
+     "tier": 2,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.042
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "barbarian_2d",
+     "name": "Thick Marrow",
+     "tier": 2,
+     "mods": {
+      "regen": 0.7
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "barbarian_3a",
+     "name": "Earth-Cracking Blow",
+     "tier": 3,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 5.7
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "barbarian_3b",
+     "name": "Titan's Rest",
+     "tier": 3,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.075,
+      "guard": 0.036
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "barbarian_3c",
+     "name": "Blood Rage",
+     "tier": 3,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.057
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "barbarian_3d",
+     "name": "Unbroken Spine",
+     "tier": 3,
+     "mods": {
+      "regen": 1.05
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "barbarian_4a",
+     "name": "Avalanche Fist",
+     "tier": 4,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 7.5
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "barbarian_4b",
+     "name": "Giant's Hide",
+     "tier": 4,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.1,
+      "guard": 0.048
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "barbarian_4c",
+     "name": "Roar of Ages",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.075
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "barbarian_4d",
+     "name": "Heart of Granite",
+     "tier": 4,
+     "mods": {
+      "regen": 1.4
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "barbarian_5a",
+     "name": "Sky-Splitting Punch",
+     "tier": 5,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 9.6
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "barbarian_5b",
+     "name": "Immovable Body",
+     "tier": 5,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.125,
+      "guard": 0.06
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "barbarian_5c",
+     "name": "Primal Fury",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.096
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "barbarian_5d",
+     "name": "Bones Like Mountains",
+     "tier": 5,
+     "mods": {
+      "regen": 1.75
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 2400,
+   "atk": "fist",
+   "def": "endurance",
+   "sup": "buff",
+   "pas": "regen",
+   "evolve": {
+    "to": "primordial_titan",
+    "tier": 3,
+    "needs": [
+     "barbarian_2a",
+     "barbarian_3c"
+    ]
+   },
+   "talent": "vajra_body",
+   "resist": [
+    "frostbite",
+    "scorch",
+    "exhaustion"
+   ]
+  },
+  {
+   "id": "vampirism",
+   "name": "Crimson Hunger Scripture",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Drink the vitality of others to heal, grow and live far longer than you ought to.",
+   "ethos": "predatory",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.07,
+    "regen": 1.0
+   },
+   "trial": {
+    "name": "Blood Tide",
+    "text": "Your own blood rebels against the thing you made of it."
+   },
+   "skills": [
+    {
+     "id": "vampirism_1a",
+     "name": "Fang Strike",
+     "tier": 1,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 3.4
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "vampirism_1b",
+     "name": "Mist Step",
+     "tier": 1,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.022,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "vampirism_1c",
+     "name": "Pale Gaze",
+     "tier": 1,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.034
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "vampirism_1d",
+     "name": "Sip of Life",
+     "tier": 1,
+     "mods": {
+      "regen": 0.35
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "vampirism_2a",
+     "name": "Crimson Slash",
+     "tier": 2,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 4.7
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "vampirism_2b",
+     "name": "Bat Veil",
+     "tier": 2,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.045,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "vampirism_2c",
+     "name": "Blood Thrall",
+     "tier": 2,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.047
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "vampirism_2d",
+     "name": "Thirsting Veins",
+     "tier": 2,
+     "mods": {
+      "regen": 0.7
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "vampirism_3a",
+     "name": "Haemorrhage",
+     "tier": 3,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 6.4
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "vampirism_3b",
+     "name": "Night Form",
+     "tier": 3,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.067,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "vampirism_3c",
+     "name": "Moon Curse",
+     "tier": 3,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.064
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "vampirism_3d",
+     "name": "Eternal Palette",
+     "tier": 3,
+     "mods": {
+      "regen": 1.05
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "vampirism_4a",
+     "name": "Blood Rain",
+     "tier": 4,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "vampirism_4b",
+     "name": "Shadow Cloak",
+     "tier": 4,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.09,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "vampirism_4c",
+     "name": "Scarlet Sovereign",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "vampirism_4d",
+     "name": "Heart's Feast",
+     "tier": 4,
+     "mods": {
+      "regen": 1.4
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "vampirism_5a",
+     "name": "Crimson Moon Slash",
+     "tier": 5,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "vampirism_5b",
+     "name": "Mist Dominion",
+     "tier": 5,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.112,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "vampirism_5c",
+     "name": "Rite of the Red Throne",
+     "tier": 5,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "vampirism_5d",
+     "name": "Undying Vintage",
+     "tier": 5,
+     "mods": {
+      "regen": 1.75
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 5200,
+   "atk": "blade",
+   "def": "evasion",
+   "sup": "curse",
+   "pas": "regen",
+   "evolve": {
+    "to": "blood_monarch",
+    "tier": 3,
+    "needs": [
+     "vampirism_2a",
+     "vampirism_3c"
+    ]
+   },
+   "talent": "blood_affinity",
+   "resist": [
+    "blood_curse",
+    "miasma_sickness"
+   ]
+  },
+  {
+   "id": "corpse_king",
+   "name": "Nine Graves Corpse Art",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Raise the dead, wear their strength, and wait out the years better than the living can.",
+   "ethos": "morbid",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.06,
+    "vitality": 0.06
+   },
+   "trial": {
+    "name": "Grave Qi Backlash",
+    "text": "Death qi seeps in faster than you can purge it."
+   },
+   "skills": [
+    {
+     "id": "corpse_king_1a",
+     "name": "Rotting Claw",
+     "tier": 1,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 3.4
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "corpse_king_1b",
+     "name": "Bone Ward",
+     "tier": 1,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.022,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "corpse_king_1c",
+     "name": "Raise Servant",
+     "tier": 1,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.034
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "corpse_king_1d",
+     "name": "Grave Soil Breath",
+     "tier": 1,
+     "mods": {
+      "vitality": 0.03
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "corpse_king_2a",
+     "name": "Corpse Fist",
+     "tier": 2,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 4.7
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "corpse_king_2b",
+     "name": "Coffin Plate",
+     "tier": 2,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.045,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "corpse_king_2c",
+     "name": "Gravecall",
+     "tier": 2,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.047
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "corpse_king_2d",
+     "name": "Cold Blood",
+     "tier": 2,
+     "mods": {
+      "vitality": 0.06
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "corpse_king_3a",
+     "name": "Bone Spear Rain",
+     "tier": 3,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 6.4
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "corpse_king_3b",
+     "name": "Shroud Wall",
+     "tier": 3,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.067,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "corpse_king_3c",
+     "name": "Legion of Husks",
+     "tier": 3,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.064
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "corpse_king_3d",
+     "name": "Deathless Skin",
+     "tier": 3,
+     "mods": {
+      "vitality": 0.09
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "corpse_king_4a",
+     "name": "Corpse Tide",
+     "tier": 4,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "corpse_king_4b",
+     "name": "Tombstone Aegis",
+     "tier": 4,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.09,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "corpse_king_4c",
+     "name": "Funeral March",
+     "tier": 4,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "corpse_king_4d",
+     "name": "Eternal Rot",
+     "tier": 4,
+     "mods": {
+      "vitality": 0.12
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "corpse_king_5a",
+     "name": "Grave Sovereign Strike",
+     "tier": 5,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "corpse_king_5b",
+     "name": "Necropolis Gate",
+     "tier": 5,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.112,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "corpse_king_5c",
+     "name": "Court of the Dead",
+     "tier": 5,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "corpse_king_5d",
+     "name": "Crown of Bones",
+     "tier": 5,
+     "mods": {
+      "vitality": 0.15
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 5200,
+   "atk": "fist",
+   "def": "warding",
+   "sup": "formation",
+   "pas": "vitality",
+   "evolve": {
+    "to": "undying_corpse_emperor",
+    "tier": 3,
+    "needs": [
+     "corpse_king_2a",
+     "corpse_king_3c"
+    ]
+   },
+   "resist": [
+    "corpse_qi",
+    "plague",
+    "miasma_sickness"
+   ]
+  },
+  {
+   "id": "sword_king",
+   "name": "Heavenly Sword Canon",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Everything is a sword. A hundred years of cuts will teach you which one.",
+   "ethos": "resolute",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.06,
+    "power": 6
+   },
+   "trial": {
+    "name": "Sword Intent Trial",
+    "text": "A thousand blades of your own intent come for your heart."
+   },
+   "skills": [
+    {
+     "id": "sword_king_1a",
+     "name": "Straight Cut",
+     "tier": 1,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 3.4
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "sword_king_1b",
+     "name": "Flowing Parry",
+     "tier": 1,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.022,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "sword_king_1c",
+     "name": "Edge Meditation",
+     "tier": 1,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.034
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "sword_king_1d",
+     "name": "Sheath Breath",
+     "tier": 1,
+     "mods": {
+      "breakBonus": 0.015
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "sword_king_2a",
+     "name": "Wind Slash",
+     "tier": 2,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 4.7
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "sword_king_2b",
+     "name": "Footwork of Reeds",
+     "tier": 2,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.045,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "sword_king_2c",
+     "name": "Blade Focus",
+     "tier": 2,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.047
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "sword_king_2d",
+     "name": "Honed Intent",
+     "tier": 2,
+     "mods": {
+      "breakBonus": 0.03
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "sword_king_3a",
+     "name": "Moon Cleaving Cut",
+     "tier": 3,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 6.4
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "sword_king_3b",
+     "name": "Shadowless Step",
+     "tier": 3,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.067,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "sword_king_3c",
+     "name": "Sword Heart",
+     "tier": 3,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.064
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "sword_king_3d",
+     "name": "Ten Thousand Cuts Rest",
+     "tier": 3,
+     "mods": {
+      "breakBonus": 0.045
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "sword_king_4a",
+     "name": "Sword Rain",
+     "tier": 4,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "sword_king_4b",
+     "name": "Mirror Parry",
+     "tier": 4,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.09,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "sword_king_4c",
+     "name": "King's Edge",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "sword_king_4d",
+     "name": "Peerless Aura",
+     "tier": 4,
+     "mods": {
+      "breakBonus": 0.06
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "sword_king_5a",
+     "name": "Heaven Splitter",
+     "tier": 5,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "sword_king_5b",
+     "name": "Sword Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.112,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "sword_king_5c",
+     "name": "Sword Intent Sovereign",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "sword_king_5d",
+     "name": "The Last Cut",
+     "tier": 5,
+     "mods": {
+      "breakBonus": 0.075
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 5200,
+   "atk": "blade",
+   "def": "evasion",
+   "sup": "buff",
+   "pas": "breakBonus",
+   "evolve": {
+    "to": "sword_immortal",
+    "tier": 3,
+    "needs": [
+     "sword_king_2a",
+     "sword_king_3c"
+    ]
+   },
+   "talent": "sword_bone"
+  },
+  {
+   "id": "toxic_master",
+   "name": "Ten Thousand Poisons Manual",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Study every poison under heaven until the world's venoms obey you.",
+   "ethos": "cunning",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.06,
+    "safety": 0.03
+   },
+   "trial": {
+    "name": "Venom Backlash",
+    "text": "Your poisons find your own blood after all."
+   },
+   "skills": [
+    {
+     "id": "toxic_master_1a",
+     "name": "Needle Spit",
+     "tier": 1,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 3.4
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "toxic_master_1b",
+     "name": "Antidote Habit",
+     "tier": 1,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.022,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "toxic_master_1c",
+     "name": "Green Mist",
+     "tier": 1,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.034
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "toxic_master_1d",
+     "name": "Venom Tongue",
+     "tier": 1,
+     "mods": {
+      "safety": 0.012
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "toxic_master_2a",
+     "name": "Poison Palm",
+     "tier": 2,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 4.7
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "toxic_master_2b",
+     "name": "Skin of Scales",
+     "tier": 2,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.045,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "toxic_master_2c",
+     "name": "Rot Seed",
+     "tier": 2,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.047
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "toxic_master_2d",
+     "name": "Sallow Ward",
+     "tier": 2,
+     "mods": {
+      "safety": 0.024
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "toxic_master_3a",
+     "name": "Thousand Mists",
+     "tier": 3,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 6.4
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "toxic_master_3b",
+     "name": "Immune Marrow",
+     "tier": 3,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.067,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "toxic_master_3c",
+     "name": "Withering Curse",
+     "tier": 3,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.064
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "toxic_master_3d",
+     "name": "Poison Blood",
+     "tier": 3,
+     "mods": {
+      "safety": 0.036
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "toxic_master_4a",
+     "name": "Venom Rain",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "toxic_master_4b",
+     "name": "Toxic Aegis",
+     "tier": 4,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.09,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "toxic_master_4c",
+     "name": "Plague Bearer",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "toxic_master_4d",
+     "name": "Deathbloom",
+     "tier": 4,
+     "mods": {
+      "safety": 0.048
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "toxic_master_5a",
+     "name": "Heaven-Toxic Palm",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "toxic_master_5b",
+     "name": "Poison Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.112,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "toxic_master_5c",
+     "name": "Sovereign of Venom",
+     "tier": 5,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "toxic_master_5d",
+     "name": "Antidote of the Gods",
+     "tier": 5,
+     "mods": {
+      "safety": 0.06
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 5200,
+   "atk": "spell",
+   "def": "warding",
+   "sup": "curse",
+   "pas": "safety",
+   "evolve": {
+    "to": "poison_sovereign",
+    "tier": 3,
+    "needs": [
+     "toxic_master_2a",
+     "toxic_master_3c"
+    ]
+   },
+   "talent": "poison_body",
+   "resist": [
+    "poisoned",
+    "plague",
+    "miasma_sickness",
+    "withering"
+   ]
+  },
+  {
+   "id": "spirit_sword",
+   "name": "Spirit Sword Heart Scripture",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Cultivate a sword of pure spirit, wielded without a hand, and without a sound.",
+   "ethos": "serene",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.07,
+    "breakBonus": 0.01
+   },
+   "trial": {
+    "name": "Heart Demon of the Sword",
+    "text": "Your mind turns on its own quiet."
+   },
+   "skills": [
+    {
+     "id": "spirit_sword_1a",
+     "name": "Spirit Needle",
+     "tier": 1,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 3.4
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "spirit_sword_1b",
+     "name": "Mind Mirror",
+     "tier": 1,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.022,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "spirit_sword_1c",
+     "name": "Calm Breath",
+     "tier": 1,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.034
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "spirit_sword_1d",
+     "name": "Floating Blade",
+     "tier": 1,
+     "mods": {
+      "breakBonus": 0.015
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "spirit_sword_2a",
+     "name": "Qi Sword Flight",
+     "tier": 2,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 4.7
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "spirit_sword_2b",
+     "name": "Lotus Barrier",
+     "tier": 2,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.045,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "spirit_sword_2c",
+     "name": "Clear Mind",
+     "tier": 2,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.047
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "spirit_sword_2d",
+     "name": "Moon Water Intent",
+     "tier": 2,
+     "mods": {
+      "breakBonus": 0.03
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "spirit_sword_3a",
+     "name": "Thousand Spirit Swords",
+     "tier": 3,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 6.4
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "spirit_sword_3b",
+     "name": "Glass Wall",
+     "tier": 3,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.067,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "spirit_sword_3c",
+     "name": "Sword Heart Awakens",
+     "tier": 3,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.064
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "spirit_sword_3d",
+     "name": "Quiet Insight",
+     "tier": 3,
+     "mods": {
+      "breakBonus": 0.045
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "spirit_sword_4a",
+     "name": "Heaven-Piercing Gleam",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "spirit_sword_4b",
+     "name": "Spirit Sword Aegis",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.09,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "spirit_sword_4c",
+     "name": "Unity of Sword and Mind",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "spirit_sword_4d",
+     "name": "Stillness",
+     "tier": 4,
+     "mods": {
+      "breakBonus": 0.06
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "spirit_sword_5a",
+     "name": "Sword Soul Stroke",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "spirit_sword_5b",
+     "name": "Mind Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.112,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "spirit_sword_5c",
+     "name": "Single Sword of Heaven",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "spirit_sword_5d",
+     "name": "Empty Scabbard",
+     "tier": 5,
+     "mods": {
+      "breakBonus": 0.075
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 5200,
+   "atk": "spell",
+   "def": "barrier",
+   "sup": "buff",
+   "pas": "breakBonus",
+   "evolve": {
+    "to": "sword_spirit_ascendant",
+    "tier": 3,
+    "needs": [
+     "spirit_sword_2a",
+     "spirit_sword_3c"
+    ]
+   },
+   "resist": [
+    "heart_demon"
+   ]
+  },
+  {
+   "id": "beast_sovereign",
+   "name": "Hundred Beasts Pact",
+   "kind": "base",
+   "grade": 2,
+   "desc": "Bond with beasts, borrow their strength, and fight with a pack at your back.",
+   "ethos": "wild",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.05,
+    "vitality": 0.04,
+    "luck": 1
+   },
+   "trial": {
+    "name": "Beast Tide",
+    "text": "Every beast you ever bound hunts for its freedom."
+   },
+   "skills": [
+    {
+     "id": "beast_sovereign_1a",
+     "name": "Wolf Fang",
+     "tier": 1,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 3.0
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "beast_sovereign_1b",
+     "name": "Bear Hide",
+     "tier": 1,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.025,
+      "guard": 0.012
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "beast_sovereign_1c",
+     "name": "Bird Eye",
+     "tier": 1,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.03
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "beast_sovereign_1d",
+     "name": "Beast Whistle",
+     "tier": 1,
+     "mods": {
+      "luck": 1.5
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "beast_sovereign_2a",
+     "name": "Tiger Pounce",
+     "tier": 2,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 4.2
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "beast_sovereign_2b",
+     "name": "Tortoise Shell",
+     "tier": 2,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.05,
+      "guard": 0.024
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "beast_sovereign_2c",
+     "name": "Pack Howl",
+     "tier": 2,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.042
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "beast_sovereign_2d",
+     "name": "Beast Lungs",
+     "tier": 2,
+     "mods": {
+      "luck": 3.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "beast_sovereign_3a",
+     "name": "Leopard Rush",
+     "tier": 3,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 5.7
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "beast_sovereign_3b",
+     "name": "Rhino Hide",
+     "tier": 3,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.075,
+      "guard": 0.036
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "beast_sovereign_3c",
+     "name": "Dragonfly Sense",
+     "tier": 3,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.057
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "beast_sovereign_3d",
+     "name": "Kin of the Wild",
+     "tier": 3,
+     "mods": {
+      "luck": 4.5
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "beast_sovereign_4a",
+     "name": "Eagle Fall",
+     "tier": 4,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 7.5
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "beast_sovereign_4b",
+     "name": "Boar Mail",
+     "tier": 4,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.1,
+      "guard": 0.048
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "beast_sovereign_4c",
+     "name": "Roar of the Pack",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.075
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "beast_sovereign_4d",
+     "name": "Beast Heart",
+     "tier": 4,
+     "mods": {
+      "luck": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "beast_sovereign_5a",
+     "name": "Primal King Claw",
+     "tier": 5,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 9.6
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "beast_sovereign_5b",
+     "name": "Armoured Mount",
+     "tier": 5,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.125,
+      "guard": 0.06
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "beast_sovereign_5c",
+     "name": "Call of the Valley",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.096
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "beast_sovereign_5d",
+     "name": "Sovereign of Fang",
+     "tier": 5,
+     "mods": {
+      "luck": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 2400,
+   "atk": "fist",
+   "def": "endurance",
+   "sup": "buff",
+   "pas": "luck",
+   "evolve": {
+    "to": "primal_beast_sovereign",
+    "tier": 3,
+    "needs": [
+     "beast_sovereign_2a",
+     "beast_sovereign_3c"
+    ]
+   },
+   "talent": "beast_whisperer"
+  },
+  {
+   "id": "thunder_dao",
+   "name": "Nine Heavens Thunder Dao",
+   "kind": "base",
+   "grade": 4,
+   "desc": "Call the lightning down and use it. Harsh, bright, and good at breaking things.",
+   "ethos": "unyielding",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.09,
+    "power": 4
+   },
+   "trial": {
+    "name": "Heavenly Thunder Tribulation",
+    "text": "Lightning from a clear sky tests every flaw you have."
+   },
+   "skills": [
+    {
+     "id": "thunder_dao_1a",
+     "name": "Spark Palm",
+     "tier": 1,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 3.7
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "thunder_dao_1b",
+     "name": "Static Skin",
+     "tier": 1,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.025,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "thunder_dao_1c",
+     "name": "Storm Breath",
+     "tier": 1,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.037
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "thunder_dao_1d",
+     "name": "Thunder Core",
+     "tier": 1,
+     "mods": {
+      "qiMult": 0.037
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "thunder_dao_2a",
+     "name": "Chain Lightning",
+     "tier": 2,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 5.2
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "thunder_dao_2b",
+     "name": "Ionic Veil",
+     "tier": 2,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.05,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "thunder_dao_2c",
+     "name": "Charged Mind",
+     "tier": 2,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.052
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "thunder_dao_2d",
+     "name": "Storm Nerve",
+     "tier": 2,
+     "mods": {
+      "qiMult": 0.074
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "thunder_dao_3a",
+     "name": "Thunder Spear",
+     "tier": 3,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 7.1
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "thunder_dao_3b",
+     "name": "Lightning Wall",
+     "tier": 3,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.074,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "thunder_dao_3c",
+     "name": "Heart of the Storm",
+     "tier": 3,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.071
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "thunder_dao_3d",
+     "name": "Tempered Flesh",
+     "tier": 3,
+     "mods": {
+      "qiMult": 0.112
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "thunder_dao_4a",
+     "name": "Skyfall Bolt",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "thunder_dao_4b",
+     "name": "Thunder Aegis",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "thunder_dao_4c",
+     "name": "Storm Sovereign",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "thunder_dao_4d",
+     "name": "Lightning Refined Body",
+     "tier": 4,
+     "mods": {
+      "qiMult": 0.149
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "thunder_dao_5a",
+     "name": "Nine Heavens Bolt",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "thunder_dao_5b",
+     "name": "Thunder Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "thunder_dao_5c",
+     "name": "Judge of Skies",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "thunder_dao_5d",
+     "name": "Tribulation Walker",
+     "tier": 5,
+     "mods": {
+      "qiMult": 0.186
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 11000,
+   "atk": "spell",
+   "def": "barrier",
+   "sup": "buff",
+   "pas": "qiMult",
+   "evolve": {
+    "to": "thunder_tribulation_lord",
+    "tier": 3,
+    "needs": [
+     "thunder_dao_2a",
+     "thunder_dao_3c"
+    ]
+   },
+   "talent": "thunder_affinity",
+   "resist": [
+    "scorch"
+   ]
+  },
+  {
+   "id": "formation_grandmaster",
+   "name": "Heaven-Locking Formation Canon",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Draw the pattern and the world rearranges itself to fit. Slow to start, terrifying later.",
+   "ethos": "scholarly",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.06,
+    "intelligence": 3
+   },
+   "trial": {
+    "name": "Formation Collapse",
+    "text": "A formation of your own design falls in on you."
+   },
+   "skills": [
+    {
+     "id": "formation_grandmaster_1a",
+     "name": "Rune Dart",
+     "tier": 1,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 3.4
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "formation_grandmaster_1b",
+     "name": "Ward Circle",
+     "tier": 1,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.022,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "formation_grandmaster_1c",
+     "name": "Calm Array",
+     "tier": 1,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.034
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "formation_grandmaster_1d",
+     "name": "Pattern Eye",
+     "tier": 1,
+     "mods": {
+      "intelligence": 1.5
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "formation_grandmaster_2a",
+     "name": "Array Edge",
+     "tier": 2,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 4.7
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "formation_grandmaster_2b",
+     "name": "Gate Seal",
+     "tier": 2,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.045,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "formation_grandmaster_2c",
+     "name": "Mind Array",
+     "tier": 2,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.047
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "formation_grandmaster_2d",
+     "name": "Rune Memory",
+     "tier": 2,
+     "mods": {
+      "intelligence": 3.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "formation_grandmaster_3a",
+     "name": "Killing Formation",
+     "tier": 3,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 6.4
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "formation_grandmaster_3b",
+     "name": "Mirror Array",
+     "tier": 3,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.067,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "formation_grandmaster_3c",
+     "name": "Spirit Gathering Array",
+     "tier": 3,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.064
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "formation_grandmaster_3d",
+     "name": "Pattern Mind",
+     "tier": 3,
+     "mods": {
+      "intelligence": 4.5
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "formation_grandmaster_4a",
+     "name": "Heaven-Locking Net",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "formation_grandmaster_4b",
+     "name": "Fortress Array",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.09,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "formation_grandmaster_4c",
+     "name": "Dao Pattern",
+     "tier": 4,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "formation_grandmaster_4d",
+     "name": "Time-Slowing Rune",
+     "tier": 4,
+     "mods": {
+      "intelligence": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "formation_grandmaster_5a",
+     "name": "Cosmos Formation",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "formation_grandmaster_5b",
+     "name": "Domain Seal",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.112,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "formation_grandmaster_5c",
+     "name": "Array Sovereign",
+     "tier": 5,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "formation_grandmaster_5d",
+     "name": "Heaven's Own Pattern",
+     "tier": 5,
+     "mods": {
+      "intelligence": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 5200,
+   "atk": "spell",
+   "def": "barrier",
+   "sup": "formation",
+   "pas": "intelligence",
+   "evolve": {
+    "to": "heaven_locking_grandmaster",
+    "tier": 3,
+    "needs": [
+     "formation_grandmaster_2a",
+     "formation_grandmaster_3c"
+    ]
+   },
+   "talent": "formation_mind"
+  },
+  {
+   "id": "alchemy_saint",
+   "name": "Nine Cauldron Dan Dao",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Refine yourself like a pill: slowly, over fire, and at some risk.",
+   "ethos": "patient",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.05,
+    "safety": 0.03,
+    "regen": 0.5
+   },
+   "trial": {
+    "name": "Cauldron Explosion",
+    "text": "The great pill ruptures in your dantian."
+   },
+   "skills": [
+    {
+     "id": "alchemy_saint_1a",
+     "name": "Flame Spit",
+     "tier": 1,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 3.4
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "alchemy_saint_1b",
+     "name": "Herb Ward",
+     "tier": 1,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.022,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "alchemy_saint_1c",
+     "name": "Steady Fire",
+     "tier": 1,
+     "type": "support",
+     "sub": "alchemy",
+     "mods": {
+      "qiMult": 0.034
+     },
+     "desc": "A support skill (alchemy)."
+    },
+    {
+     "id": "alchemy_saint_1d",
+     "name": "Pill Qi",
+     "tier": 1,
+     "mods": {
+      "safety": 0.012
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "alchemy_saint_2a",
+     "name": "Cauldron Flame",
+     "tier": 2,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 4.7
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "alchemy_saint_2b",
+     "name": "Pill Shield",
+     "tier": 2,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.045,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "alchemy_saint_2c",
+     "name": "Healing Mist",
+     "tier": 2,
+     "type": "support",
+     "sub": "alchemy",
+     "mods": {
+      "qiMult": 0.047
+     },
+     "desc": "A support skill (alchemy)."
+    },
+    {
+     "id": "alchemy_saint_2d",
+     "name": "Medicine Palate",
+     "tier": 2,
+     "mods": {
+      "safety": 0.024
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "alchemy_saint_3a",
+     "name": "Core Fire Burst",
+     "tier": 3,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 6.4
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "alchemy_saint_3b",
+     "name": "Elixir Barrier",
+     "tier": 3,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.067,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "alchemy_saint_3c",
+     "name": "Alchemical Heart",
+     "tier": 3,
+     "type": "support",
+     "sub": "alchemy",
+     "mods": {
+      "qiMult": 0.064
+     },
+     "desc": "A support skill (alchemy)."
+    },
+    {
+     "id": "alchemy_saint_3d",
+     "name": "Poison Immunity",
+     "tier": 3,
+     "mods": {
+      "safety": 0.036
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "alchemy_saint_4a",
+     "name": "Nine Cauldron Heat",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "alchemy_saint_4b",
+     "name": "Elixir Aegis",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.09,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "alchemy_saint_4c",
+     "name": "Dan Sovereign",
+     "tier": 4,
+     "type": "support",
+     "sub": "alchemy",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (alchemy)."
+    },
+    {
+     "id": "alchemy_saint_4d",
+     "name": "Fire Refined Body",
+     "tier": 4,
+     "mods": {
+      "safety": 0.048
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "alchemy_saint_5a",
+     "name": "Dan Fire Cataclysm",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "alchemy_saint_5b",
+     "name": "Cauldron Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.112,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "alchemy_saint_5c",
+     "name": "Medicine Sage",
+     "tier": 5,
+     "type": "support",
+     "sub": "alchemy",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (alchemy)."
+    },
+    {
+     "id": "alchemy_saint_5d",
+     "name": "Elixir Heart",
+     "tier": 5,
+     "mods": {
+      "safety": 0.06
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 5200,
+   "atk": "spell",
+   "def": "barrier",
+   "sup": "alchemy",
+   "pas": "safety",
+   "evolve": {
+    "to": "dao_of_elixirs",
+    "tier": 3,
+    "needs": [
+     "alchemy_saint_2a",
+     "alchemy_saint_3c"
+    ]
+   },
+   "talent": "alchemist_nose",
+   "resist": [
+    "poisoned",
+    "plague"
+   ]
+  },
+  {
+   "id": "shadow_walker",
+   "name": "Nightwalker Hidden Art",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Strike from the dark and be gone. Better at winning than at being liked.",
+   "ethos": "secretive",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.06,
+    "power": 3,
+    "luck": 1
+   },
+   "trial": {
+    "name": "The Hunter's Mark",
+    "text": "Someone you wronged has finally found you."
+   },
+   "skills": [
+    {
+     "id": "shadow_walker_1a",
+     "name": "Backstab",
+     "tier": 1,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 3.4
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "shadow_walker_1b",
+     "name": "Slip Away",
+     "tier": 1,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.022,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "shadow_walker_1c",
+     "name": "Shadow Whisper",
+     "tier": 1,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.034
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "shadow_walker_1d",
+     "name": "Soft Steps",
+     "tier": 1,
+     "mods": {
+      "luck": 1.5
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "shadow_walker_2a",
+     "name": "Throat Cut",
+     "tier": 2,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 4.7
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "shadow_walker_2b",
+     "name": "Smoke Veil",
+     "tier": 2,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.045,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "shadow_walker_2c",
+     "name": "Mark the Prey",
+     "tier": 2,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.047
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "shadow_walker_2d",
+     "name": "Cat Ears",
+     "tier": 2,
+     "mods": {
+      "luck": 3.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "shadow_walker_3a",
+     "name": "Silent Kill",
+     "tier": 3,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 6.4
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "shadow_walker_3b",
+     "name": "Wraith Step",
+     "tier": 3,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.067,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "shadow_walker_3c",
+     "name": "Nightmare Whisper",
+     "tier": 3,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.064
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "shadow_walker_3d",
+     "name": "Shadow Sight",
+     "tier": 3,
+     "mods": {
+      "luck": 4.5
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "shadow_walker_4a",
+     "name": "Ten Thousand Cuts of Dusk",
+     "tier": 4,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "shadow_walker_4b",
+     "name": "Ghost Cloak",
+     "tier": 4,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.09,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "shadow_walker_4c",
+     "name": "Fear of the Dark",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "shadow_walker_4d",
+     "name": "Blind Spot",
+     "tier": 4,
+     "mods": {
+      "luck": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "shadow_walker_5a",
+     "name": "Heaven-Killing Edge",
+     "tier": 5,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "shadow_walker_5b",
+     "name": "Shadow Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.112,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "shadow_walker_5c",
+     "name": "Faces of the Night",
+     "tier": 5,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "shadow_walker_5d",
+     "name": "Vanishing Sovereign",
+     "tier": 5,
+     "mods": {
+      "luck": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 5200,
+   "atk": "blade",
+   "def": "evasion",
+   "sup": "curse",
+   "pas": "luck",
+   "evolve": {
+    "to": "wraith_of_faces",
+    "tier": 3,
+    "needs": [
+     "shadow_walker_2a",
+     "shadow_walker_3c"
+    ]
+   }
+  },
+  {
+   "id": "heavenly_demon",
+   "name": "Heavenly Demon Qi Scripture",
+   "kind": "base",
+   "grade": 4,
+   "desc": "Take heaven's order and rewrite it as yours. Qi surges, and the world notices.",
+   "ethos": "domineering",
+   "karma": -2,
+   "mods": {
+    "qiMult": 0.1,
+    "power": 5
+   },
+   "trial": {
+    "name": "Demon Heart Trial",
+    "text": "Your ambition tries to take your body."
+   },
+   "skills": [
+    {
+     "id": "heavenly_demon_1a",
+     "name": "Demon Palm",
+     "tier": 1,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 3.7
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "heavenly_demon_1b",
+     "name": "Dark Ward",
+     "tier": 1,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.025,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "heavenly_demon_1c",
+     "name": "Domineering Glare",
+     "tier": 1,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.037
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "heavenly_demon_1d",
+     "name": "Ambition's Breath",
+     "tier": 1,
+     "mods": {
+      "qiMult": 0.037
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "heavenly_demon_2a",
+     "name": "Demon Blood Surge",
+     "tier": 2,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 5.2
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "heavenly_demon_2b",
+     "name": "Black Armour",
+     "tier": 2,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.05,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "heavenly_demon_2c",
+     "name": "Oath Breaking Word",
+     "tier": 2,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.052
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "heavenly_demon_2d",
+     "name": "Heart of Ambition",
+     "tier": 2,
+     "mods": {
+      "qiMult": 0.074
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "heavenly_demon_3a",
+     "name": "Demon Qi Wave",
+     "tier": 3,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 7.1
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "heavenly_demon_3b",
+     "name": "Dark Mantle",
+     "tier": 3,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.074,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "heavenly_demon_3c",
+     "name": "Fear the Throne",
+     "tier": 3,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.071
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "heavenly_demon_3d",
+     "name": "Bloodline of Ruin",
+     "tier": 3,
+     "mods": {
+      "qiMult": 0.112
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "heavenly_demon_4a",
+     "name": "Heaven-Defying Strike",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "heavenly_demon_4b",
+     "name": "Demon Heart Shield",
+     "tier": 4,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "heavenly_demon_4c",
+     "name": "Command of Demons",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "heavenly_demon_4d",
+     "name": "Overlord Aura",
+     "tier": 4,
+     "mods": {
+      "qiMult": 0.149
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "heavenly_demon_5a",
+     "name": "Demon Sovereign Fist",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "heavenly_demon_5b",
+     "name": "Heaven's Throne Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "heavenly_demon_5c",
+     "name": "Voice of the Overlord",
+     "tier": 5,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "heavenly_demon_5d",
+     "name": "Ambition Unbound",
+     "tier": 5,
+     "mods": {
+      "qiMult": 0.186
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 11000,
+   "atk": "spell",
+   "def": "warding",
+   "sup": "curse",
+   "pas": "qiMult",
+   "evolve": {
+    "to": "demon_heart_emperor",
+    "tier": 3,
+    "needs": [
+     "heavenly_demon_2a",
+     "heavenly_demon_3c"
+    ]
+   },
+   "resist": [
+    "heart_demon",
+    "blood_curse"
+   ]
+  },
+  {
+   "id": "diamond_zen",
+   "name": "Diamond Zen Heart Sutra",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Walk the quiet road. Mercy, stillness, and a body like polished stone.",
+   "ethos": "compassionate",
+   "karma": 1,
+   "mods": {
+    "qiMult": 0.05,
+    "vitality": 0.05
+   },
+   "trial": {
+    "name": "Inner Demon Trial",
+    "text": "Every regret you ever had walks in and sits down."
+   },
+   "skills": [
+    {
+     "id": "diamond_zen_1a",
+     "name": "Palm of Mercy",
+     "tier": 1,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 3.4
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "diamond_zen_1b",
+     "name": "Diamond Skin",
+     "tier": 1,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.022,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "diamond_zen_1c",
+     "name": "Calming Chant",
+     "tier": 1,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.034
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "diamond_zen_1d",
+     "name": "Still Breath",
+     "tier": 1,
+     "mods": {
+      "meditation": 0.04
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "diamond_zen_2a",
+     "name": "Arhat Fist",
+     "tier": 2,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 4.7
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "diamond_zen_2b",
+     "name": "Bell Ward",
+     "tier": 2,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.045,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "diamond_zen_2c",
+     "name": "Sutra Mind",
+     "tier": 2,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.047
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "diamond_zen_2d",
+     "name": "Clear Sight",
+     "tier": 2,
+     "mods": {
+      "meditation": 0.08
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "diamond_zen_3a",
+     "name": "Buddha Palm",
+     "tier": 3,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 6.4
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "diamond_zen_3b",
+     "name": "Golden Bell",
+     "tier": 3,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.067,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "diamond_zen_3c",
+     "name": "Compassion Seal",
+     "tier": 3,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.064
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "diamond_zen_3d",
+     "name": "Lotus Breath",
+     "tier": 3,
+     "mods": {
+      "meditation": 0.12
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "diamond_zen_4a",
+     "name": "Wheel Turning Palm",
+     "tier": 4,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "diamond_zen_4b",
+     "name": "Diamond Aegis",
+     "tier": 4,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.09,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "diamond_zen_4c",
+     "name": "Vow of Mercy",
+     "tier": 4,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "diamond_zen_4d",
+     "name": "Perfect Stillness",
+     "tier": 4,
+     "mods": {
+      "meditation": 0.16
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "diamond_zen_5a",
+     "name": "Great Mercy Palm",
+     "tier": 5,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "diamond_zen_5b",
+     "name": "Dharma Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.112,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "diamond_zen_5c",
+     "name": "Enlightened One",
+     "tier": 5,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "diamond_zen_5d",
+     "name": "Diamond Heart",
+     "tier": 5,
+     "mods": {
+      "meditation": 0.2
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 5200,
+   "atk": "fist",
+   "def": "warding",
+   "sup": "formation",
+   "pas": "meditation",
+   "evolve": {
+    "to": "diamond_arhat",
+    "tier": 3,
+    "needs": [
+     "diamond_zen_2a",
+     "diamond_zen_3c"
+    ]
+   },
+   "resist": [
+    "heart_demon",
+    "qi_deviation"
+   ]
+  },
+  {
+   "id": "puppet_master",
+   "name": "Thousand Strings Puppet Art",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Fight with shaped constructs. You never really need to be where the fight is.",
+   "ethos": "calculating",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.06,
+    "intelligence": 2
+   },
+   "trial": {
+    "name": "String Snap",
+    "text": "Your own strings turn in your hands."
+   },
+   "skills": [
+    {
+     "id": "puppet_master_1a",
+     "name": "Wooden Strike",
+     "tier": 1,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 3.4
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "puppet_master_1b",
+     "name": "Doll Shield",
+     "tier": 1,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.022,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "puppet_master_1c",
+     "name": "String Sense",
+     "tier": 1,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.034
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "puppet_master_1d",
+     "name": "Wire Hands",
+     "tier": 1,
+     "mods": {
+      "intelligence": 1.5
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "puppet_master_2a",
+     "name": "Puppet Dance",
+     "tier": 2,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 4.7
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "puppet_master_2b",
+     "name": "Iron Doll Wall",
+     "tier": 2,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.045,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "puppet_master_2c",
+     "name": "Marionette Mind",
+     "tier": 2,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.047
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "puppet_master_2d",
+     "name": "Calculating Eye",
+     "tier": 2,
+     "mods": {
+      "intelligence": 3.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "puppet_master_3a",
+     "name": "Puppet Legion",
+     "tier": 3,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 6.4
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "puppet_master_3b",
+     "name": "Mirror Doll",
+     "tier": 3,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.067,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "puppet_master_3c",
+     "name": "Strings of Fate",
+     "tier": 3,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.064
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "puppet_master_3d",
+     "name": "Inner Craft",
+     "tier": 3,
+     "mods": {
+      "intelligence": 4.5
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "puppet_master_4a",
+     "name": "Hundred String Rain",
+     "tier": 4,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "puppet_master_4b",
+     "name": "Puppet Aegis",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.09,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "puppet_master_4c",
+     "name": "Puppet King",
+     "tier": 4,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "puppet_master_4d",
+     "name": "Artisan's Heart",
+     "tier": 4,
+     "mods": {
+      "intelligence": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "puppet_master_5a",
+     "name": "Heaven Puppet Slash",
+     "tier": 5,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "puppet_master_5b",
+     "name": "Strings Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.112,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "puppet_master_5c",
+     "name": "Master of Dolls",
+     "tier": 5,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "puppet_master_5d",
+     "name": "Perfect Marionette",
+     "tier": 5,
+     "mods": {
+      "intelligence": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 5200,
+   "atk": "blade",
+   "def": "barrier",
+   "sup": "formation",
+   "pas": "intelligence",
+   "evolve": {
+    "to": "hundred_puppets_heaven",
+    "tier": 3,
+    "needs": [
+     "puppet_master_2a",
+     "puppet_master_3c"
+    ]
+   }
+  },
+  {
+   "id": "fate_weaver",
+   "name": "Fate Thread Weaving Art",
+   "kind": "base",
+   "grade": 4,
+   "desc": "Tug on the threads of fate. Luck becomes a weapon, and a debt.",
+   "ethos": "fatalistic",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.06,
+    "luck": 3
+   },
+   "trial": {
+    "name": "Karmic Reversal",
+    "text": "Heaven deals you the bill for borrowed luck."
+   },
+   "skills": [
+    {
+     "id": "fate_weaver_1a",
+     "name": "Thread Tug",
+     "tier": 1,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 3.7
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "fate_weaver_1b",
+     "name": "Lucky Dodge",
+     "tier": 1,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.025,
+      "regen": 0.2
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "fate_weaver_1c",
+     "name": "Probability Glance",
+     "tier": 1,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.037
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "fate_weaver_1d",
+     "name": "Red String",
+     "tier": 1,
+     "mods": {
+      "luck": 1.5
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "fate_weaver_2a",
+     "name": "Fate Cut",
+     "tier": 2,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 5.2
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "fate_weaver_2b",
+     "name": "Stray Thread",
+     "tier": 2,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.05,
+      "regen": 0.4
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "fate_weaver_2c",
+     "name": "Karma Mark",
+     "tier": 2,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.052
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "fate_weaver_2d",
+     "name": "Blessing Knot",
+     "tier": 2,
+     "mods": {
+      "luck": 3.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "fate_weaver_3a",
+     "name": "Weave of Misfortune",
+     "tier": 3,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 7.1
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "fate_weaver_3b",
+     "name": "Fate Veil",
+     "tier": 3,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.074,
+      "regen": 0.6
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "fate_weaver_3c",
+     "name": "Lucky Streak",
+     "tier": 3,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.071
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "fate_weaver_3d",
+     "name": "Thread Sight",
+     "tier": 3,
+     "mods": {
+      "luck": 4.5
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "fate_weaver_4a",
+     "name": "Heaven's Ledger Strike",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "fate_weaver_4b",
+     "name": "Slip the Noose",
+     "tier": 4,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "fate_weaver_4c",
+     "name": "Fate Edict",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "fate_weaver_4d",
+     "name": "Destiny Hand",
+     "tier": 4,
+     "mods": {
+      "luck": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "fate_weaver_5a",
+     "name": "Fate Sever",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "fate_weaver_5b",
+     "name": "Domain of Threads",
+     "tier": 5,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "fate_weaver_5c",
+     "name": "Weaver of Ages",
+     "tier": 5,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "fate_weaver_5d",
+     "name": "Luck Beyond Heaven",
+     "tier": 5,
+     "mods": {
+      "luck": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 11000,
+   "atk": "spell",
+   "def": "evasion",
+   "sup": "curse",
+   "pas": "luck",
+   "evolve": {
+    "to": "fate_breaker",
+    "tier": 3,
+    "needs": [
+     "fate_weaver_2a",
+     "fate_weaver_3c"
+    ]
+   }
+  },
+  {
+   "id": "dragon_blood",
+   "name": "Dragon Blood Awakening Scripture",
+   "kind": "base",
+   "grade": 5,
+   "desc": "Wake what sleeps in your blood. Legendary, and it will not be controlled.",
+   "ethos": "proud",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.1,
+    "power": 8,
+    "vitality": 0.08
+   },
+   "trial": {
+    "name": "Dragon Bloodline Awakening",
+    "text": "The dragon in you will not bow, even to you."
+   },
+   "skills": [
+    {
+     "id": "dragon_blood_1a",
+     "name": "Scale Fist",
+     "tier": 1,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 4.1
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "dragon_blood_1b",
+     "name": "Dragon Hide",
+     "tier": 1,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.034,
+      "guard": 0.012
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "dragon_blood_1c",
+     "name": "Roar",
+     "tier": 1,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.041
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "dragon_blood_1d",
+     "name": "Ancient Breath",
+     "tier": 1,
+     "mods": {
+      "vitality": 0.03
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "dragon_blood_2a",
+     "name": "Dragon Claw",
+     "tier": 2,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 5.7
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "dragon_blood_2b",
+     "name": "Scale Mail",
+     "tier": 2,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.068,
+      "guard": 0.024
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "dragon_blood_2c",
+     "name": "Draconic Presence",
+     "tier": 2,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.057
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "dragon_blood_2d",
+     "name": "Bloodline Pulse",
+     "tier": 2,
+     "mods": {
+      "vitality": 0.06
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "dragon_blood_3a",
+     "name": "Dragon Tail Sweep",
+     "tier": 3,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 7.8
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "dragon_blood_3b",
+     "name": "Wyrm Shell",
+     "tier": 3,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.102,
+      "guard": 0.036
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "dragon_blood_3c",
+     "name": "Dragon Fury",
+     "tier": 3,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.078
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "dragon_blood_3d",
+     "name": "Horned Heart",
+     "tier": 3,
+     "mods": {
+      "vitality": 0.09
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "dragon_blood_4a",
+     "name": "Dragon Breath",
+     "tier": 4,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 10.2
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "dragon_blood_4b",
+     "name": "Dragonscale Aegis",
+     "tier": 4,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.136,
+      "guard": 0.048
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "dragon_blood_4c",
+     "name": "Dragon Sovereign",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.102
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "dragon_blood_4d",
+     "name": "Primordial Blood",
+     "tier": 4,
+     "mods": {
+      "vitality": 0.12
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "dragon_blood_5a",
+     "name": "Dragon God Strike",
+     "tier": 5,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 13.1
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "dragon_blood_5b",
+     "name": "Domain of the Wyrm",
+     "tier": 5,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.17,
+      "guard": 0.06
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "dragon_blood_5c",
+     "name": "True Dragon Roar",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.131
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "dragon_blood_5d",
+     "name": "Ascending Scale",
+     "tier": 5,
+     "mods": {
+      "vitality": 0.15
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "price": 26000,
+   "atk": "fist",
+   "def": "endurance",
+   "sup": "buff",
+   "pas": "vitality",
+   "talent": "dragon_blood",
+   "resist": [
+    "scorch",
+    "frostbite"
+   ]
+  },
+  {
+   "id": "devouring_soul_sovereign",
+   "name": "Devouring Soul Sovereign",
+   "kind": "evolved",
+   "from": "soul_eater",
+   "grade": 4,
+   "desc": "A hidden evolution of the Soul Devouring Canon, awakened by the skills you chose.",
+   "ethos": "ravenous",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.104,
+    "power": 3.9
+   },
+   "trial": {
+    "name": "Hunger of the Hundred Souls",
+    "text": "The souls you ate come back to eat at you."
+   },
+   "skills": [
+    {
+     "id": "devouring_soul_sovereign_4a",
+     "name": "Soul Furnace Slash",
+     "tier": 4,
+     "type": "attack",
+     "sub": "soul",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (soul)."
+    },
+    {
+     "id": "devouring_soul_sovereign_4b",
+     "name": "Phantom Sea",
+     "tier": 4,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "devouring_soul_sovereign_4c",
+     "name": "Ghost Lord's Voice",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "devouring_soul_sovereign_4d",
+     "name": "Gluttony Without End",
+     "tier": 4,
+     "mods": {
+      "intelligence": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "devouring_soul_sovereign_5a",
+     "name": "Eater of Heaven",
+     "tier": 5,
+     "type": "attack",
+     "sub": "soul",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (soul)."
+    },
+    {
+     "id": "devouring_soul_sovereign_5b",
+     "name": "World-Hollowing Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "devouring_soul_sovereign_5c",
+     "name": "Reaper's Throne",
+     "tier": 5,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "devouring_soul_sovereign_5d",
+     "name": "Soul Sea Unbound",
+     "tier": 5,
+     "mods": {
+      "intelligence": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "soul",
+   "def": "evasion",
+   "sup": "curse",
+   "pas": "intelligence"
+  },
+  {
+   "id": "primordial_titan",
+   "name": "Primordial Titan Art",
+   "kind": "evolved",
+   "from": "barbarian",
+   "grade": 3,
+   "desc": "A hidden evolution of the Wild Titan Body Art, awakened by the skills you chose.",
+   "ethos": "fierce",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.052,
+    "power": 6.5,
+    "vitality": 0.052
+   },
+   "trial": {
+    "name": "Marrow Quench",
+    "text": "Your bones are tested by a storm of pain."
+   },
+   "skills": [
+    {
+     "id": "primordial_titan_4a",
+     "name": "Titan Footfall",
+     "tier": 4,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "primordial_titan_4b",
+     "name": "Unbreakable Flesh",
+     "tier": 4,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.112,
+      "guard": 0.048
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "primordial_titan_4c",
+     "name": "Roar of Giants",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "primordial_titan_4d",
+     "name": "Heart of the Mountain",
+     "tier": 4,
+     "mods": {
+      "regen": 1.4
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "primordial_titan_5a",
+     "name": "World-Shaking Fist",
+     "tier": 5,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "primordial_titan_5b",
+     "name": "Titan Domain",
+     "tier": 5,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.14,
+      "guard": 0.06
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "primordial_titan_5c",
+     "name": "Ancestral Rage",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "primordial_titan_5d",
+     "name": "Bones of the Earth",
+     "tier": 5,
+     "mods": {
+      "regen": 1.75
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "fist",
+   "def": "endurance",
+   "sup": "buff",
+   "pas": "regen"
+  },
+  {
+   "id": "blood_monarch",
+   "name": "Blood Monarch Canon",
+   "kind": "evolved",
+   "from": "vampirism",
+   "grade": 4,
+   "desc": "A hidden evolution of the Crimson Hunger Scripture, awakened by the skills you chose.",
+   "ethos": "predatory",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.091,
+    "regen": 1.3
+   },
+   "trial": {
+    "name": "Blood Tide",
+    "text": "Your own blood rebels against the thing you made of it."
+   },
+   "skills": [
+    {
+     "id": "blood_monarch_4a",
+     "name": "Rose Crimson Cut",
+     "tier": 4,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "blood_monarch_4b",
+     "name": "Mist Monarch",
+     "tier": 4,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "blood_monarch_4c",
+     "name": "Command of Blood",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "blood_monarch_4d",
+     "name": "Heart Banquet",
+     "tier": 4,
+     "mods": {
+      "regen": 1.4
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "blood_monarch_5a",
+     "name": "Crimson Sky",
+     "tier": 5,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "blood_monarch_5b",
+     "name": "Monarch's Dominion",
+     "tier": 5,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "blood_monarch_5c",
+     "name": "Blood Coronation",
+     "tier": 5,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "blood_monarch_5d",
+     "name": "Deathless Bloodline",
+     "tier": 5,
+     "mods": {
+      "regen": 1.75
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "blade",
+   "def": "evasion",
+   "sup": "curse",
+   "pas": "regen"
+  },
+  {
+   "id": "undying_corpse_emperor",
+   "name": "Undying Corpse Emperor Art",
+   "kind": "evolved",
+   "from": "corpse_king",
+   "grade": 4,
+   "desc": "A hidden evolution of the Nine Graves Corpse Art, awakened by the skills you chose.",
+   "ethos": "morbid",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.078,
+    "vitality": 0.078
+   },
+   "trial": {
+    "name": "Grave Qi Backlash",
+    "text": "Death qi seeps in faster than you can purge it."
+   },
+   "skills": [
+    {
+     "id": "undying_corpse_emperor_4a",
+     "name": "Imperial Bone Hand",
+     "tier": 4,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "undying_corpse_emperor_4b",
+     "name": "Mausoleum Shield",
+     "tier": 4,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "undying_corpse_emperor_4c",
+     "name": "Army of the Silent",
+     "tier": 4,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "undying_corpse_emperor_4d",
+     "name": "Heart of Ash",
+     "tier": 4,
+     "mods": {
+      "vitality": 0.12
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "undying_corpse_emperor_5a",
+     "name": "Emperor's Funeral",
+     "tier": 5,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "undying_corpse_emperor_5b",
+     "name": "Tomb Dominion",
+     "tier": 5,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "undying_corpse_emperor_5c",
+     "name": "Edict of the Dead",
+     "tier": 5,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "undying_corpse_emperor_5d",
+     "name": "Undying Crown",
+     "tier": 5,
+     "mods": {
+      "vitality": 0.15
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "fist",
+   "def": "warding",
+   "sup": "formation",
+   "pas": "vitality"
+  },
+  {
+   "id": "sword_immortal",
+   "name": "Sword Immortal Canon",
+   "kind": "evolved",
+   "from": "sword_king",
+   "grade": 4,
+   "desc": "A hidden evolution of the Heavenly Sword Canon, awakened by the skills you chose.",
+   "ethos": "resolute",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.078,
+    "power": 7.8
+   },
+   "trial": {
+    "name": "Sword Intent Trial",
+    "text": "A thousand blades of your own intent come for your heart."
+   },
+   "skills": [
+    {
+     "id": "sword_immortal_4a",
+     "name": "Immortal Cut",
+     "tier": 4,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "sword_immortal_4b",
+     "name": "Sword Mirror",
+     "tier": 4,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "sword_immortal_4c",
+     "name": "Intent Without Form",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "sword_immortal_4d",
+     "name": "Edge of Eternity",
+     "tier": 4,
+     "mods": {
+      "breakBonus": 0.06
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "sword_immortal_5a",
+     "name": "Sword That Ends Skies",
+     "tier": 5,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "sword_immortal_5b",
+     "name": "Domain of Ten Thousand Blades",
+     "tier": 5,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "sword_immortal_5c",
+     "name": "Immortal's Peace",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "sword_immortal_5d",
+     "name": "One Blade, One Heaven",
+     "tier": 5,
+     "mods": {
+      "breakBonus": 0.075
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "blade",
+   "def": "evasion",
+   "sup": "buff",
+   "pas": "breakBonus"
+  },
+  {
+   "id": "poison_sovereign",
+   "name": "Ten Thousand Poison Sovereign",
+   "kind": "evolved",
+   "from": "toxic_master",
+   "grade": 4,
+   "desc": "A hidden evolution of the Ten Thousand Poisons Manual, awakened by the skills you chose.",
+   "ethos": "cunning",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.078,
+    "safety": 0.039
+   },
+   "trial": {
+    "name": "Venom Backlash",
+    "text": "Your poisons find your own blood after all."
+   },
+   "skills": [
+    {
+     "id": "poison_sovereign_4a",
+     "name": "Hundred Venoms Palm",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "poison_sovereign_4b",
+     "name": "Poison Mantle",
+     "tier": 4,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "poison_sovereign_4c",
+     "name": "Grave Plague",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "poison_sovereign_4d",
+     "name": "Venom Seed Heart",
+     "tier": 4,
+     "mods": {
+      "safety": 0.048
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "poison_sovereign_5a",
+     "name": "Venom Heaven",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "poison_sovereign_5b",
+     "name": "Domain of Pestilence",
+     "tier": 5,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "poison_sovereign_5c",
+     "name": "Ten Thousand Poison Crown",
+     "tier": 5,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "poison_sovereign_5d",
+     "name": "Antidote Heart",
+     "tier": 5,
+     "mods": {
+      "safety": 0.06
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "spell",
+   "def": "warding",
+   "sup": "curse",
+   "pas": "safety"
+  },
+  {
+   "id": "sword_spirit_ascendant",
+   "name": "Sword Spirit Ascendant",
+   "kind": "evolved",
+   "from": "spirit_sword",
+   "grade": 4,
+   "desc": "A hidden evolution of the Spirit Sword Heart Scripture, awakened by the skills you chose.",
+   "ethos": "serene",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.091,
+    "breakBonus": 0.013
+   },
+   "trial": {
+    "name": "Heart Demon of the Sword",
+    "text": "Your mind turns on its own quiet."
+   },
+   "skills": [
+    {
+     "id": "sword_spirit_ascendant_4a",
+     "name": "Spirit Heart Slash",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "sword_spirit_ascendant_4b",
+     "name": "Ascendant Barrier",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "sword_spirit_ascendant_4c",
+     "name": "Single Thought Sword",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "sword_spirit_ascendant_4d",
+     "name": "Quiet Revolution",
+     "tier": 4,
+     "mods": {
+      "breakBonus": 0.06
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "sword_spirit_ascendant_5a",
+     "name": "Formless Sword Sea",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "sword_spirit_ascendant_5b",
+     "name": "Domain of Silence",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "sword_spirit_ascendant_5c",
+     "name": "Immaculate Edge",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "sword_spirit_ascendant_5d",
+     "name": "Sword Spirit Ascends",
+     "tier": 5,
+     "mods": {
+      "breakBonus": 0.075
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "spell",
+   "def": "barrier",
+   "sup": "buff",
+   "pas": "breakBonus"
+  },
+  {
+   "id": "primal_beast_sovereign",
+   "name": "Primal Beast Sovereign Pact",
+   "kind": "evolved",
+   "from": "beast_sovereign",
+   "grade": 3,
+   "desc": "A hidden evolution of the Hundred Beasts Pact, awakened by the skills you chose.",
+   "ethos": "wild",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.065,
+    "vitality": 0.052,
+    "luck": 1.3
+   },
+   "trial": {
+    "name": "Beast Tide",
+    "text": "Every beast you ever bound hunts for its freedom."
+   },
+   "skills": [
+    {
+     "id": "primal_beast_sovereign_4a",
+     "name": "Alpha Charge",
+     "tier": 4,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "primal_beast_sovereign_4b",
+     "name": "Mountain Hide",
+     "tier": 4,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.112,
+      "guard": 0.048
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "primal_beast_sovereign_4c",
+     "name": "Call of the Primal Pack",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "primal_beast_sovereign_4d",
+     "name": "Kin of the Wild Heart",
+     "tier": 4,
+     "mods": {
+      "luck": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "primal_beast_sovereign_5a",
+     "name": "Beast God's Claw",
+     "tier": 5,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "primal_beast_sovereign_5b",
+     "name": "Domain of the Wild",
+     "tier": 5,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.14,
+      "guard": 0.06
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "primal_beast_sovereign_5c",
+     "name": "Sovereign's Roar",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "primal_beast_sovereign_5d",
+     "name": "Primal Heart",
+     "tier": 5,
+     "mods": {
+      "luck": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "fist",
+   "def": "endurance",
+   "sup": "buff",
+   "pas": "luck"
+  },
+  {
+   "id": "thunder_tribulation_lord",
+   "name": "Thunder Tribulation Lord Dao",
+   "kind": "evolved",
+   "from": "thunder_dao",
+   "grade": 5,
+   "desc": "A hidden evolution of the Nine Heavens Thunder Dao, awakened by the skills you chose.",
+   "ethos": "unyielding",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.117,
+    "power": 5.2
+   },
+   "trial": {
+    "name": "Heavenly Thunder Tribulation",
+    "text": "Lightning from a clear sky tests every flaw you have."
+   },
+   "skills": [
+    {
+     "id": "thunder_tribulation_lord_4a",
+     "name": "Tribulation Bolt",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 10.2
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "thunder_tribulation_lord_4b",
+     "name": "Lord's Barrier",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.109,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "thunder_tribulation_lord_4c",
+     "name": "Calling the Cloud",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.102
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "thunder_tribulation_lord_4d",
+     "name": "Thunder-Forged Bone",
+     "tier": 4,
+     "mods": {
+      "qiMult": 0.163
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "thunder_tribulation_lord_5a",
+     "name": "Nine Heavens Wrath",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 13.1
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "thunder_tribulation_lord_5b",
+     "name": "Judgement Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.136,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "thunder_tribulation_lord_5c",
+     "name": "Lord of Storms",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.131
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "thunder_tribulation_lord_5d",
+     "name": "Immortal Lightning",
+     "tier": 5,
+     "mods": {
+      "qiMult": 0.204
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "spell",
+   "def": "barrier",
+   "sup": "buff",
+   "pas": "qiMult"
+  },
+  {
+   "id": "heaven_locking_grandmaster",
+   "name": "Heaven-Locking Grandmaster Canon",
+   "kind": "evolved",
+   "from": "formation_grandmaster",
+   "grade": 4,
+   "desc": "A hidden evolution of the Heaven-Locking Formation Canon, awakened by the skills you chose.",
+   "ethos": "scholarly",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.078,
+    "intelligence": 3.9
+   },
+   "trial": {
+    "name": "Formation Collapse",
+    "text": "A formation of your own design falls in on you."
+   },
+   "skills": [
+    {
+     "id": "heaven_locking_grandmaster_4a",
+     "name": "Heaven-Locking Array",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "heaven_locking_grandmaster_4b",
+     "name": "Citadel Array",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "heaven_locking_grandmaster_4c",
+     "name": "Pattern Sage",
+     "tier": 4,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "heaven_locking_grandmaster_4d",
+     "name": "Eternal Rune",
+     "tier": 4,
+     "mods": {
+      "intelligence": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "heaven_locking_grandmaster_5a",
+     "name": "Cosmic Lock",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "heaven_locking_grandmaster_5b",
+     "name": "Domain of Seals",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "heaven_locking_grandmaster_5c",
+     "name": "Grandmaster's Decree",
+     "tier": 5,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "heaven_locking_grandmaster_5d",
+     "name": "Array of All Things",
+     "tier": 5,
+     "mods": {
+      "intelligence": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "spell",
+   "def": "barrier",
+   "sup": "formation",
+   "pas": "intelligence"
+  },
+  {
+   "id": "dao_of_elixirs",
+   "name": "Dao of Ten Thousand Elixirs",
+   "kind": "evolved",
+   "from": "alchemy_saint",
+   "grade": 4,
+   "desc": "A hidden evolution of the Nine Cauldron Dan Dao, awakened by the skills you chose.",
+   "ethos": "patient",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.065,
+    "safety": 0.039,
+    "regen": 0.65
+   },
+   "trial": {
+    "name": "Cauldron Explosion",
+    "text": "The great pill ruptures in your dantian."
+   },
+   "skills": [
+    {
+     "id": "dao_of_elixirs_4a",
+     "name": "Cauldron of Suns",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "dao_of_elixirs_4b",
+     "name": "Elixir Mantle",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "dao_of_elixirs_4c",
+     "name": "Medicine Immortal",
+     "tier": 4,
+     "type": "support",
+     "sub": "alchemy",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (alchemy)."
+    },
+    {
+     "id": "dao_of_elixirs_4d",
+     "name": "Pill Heart Perfect",
+     "tier": 4,
+     "mods": {
+      "safety": 0.048
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "dao_of_elixirs_5a",
+     "name": "Cauldron Heaven",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "dao_of_elixirs_5b",
+     "name": "Domain of Medicine",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "dao_of_elixirs_5c",
+     "name": "Sage of Remedies",
+     "tier": 5,
+     "type": "support",
+     "sub": "alchemy",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (alchemy)."
+    },
+    {
+     "id": "dao_of_elixirs_5d",
+     "name": "Elixir Body",
+     "tier": 5,
+     "mods": {
+      "safety": 0.06
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "spell",
+   "def": "barrier",
+   "sup": "alchemy",
+   "pas": "safety"
+  },
+  {
+   "id": "wraith_of_faces",
+   "name": "Wraith of Ten Thousand Faces",
+   "kind": "evolved",
+   "from": "shadow_walker",
+   "grade": 4,
+   "desc": "A hidden evolution of the Nightwalker Hidden Art, awakened by the skills you chose.",
+   "ethos": "secretive",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.078,
+    "power": 3.9,
+    "luck": 1.3
+   },
+   "trial": {
+    "name": "The Hunter's Mark",
+    "text": "Someone you wronged has finally found you."
+   },
+   "skills": [
+    {
+     "id": "wraith_of_faces_4a",
+     "name": "Death in Ten Faces",
+     "tier": 4,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "wraith_of_faces_4b",
+     "name": "Shade Mantle",
+     "tier": 4,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "wraith_of_faces_4c",
+     "name": "Mask of Terror",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "wraith_of_faces_4d",
+     "name": "Last Shadow",
+     "tier": 4,
+     "mods": {
+      "luck": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "wraith_of_faces_5a",
+     "name": "Face of the Void",
+     "tier": 5,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "wraith_of_faces_5b",
+     "name": "Domain of Masks",
+     "tier": 5,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "wraith_of_faces_5c",
+     "name": "Vanishing Sovereign",
+     "tier": 5,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "wraith_of_faces_5d",
+     "name": "Shadow Body",
+     "tier": 5,
+     "mods": {
+      "luck": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "blade",
+   "def": "evasion",
+   "sup": "curse",
+   "pas": "luck"
+  },
+  {
+   "id": "demon_heart_emperor",
+   "name": "Demon Heart Emperor Scripture",
+   "kind": "evolved",
+   "from": "heavenly_demon",
+   "grade": 5,
+   "desc": "A hidden evolution of the Heavenly Demon Qi Scripture, awakened by the skills you chose.",
+   "ethos": "domineering",
+   "karma": -2,
+   "mods": {
+    "qiMult": 0.13,
+    "power": 6.5
+   },
+   "trial": {
+    "name": "Demon Heart Trial",
+    "text": "Your ambition tries to take your body."
+   },
+   "skills": [
+    {
+     "id": "demon_heart_emperor_4a",
+     "name": "Emperor's Demon Fist",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 10.2
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "demon_heart_emperor_4b",
+     "name": "Heart Shield",
+     "tier": 4,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.109,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "demon_heart_emperor_4c",
+     "name": "Edict of Ruin",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.102
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "demon_heart_emperor_4d",
+     "name": "Crown of Ambition",
+     "tier": 4,
+     "mods": {
+      "qiMult": 0.163
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "demon_heart_emperor_5a",
+     "name": "Demon Emperor's Wrath",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 13.1
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "demon_heart_emperor_5b",
+     "name": "Throne Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.136,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "demon_heart_emperor_5c",
+     "name": "Imperial Voice",
+     "tier": 5,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.131
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "demon_heart_emperor_5d",
+     "name": "Unbound Demon Heart",
+     "tier": 5,
+     "mods": {
+      "qiMult": 0.204
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "spell",
+   "def": "warding",
+   "sup": "curse",
+   "pas": "qiMult"
+  },
+  {
+   "id": "diamond_arhat",
+   "name": "Diamond Arhat Sutra",
+   "kind": "evolved",
+   "from": "diamond_zen",
+   "grade": 4,
+   "desc": "A hidden evolution of the Diamond Zen Heart Sutra, awakened by the skills you chose.",
+   "ethos": "compassionate",
+   "karma": 1,
+   "mods": {
+    "qiMult": 0.065,
+    "vitality": 0.065
+   },
+   "trial": {
+    "name": "Inner Demon Trial",
+    "text": "Every regret you ever had walks in and sits down."
+   },
+   "skills": [
+    {
+     "id": "diamond_arhat_4a",
+     "name": "Arhat's Wheel",
+     "tier": 4,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "diamond_arhat_4b",
+     "name": "Diamond Seal",
+     "tier": 4,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "diamond_arhat_4c",
+     "name": "Great Vow",
+     "tier": 4,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "diamond_arhat_4d",
+     "name": "Perfect Lotus",
+     "tier": 4,
+     "mods": {
+      "meditation": 0.16
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "diamond_arhat_5a",
+     "name": "Buddha's Sorrow",
+     "tier": 5,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "diamond_arhat_5b",
+     "name": "Pure Land Domain",
+     "tier": 5,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "diamond_arhat_5c",
+     "name": "Awakened Mind",
+     "tier": 5,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "diamond_arhat_5d",
+     "name": "Diamond Body",
+     "tier": 5,
+     "mods": {
+      "meditation": 0.2
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "fist",
+   "def": "warding",
+   "sup": "formation",
+   "pas": "meditation"
+  },
+  {
+   "id": "hundred_puppets_heaven",
+   "name": "Hundred Puppets Heaven Art",
+   "kind": "evolved",
+   "from": "puppet_master",
+   "grade": 4,
+   "desc": "A hidden evolution of the Thousand Strings Puppet Art, awakened by the skills you chose.",
+   "ethos": "calculating",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.078,
+    "intelligence": 2.6
+   },
+   "trial": {
+    "name": "String Snap",
+    "text": "Your own strings turn in your hands."
+   },
+   "skills": [
+    {
+     "id": "hundred_puppets_heaven_4a",
+     "name": "Heaven's Strings",
+     "tier": 4,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "hundred_puppets_heaven_4b",
+     "name": "Doll Fortress",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "hundred_puppets_heaven_4c",
+     "name": "Puppeteer's Gaze",
+     "tier": 4,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "hundred_puppets_heaven_4d",
+     "name": "Craftsman's Peak",
+     "tier": 4,
+     "mods": {
+      "intelligence": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "hundred_puppets_heaven_5a",
+     "name": "Marionette God",
+     "tier": 5,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "hundred_puppets_heaven_5b",
+     "name": "Domain of Strings",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "hundred_puppets_heaven_5c",
+     "name": "Puppet Sovereign",
+     "tier": 5,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "hundred_puppets_heaven_5d",
+     "name": "Hand Beyond Hands",
+     "tier": 5,
+     "mods": {
+      "intelligence": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "blade",
+   "def": "barrier",
+   "sup": "formation",
+   "pas": "intelligence"
+  },
+  {
+   "id": "fate_breaker",
+   "name": "Fate Breaker Canon",
+   "kind": "evolved",
+   "from": "fate_weaver",
+   "grade": 5,
+   "desc": "A hidden evolution of the Fate Thread Weaving Art, awakened by the skills you chose.",
+   "ethos": "fatalistic",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.078,
+    "luck": 3.9
+   },
+   "trial": {
+    "name": "Karmic Reversal",
+    "text": "Heaven deals you the bill for borrowed luck."
+   },
+   "skills": [
+    {
+     "id": "fate_breaker_4a",
+     "name": "Break the Thread",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 10.2
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "fate_breaker_4b",
+     "name": "Slip of Destiny",
+     "tier": 4,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.109,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "fate_breaker_4c",
+     "name": "Edict Unmaking",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.102
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "fate_breaker_4d",
+     "name": "Hand of Chance",
+     "tier": 4,
+     "mods": {
+      "luck": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "fate_breaker_5a",
+     "name": "Fate's End",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 13.1
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "fate_breaker_5b",
+     "name": "Domain of Chance",
+     "tier": 5,
+     "type": "defense",
+     "sub": "evasion",
+     "mods": {
+      "guard": 0.136,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (evasion)."
+    },
+    {
+     "id": "fate_breaker_5c",
+     "name": "Breaker of Ages",
+     "tier": 5,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.131
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "fate_breaker_5d",
+     "name": "Unwritten Self",
+     "tier": 5,
+     "mods": {
+      "luck": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "spell",
+   "def": "evasion",
+   "sup": "curse",
+   "pas": "luck"
+  },
+  {
+   "id": "death_sovereign",
+   "name": "Death Sovereign Art",
+   "kind": "hybrid",
+   "parents": [
+    "soul_eater",
+    "corpse_king"
+   ],
+   "grade": 4,
+   "desc": "A union of the Soul Devouring Canon and the Nine Graves Corpse Art. Only a very clear mind can hold both.",
+   "ethos": "morbid",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.13,
+    "vitality": 0.075,
+    "power": 3.75
+   },
+   "trial": {
+    "name": "Hunger of the Hundred Souls",
+    "text": "The souls you ate come back to eat at you."
+   },
+   "skills": [
+    {
+     "id": "death_sovereign_4a",
+     "name": "Soul Gate Lance",
+     "tier": 4,
+     "type": "attack",
+     "sub": "soul",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (soul)."
+    },
+    {
+     "id": "death_sovereign_4b",
+     "name": "Graveyard Wall",
+     "tier": 4,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "death_sovereign_4c",
+     "name": "Court of Shades",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "death_sovereign_4d",
+     "name": "Hollow Heart",
+     "tier": 4,
+     "mods": {
+      "vitality": 0.12
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "death_sovereign_5a",
+     "name": "Reaper of Souls",
+     "tier": 5,
+     "type": "attack",
+     "sub": "soul",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (soul)."
+    },
+    {
+     "id": "death_sovereign_5b",
+     "name": "Domain of Both Worlds",
+     "tier": 5,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "death_sovereign_5c",
+     "name": "Crown of the Dead King",
+     "tier": 5,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "death_sovereign_5d",
+     "name": "Death Unbound",
+     "tier": 5,
+     "mods": {
+      "intelligence": 7.5
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "soul",
+   "def": "warding",
+   "sup": "curse",
+   "pas": "vitality"
+  },
+  {
+   "id": "sword_thunder",
+   "name": "Sword-Thunder Dao",
+   "kind": "hybrid",
+   "parents": [
+    "sword_king",
+    "thunder_dao"
+   ],
+   "grade": 5,
+   "desc": "A union of the Heavenly Sword Canon and the Nine Heavens Thunder Dao. Only a very clear mind can hold both.",
+   "ethos": "resolute",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.142,
+    "power": 9.5
+   },
+   "trial": {
+    "name": "Sword Intent Trial",
+    "text": "A thousand blades of your own intent come for your heart."
+   },
+   "skills": [
+    {
+     "id": "sword_thunder_4a",
+     "name": "Thunder Sword Cut",
+     "tier": 4,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 10.2
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "sword_thunder_4b",
+     "name": "Lightning Parry",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.109,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "sword_thunder_4c",
+     "name": "Storm Edge",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.102
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "sword_thunder_4d",
+     "name": "Bolt Intent",
+     "tier": 4,
+     "mods": {
+      "qiMult": 0.163
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "sword_thunder_5a",
+     "name": "Sky-Splitting Thunder Blade",
+     "tier": 5,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 13.1
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "sword_thunder_5b",
+     "name": "Domain of Storm Swords",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.136,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "sword_thunder_5c",
+     "name": "Judge Sword",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.131
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "sword_thunder_5d",
+     "name": "One Bolt One Sword",
+     "tier": 5,
+     "mods": {
+      "breakBonus": 0.075
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "blade",
+   "def": "barrier",
+   "sup": "buff",
+   "pas": "qiMult"
+  },
+  {
+   "id": "vitae_alchemy",
+   "name": "Vitae Alchemy Scripture",
+   "kind": "hybrid",
+   "parents": [
+    "vampirism",
+    "alchemy_saint"
+   ],
+   "grade": 4,
+   "desc": "A union of the Crimson Hunger Scripture and the Nine Cauldron Dan Dao. Only a very clear mind can hold both.",
+   "ethos": "patient",
+   "karma": -1,
+   "mods": {
+    "regen": 1.5,
+    "qiMult": 0.113,
+    "safety": 0.037
+   },
+   "trial": {
+    "name": "Blood Tide",
+    "text": "Your own blood rebels against the thing you made of it."
+   },
+   "skills": [
+    {
+     "id": "vitae_alchemy_4a",
+     "name": "Elixir Fang",
+     "tier": 4,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "vitae_alchemy_4b",
+     "name": "Blood Cauldron",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "vitae_alchemy_4c",
+     "name": "Vital Distillation",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "vitae_alchemy_4d",
+     "name": "Sanguine Peace",
+     "tier": 4,
+     "mods": {
+      "safety": 0.048
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "vitae_alchemy_5a",
+     "name": "Sanguine Cataclysm",
+     "tier": 5,
+     "type": "attack",
+     "sub": "blade",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (blade)."
+    },
+    {
+     "id": "vitae_alchemy_5b",
+     "name": "Domain of Elixirs",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "vitae_alchemy_5c",
+     "name": "Eternal Draught",
+     "tier": 5,
+     "type": "support",
+     "sub": "alchemy",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (alchemy)."
+    },
+    {
+     "id": "vitae_alchemy_5d",
+     "name": "Heart of Medicine",
+     "tier": 5,
+     "mods": {
+      "regen": 1.75
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "blade",
+   "def": "barrier",
+   "sup": "curse",
+   "pas": "safety"
+  },
+  {
+   "id": "war_beast",
+   "name": "War Beast Titan Art",
+   "kind": "hybrid",
+   "parents": [
+    "barbarian",
+    "beast_sovereign"
+   ],
+   "grade": 3,
+   "desc": "A union of the Wild Titan Body Art and the Hundred Beasts Pact. Only a very clear mind can hold both.",
+   "ethos": "fierce",
+   "karma": 0,
+   "mods": {
+    "qiMult": 0.083,
+    "luck": 1.25,
+    "power": 6.25,
+    "vitality": 0.07
+   },
+   "trial": {
+    "name": "Marrow Quench",
+    "text": "Your bones are tested by a storm of pain."
+   },
+   "skills": [
+    {
+     "id": "war_beast_4a",
+     "name": "Beast Titan Rush",
+     "tier": 4,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 8.4
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "war_beast_4b",
+     "name": "Wild Mail",
+     "tier": 4,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.112,
+      "guard": 0.048
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "war_beast_4c",
+     "name": "Pack Warcry",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.084
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "war_beast_4d",
+     "name": "Heart of the War Beast",
+     "tier": 4,
+     "mods": {
+      "luck": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "war_beast_5a",
+     "name": "Titan Beast Fist",
+     "tier": 5,
+     "type": "attack",
+     "sub": "fist",
+     "mods": {
+      "power": 10.8
+     },
+     "desc": "An attack skill (fist)."
+    },
+    {
+     "id": "war_beast_5b",
+     "name": "Domain of Warriors",
+     "tier": 5,
+     "type": "vitality",
+     "sub": "endurance",
+     "mods": {
+      "vitality": 0.14,
+      "guard": 0.06
+     },
+     "desc": "A hardy defensive skill."
+    },
+    {
+     "id": "war_beast_5c",
+     "name": "Alpha of Alphas",
+     "tier": 5,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.108
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "war_beast_5d",
+     "name": "Primal War Body",
+     "tier": 5,
+     "mods": {
+      "regen": 1.75
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "fist",
+   "def": "endurance",
+   "sup": "buff",
+   "pas": "luck"
+  },
+  {
+   "id": "venom_puppet",
+   "name": "Venom Puppet Canon",
+   "kind": "hybrid",
+   "parents": [
+    "toxic_master",
+    "puppet_master"
+   ],
+   "grade": 4,
+   "desc": "A union of the Ten Thousand Poisons Manual and the Thousand Strings Puppet Art. Only a very clear mind can hold both.",
+   "ethos": "calculating",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.105,
+    "intelligence": 2.5,
+    "safety": 0.037
+   },
+   "trial": {
+    "name": "Venom Backlash",
+    "text": "Your poisons find your own blood after all."
+   },
+   "skills": [
+    {
+     "id": "venom_puppet_4a",
+     "name": "Poison Doll Barrage",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "venom_puppet_4b",
+     "name": "Venom Doll Wall",
+     "tier": 4,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "venom_puppet_4c",
+     "name": "Toxic Strings",
+     "tier": 4,
+     "type": "support",
+     "sub": "curse",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (curse)."
+    },
+    {
+     "id": "venom_puppet_4d",
+     "name": "Cold Calculation",
+     "tier": 4,
+     "mods": {
+      "intelligence": 6.0
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "venom_puppet_5a",
+     "name": "Plague Marionette",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "venom_puppet_5b",
+     "name": "Domain of Venom Strings",
+     "tier": 5,
+     "type": "defense",
+     "sub": "barrier",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (barrier)."
+    },
+    {
+     "id": "venom_puppet_5c",
+     "name": "Poisoner King",
+     "tier": 5,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "venom_puppet_5d",
+     "name": "Perfect Puppet Poison",
+     "tier": 5,
+     "mods": {
+      "safety": 0.06
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "spell",
+   "def": "barrier",
+   "sup": "curse",
+   "pas": "intelligence"
+  },
+  {
+   "id": "sword_spirit_zen",
+   "name": "Sword-Zen Heart",
+   "kind": "hybrid",
+   "parents": [
+    "spirit_sword",
+    "diamond_zen"
+   ],
+   "grade": 4,
+   "desc": "A union of the Spirit Sword Heart Scripture and the Diamond Zen Heart Sutra. Only a very clear mind can hold both.",
+   "ethos": "serene",
+   "karma": 0,
+   "mods": {
+    "breakBonus": 0.013,
+    "qiMult": 0.113,
+    "vitality": 0.062
+   },
+   "trial": {
+    "name": "Heart Demon of the Sword",
+    "text": "Your mind turns on its own quiet."
+   },
+   "skills": [
+    {
+     "id": "sword_spirit_zen_4a",
+     "name": "Zen Sword Light",
+     "tier": 4,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 9.3
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "sword_spirit_zen_4b",
+     "name": "Lotus Sword Wall",
+     "tier": 4,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.099,
+      "regen": 0.8
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "sword_spirit_zen_4c",
+     "name": "Calm Blade Mind",
+     "tier": 4,
+     "type": "support",
+     "sub": "buff",
+     "mods": {
+      "qiMult": 0.093
+     },
+     "desc": "A support skill (buff)."
+    },
+    {
+     "id": "sword_spirit_zen_4d",
+     "name": "Stillness Intent",
+     "tier": 4,
+     "mods": {
+      "meditation": 0.16
+     },
+     "desc": "A passive refinement."
+    },
+    {
+     "id": "sword_spirit_zen_5a",
+     "name": "Great Mercy Sword",
+     "tier": 5,
+     "type": "attack",
+     "sub": "spell",
+     "mods": {
+      "power": 11.9
+     },
+     "desc": "An attack skill (spell)."
+    },
+    {
+     "id": "sword_spirit_zen_5b",
+     "name": "Domain of Peace",
+     "tier": 5,
+     "type": "defense",
+     "sub": "warding",
+     "mods": {
+      "guard": 0.124,
+      "regen": 1.0
+     },
+     "desc": "A defensive skill (warding)."
+    },
+    {
+     "id": "sword_spirit_zen_5c",
+     "name": "Bodhi Blade",
+     "tier": 5,
+     "type": "support",
+     "sub": "formation",
+     "mods": {
+      "qiMult": 0.119
+     },
+     "desc": "A support skill (formation)."
+    },
+    {
+     "id": "sword_spirit_zen_5d",
+     "name": "Awakened Sword Heart",
+     "tier": 5,
+     "mods": {
+      "breakBonus": 0.075
+     },
+     "desc": "A passive refinement."
+    }
+   ],
+   "tierStart": 4,
+   "atk": "spell",
+   "def": "warding",
+   "sup": "buff",
+   "pas": "meditation"
+  }
+ ]
+}

@@ -33,6 +33,8 @@ const enemies = readJson("data/enemies.json");
 const people = readJson("data/people.json");
 const activities = readJson("data/activities.json");
 const talents = readJson("data/talents.json");
+const paths = readJson("data/paths.json");
+const status = readJson("data/status.json");
 const quests = readJson("data/quests.json");
 const eventFiles = fs.readdirSync(path.join(ROOT, "data/events")).filter(f => f.endsWith(".json")).sort();
 const events = [];
@@ -53,6 +55,7 @@ const SLOTS = ctx.Game.items.SLOTS;
 const MOD_KEYS = ctx.Game.items.MOD_KEYS;
 if (people && Array.isArray(people.traits)) cond.setTraits(people.traits);
 if (talents && Array.isArray(talents.talents)) cond.setTalents(talents.talents.map(t => t.id));
+if (paths && Array.isArray(paths.paths)) cond.setPaths(paths.paths.map(x => x.id), Object.keys(paths.ethos || {}));
 const rootNames = roots.map(r => r.name);
 const sectNames = Array.isArray(sects) ? sects.map(s => s && s.name) : [];
 
@@ -90,7 +93,7 @@ for (const p of ["eventChance", "secondEventChance", "seclusion.eventChance", "m
 
 /* ---------- validate items ---------- */
 const EFFECT_NUM = ["health", "intelligence", "luck", "karma", "qi", "gold", "lifespan"];
-const USE_KEYS = ["health", "intelligence", "luck", "karma", "qi", "lifespan"];
+const USE_KEYS = ["health", "intelligence", "luck", "karma", "qi", "lifespan", "detox"];
 const itemIds = [];
 
 function checkUnknown(obj, allowed, where) {
@@ -107,7 +110,7 @@ function checkValue(v, key, where) {
 if (!Array.isArray(items)) err("data/items.json", "must be an array");
 else items.forEach(it => {
   const w = "item \"" + (it && it.id) + "\" (data/items.json)";
-  checkUnknown(it, ["id", "name", "type", "slot", "desc", "use", "onBreakthrough", "mods", "price", "minRealm"], w);
+  checkUnknown(it, ["id", "name", "type", "slot", "desc", "use", "onBreakthrough", "mods", "price", "minRealm", "tox"], w);
   if (typeof it.id !== "string" || !/^[a-z0-9_]+$/.test(it.id)) err(w, "\"id\" must be lowercase letters/numbers/underscores");
   else if (itemIds.includes(it.id)) err(w, "duplicate id");
   itemIds.push(it.id);
@@ -195,7 +198,7 @@ else techniques.forEach(t => {
 const EVENT_KEYS = ["id", "text", "minAge", "maxAge", "minRealm", "maxRealm", "weight", "once", "if", "with", "mission", "choices"];
 const CHOICE_KEYS = ["label", "if", "outcomes"];
 const OUTCOME_KEYS = ["chance", "scale", "bonus", "if", "text", "effects", "npc"];
-const EFFECT_KEYS = EFFECT_NUM.concat(["merit", "bond", "partner", "child", "trainChild", "losePartner", "items", "learn", "learnRandom", "forget", "battle", "setFlags", "sect", "leaveSect", "die", "meet", "npc", "next", "audition", "offers"]);
+const EFFECT_KEYS = EFFECT_NUM.concat(["merit", "bond", "partner", "child", "trainChild", "losePartner", "items", "learn", "learnRandom", "forget", "battle", "setFlags", "sect", "leaveSect", "die", "meet", "npc", "next", "audition", "offers", "detox", "learnPath", "status", "cureStatus", "estate"]);
 const REL_IDS = people && people.relations ? Object.keys(people.relations) : [];
 const NPC_OPS = ["bond", "talent", "level", "realm", "die", "leave", "rel", "setFlags", "teach", "cultivator", "marry"];
 const SCALE_KEYS = cond.NUM_NAMES;
@@ -306,6 +309,9 @@ function checkEffects(fx, ow) {
   if (fx.next !== undefined && typeof fx.next !== "string") err(ow, "next must be an event id");
   else if (fx.next !== undefined) nextRefs.push({ id: fx.next, where: ow });
   if (fx.offers !== undefined && !(Number.isInteger(fx.offers) && fx.offers >= 1 && fx.offers <= 5)) err(ow, "offers must be a placement from 1 to 5");
+  if (fx.learnPath !== undefined && !(fx.learnPath === "random" || (typeof fx.learnPath === "object" && fx.learnPath.grade) || (paths.paths.some(x => x.id === fx.learnPath && x.kind === "base")))) err(ow, "learnPath must be a base path id, \"random\" or { grade: [a, b] }");
+  if (fx.status !== undefined && !status.statuses.some(s => s.id === fx.status)) err(ow, "unknown status " + fx.status);
+  if (fx.cureStatus !== undefined && fx.cureStatus !== "all" && !status.statuses.some(s => s.id === fx.cureStatus)) err(ow, "unknown status " + fx.cureStatus);
   if (fx.audition !== undefined) {
     const au = fx.audition, nm = typeof au === "string" ? au : au && au.sect;
     if (!sectNames.includes(nm)) err(ow, "audition: unknown sect \"" + nm + "\"");
@@ -376,6 +382,58 @@ for (const ev of events) {
 }
 
 for (const r of nextRefs) if (!events.some(e => e && e.id === r.id)) err(r.where, "next: unknown event \"" + r.id + "\"");
+/* ---------- validate paths ---------- */
+if (!paths || !Array.isArray(paths.paths) || !paths.config || !paths.ethos) err("data/paths.json", "must have config, ethos and paths");
+else {
+  const pw = "data/paths.json", ids = new Set(paths.paths.map(x => x.id)), sk = new Set(), MODS = ["power", "guard", "regen", "qiMult", "breakBonus", "luck", "intelligence", "meditation", "safety", "vitality"];
+  const TYPES = ["attack", "defense", "support", "vitality"];
+  paths.paths.forEach(d => {
+    const w = pw + " path " + d.id;
+    if (ids.size !== paths.paths.length) err(pw, "duplicate path id");
+    if (!["base", "evolved", "hybrid"].includes(d.kind)) err(w, "kind must be base, evolved or hybrid");
+    if (!paths.ethos[d.ethos]) err(w, "unknown ethos " + d.ethos);
+    if (!d.name || !d.desc || !d.trial || !d.trial.name) err(w, "needs name, desc and trial");
+    if (!Number.isInteger(d.grade) || d.grade < 1 || d.grade > 6) err(w, "grade 1-6");
+    Object.keys(d.mods || {}).forEach(k => { if (!MODS.includes(k)) err(w, "unknown mod " + k); });
+    if (d.talent && !talents.talents.some(t => t.id === d.talent)) err(w, "unknown talent " + d.talent);
+    if (d.kind === "base" && !(d.price > 0)) err(w, "base paths need a price");
+    if (d.evolve) {
+      if (!ids.has(d.evolve.to)) err(w, "evolve.to unknown");
+      (d.evolve.needs || []).forEach(n => { if (!d.skills.some(s => s.id === n)) err(w, "evolve needs unknown skill " + n); });
+    }
+    if (d.kind === "evolved" && !ids.has(d.from)) err(w, "from unknown");
+    if (d.kind === "hybrid" && !(d.parents || []).every(x => ids.has(x))) err(w, "hybrid parents unknown");
+    const start = d.tierStart || 1;
+    for (let t = start; t <= 5; t++) if (d.skills.filter(s => s.tier === t).length < 3) err(w, "tier " + t + " needs at least 3 skills");
+    d.skills.forEach(s => {
+      if (sk.has(s.id)) err(w, "duplicate skill id " + s.id);
+      sk.add(s.id);
+      if (!s.name || !s.desc || !(s.tier >= 1 && s.tier <= 5)) err(w, "skill " + s.id + " needs name, desc, tier");
+      if (s.type && !TYPES.includes(s.type)) err(w, "skill " + s.id + " bad type");
+      Object.keys(s.mods || {}).forEach(k => { if (!MODS.includes(k)) err(w, "skill " + s.id + " unknown mod " + k); });
+    });
+  });
+}
+
+/* ---------- validate status effects ---------- */
+if (!status || !Array.isArray(status.statuses) || !status.config) err("data/status.json", "must have config and statuses");
+else {
+  const sids = new Set(status.statuses.map(s => s.id)), MODS2 = ["power", "guard", "regen", "qiMult", "breakBonus", "luck", "intelligence", "meditation", "safety", "vitality"];
+  status.statuses.forEach(s => {
+    const w = "data/status.json " + s.id;
+    if (![1, 2, 3].includes(s.sev)) err(w, "sev must be 1, 2 or 3");
+    if (!s.name || !s.desc || !s.cure) err(w, "needs name, desc and cure");
+    Object.keys(s.mods || {}).forEach(k => { if (!MODS2.includes(k)) err(w, "unknown mod " + k); });
+    (s.cure.items || []).forEach(i => { if (!items.some(x => x.id === i)) err(w, "cure item " + i + " unknown"); });
+    (s.cure.paths || []).forEach(i => { if (!paths.paths.some(x => x.id === i)) err(w, "cure path " + i + " unknown"); });
+    (s.cure.services || []).forEach(i => { if (!status.config.services[i]) err(w, "unknown service " + i); });
+    if (s.escalate && !sids.has(s.escalate.to)) err(w, "escalate.to unknown");
+  });
+  paths.paths.forEach(x => (x.resist || []).forEach(r => { if (!sids.has(r)) err("data/paths.json " + x.id, "resist unknown status " + r); }));
+  talents.talents.forEach(x => (x.resist || []).forEach(r => { if (!sids.has(r)) err("data/talents.json " + x.id, "resist unknown status " + r); }));
+  sects.forEach(sc => (sc.services || []).forEach(v => { if (!status.config.services[v]) err("data/sects.json " + sc.name, "unknown service " + v); }));
+}
+
 /* ---------- validate quests ---------- */
 if (!quests || !Array.isArray(quests.quests)) err("data/quests.json", "must have a quests list");
 else {
@@ -405,7 +463,7 @@ else {
   const seenT = new Set();
   talents.talents.forEach(t => {
     const w2 = tw + " talent \"" + (t && t.id) + "\"";
-    checkUnknown(t, ["id", "name", "rarity", "weight", "desc", "mods", "flavor"], w2);
+    checkUnknown(t, ["id", "name", "rarity", "weight", "desc", "mods", "flavor", "resist"], w2);
     if (!/^[a-z_]+$/.test(t.id || "") || seenT.has(t.id)) err(w2, "needs a unique lowercase id");
     seenT.add(t.id);
     if (!t.name || !t.desc) err(w2, "needs name and desc");
@@ -425,7 +483,7 @@ else {
   const seen = new Set();
   (activities.activities || []).forEach(a => {
     const w = aw + " activity \"" + (a && a.id) + "\"";
-    checkUnknown(a, ["id", "group", "label", "desc", "if", "gold", "item", "outcomes"], w);
+    checkUnknown(a, ["id", "group", "label", "desc", "if", "gold", "item", "merit", "outcomes"], w);
     if (!/^[a-z_]+$/.test(a.id || "") || seen.has(a.id)) err(w, "needs a unique lowercase id");
     seen.add(a.id);
     if (!(activities.groups || []).includes(a.group)) err(w, "group must be one of: " + (activities.groups || []).join(", "));
@@ -569,7 +627,7 @@ const RISKS = ["low", "medium", "high"];
 if (!Array.isArray(sects) || !sects.length) err("data/sects.json", "must be a non-empty array");
 else sects.forEach(sc => {
   const w = "sect \"" + (sc && sc.name) + "\" (data/sects.json)";
-  checkUnknown(sc, ["name", "alignment", "desc", "ranks"], w);
+  checkUnknown(sc, ["name", "alignment", "desc", "ranks", "services"], w);
   if (typeof sc.name !== "string" || !sc.name || !/^[A-Za-z0-9 ]+$/.test(sc.name)) err(w, "\"name\" must use only letters, numbers and spaces (it is used in conditions)");
   if (sectNames.indexOf(sc.name) !== sectNames.lastIndexOf(sc.name)) err(w, "duplicate name");
   if (typeof sc.desc !== "string" || !sc.desc) err(w, "needs a \"desc\"");
@@ -663,9 +721,9 @@ function done() {
     console.error("\nbundle.js was NOT updated.");
     process.exit(1);
   }
-  const data = { realms, roots, flavor, balance, items, techniques, sects, missions, karma, achievements, enemies, people, activities, talents, quests, events };
+  const data = { realms, roots, flavor, balance, items, techniques, sects, missions, karma, achievements, enemies, people, activities, talents, paths, status, quests, events };
   const out = "/* AUTO-GENERATED by tools/build.js from the files in data/. Do not edit by hand. */\n" +
     "globalThis.Game = globalThis.Game || {};\nGame.data = " + JSON.stringify(data) + ";\n";
   fs.writeFileSync(path.join(ROOT, "data/bundle.js"), out);
-  console.log("✔ Built data/bundle.js: " + events.length + " events from " + eventFiles.length + " files, " + items.length + " items, " + techniques.length + " techniques, " + sects.length + " sects, " + missions.length + " missions, " + realms.length + " realms, " + roots.length + " roots.");
+  console.log("✔ Built data/bundle.js: " + events.length + " events from " + eventFiles.length + " files, " + items.length + " items, " + techniques.length + " techniques, " + sects.length + " sects, " + missions.length + " missions, " + realms.length + " realms, " + roots.length + " roots, " + paths.paths.length + " paths.");
 }

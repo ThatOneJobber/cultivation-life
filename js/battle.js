@@ -82,7 +82,7 @@
   }
 
   function playerSkills(p) {
-    return G.tech.equipped(p).map(id => skillOf(G.tech.def(id), G.tech.scale(p, id), p.realm));
+    return G.tech.equipped(p).map(id => skillOf(G.tech.def(id), G.tech.scale(p, id), p.realm)).concat(G.paths.battleDefs(p).map(b => skillOf(b.def, b.scale, p.realm)));
   }
 
   function foeSkills(def, realm) {

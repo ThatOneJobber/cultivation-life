@@ -425,7 +425,7 @@
  {
   "id": "m_recruiters_at_market",
   "text": "Three robed recruiters have set up tables in the market square, testing children and young villagers for spiritual talent. Most are turned away.",
-  "minAge": 10,
+  "minAge": 19,
   "maxAge": 24,
   "maxRealm": 0,
   "weight": 0.2,

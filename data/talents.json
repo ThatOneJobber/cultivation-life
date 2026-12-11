@@ -25,7 +25,10 @@
     "vitality": 0.04,
     "regen": 1
    },
-   "flavor": "Hungry, in the way a river is hungry for the sea."
+   "flavor": "Hungry, in the way a river is hungry for the sea.",
+   "resist": [
+    "blood_curse"
+   ]
   },
   {
    "id": "beast_whisperer",
@@ -84,7 +87,12 @@
     "vitality": 0.06,
     "guard": 0.03
    },
-   "flavor": "Snakes turn away from you."
+   "flavor": "Snakes turn away from you.",
+   "resist": [
+    "poisoned",
+    "plague",
+    "withering"
+   ]
   },
   {
    "id": "thunder_affinity",
@@ -96,7 +104,10 @@
     "power": 4,
     "qiMult": 0.04
    },
-   "flavor": "Your hair stands up in a gathering storm, and you grin."
+   "flavor": "Your hair stands up in a gathering storm, and you grin.",
+   "resist": [
+    "scorch"
+   ]
   },
   {
    "id": "vajra_body",
@@ -108,7 +119,12 @@
     "guard": 0.07,
     "vitality": 0.05
    },
-   "flavor": "You broke your first toy with your bare hands."
+   "flavor": "You broke your first toy with your bare hands.",
+   "resist": [
+    "frostbite",
+    "scorch",
+    "exhaustion"
+   ]
   },
   {
    "id": "spirit_eyes",
@@ -121,7 +137,10 @@
     "intelligence": 4,
     "power": 1
    },
-   "flavor": "You stare at empty rooms and describe what is in them."
+   "flavor": "You stare at empty rooms and describe what is in them.",
+   "resist": [
+    "heart_demon"
+   ]
   },
   {
    "id": "soul_sea",
@@ -133,7 +152,10 @@
     "intelligence": 10,
     "meditation": 0.1
    },
-   "flavor": "You remember dreams in perfect detail."
+   "flavor": "You remember dreams in perfect detail.",
+   "resist": [
+    "soul_wound"
+   ]
   },
   {
    "id": "quick_mind",
@@ -156,7 +178,11 @@
    "mods": {
     "safety": 0.03
    },
-   "flavor": "You do not cry when you are hurt."
+   "flavor": "You do not cry when you are hurt.",
+   "resist": [
+    "heart_demon",
+    "qi_deviation"
+   ]
   },
   {
    "id": "fortunes_child",
@@ -193,7 +219,11 @@
     "qiMult": 0.1,
     "regen": 1
    },
-   "flavor": "Frost melts around your feet."
+   "flavor": "Frost melts around your feet.",
+   "resist": [
+    "frostbite",
+    "corpse_qi"
+   ]
   },
   {
    "id": "dragon_blood",
@@ -207,7 +237,11 @@
     "qiMult": 0.1,
     "vitality": 0.05
    },
-   "flavor": "Beasts bow their heads when you pass."
+   "flavor": "Beasts bow their heads when you pass.",
+   "resist": [
+    "scorch",
+    "frostbite"
+   ]
   }
  ]
 }

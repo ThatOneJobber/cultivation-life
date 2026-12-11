@@ -12,8 +12,10 @@
   const U = G.util;
   const cfg = () => G.data.balance.techniques;
 
+  const custom = {}; // personal manuals made for one character (kept in p.customArts)
   let cache = null;
   function def(id) {
+    if (custom[id]) return custom[id];
     if (!cache || cache.src !== G.data.techniques) {
       cache = { src: G.data.techniques, map: {} };
       (G.data.techniques || []).forEach(t => (cache.map[t.id] = t));
@@ -22,9 +24,25 @@
   }
 
   const all = () => G.data.techniques || [];
+  const registerCustom = p => { Object.keys(p.customArts || {}).forEach(id => { custom[id] = p.customArts[id]; }); };
+
+  // The common manual a sect elder writes for an outer disciple: unique to this character.
+  const ADJ = ["Quiet", "Wandering", "Steady", "Patchwork", "Sparrow", "Reed", "Dawn", "Mountain Stream", "Borrowed", "Humble", "Winter", "Firefly"];
+  const NOUN = ["Rhyme", "Primer", "Notes", "Verses", "Sketch", "Cadence"];
+  function makeCommon(p) {
+    const root = G.data.roots[p.root].name, id = "common_" + U.rand(1000, 99999), given = p.name.split(" ").pop();
+    const extra = U.pick([["regen", [0.5, 1]], ["luck", [1, 2]], ["intelligence", [1, 2]], ["safety", [0.01, 0.02]], ["meditation", [0.05, 0.1]]]);
+    const val = extra[1][0] < 1 && extra[0] !== "regen" ? Math.round((extra[1][0] + U.random() * (extra[1][1] - extra[1][0])) * 100) / 100 : Math.round(extra[1][0] + U.random() * (extra[1][1] - extra[1][0]));
+    const mods = { qiMult: Math.round((0.06 + U.random() * 0.05) * 100) / 100 };
+    mods[extra[0]] = val;
+    const d = { id, name: given + "'s " + U.pick(ADJ) + " " + root + " " + U.pick(NOUN), grade: 1, type: "cultivation", sub: "breathing", personal: true, desc: "A common manual written by the sect's elders for you alone, fitted to your " + root.toLowerCase() + " root and temperament.", mods };
+    p.customArts = p.customArts || {}; p.customArts[id] = d; custom[id] = d;
+    return d;
+  }
   const known = (p, id) => U.hasOwn(p.tech, id);
   const slots = p => cfg().slots[p.realm];
   const equipped = p => p.techEquip.filter(id => known(p, id));
+  const hasMethod = p => equipped(p).length > 0 || (G.paths && G.paths.count(p) > 0);
 
   // Mastery level 1..3 from years practiced.
   function level(p, id) {
@@ -110,5 +128,6 @@
     return ups;
   }
 
-  G.tech = { grade, gradeName, typeName, chosenBy, randomArt, def, all, known, slots, equipped, level, levelName, scale, mod, learn, equip, unequip, practice };
+  const price = d => Math.round((d.price || 0) * (G.data.balance.techniques.priceMult || 1));
+  G.tech = { registerCustom, makeCommon, hasMethod, price, grade, gradeName, typeName, chosenBy, randomArt, def, all, known, slots, equipped, level, levelName, scale, mod, learn, equip, unequip, practice };
 })();

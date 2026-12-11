@@ -15,6 +15,7 @@
   const prev = {};
   let deathShownFor = null; // the life object whose death screen has been shown
   let bagTab = "system";
+  const defaultTab = () => (G.quests.enabled() ? "system" : "bag");
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function el(tag, cls, text) {
@@ -79,9 +80,10 @@
     bagBtn.onclick = () => openBag("bag");
     const artsBtn = el("button", "", "📜 Arts (" + T.equipped(p).length + "/" + T.slots(p) + ")");
     artsBtn.onclick = () => openBag("arts");
+    const sysOn = G.quests.enabled();
     const sysBtn = el("button", "sysbtn", "🖥 System" + ((p.quests || []).length ? " (" + p.quests.length + ")" : ""));
     sysBtn.onclick = () => openBag("system");
-    btns.appendChild(sysBtn);
+    if (sysOn) btns.appendChild(sysBtn);
     btns.appendChild(bagBtn);
     btns.appendChild(artsBtn);
     if (p.sect) {
@@ -175,6 +177,7 @@
         const box = el("div", "offer " + o.tier);
         box.appendChild(el("div", "nm", o.sect + " · " + o.tier + " contract"));
         box.appendChild(el("div", "ds", G.sects.def(o.sect).desc));
+        if (o.reasons && o.reasons.length) box.appendChild(el("div", "ds", "They noticed: " + o.reasons.join(", ") + "."));
         o.terms.lines.forEach(l => box.appendChild(el("div", "ds term", "• " + l)));
         addBtn(box, "Sign with the " + o.sect, act(() => E.acceptOffer(i)), "choice");
         a.appendChild(box);
@@ -194,7 +197,7 @@
       addBtn(a, "⚡ Attempt Breakthrough (" + Math.round(E.breakChance(p) * 100) + "%)" + (pill ? " + pill" : "") + (risky ? " ⚠ low health, failure could be fatal" : ""), act(E.breakthrough), "gold");
     }
     const row = el("div", "btnrow");
-    const noArt = !T.equipped(p).length;
+    const noArt = !T.hasMethod(p);
     addBtn(row, p.duty ? "On sect duty" : p.meditated ? "Meditated" : noArt ? "🧘 No method" : "🧘 Meditate", act(E.meditate), "", p.meditated || p.age < 3 || noArt);
     addBtn(row, "🏔 Seclude 10 yrs", act(() => E.seclude(10)), "", !E.canSeclude(p));
     a.appendChild(row);
@@ -237,9 +240,10 @@
     const p = S.p, card = $("bagCard");
     card.innerHTML = "";
     if (bagTab === "sect" && !p.sect) bagTab = "bag";
+    if (bagTab === "system" && !G.quests.enabled()) bagTab = "bag";
     
     const tabs = el("div", "tabs");
-    [["system", "🖥 System"], ["bag", "🎒 Bag"], ["arts", "📜 Arts"], ["sect", "🏯 Sect"], ["family", "👪 People"], ["act", "🧭 Do"], ["karma", "☯ Karma"], ["feats", "🏆 Feats"], ["market", "🏮 Market"]].filter(t => t[0] !== "sect" || p.sect).forEach(([id, label]) => {
+    [...(G.quests.enabled() ? [["system", "🖥 System"]] : []), ["bag", "🎒 Bag"], ["arts", "📜 Arts"], ["sect", "🏯 Sect"], ["family", "👪 People"], ["act", "🧭 Do"], ["karma", "☯ Karma"], ["feats", "🏆 Feats"], ["market", "🏮 Market"]].filter(t => t[0] !== "sect" || p.sect).forEach(([id, label]) => {
       const b = el("button", bagTab === id ? "active" : "", label);
       b.onclick = () => { bagTab = id; renderBag(); };
       tabs.appendChild(b);
@@ -306,13 +310,24 @@
         if (locked) row.querySelector(".info").appendChild(el("div", "ds", "Requires the " + D.realms[d.minRealm].name + " realm"));
         card.appendChild(row);
       });
+      card.appendChild(el("h3", "", "Cultivation methods"));
+      card.appendChild(el("div", "note", "Great manuals are sold at ruinous prices, only to cultivators. You may follow at most " + D.paths.config.maxPaths + " in a lifetime, so think before you buy."));
+      D.paths.paths.filter(d => d.kind === "base" && d.grade <= D.paths.config.shopMaxGrade && (!d.talent || G.talents.has(p, d.talent))).sort((a, b) => a.price - b.price).forEach(d => {
+        const has = PA_has(p, d.id), label = has ? "Followed" : p.realm < 1 ? "Cultivators only" : "Buy · " + d.price + "g";
+        const row = el("div", "irow"), info = el("div", "info");
+        info.appendChild(el("div", "nm", d.name)).appendChild(el("i", "", " · " + D.balance.techniques.grades[d.grade - 1] + " · " + D.paths.ethos[d.ethos].name));
+        info.appendChild(el("div", "ds", d.desc));
+        row.appendChild(info);
+        row.appendChild(button(label, bagAct(() => E.buyPath(d.id)), has || !E.canBuyPath(p, d.id)));
+        card.appendChild(row);
+      });
       card.appendChild(el("h3", "", "Manuals"));
       const cultivator = p.realm >= 1 || Object.keys(p.tech).length > 0;
       if (!cultivator) card.appendChild(el("div", "note", "Nobody sells cultivation manuals to a mortal. You would have to be introduced, or find one."));
       else card.appendChild(el("div", "note", "Only common manuals are sold. Better ones are found in the world, and the best ones choose who reads them."));
       T.all().filter(d => d.price && cultivator && (!d.talent || G.talents.has(p, d.talent))).sort((a, b) => a.price - b.price).forEach(d => {
         const locked = p.realm < (d.minRealm || 0);
-        const label = T.known(p, d.id) ? "Known" : locked ? "Locked" : "Buy · " + d.price + "g";
+        const label = T.known(p, d.id) ? "Known" : locked ? "Locked" : "Buy · " + T.price(d) + "g";
         card.appendChild(artRow(p, d, button(label, bagAct(() => E.buyTechnique(d.id)), T.known(p, d.id) || locked || !E.canBuyTechnique(p, d)), false));
       });
     }
@@ -335,6 +350,7 @@
     wrap.appendChild(sysBar("INT", C.value(p, "intelligence"), 100, "#b48ee0"));
     wrap.appendChild(sysBar("LUCK", C.value(p, "luck"), 100, "#ffcf5a"));
     wrap.appendChild(sysBar("KARMA", p.stats.karma, 100, "#3ddc97"));
+    if (p.toxin) wrap.appendChild(sysBar("TOXIN", p.toxin, 100, p.toxin >= 70 ? "#ff4d4d" : "#b0c24a"));
     wrap.appendChild(el("div", "sysline", "Gold " + p.gold + " · Battles won " + (p.wins || 0) + (p.sect ? " · " + p.sect + ", rank " + p.rank : "")));
     card.appendChild(wrap);
 
@@ -348,6 +364,29 @@
       info.appendChild(el("div", "ds", t.desc));
       row.appendChild(info); card.appendChild(row);
     });
+
+    sec("STATUS EFFECTS");
+    const sl = G.status.list(p);
+    if (!sl.length) card.appendChild(el("div", "note", "You are in good condition."));
+    sl.forEach(s => {
+      const row = el("div", "irow status sev" + s.d.sev), info = el("div", "info");
+      info.appendChild(el("div", "nm", s.d.name)).appendChild(el("i", "", " · " + ["", "mild", "serious", "severe"][s.d.sev] + " · since age " + s.since));
+      info.appendChild(el("div", "ds", s.d.desc + " (" + I.modText(s.d.mods) + (s.d.yearly.health ? ", " + s.d.yearly.health + " health a year" : "") + (s.d.yearly.lifespan ? ", " + s.d.yearly.lifespan + " lifespan a year" : "") + ")"));
+      const ops = G.status.options(p, s.id);
+      if (!ops.length) info.appendChild(el("div", "ds", s.d.natural > 0.1 ? "No cure needed. It should fade with rest." : "Nothing you have or can reach will cure this. Seek a cure: " + [].concat(s.d.cure.items.slice(0, 2).map(i => I.def(i).name), s.d.cure.services.map(v => D.status.config.services[v].label)).join(", ") + "."));
+      row.appendChild(info); card.appendChild(row);
+      ops.forEach((o, i) => { const r = el("div", "irow"); r.appendChild(el("div", "info", o.label)); r.appendChild(button(o.free ? "Purge" : "Cure", bagAct(() => E.cureStatus(s.id, i)), o.ok === false)); card.appendChild(r); });
+    });
+
+    sec("CULTIVATION PATHS");
+    if (!G.paths.count(p)) card.appendChild(el("div", "note", "No path yet. " + p.pathsEver + "/" + D.paths.config.maxPaths + " taken up this life."));
+    G.paths.held(p).forEach(e => {
+      const d = G.paths.def(e.id), row = el("div", "irow"), info = el("div", "info");
+      info.appendChild(el("div", "nm", d.name)).appendChild(el("i", "", " · " + G.paths.tierName(e.tier) + " · " + e.years + " yrs" + (e.pending.length ? " · skills to choose!" : "")));
+      info.appendChild(el("div", "ds", e.picks.map(id => G.paths.skill(id).name).join(", ") || "No skills chosen yet."));
+      row.appendChild(info); card.appendChild(row);
+    });
+    if (p.ethos && p.ethos.length) card.appendChild(el("div", "note", "Nature: " + p.ethos.map(k => D.paths.ethos[k].name).join(", ")));
 
     sec("SKILLS");
     const ids = Object.keys(p.tech);
@@ -405,7 +444,52 @@
     return row;
   }
 
+  /* ---------- cultivation paths ---------- */
+  function renderPaths(card, p) {
+    const PA = G.paths, cfg = D.paths.config;
+    card.appendChild(el("h3", "", "Cultivation methods (" + p.pathsEver + "/" + cfg.maxPaths + " of a lifetime)"));
+    if (!PA.count(p)) card.appendChild(el("div", "note", "You follow no great path. A life allows only " + cfg.maxPaths + " cultivation methods, so choose carefully. They are found in the world, or bought at the Market for a great deal of gold."));
+    if (p.ethos && p.ethos.length) card.appendChild(el("div", "note", "Your nature: " + p.ethos.map(k => D.paths.ethos[k].name).join(", ") + "."));
+    PA.held(p).forEach((e, i) => {
+      const d = PA.def(e.id), row = el("div", "irow worn path"), info = el("div", "info");
+      const nm = el("div", "nm", d.name);
+      nm.appendChild(el("i", "", " · " + PA.tierName(e.tier) + " · " + D.balance.techniques.grades[d.grade - 1] + " · " + e.years + " yrs"));
+      info.appendChild(nm);
+      info.appendChild(el("div", "ds", d.desc));
+      const next = cfg.tierYears[e.tier], nextRealm = cfg.tierRealm[e.tier];
+      info.appendChild(el("div", "ds", e.tier >= 5 ? "You have reached the peak of this path." : "Next stage: " + next + " years of practice and the " + D.realms[nextRealm].name + " realm. A tribulation guards each stage (" + Math.round(PA.trialChance(p, e.tier + 1) * 100) + "% to survive)."));
+      const got = e.picks.map(id => PA.skill(id).name);
+      if (got.length) info.appendChild(el("div", "ds", "Skills: " + got.join(", ")));
+      row.appendChild(info);
+      card.appendChild(row);
+      if (e.pending.length) {
+        const t = e.pending[0], need = PA.picksNeeded(t) - PA.pickedAt(e, t);
+        card.appendChild(el("div", "note", "Choose " + need + " skill" + (need === 1 ? "" : "s") + " for the " + PA.tierName(t) + " stage of the " + d.name + ":"));
+        PA.options(e, t).filter(s => !e.picks.includes(s.id)).forEach(s => {
+          const r = el("div", "irow"), inf = el("div", "info");
+          inf.appendChild(el("div", "nm", s.name)).appendChild(el("i", "", " · " + (s.type ? T_NAMES[s.type] : "Passive")));
+          inf.appendChild(el("div", "ds", s.desc + " " + "(" + I.modText(s.mods) + ")"));
+          r.appendChild(inf);
+          r.appendChild(button("Choose", bagAct(() => E.pickPathSkill(i, s.id))));
+          card.appendChild(r);
+        });
+      }
+    });
+    PA.mergeOptions(p).forEach(o => {
+      const row = el("div", "irow"), info = el("div", "info");
+      info.appendChild(el("div", "nm", "Merge: " + o.name));
+      info.appendChild(el("div", "ds", "Fuse your two paths into one hybrid. Needs " + cfg.hybrid.minIntelligence + " intelligence and the " + D.realms[4].name + " realm. " + Math.round(PA.mergeChance(p) * 100) + "% chance, and failure hurts."));
+      row.appendChild(info);
+      row.appendChild(button("Attempt", bagAct(() => E.mergePaths(o.id)), !o.ok));
+      card.appendChild(row);
+    });
+  }
+  const PA_has = (p, id) => G.paths.has(p, id);
+  const T_NAMES = { attack: "Attack", defense: "Defense", support: "Support", vitality: "Vitality" };
+
   function renderArts(card, p) {
+    renderPaths(card, p);
+    card.appendChild(el("h3", "", "Arts"));
     const eq = T.equipped(p), slots = T.slots(p);
     card.appendChild(el("div", "note", "Equipped " + eq.length + " of " + slots + " slots. More slots open as your realm grows. Equipped arts are practiced every year and level up from Initiate to Master."));
     const known = Object.keys(p.tech).map(T.def).filter(Boolean)
@@ -488,6 +572,7 @@
   const hasFamily = p => !!p.partner || p.children.length > 0;
 
   function renderActivities(card, p) {
+    if (p.sect) card.appendChild(el("div", "note", "Sect affairs: " + G.activities.affairsLeft(p) + " of " + G.activities.affairsPerYear(p) + " left this year. Higher ranks unlock more duties and holdings. Land: " + (p.estate.land || 0) + ", personal disciples: " + (p.estate.disciples || 0) + "."));
     card.appendChild(el("div", "note", "Spare time: " + G.activities.budget(p) + " of " + D.activities.config.perYear + " activities left this year. Some are risky, and some are not very nice."));
     G.activities.groups(p).forEach(g => {
       card.appendChild(el("h3", "", g.name));
@@ -513,6 +598,12 @@
     let ds = "Bond " + n.bond + "/100 · age " + n.age;
     if (n.rel === "child") ds = D.roots[p.children[+n.id.split(":")[1]].root].name + " root · talent " + n.talent + "/100 · " + ds;
     if (n.rel === "pet" && n.level) ds += " · level " + n.level;
+    if (n.rel === "partner" && n.pt) {
+      const g = G.family.genes(n.pt, p);
+      info.appendChild(el("div", "ds", D.roots[g.root].name + " root · intelligence " + g.intelligence + " · luck " + g.luck + " · " + g.look + " · from " + g.origin));
+      if (g.talents.length) info.appendChild(el("div", "ds", "Talents: " + g.talents.map(id => G.talents.def(id).name).join(", ")));
+    }
+    if (n.rel === "child" && n.child && n.child.gifts) info.appendChild(el("div", "ds", "Gifts: intelligence " + n.child.gifts.intelligence + " · luck " + n.child.gifts.luck + (n.child.talents && n.child.talents.length ? " · talents " + n.child.talents.map(id => G.talents.def(id).name).join(", ") : "") + (n.child.note ? " · " + n.child.note : "")));
     info.appendChild(el("div", "ds", ds + (n.trait ? " · " + n.trait.replace("_", "-") : "")));
     if (n.cultivator && n.arts && n.arts.length) info.appendChild(el("div", "ds", "Arts: " + n.arts.map(id => G.tech.def(id).name).join(", ")));
     const bar = el("div", "bondbar"); const fill = el("div", "bondfill"); fill.style.width = n.bond + "%"; bar.appendChild(fill); info.appendChild(bar);
@@ -564,6 +655,12 @@
     left.appendChild(el("div", "ds", "Stipend: " + rank.stipend + " gold a year · Merit: " + p.merit));
     info.appendChild(left);
     card.appendChild(info);
+    if (p.contract) card.appendChild(el("div", "note", "Contract (" + p.contract.tier + "): " + p.contract.lines.join("; ")));
+    if (p.negotiate) {
+      card.appendChild(el("h3", "", "Negotiate terms"));
+      card.appendChild(el("div", "note", "Your standing has changed (" + (p.negotiate.why === "promotion" ? "you were promoted" : "your contract ended") + "). You may ask the elders for one concession, about " + Math.round(G.tournament.negotiateChance(p) * 100) + "% likely to succeed. A refusal costs merit."));
+      G.tournament.negotiateOptions(p).forEach(o => { const r = el("div", "irow"), inf = el("div", "info"); inf.appendChild(el("div", "nm", o.label)); inf.appendChild(el("div", "ds", o.desc)); r.appendChild(inf); r.appendChild(button("Ask", bagAct(() => E.negotiate(o.id)))); card.appendChild(r); });
+    }
 
     card.appendChild(el("h3", "", "Promotion"));
     if (!pr) card.appendChild(el("div", "note", "You hold the highest rank the sect can give."));
@@ -581,17 +678,17 @@
       card.appendChild(row);
     }
 
-    const slots = X.missionsLeft(p), dutyId = X.dutyId(p), dutyUndone = X.dutyUndone(p);
+    const slots = X.missionsLeft(p), dutyUndone = X.dutyUndone(p);
     card.appendChild(el("h3", "", "Mission board"));
     const board = X.board(p);
-    card.appendChild(el("div", "note", "You can take " + slots + " more mission" + (slots === 1 ? "" : "s") + " this year (up to " + D.balance.sect.missionsPerYear + "). Missions do not use up the year, but they take the time you would have meditated. One is compulsory: skip it and the sect takes merit when the year ends." + (p.pending ? " Finish what you are doing first." : "")));
+    card.appendChild(el("div", "note", "You can take " + slots + " more mission" + (slots === 1 ? "" : "s") + " this year (up to " + X.missionsFor(p) + " at your rank). Missions do not use up the year, but they take the time you would have meditated. " + X.dutiesFor(p) + " compulsory: skip them and the sect takes merit and blood, and the longer you neglect them the worse it gets." + (p.pending ? " Finish what you are doing first." : "")));
     if (!board.length) card.appendChild(el("div", "note", "No missions are left on the board this year."));
     board.forEach(m => {
       const row = el("div", "irow");
       const left3 = el("div", "info");
       const n = el("div", "nm", m.name);
       n.appendChild(el("i", "risk-" + m.risk, " · " + RISK_LABEL[m.risk] + (m.long ? " · long" : "")));
-      if (m.id === dutyId) n.appendChild(el("i", "risk-high", " · compulsory"));
+      if (X.isDuty(p, m.id)) n.appendChild(el("i", "risk-high", " · compulsory"));
       left3.appendChild(n);
       left3.appendChild(el("div", "ds", m.desc));
       row.appendChild(left3);
@@ -684,10 +781,12 @@
     const refresh = () => {
       $("soundBtn").textContent = "🔊 Sound: " + (ST.get("sound") ? "On" : "Off");
       $("musicBtn").textContent = "🎵 Music: " + (ST.get("music") ? "On" : "Off");
+      $("systemBtn").textContent = "🖥 System: " + (ST.get("system") ? "On" : "Off");
       $("textBtn").textContent = "Aa Text: " + ST.TEXT_SIZES[ST.get("textSize")];
     };
     $("soundBtn").onclick = () => { ST.set("sound", !ST.get("sound")); refresh(); G.audio.play("good"); };
     $("musicBtn").onclick = () => { ST.set("music", !ST.get("music")); refresh(); G.audio.syncMusic(); };
+    $("systemBtn").onclick = () => { ST.set("system", !ST.get("system")); refresh(); render(); };
     $("textBtn").onclick = () => { ST.set("textSize", (ST.get("textSize") + 1) % ST.TEXT_SIZES.length); refresh(); };
     refresh();
     // Browsers only start audio after a tap, so the first tap also starts the music if it is on.

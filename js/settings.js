@@ -3,7 +3,7 @@
 (function () {
   const G = (globalThis.Game = globalThis.Game || {});
   const KEY = "cultivation_life_settings";
-  const DEFAULTS = { sound: true, music: false, textSize: 0, tutorialDone: false };
+  const DEFAULTS = { sound: true, music: false, textSize: 0, tutorialDone: false, system: true };
   const s = Object.assign({}, DEFAULTS);
 
   try {

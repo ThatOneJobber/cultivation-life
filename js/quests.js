@@ -9,6 +9,7 @@
   const all = () => D.quests.quests;
   const def = id => all().find(q => q.id === id) || null;
 
+  const enabled = () => !(G.settings && G.settings.get("system") === false);
   const ensure = p => { if (!Array.isArray(p.quests)) p.quests = []; if (!Array.isArray(p.questsDone)) p.questsDone = []; };
 
   function offerable(p) {
@@ -26,7 +27,7 @@
   function offer(p) {
     ensure(p);
     const c = D.quests.config;
-    if (p.quests.length >= c.maxActive || !U.chance(c.offerChance)) return null;
+    if (!enabled() || p.quests.length >= c.maxActive || !U.chance(c.offerChance)) return null;
     const pool = offerable(p);
     if (!pool.length) return null;
     let r = U.random() * pool.reduce((s, q) => s + q.weight, 0), pick = pool[pool.length - 1];
@@ -57,5 +58,5 @@
   }
   const complete = (p, a) => progress(p, a).every(r => r.done);
 
-  G.quests = { all, def, ensure, offer, offerable, progress, complete };
+  G.quests = { enabled, all, def, ensure, offer, offerable, progress, complete };
 })();

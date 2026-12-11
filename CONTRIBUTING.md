@@ -214,6 +214,10 @@ Events can be about a person with a `with` clause:
 
 The **Do** tab. `config.perYear` limits how many a player can take per year, `groups` is the list of headings. Each activity has `id`, `group`, `label`, `desc`, optional `if`, `gold` or `item` (the cost, taken before the roll) and ordinary `outcomes`, so everything an event can do (battles, `meet`, `learnRandom`, items, flags) works here. Outcome text may use `{name}` after a `meet`. Keep rewards modest: qi from an activity should be well under a year of meditation.
 
+## Paths (`data/paths.json`)
+
+`config` (tier thresholds, picks per tier, tribulation odds), `ethos` (personality traits that events test with `ethos:name`) and `paths`. Each path has `kind` (`base`, `evolved` or `hybrid`), `grade`, `ethos`, `karma` (drift), `mods`, `trial` (the tribulation), and `skills` (`id`, `name`, `tier` 1-5, `type`/`sub` for fights, `mods`). Base paths have a `price` and may have a `talent`; they can `evolve` (`to`, `tier`, and the skill ids in `needs`). Evolved and hybrid paths set `tierStart: 4` and only list tier 4 and 5 skills. The effect `"learnPath": "id" | "random" | {grade:[a,b]}` gives a path.
+
 ## Talents (`data/talents.json`)
 
 Each talent has `id`, `name`, `rarity` (common, rare, epic, legendary), `weight`, `desc` and `mods` (the same modifier keys as items). Arts in `data/techniques.json` can carry `"talent": "id"` so only people with that talent can learn or buy them. In conditions use `talent:id`.

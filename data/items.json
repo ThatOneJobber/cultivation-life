@@ -3,42 +3,46 @@
   "id": "healing_pill",
   "name": "Healing Pill",
   "type": "consumable",
-  "desc": "Restores 25 health.",
+  "desc": "Restores 25 health. Adds pill toxin (6).",
   "use": {
    "health": 25
   },
-  "price": 25
+  "price": 25,
+  "tox": 6
  },
  {
   "id": "qi_pill",
   "name": "Qi Gathering Pill",
   "type": "consumable",
-  "desc": "Gain qi. Stronger at higher realms.",
+  "desc": "Gain qi. Stronger at higher realms. Adds pill toxin (6).",
   "use": {
    "qi": {
     "base": 30,
     "perRealm": 30
    }
   },
-  "price": 35
+  "price": 35,
+  "tox": 6
  },
  {
   "id": "clarity_pill",
   "name": "Clarity Pill",
   "type": "consumable",
-  "desc": "Permanently gain 4 intelligence.",
+  "desc": "Permanently gain 4 intelligence. Adds pill toxin (8).",
   "use": {
    "intelligence": 4
-  }
+  },
+  "tox": 8
  },
  {
   "id": "longevity_pill",
   "name": "Longevity Pill",
   "type": "consumable",
-  "desc": "Extends your lifespan by 10 years.",
+  "desc": "Extends your lifespan by 10 years. Adds pill toxin (15).",
   "use": {
    "lifespan": 10
-  }
+  },
+  "tox": 15
  },
  {
   "id": "breakthrough_pill",
@@ -52,8 +56,11 @@
   "id": "antidote",
   "name": "Antidote",
   "type": "consumable",
-  "desc": "Neutralizes poison. Some events let you use it.",
-  "price": 15
+  "desc": "Neutralizes poison and clears 35 pill toxin. Some events let you use it.",
+  "price": 15,
+  "use": {
+   "detox": 35
+  }
  },
  {
   "id": "iron_sword",
@@ -308,18 +315,19 @@
   "id": "greater_healing_pill",
   "name": "Greater Healing Pill",
   "type": "consumable",
-  "desc": "Restores 60 health.",
+  "desc": "Restores 60 health. Adds pill toxin (14).",
   "use": {
    "health": 60
   },
   "price": 90,
-  "minRealm": 2
+  "minRealm": 2,
+  "tox": 14
  },
  {
   "id": "greater_qi_pill",
   "name": "Greater Qi Pill",
   "type": "consumable",
-  "desc": "Gain a great deal of qi. Stronger at higher realms.",
+  "desc": "Gain a great deal of qi. Stronger at higher realms. Adds pill toxin (16).",
   "use": {
    "qi": {
     "base": 200,
@@ -327,7 +335,8 @@
    }
   },
   "price": 300,
-  "minRealm": 3
+  "minRealm": 3,
+  "tox": 16
  },
  {
   "id": "greater_breakthrough_pill",
@@ -349,47 +358,283 @@
   "id": "marrow_pill",
   "name": "Spirit Marrow Pill",
   "type": "consumable",
-  "desc": "Permanently gain 3 intelligence and restore 15 health.",
+  "desc": "Permanently gain 3 intelligence and restore 15 health. Adds pill toxin (10).",
   "use": {
    "intelligence": 3,
    "health": 15
-  }
+  },
+  "tox": 10
  },
  {
   "id": "fortune_pill",
   "name": "Fortune Pill",
   "type": "consumable",
-  "desc": "Permanently gain 4 luck.",
+  "desc": "Permanently gain 4 luck. Adds pill toxin (8).",
   "use": {
    "luck": 4
-  }
+  },
+  "tox": 8
  },
  {
   "id": "lotus_of_remembrance",
   "name": "Lotus of Remembrance",
   "type": "consumable",
-  "desc": "Wipes away old sins. Gain 10 karma.",
+  "desc": "Wipes away old sins. Gain 10 karma. Adds pill toxin (4).",
   "use": {
    "karma": 10
-  }
+  },
+  "tox": 4
  },
  {
   "id": "elixir_of_life",
   "name": "Elixir of Life",
   "type": "consumable",
-  "desc": "Extends your lifespan by 25 years.",
+  "desc": "Extends your lifespan by 25 years. Adds pill toxin (20).",
   "use": {
    "lifespan": 25
-  }
+  },
+  "tox": 20
  },
  {
   "id": "rebirth_pill",
   "name": "Phoenix Rebirth Pill",
   "type": "consumable",
-  "desc": "Extends your lifespan by 50 years and restores 40 health.",
+  "desc": "Extends your lifespan by 50 years and restores 40 health. Adds pill toxin (25).",
   "use": {
    "lifespan": 50,
    "health": 40
+  },
+  "tox": 25
+ },
+ {
+  "id": "purging_pill",
+  "name": "Purging Pill",
+  "type": "consumable",
+  "desc": "Burns pill toxin out of the body, at some cost to health. Clears 60 toxin.",
+  "use": {
+   "detox": 60,
+   "health": -6
+  },
+  "price": 140
+ },
+ {
+  "id": "lotus_antitoxin",
+  "name": "Antitoxin Lotus",
+  "type": "consumable",
+  "desc": "A cool white lotus that clears 85 pill toxin.",
+  "use": {
+   "detox": 85
   }
+ },
+ {
+  "id": "meridian_salve",
+  "name": "Meridian Salve",
+  "type": "consumable",
+  "desc": "Restores 15 health and clears 10 toxin.",
+  "use": {
+   "health": 15,
+   "detox": 10
+  },
+  "price": 40
+ },
+ {
+  "id": "spirit_wine",
+  "name": "Spirit Wine",
+  "type": "consumable",
+  "desc": "A mouthful of fire. Gives qi.",
+  "use": {
+   "qi": {
+    "base": 20,
+    "perRealm": 20
+   }
+  },
+  "tox": 4,
+  "price": 45
+ },
+ {
+  "id": "beast_core",
+  "name": "Beast Core",
+  "type": "consumable",
+  "desc": "A beast's crystallised qi. A lot of qi, a lot of toxin.",
+  "use": {
+   "qi": {
+    "base": 160,
+    "perRealm": 240
+   }
+  },
+  "tox": 22,
+  "price": 260
+ },
+ {
+  "id": "bone_marrow_elixir",
+  "name": "Bone Marrow Elixir",
+  "type": "consumable",
+  "desc": "Restores 90 health. Heavy on the body.",
+  "use": {
+   "health": 90
+  },
+  "tox": 30,
+  "price": 260
+ },
+ {
+  "id": "vitality_dew",
+  "name": "Vitality Dew",
+  "type": "consumable",
+  "desc": "Morning dew from a spirit herb. Restores 40 health.",
+  "use": {
+   "health": 40
+  },
+  "tox": 3,
+  "price": 120
+ },
+ {
+  "id": "calming_incense",
+  "name": "Soul-calming Incense",
+  "type": "consumable",
+  "desc": "Clears 10 toxin and calms the heart.",
+  "use": {
+   "detox": 10,
+   "karma": 2
+  },
+  "price": 50
+ },
+ {
+  "id": "ginseng_root",
+  "name": "Old Ginseng",
+  "type": "consumable",
+  "desc": "Adds 3 years of life and 15 health.",
+  "use": {
+   "lifespan": 3,
+   "health": 15
+  },
+  "tox": 2,
+  "price": 150
+ },
+ {
+  "id": "thousand_year_ginseng",
+  "name": "Thousand-year Ginseng",
+  "type": "consumable",
+  "desc": "A legend of a root. Adds 20 years of life.",
+  "use": {
+   "lifespan": 20,
+   "health": 30
+  },
+  "tox": 10
+ },
+ {
+  "id": "insight_tea",
+  "name": "Insight Tea",
+  "type": "consumable",
+  "desc": "A bitter tea for the mind.",
+  "use": {
+   "intelligence": 2
+  },
+  "tox": 3,
+  "price": 110
+ },
+ {
+  "id": "heavenly_tear",
+  "name": "Heaven's Tear",
+  "type": "consumable",
+  "desc": "A tear of a celestial. Raises luck by 6.",
+  "use": {
+   "luck": 6
+  },
+  "tox": 6
+ },
+ {
+  "id": "ironbark_staff",
+  "name": "Ironbark Staff",
+  "type": "equipment",
+  "slot": "weapon",
+  "desc": "A weighted staff for those who prefer not to cut.",
+  "mods": {
+   "power": 8,
+   "guard": 0.04
+  },
+  "price": 120
+ },
+ {
+  "id": "twin_jade_daggers",
+  "name": "Twin Jade Daggers",
+  "type": "equipment",
+  "slot": "weapon",
+  "desc": "Fast, cold, hard to see.",
+  "mods": {
+   "power": 16,
+   "luck": 2
+  },
+  "price": 700
+ },
+ {
+  "id": "wolf_fang_spear",
+  "name": "Wolf-fang Spear",
+  "type": "equipment",
+  "slot": "weapon",
+  "desc": "A spear tipped with a spirit wolf's fang.",
+  "mods": {
+   "power": 28,
+   "vitality": 0.05
+  },
+  "price": 1500
+ },
+ {
+  "id": "scale_jerkin",
+  "name": "Scale Jerkin",
+  "type": "equipment",
+  "slot": "armor",
+  "desc": "Overlapping scales of a river beast.",
+  "mods": {
+   "guard": 0.2,
+   "regen": 1
+  },
+  "price": 420
+ },
+ {
+  "id": "blackiron_plate",
+  "name": "Black-iron Plate",
+  "type": "equipment",
+  "slot": "armor",
+  "desc": "Heavy and very hard to cut.",
+  "mods": {
+   "guard": 0.35,
+   "vitality": 0.1
+  },
+  "price": 1400
+ },
+ {
+  "id": "poison_ward_ring",
+  "name": "Poison-ward Ring",
+  "type": "equipment",
+  "slot": "ring",
+  "desc": "A cold jade band that sours at the touch of toxin.",
+  "mods": {
+   "safety": 0.03,
+   "vitality": 0.06
+  },
+  "price": 380
+ },
+ {
+  "id": "spirit_gourd",
+  "name": "Spirit Gourd",
+  "type": "equipment",
+  "slot": "talisman",
+  "desc": "A gourd that keeps itself full of weak spirit wine.",
+  "mods": {
+   "regen": 2,
+   "qiMult": 0.05
+  },
+  "price": 650
+ },
+ {
+  "id": "fate_coin_charm",
+  "name": "Fate Coin Charm",
+  "type": "equipment",
+  "slot": "talisman",
+  "desc": "A holed coin that has been blessed ten thousand times.",
+  "mods": {
+   "luck": 14
+  },
+  "price": 1100
  }
 ]

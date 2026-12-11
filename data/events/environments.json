@@ -1,0 +1,625 @@
+[
+ {
+  "id": "env_poison_swamp",
+  "text": "The shortest road to the next town crosses a green swamp where birds fall silent. The mist smells of sweet rot.",
+  "minAge": 12,
+  "weight": 2.5,
+  "choices": [
+   {
+    "label": "Cross it quickly",
+    "outcomes": [
+     {
+      "text": "You hold your breath and run. By dusk you are across, and your fingers are tingling.",
+      "effects": {
+       "status": "poisoned",
+       "luck": 1
+      },
+      "chance": 0.5
+     },
+     {
+      "text": "You get across with only a headache.",
+      "effects": {
+       "status": "miasma_sickness"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Go around (three days)",
+    "outcomes": [
+     {
+      "text": "The long road is safe and dull.",
+      "effects": {
+       "gold": -10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Use an antidote first",
+    "outcomes": [
+     {
+      "text": "You swallow the antidote before stepping in. The mist cannot touch you.",
+      "effects": {
+       "items": {
+        "antidote": -1
+       },
+       "luck": 1
+      }
+     }
+    ],
+    "if": [
+     "item:antidote"
+    ]
+   },
+   {
+    "label": "Wade in with your poison arts",
+    "outcomes": [
+     {
+      "text": "The swamp's poisons turn out to be old friends. You gather rare herbs.",
+      "effects": {
+       "gold": [
+        30,
+        70
+       ],
+       "intelligence": 1
+      }
+     }
+    ],
+    "if": [
+     "path:toxic_master"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "env_frozen_pass",
+  "text": "A blizzard catches you on a high pass. The cold is the unnatural kind, grey with qi.",
+  "minAge": 12,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Push through",
+    "outcomes": [
+     {
+      "text": "You stumble over the crest, half-frozen and alive.",
+      "effects": {
+       "status": "frostbite",
+       "health": -6
+      },
+      "chance": 0.6
+     },
+     {
+      "text": "You make it, barely.",
+      "effects": {
+       "health": -8
+      }
+     }
+    ]
+   },
+   {
+    "label": "Shelter in a cave and wait",
+    "outcomes": [
+     {
+      "text": "Two days wasted, but you are warm.",
+      "effects": {
+       "health": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Burn your body's heat",
+    "outcomes": [
+     {
+      "text": "Your body furnace roars. The storm parts around you.",
+      "effects": {
+       "qi": {
+        "base": 20,
+        "perRealm": 20
+       }
+      }
+     }
+    ],
+    "if": [
+     "path:barbarian"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "env_volcanic_vents",
+  "text": "Hot vents dot the valley floor. Spirit herbs grow thick between them, along with the occasional charred bone.",
+  "minAge": 14,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Gather herbs quickly",
+    "outcomes": [
+     {
+      "text": "You fill a bag, and your boots are smoking.",
+      "effects": {
+       "gold": [
+        30,
+        80
+       ],
+       "status": "scorch"
+      },
+      "chance": 0.45
+     },
+     {
+      "text": "You fill a bag without trouble.",
+      "effects": {
+       "gold": [
+        30,
+        80
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Skip it",
+    "outcomes": [
+     {
+      "text": "You do not go in.",
+      "effects": {}
+     }
+    ]
+   },
+   {
+    "label": "Draw the heat into yourself",
+    "outcomes": [
+     {
+      "text": "Flame qi pours into you, hot and wild.",
+      "effects": {
+       "qi": {
+        "base": 40,
+        "perRealm": 50
+       },
+       "status": "scorch"
+      }
+     }
+    ],
+    "if": [
+     "realm>=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "env_haunted_tomb",
+  "text": "A cracked tomb, half-hidden under tree roots, exhales cold air. Bronze glints inside.",
+  "minAge": 14,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Take the bronze",
+    "outcomes": [
+     {
+      "text": "You pull out a handful of old coins. Something exhales behind you.",
+      "effects": {
+       "gold": [
+        60,
+        160
+       ],
+       "status": "corpse_qi"
+      },
+      "chance": 0.55
+     },
+     {
+      "text": "You leave with a pocketful of coins.",
+      "effects": {
+       "gold": [
+        60,
+        160
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Say a prayer and leave",
+    "outcomes": [
+     {
+      "text": "You say the words and walk on, and the tomb seems to approve.",
+      "effects": {
+       "karma": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Raise the dead as guards",
+    "if": [
+     "path:corpse_king"
+    ],
+    "outcomes": [
+     {
+      "text": "The occupant stands up, looks at you, and bows. He guides you to the good bronze.",
+      "effects": {
+       "gold": [
+        120,
+        260
+       ],
+       "luck": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "env_demon_battlefield",
+  "text": "An ancient battlefield. The grass is wrong here: red and tall, and the wind sings over bones.",
+  "minAge": 16,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Scavenge the field",
+    "outcomes": [
+     {
+      "text": "You find a few good pieces, and something whispers to you while you work.",
+      "effects": {
+       "gold": [
+        40,
+        120
+       ],
+       "status": "heart_demon"
+      },
+      "chance": 0.3
+     },
+     {
+      "text": "You find a few good pieces and leave.",
+      "effects": {
+       "gold": [
+        40,
+        120
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Meditate in the open",
+    "outcomes": [
+     {
+      "text": "The old rage tries to eat you. You hold.",
+      "effects": {
+       "qi": {
+        "base": 30,
+        "perRealm": 40
+       },
+       "status": "qi_deviation"
+      },
+      "chance": 0.5
+     },
+     {
+      "text": "Old rage tempers your qi.",
+      "effects": {
+       "qi": {
+        "base": 30,
+        "perRealm": 40
+       }
+      }
+     }
+    ],
+    "if": [
+     "realm>=1"
+    ]
+   },
+   {
+    "label": "Walk by",
+    "outcomes": [
+     {
+      "text": "You walk by, and the grass whispers after you.",
+      "effects": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "env_cursed_well",
+  "text": "A village well, sealed with red cord. A woman begs you to break the seal: 'My son fell in. He is not dead. Please.'",
+  "minAge": 14,
+  "weight": 1.8,
+  "choices": [
+   {
+    "label": "Break the seal",
+    "outcomes": [
+     {
+      "text": "You pull the boy out alive. The well keeps something.",
+      "effects": {
+       "karma": 4,
+       "status": "blood_curse"
+      },
+      "chance": 0.5
+     },
+     {
+      "text": "You pull the boy out alive and unharmed.",
+      "effects": {
+       "karma": 4,
+       "luck": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Refuse",
+    "outcomes": [
+     {
+      "text": "You refuse. Her eyes follow you out of the village.",
+      "effects": {
+       "karma": -2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ask the dead",
+    "outcomes": [
+     {
+      "text": "The dead tell you the seal is a trap, and how to disarm it.",
+      "effects": {
+       "karma": 3,
+       "luck": 2
+      }
+     }
+    ],
+    "if": [
+     "path:corpse_king"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "env_plague_road",
+  "text": "A cart of sick villagers sits at the roadside. Nobody will go near it. Whoever tends them risks the same fever.",
+  "minAge": 12,
+  "weight": 2,
+  "choices": [
+   {
+    "label": "Tend them",
+    "outcomes": [
+     {
+      "text": "You nurse them for three days. All live, and so do you, mostly.",
+      "effects": {
+       "karma": 5,
+       "status": "plague"
+      },
+      "chance": 0.4
+     },
+     {
+      "text": "You nurse them for three days. All live.",
+      "effects": {
+       "karma": 5,
+       "luck": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave medicine",
+    "outcomes": [
+     {
+      "text": "You leave what you can and move on.",
+      "effects": {
+       "karma": 1,
+       "items": {
+        "healing_pill": -1
+       }
+      }
+     }
+    ],
+    "if": [
+     "item:healing_pill"
+    ]
+   },
+   {
+    "label": "Leave quickly",
+    "outcomes": [
+     {
+      "text": "You walk on. The cart is a smudge behind you.",
+      "effects": {
+       "karma": -2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Heal them with your own art",
+    "outcomes": [
+     {
+      "text": "Your alchemy handles it easily. The village names a child after you.",
+      "effects": {
+       "karma": 6,
+       "luck": 2,
+       "gold": 30
+      }
+     }
+    ],
+    "if": [
+     "path:alchemy_saint"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "env_soul_mist",
+  "text": "A grey mist rolls through town at dusk. People who breathe it stand still and stare at nothing.",
+  "minAge": 14,
+  "weight": 1.5,
+  "choices": [
+   {
+    "label": "Cover your face and run",
+    "outcomes": [
+     {
+      "text": "You get clear, mostly.",
+      "effects": {
+       "status": "soul_wound",
+       "health": -3
+      },
+      "chance": 0.3
+     },
+     {
+      "text": "You get clear unscathed.",
+      "effects": {
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Wade in to pull someone out",
+    "outcomes": [
+     {
+      "text": "You drag a child clear. Your head spins afterwards.",
+      "effects": {
+       "karma": 4,
+       "status": "soul_wound"
+      },
+      "chance": 0.55
+     },
+     {
+      "text": "You drag a child clear.",
+      "effects": {
+       "karma": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Eat the mist",
+    "if": [
+     "path:soul_eater"
+    ],
+    "outcomes": [
+     {
+      "text": "The mist is rich and sweet, and it makes you stronger.",
+      "effects": {
+       "qi": {
+        "base": 50,
+        "perRealm": 60
+       },
+       "karma": -2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "env_thunder_plain",
+  "text": "The plain ahead is dark with storm. Lightning keeps hitting the same dead tree. Qi crackles on your skin.",
+  "minAge": 14,
+  "weight": 1.5,
+  "choices": [
+   {
+    "label": "Cross it at a run",
+    "outcomes": [
+     {
+      "text": "You are not struck, and you arrive singed.",
+      "effects": {
+       "status": "scorch"
+      },
+      "chance": 0.4
+     },
+     {
+      "text": "You arrive untouched.",
+      "effects": {
+       "luck": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Wait for the storm to pass",
+    "outcomes": [
+     {
+      "text": "You wait two days and cross in peace.",
+      "effects": {}
+     }
+    ]
+   },
+   {
+    "label": "Stand beneath the tree",
+    "outcomes": [
+     {
+      "text": "The lightning arrives. So does something else.",
+      "effects": {
+       "qi": {
+        "base": 60,
+        "perRealm": 70
+       },
+       "health": -12,
+       "status": "qi_deviation"
+      },
+      "chance": 0.4
+     },
+     {
+      "text": "The lightning arrives. So does something else.",
+      "effects": {
+       "qi": {
+        "base": 60,
+        "perRealm": 70
+       },
+       "health": -12
+      }
+     }
+    ],
+    "if": [
+     "realm>=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "env_forbidden_meditation",
+  "text": "A worn text tells of a forbidden seated meditation: three days, no sleep, no water, power for the one who survives.",
+  "minAge": 18,
+  "weight": 1.5,
+  "choices": [
+   {
+    "label": "Attempt it",
+    "outcomes": [
+     {
+      "text": "You sit for three days. Light comes, and then wrongness.",
+      "effects": {
+       "qi": {
+        "base": 60,
+        "perRealm": 80
+       },
+       "status": "qi_deviation"
+      },
+      "chance": 0.5
+     },
+     {
+      "text": "You sit for three days and rise changed.",
+      "effects": {
+       "qi": {
+        "base": 60,
+        "perRealm": 80
+       },
+       "intelligence": 1
+      }
+     }
+    ],
+    "if": [
+     "realm>=1"
+    ]
+   },
+   {
+    "label": "Burn it",
+    "outcomes": [
+     {
+      "text": "You burn the text. The flames go green.",
+      "effects": {
+       "karma": 2
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

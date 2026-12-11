@@ -20,6 +20,8 @@
      "item:antidote"         you own at least one Antidote
      "item:healing_pill>=3"  you own three or more Healing Pills
      "tech:blazing_palm"     you know the Blazing Palm technique
+     "path:vampirism"        you follow (or evolved from) this cultivation path; "pathTier>=3", "paths>=2"
+     "ethos:ruthless"        your paths gave you this personality (see data/paths.json)
      "talent:blood_affinity" you were born with that talent (see data/talents.json)
      People (see data/people.json). In an event with a "with" clause, or a social action, these describe the person it is about:
      "npc:cultivator", "npc:male", "npc:female", "npc:old", "npc:young", "npc:proud" (a trait)
@@ -34,7 +36,7 @@
   const U = G.util;
 
   const STAT_NAMES = ["health", "intelligence", "luck", "karma"];
-  const NUM_NAMES = STAT_NAMES.concat(["gold", "qi", "power", "age", "realm", "lifespan", "ageRatio", "qiRatio", "rank", "merit", "bond", "children", "partnerAge", "generation", "highest", "lives", "totalKarma", "arts", "masters", "retired", "alive", "wins",
+  const NUM_NAMES = STAT_NAMES.concat(["gold", "qi", "power", "age", "realm", "lifespan", "ageRatio", "qiRatio", "rank", "merit", "bond", "children", "partnerAge", "generation", "highest", "lives", "totalKarma", "arts", "masters", "retired", "alive", "wins", "paths", "pathTier", "land", "disciples",
     "friends", "rivals", "pets", "siblings", "mentors", "parentsAlive", "npcs", "npcAge", "npcBond", "npcRealm", "npcLevel", "npcArts", "npcTalent", "npcRank", "rankGap"]);
   const RE = /^(!?)([A-Za-z]+)(?::([A-Za-z0-9_ ]+?))?\s*(?:(>=|<=|==|!=|>|<)\s*(-?\d+(?:\.\d+)?))?$/;
 
@@ -42,6 +44,8 @@
   let npcTraits = [];
   let talentIds = [];
   const setTalents = t => { talentIds = t; };
+  let pathIds = [], ethosIds = [];
+  const setPaths = (paths, ethos) => { pathIds = paths; ethosIds = ethos; };
   const setTraits = t => { npcTraits = t; };
 
   function parse(expr) {
@@ -77,6 +81,10 @@
       case "highest": return p.highest;
       case "lives": return G.state.meta.lives;
       case "totalKarma": return G.state.meta.karma;
+      case "land": return (p.estate || {}).land || 0;
+      case "disciples": return (p.estate || {}).disciples || 0;
+      case "paths": return G.paths.count(p);
+      case "pathTier": return G.paths.maxTier(p);
       case "arts": return Object.keys(p.tech).length;
       case "masters": return Object.keys(p.tech).filter(id => G.tech.level(p, id) >= 3).length;
       case "retired": return p.retired ? 1 : 0;
@@ -107,6 +115,8 @@
       case "item": { const n = G.items.count(p, e.arg); r = e.op ? compare(n, e.op, e.num) : n > 0; break; }
       case "tech": r = G.tech.known(p, e.arg); break;
       case "talent": r = G.talents.has(p, e.arg); break;
+      case "path": r = G.paths.has(p, e.arg); break;
+      case "ethos": r = G.paths.ethos(p, e.arg); break;
       case "npc": r = G.people ? G.people.test(p, e.arg) : false; break;
       default: r = e.op ? compare(value(p, e.name), e.op, e.num) : !!value(p, e.name);
     }
@@ -128,6 +138,8 @@
       case "partner": return !e.arg || e.arg === "mortal" || e.arg === "cultivator" ? null : "partner:" + e.arg + " must be partner:mortal or partner:cultivator";
       case "sect": return !e.arg || !sectNames || sectNames.includes(e.arg) ? null : "unknown sect \"" + e.arg + "\" (see data/sects.json)";
       case "item": return itemIds.includes(e.arg) ? null : "unknown item \"" + e.arg + "\" (see data/items.json)";
+      case "path": return pathIds.includes(e.arg) ? null : "unknown path \"" + e.arg + "\" (see data/paths.json)";
+      case "ethos": return ethosIds.includes(e.arg) ? null : "unknown ethos \"" + e.arg + "\" (see data/paths.json)";
       case "talent": return talentIds.includes(e.arg) ? null : "unknown talent \"" + e.arg + "\" (see data/talents.json)";
       case "tech": return techIds.includes(e.arg) ? null : "unknown technique \"" + e.arg + "\" (see data/techniques.json)";
       case "npc": return e.arg && !e.op && (NPC_ARGS.includes(e.arg) || npcTraits.includes(e.arg)) ? null : "npc: needs one of " + NPC_ARGS.concat(npcTraits).join(", ") + " (e.g. npc:cultivator)";
@@ -144,5 +156,5 @@
     return e && (e.name === "flag" || e.name === "since") ? e.arg : null;
   }
 
-  G.cond = { setTalents, setTraits, parse, test, testAll, value, validate, referencedFlag, NUM_NAMES, STAT_NAMES };
+  G.cond = { setPaths, setTalents, setTraits, parse, test, testAll, value, validate, referencedFlag, NUM_NAMES, STAT_NAMES };
 })();

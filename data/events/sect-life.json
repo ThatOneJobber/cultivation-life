@@ -1208,7 +1208,7 @@
   "id": "recruiters_visit",
   "text": "Sect recruiters have come to town, setting up tables in the market square. Each one examines the crowd with a practised eye.",
   "weight": 1.5,
-  "minAge": 10,
+  "minAge": 19,
   "maxAge": 45,
   "if": [
    "!sect"
@@ -1273,7 +1273,7 @@
   "id": "recruiter_invites_you",
   "text": "A recruiter comes to find you personally. Word of you has travelled.",
   "weight": 0.8,
-  "minAge": 12,
+  "minAge": 19,
   "maxAge": 60,
   "if": [
    "!sect",
@@ -1348,7 +1348,7 @@
   "id": "sect_entrance_exam",
   "text": "The sects hold their yearly entrance exam. Thousands come, and only a few will pass.",
   "weight": 1,
-  "minAge": 12,
+  "minAge": 19,
   "maxAge": 40,
   "if": [
    "!sect"
@@ -1414,7 +1414,7 @@
   "id": "recruiter_turned_away",
   "text": "You see the recruiters again, and the one who refused you last time looks away.",
   "weight": 0.8,
-  "minAge": 12,
+  "minAge": 19,
   "maxAge": 60,
   "if": [
    "!sect",

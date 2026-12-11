@@ -31,7 +31,7 @@ const meditateRate = medArg ? parseFloat(medArg.slice(11)) : 1; // share of year
 
 const ctx = vm.createContext({ console, Math });
 vm.runInContext("globalThis.Game = {}", ctx);
-for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js", "js/people.js", "js/activities.js", "js/talents.js", "js/quests.js", "js/tournament.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"]) {
+for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js", "js/people.js", "js/activities.js", "js/talents.js", "js/paths.js", "js/status.js", "js/quests.js", "js/tournament.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"]) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 }
 const G = ctx.Game, X = ctx.Game.sects, S = G.state, E = G.engine, C = G.cond, U = G.util, D = G.data, I = G.items, T = G.tech;
@@ -118,12 +118,14 @@ function startLife() {
   } else S.newLife();
   for (const id of grant) T.learn(S.p, id); }
 
+const pathStats = { n: 0, tier: 0, evolved: 0, ids: {} };
 const offerStats = { n: 0, signed: 0 };
 startLife();
 for (let l = 0; l < lives; l++) {
   let guard = 0, lastAction = "";
   while (S.p.alive && guard++ < 5000) {
     const p = S.p;
+    G.paths.autoPick(p);
     if (useItems) manageItems(p);
     if (!S.p.alive) break;
     if (p.battle) { battleStats.n++; G.battle.auto(p); }
@@ -158,6 +160,7 @@ for (let l = 0; l < lives; l++) {
   if (p.deathCause === "Succumbed to wounds and exhaustion") killer[lastAction] = (killer[lastAction] || 0) + 1;
   if (!(p.highest >= DEEP) && p.age < 25) youngDeaths.n++;
   realmHist[p.highest]++;
+    if (p.pathsEver) { pathStats.n++; pathStats.tier += G.paths.maxTier(p); if (G.paths.held(p).some(e => G.paths.def(e.id).kind !== "base")) pathStats.evolved++; pathStats.ids[G.paths.held(p).map(e => e.id).join("+")] = 1 + (pathStats.ids[G.paths.held(p).map(e => e.id).join("+")] || 0); }
     { const had = !!p.everArt; artStats.n++; if (p.bornArt) artStats.born++; if (had) { artStats.ever++; if (p.highest >= DEEP) artStats.deep++; if (p.highest >= 1) artStats.cult++; } }
   { const bnd = G.karma.band(p); bandEnd[bnd] = (bandEnd[bnd] || 0) + 1; }
   famStats.n++; if (p.partner || p.flags.widowed) famStats.partner++; famStats.kids += p.children.length; if (p.children.length) famStats.withKids++;
@@ -178,6 +181,7 @@ console.log("\nSimulated " + lives + " lives (seed " + seed + ", " + (useItems ?
 console.log("Average age at death : " + (ageSum / lives).toFixed(1));
 console.log("Average events/life  : " + (eventSum / lives).toFixed(1));
 console.log("Reached realm "+DEEP+"+     : " + ascended + " (" + pct(ascended) + ")");
+console.log("Lives with a cultivation path: " + pct(pathStats.n) + " (avg top tier " + (pathStats.n ? (pathStats.tier / pathStats.n).toFixed(1) : 0) + ", evolved/hybrid " + pathStats.evolved + ")");
 console.log("Born with a manual: " + pct(artStats.born) + ". Had a manual at death: " + pct(artStats.ever) + ". Reached Qi Condensation+: " + pct(artStats.cult) + ". Realm " + DEEP + "+ among lives with a manual: " + (artStats.ever ? (artStats.deep / artStats.ever * 100).toFixed(1) : 0) + "%");
 if (args.includes("--showevents")) console.log("Event counts: " + Object.entries(eventCount).filter(([k]) => /^(find_|m_|library|hermit|wandering|ancient|thunder|phoenix|sword_tomb|legend|scripture|stranger2|masterlegacy)/.test(k)).map(([k, v]) => k + " " + v).join(", "));
 console.log("Battles fought: " + battleStats.n + " (" + (battleStats.n / lives).toFixed(2) + " per life)");

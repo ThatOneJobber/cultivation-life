@@ -19,13 +19,19 @@
    "years": 12,
    "weight": 6,
    "reward": {
-    "text": "The System acknowledges your first step on the path.",
+    "text": "The System opens your meridians a little wider.",
     "effects": {
-     "qi": 20,
-     "luck": 2,
+     "qi": 30,
+     "intelligence": 2,
      "items": {
-      "qi_pill": 1
+      "qi_pill": 2
      }
+    }
+   },
+   "fail": {
+    "text": "Your qi gate stays stubbornly shut. The System sighs, if systems can.",
+    "effects": {
+     "luck": -1
     }
    }
   },
@@ -42,13 +48,20 @@
    "years": 15,
    "weight": 5,
    "reward": {
-    "text": "Quest complete.",
+    "text": "A solid foundation. The System grants a sturdy pill case.",
     "effects": {
-     "intelligence": 2,
      "items": {
-      "healing_pill": 2
+      "greater_healing_pill": 1,
+      "iron_sword": 1
      },
-     "gold": 40
+     "lifespan": 6
+    }
+   },
+   "fail": {
+    "text": "The foundation cracks under neglect.",
+    "effects": {
+     "health": -5,
+     "intelligence": -1
     }
    }
   },
@@ -65,13 +78,19 @@
    "years": 20,
    "weight": 5,
    "reward": {
-    "text": "Quest complete.",
+    "text": "Your core spins true. A reward from the heavens' ledger.",
     "effects": {
-     "lifespan": 8,
-     "luck": 2,
+     "lifespan": 15,
      "items": {
-      "qi_pill": 2
+      "greater_qi_pill": 1,
+      "jade_spirit_ring": 1
      }
+    }
+   },
+   "fail": {
+    "text": "The core never quite settles.",
+    "effects": {
+     "lifespan": -3
     }
    }
   },
@@ -89,10 +108,21 @@
    "years": 20,
    "weight": 4,
    "reward": {
-    "text": "Where there is a will, there is a manual.",
+    "text": "The System points you at a hidden manual.",
     "effects": {
-     "intelligence": 2,
-     "luck": 2
+     "learnRandom": {
+      "grade": [
+       1,
+       1
+      ]
+     },
+     "intelligence": 1
+    }
+   },
+   "fail": {
+    "text": "You wandered without direction for years.",
+    "effects": {
+     "luck": -2
     }
    }
   },
@@ -110,11 +140,19 @@
    "years": 12,
    "weight": 4,
    "reward": {
-    "text": "Quest complete.",
+    "text": "Three victories. The System forges you a weapon.",
     "effects": {
-     "gold": 40,
-     "qi": 15,
-     "luck": 1
+     "items": {
+      "cold_iron_saber": 1
+     },
+     "gold": 40
+    }
+   },
+   "fail": {
+    "text": "Cowardice has a price.",
+    "effects": {
+     "karma": -2,
+     "gold": -20
     }
    }
   },
@@ -132,13 +170,19 @@
    "years": 25,
    "weight": 3,
    "reward": {
-    "text": "Quest complete.",
+    "text": "A veteran's reward: armour taken from the fallen.",
     "effects": {
-     "gold": 120,
      "items": {
-      "healing_pill": 2
+      "boar_hide_mail": 1,
+      "greater_healing_pill": 1
      },
-     "luck": 2
+     "qi": 40
+    }
+   },
+   "fail": {
+    "text": "Your blade is rusting in its sheath.",
+    "effects": {
+     "luck": -2
     }
    }
   },
@@ -156,10 +200,19 @@
    "years": 10,
    "weight": 5,
    "reward": {
-    "text": "Quest complete.",
+    "text": "Friendship is its own reward. So is a lucky charm.",
     "effects": {
-     "luck": 2,
-     "karma": 1
+     "items": {
+      "lucky_charm": 1
+     },
+     "luck": 3
+    }
+   },
+   "fail": {
+    "text": "You stay as lonely as ever.",
+    "effects": {
+     "luck": -1,
+     "intelligence": -1
     }
    }
   },
@@ -177,10 +230,17 @@
    "years": 20,
    "weight": 3,
    "reward": {
-    "text": "Quest complete.",
+    "text": "Three loyal friends. They pool a gift for you.",
     "effects": {
+     "gold": 200,
      "luck": 3,
-     "gold": 50
+     "karma": 3
+    }
+   },
+   "fail": {
+    "text": "You drift apart from everyone.",
+    "effects": {
+     "karma": -1
     }
    }
   },
@@ -198,10 +258,19 @@
    "years": 20,
    "weight": 3,
    "reward": {
-    "text": "Quest complete.",
+    "text": "A teacher's blessing. You glimpse the path ahead.",
     "effects": {
-     "intelligence": 3,
-     "luck": 1
+     "intelligence": 4,
+     "items": {
+      "clarity_pill": 1,
+      "insight_tea": 1
+     }
+    }
+   },
+   "fail": {
+    "text": "No teacher takes you on.",
+    "effects": {
+     "intelligence": -1
     }
    }
   },
@@ -219,10 +288,19 @@
    "years": 15,
    "weight": 3,
    "reward": {
-    "text": "Quest complete.",
+    "text": "A loyal companion, and the System's approval.",
     "effects": {
-     "luck": 2,
-     "karma": 2
+     "luck": 3,
+     "karma": 3,
+     "items": {
+      "vitality_dew": 1
+     }
+    }
+   },
+   "fail": {
+    "text": "The animals shy away from you.",
+    "effects": {
+     "karma": -1
     }
    }
   },
@@ -240,11 +318,19 @@
    "years": 20,
    "weight": 3,
    "reward": {
-    "text": "Quest complete.",
+    "text": "The System signs off on a shared life.",
     "effects": {
-     "luck": 3,
-     "karma": 2,
-     "gold": 30
+     "luck": 4,
+     "karma": 3,
+     "items": {
+      "fate_coin_charm": 1
+     }
+    }
+   },
+   "fail": {
+    "text": "Another year alone, with company mostly in memory.",
+    "effects": {
+     "luck": -1
     }
    }
   },
@@ -262,11 +348,20 @@
    "years": 20,
    "weight": 3,
    "reward": {
-    "text": "Quest complete.",
+    "text": "A cradle, and a gift for the little one.",
     "effects": {
-     "luck": 2,
-     "karma": 2,
-     "lifespan": 2
+     "lifespan": 4,
+     "karma": 3,
+     "items": {
+      "ginseng_root": 1,
+      "vitality_dew": 1
+     }
+    }
+   },
+   "fail": {
+    "text": "The cradle stays empty.",
+    "effects": {
+     "karma": -1
     }
    }
   },
@@ -284,12 +379,18 @@
    "years": 12,
    "weight": 3,
    "reward": {
-    "text": "Quest complete.",
+    "text": "The System takes a cut and gives you a bonus.",
     "effects": {
-     "luck": 1,
+     "gold": 80,
      "items": {
-      "healing_pill": 1
+      "healing_pill": 2
      }
+    }
+   },
+   "fail": {
+    "text": "A thief makes off with part of your purse.",
+    "effects": {
+     "gold": -30
     }
    }
   },
@@ -307,13 +408,18 @@
    "years": 25,
    "weight": 2,
    "reward": {
-    "text": "Quest complete.",
+    "text": "A fortune. The System awards a fortune charm.",
     "effects": {
-     "luck": 3,
-     "karma": 0,
      "items": {
-      "lucky_charm": 1
-     }
+      "fate_coin_charm": 1
+     },
+     "luck": 3
+    }
+   },
+   "fail": {
+    "text": "A lavish year drains what you had.",
+    "effects": {
+     "gold": -100
     }
    }
   },
@@ -330,10 +436,18 @@
    "years": 20,
    "weight": 3,
    "reward": {
-    "text": "Quest complete.",
+    "text": "A sharp mind. The System unlocks a lost insight.",
     "effects": {
-     "intelligence": 2,
-     "luck": 1
+     "intelligence": 3,
+     "items": {
+      "sage_jade": 1
+     }
+    }
+   },
+   "fail": {
+    "text": "Your mind dulls from idleness.",
+    "effects": {
+     "intelligence": -2
     }
    }
   },
@@ -350,10 +464,19 @@
    "years": 25,
    "weight": 2,
    "reward": {
-    "text": "Quest complete.",
+    "text": "Fortune turns your way.",
     "effects": {
      "karma": 2,
-     "gold": 40
+     "items": {
+      "fortune_pill": 1,
+      "heavenly_tear": 1
+     }
+    }
+   },
+   "fail": {
+    "text": "Your luck sours.",
+    "effects": {
+     "luck": -3
     }
    }
   },
@@ -371,10 +494,20 @@
    "years": 20,
    "weight": 2,
    "reward": {
-    "text": "Quest complete.",
+    "text": "A clean name opens doors and clears the blood.",
     "effects": {
      "luck": 3,
-     "qi": 20
+     "qi": 40,
+     "items": {
+      "lotus_antitoxin": 1,
+      "calming_incense": 2
+     }
+    }
+   },
+   "fail": {
+    "text": "Your reputation rots.",
+    "effects": {
+     "karma": -3
     }
    }
   },
@@ -392,13 +525,20 @@
    "years": 20,
    "weight": 4,
    "reward": {
-    "text": "Quest complete.",
+    "text": "A place to belong, and a welcome gift.",
     "effects": {
-     "gold": 50,
+     "gold": 60,
      "items": {
-      "healing_pill": 2
+      "healing_pill": 3,
+      "leather_vest": 1
      },
      "luck": 2
+    }
+   },
+   "fail": {
+    "text": "You stay a wanderer, and wanderers do not eat well.",
+    "effects": {
+     "gold": -15
     }
    }
   },
@@ -416,12 +556,19 @@
    "years": 25,
    "weight": 4,
    "reward": {
-    "text": "Quest complete.",
+    "text": "An inner disciple's privilege: a breakthrough pill.",
     "effects": {
      "items": {
-      "breakthrough_pill": 1
+      "breakthrough_pill": 2
      },
      "luck": 2
+    }
+   },
+   "fail": {
+    "text": "Your seniors stop expecting anything of you.",
+    "effects": {
+     "karma": -1,
+     "luck": -1
     }
    }
   },
@@ -439,14 +586,22 @@
    "years": 15,
    "weight": 4,
    "reward": {
-    "text": "Quest complete.",
+    "text": "The sect treasury loosens.",
     "effects": {
-     "gold": 60,
-     "luck": 1,
+     "gold": 100,
      "qi": {
-      "base": 20,
-      "perRealm": 15
+      "base": 25,
+      "perRealm": 20
+     },
+     "items": {
+      "qi_pill": 2
      }
+    }
+   },
+   "fail": {
+    "text": "The sect forgets your name.",
+    "effects": {
+     "merit": -30
     }
    }
   },
@@ -464,11 +619,17 @@
    "years": 25,
    "weight": 3,
    "reward": {
-    "text": "Quest complete.",
+    "text": "Mastery. The System reveals a hidden layer of your art.",
     "effects": {
-     "intelligence": 2,
-     "luck": 1,
-     "qi": 25
+     "intelligence": 3,
+     "qi": 50,
+     "luck": 2
+    }
+   },
+   "fail": {
+    "text": "The art slips from your grasp.",
+    "effects": {
+     "intelligence": -1
     }
    }
   },
@@ -486,10 +647,21 @@
    "years": 30,
    "weight": 2,
    "reward": {
-    "text": "Quest complete.",
+    "text": "A wide road. The System grants a manual.",
     "effects": {
-     "intelligence": 2,
-     "luck": 2
+     "learnRandom": {
+      "grade": [
+       1,
+       2
+      ]
+     },
+     "intelligence": 2
+    }
+   },
+   "fail": {
+    "text": "You stay a one-trick cultivator.",
+    "effects": {
+     "luck": -1
     }
    }
   },
@@ -507,10 +679,18 @@
    "years": 30,
    "weight": 3,
    "reward": {
-    "text": "Quest complete.",
+    "text": "Thirty years survived.",
     "effects": {
-     "lifespan": 2,
-     "luck": 1
+     "lifespan": 4,
+     "items": {
+      "elixir_of_life": 1
+     }
+    }
+   },
+   "fail": {
+    "text": "Time marches on without you.",
+    "effects": {
+     "lifespan": -2
     }
    }
   },
@@ -528,10 +708,18 @@
    "years": 30,
    "weight": 3,
    "reward": {
-    "text": "Quest complete.",
+    "text": "Old bones, harder than they look.",
     "effects": {
-     "lifespan": 3,
-     "luck": 2
+     "lifespan": 6,
+     "items": {
+      "thousand_year_ginseng": 1
+     }
+    }
+   },
+   "fail": {
+    "text": "The years take their due.",
+    "effects": {
+     "lifespan": -3
     }
    }
   },
@@ -548,10 +736,18 @@
    "years": 6,
    "weight": 4,
    "reward": {
-    "text": "Quest complete.",
+    "text": "You recover fully.",
     "effects": {
-     "intelligence": 1,
-     "luck": 1
+     "health": 15,
+     "items": {
+      "meridian_salve": 2
+     }
+    }
+   },
+   "fail": {
+    "text": "Your wounds fester from neglect.",
+    "effects": {
+     "health": -8
     }
    }
   },
@@ -570,12 +766,18 @@
    "years": 12,
    "weight": 3,
    "reward": {
-    "text": "Quest complete.",
+    "text": "Your qi runs full. The System hands over a breakthrough aid.",
     "effects": {
-     "luck": 2,
      "items": {
-      "qi_pill": 1
+      "breakthrough_pill": 1,
+      "mirror_of_clarity": 1
      }
+    }
+   },
+   "fail": {
+    "text": "Your qi leaks away.",
+    "effects": {
+     "qi": -20
     }
    }
   },
@@ -593,10 +795,20 @@
    "years": 40,
    "weight": 2,
    "reward": {
-    "text": "Quest complete.",
+    "text": "You defy the heavens.",
     "effects": {
-     "luck": 3,
-     "karma": 3
+     "luck": 4,
+     "karma": 3,
+     "items": {
+      "elixir_of_life": 2,
+      "heaven_pearl": 1
+     }
+    }
+   },
+   "fail": {
+    "text": "The heavens remind you who sets the limits.",
+    "effects": {
+     "lifespan": -8
     }
    }
   }

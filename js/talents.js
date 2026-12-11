@@ -20,6 +20,7 @@
   function roll(heir) {
     const c = D.talents.config, out = [];
     if (heir && heir.legacy && heir.legacy.talents) heir.legacy.talents.forEach(id => { if (U.random() < c.heirInherit && def(id)) out.push(id); });
+    if (heir && heir.child && heir.child.talents) heir.child.talents.forEach(id => { if (!out.includes(id) && def(id)) out.push(id); });
     let r = U.random(), n = 0;
     for (let i = 0; i < c.count.length; i++) { r -= c.count[i]; if (r <= 0) { n = i; break; } n = i; }
     for (let i = 0; i < n && out.length < 3; i++) out.push(pickNew(out).id);

@@ -184,7 +184,7 @@
  {
   "id": "recruit",
   "text": "Recruiters from three great sects tour the nearby towns, testing the talent of young cultivators.",
-  "minAge": 13,
+  "minAge": 19,
   "maxAge": 45,
   "weight": 6,
   "once": true,

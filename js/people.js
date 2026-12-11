@@ -108,9 +108,9 @@
     const out = [];
     if (p.partner) {
       const pt = p.partner;
-      out.push({ id: "partner", rel: "partner", name: pt.name, gender: pt.gender || "other", age: pt.age, lifespan: pt.lifespan, bond: pt.bond, cultivator: !!pt.cultivator, realm: pt.cultivator ? p.realm : 0, arts: [], trait: pt.trait, level: 0, flags: pt.flags || {}, virtual: true });
+      out.push({ id: "partner", rel: "partner", name: pt.name, gender: pt.gender || "other", age: pt.age, lifespan: pt.lifespan, bond: pt.bond, cultivator: !!pt.cultivator, realm: pt.cultivator ? p.realm : 0, arts: [], trait: pt.trait, level: 0, flags: pt.flags || {}, virtual: true, pt });
     }
-    p.children.forEach((c, i) => out.push({ id: "child:" + i, rel: "child", name: c.name, gender: c.gender || "other", age: p.age - c.born, lifespan: 80, bond: c.bond, cultivator: false, realm: 0, arts: [], trait: c.trait, level: 0, talent: c.talent, flags: c.flags || {}, virtual: true }));
+    p.children.forEach((c, i) => out.push({ id: "child:" + i, rel: "child", name: c.name, gender: c.gender || "other", age: p.age - c.born, lifespan: 80, bond: c.bond, cultivator: false, realm: 0, arts: [], trait: c.trait, level: 0, talent: c.talent, flags: c.flags || {}, virtual: true, child: c }));
     return out;
   }
   const list = p => (p.people || []).concat(virtuals(p));

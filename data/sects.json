@@ -129,6 +129,10 @@
      }
     }
    }
+  ],
+  "services": [
+   "medic",
+   "discipline"
   ]
  },
  {
@@ -255,6 +259,10 @@
      }
     }
    }
+  ],
+  "services": [
+   "darkrite",
+   "medic"
   ]
  },
  {
@@ -393,6 +401,10 @@
      }
     }
    }
+  ],
+  "services": [
+   "medic",
+   "discipline"
   ]
  },
  {
@@ -525,6 +537,9 @@
      }
     }
    }
+  ],
+  "services": [
+   "discipline"
   ]
  },
  {
@@ -656,6 +671,9 @@
      }
     }
    }
+  ],
+  "services": [
+   "medic"
   ]
  },
  {
@@ -790,6 +808,9 @@
      }
     }
    }
+  ],
+  "services": [
+   "medic"
   ]
  },
  {
@@ -916,6 +937,9 @@
      }
     }
    }
+  ],
+  "services": [
+   "darkrite"
   ]
  }
 ]

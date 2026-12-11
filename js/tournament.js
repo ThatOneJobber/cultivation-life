@@ -40,14 +40,46 @@
   }
 
   // place: 1 champion, 2 finalist, 3 semi-finalist, 4 won a round, 5 early exit
+  // What each recruiter weighs. Weights per criterion; reasons are shown on the offer.
+  const FAVOR = {
+    "Golden Ledger Guild": { wealth: 2.2, talent: 0.7, stats: 1 },
+    "Heavenly Sword Pavilion": { power: 1.6, strategy: 1.4, cult: 1 },
+    "Hundred Beasts Valley": { talent: 1.4, strategy: 1.2 },
+    "Verdant Pill Pavilion": { stats: 1.5, cult: 1, wealth: 0.8 },
+    "Azure Cloud Sect": { cult: 1.3, karma: 1.5 },
+    "Blood Moon Sect": { power: 1.4, ruthless: 1.6 },
+    "Shadow Lotus Cult": { strategy: 1.5, ruthless: 1.3 }
+  };
+  function scout(p, name, place) {
+    const f = FAVOR[name] || {}, w = k => f[k] || 1, why = [], C = G.cond;
+    let s = 0;
+    const add = (v, k, txt) => { if (v > 0.01) { s += v * w(k); if (v * w(k) > 0.08) why.push(txt); } };
+    const arts = Object.keys(p.tech).filter(id => !G.data.balance.techniques.starter.includes(id)).length;
+    add(p.realm * 0.08 + Math.min(3, arts) * 0.03 + (G.paths ? G.paths.count(p) * 0.1 : 0), "cult", "your cultivation");
+    const bg = p.background, rich = { merchant: 0.18, noble: 0.22, sect_family: 0.22, cultivator: 0.15 }[bg] || 0;
+    add(rich + Math.min(0.15, (p.gold || 0) / 3000), "wealth", "your family's wealth and connections");
+    add(G.talents.score(p) * 0.08, "talent", "your talent");
+    add({ 1: 0.3, 2: 0.18, 3: 0.1, 4: 0.04 }[place] || 0, "power", "your tournament placing");
+    const hi = Math.max(0, C.value(p, "intelligence") - 80) + Math.max(0, C.value(p, "luck") - 80);
+    add(hi * 0.012, "stats", "unusually high stats");
+    add(((p.flags.giantslayer !== undefined ? 0.12 : 0) + Math.min(0.12, (p.wins || 0) * 0.015)), "strategy", "the way you fight");
+    const k = C.value(p, "karma");
+    const a = G.sects.def(name).alignment;
+    if (a === "righteous") add(k >= 55 ? 0.1 : 0, "karma", "your good name");
+    if (a === "demonic") add(k <= 40 ? 0.12 : 0, "ruthless", "your ruthless streak");
+    return { score: s, why };
+  }
+
+  // place: 1 champion, 2 finalist, 3 semi-finalist, 4 won a round, 5 early exit
   function makeOffers(p, place) {
-    const tier = tierFor(p, place), bonus = { 1: 0.4, 2: 0.25, 3: 0.12, 4: 0.05, 5: 0 }[place] + G.talents.score(p) * 0.06;
+    const tier = tierFor(p, place);
     let list = [];
     G.sects.names().forEach(name => {
-      const c = G.sects.audition(p, name).chance + bonus;
-      if (U.chance(U.clamp(c * 0.8, 0.02, 0.95))) list.push({ sect: name, tier, terms: termsFor(name, tier) });
+      const au = G.sects.audition(p, name), sc = scout(p, name, place);
+      const c = au.chance * 0.55 + sc.score;
+      if (U.chance(U.clamp(c * 0.8, 0.02, 0.95))) list.push({ sect: name, tier, terms: termsFor(name, tier), reasons: sc.why.slice(0, 3), score: c });
     });
-    list = list.sort(() => U.random() - 0.5).slice(0, 4);
+    list = list.sort((a, b) => b.score - a.score + (U.random() - 0.5) * 0.2).slice(0, 4);
     p.offers = list;
     if (!list.length) { G.state.addLog("No recruiter approaches you. The tournament was a good day out, nothing more.", "dim"); return; }
     G.state.addLog(list.length + " recruiter" + (list.length > 1 ? "s" : "") + " ask to speak with you.", "event");
@@ -76,9 +108,54 @@
     const c = p.contract;
     if (!c) return;
     if (!p.sect || p.sect !== c.sect) { p.contract = null; return; }
-    if (c.until && p.age >= c.until) { p.contract = null; G.state.addLog("Your contract with the " + c.sect + " has run out. You stay by choice now.", "good"); return; }
+    if (c.until && p.age >= c.until) { p.contract = null; G.state.addLog("Your contract with the " + c.sect + " has run out. You stay by choice now, and may negotiate new terms.", "good"); openWindow(p, "expiry"); return; }
     if (c.dues && p.gold > 0) { const d = Math.max(1, Math.round(p.gold * c.dues)); p.gold -= d; G.state.addLog("The sect collects its dues: " + d + " gold.", "dim"); }
     if (c.tax) { p.stats.health = Math.max(1, p.stats.health - c.tax); G.state.addLog("The oath tugs at your blood.", "bad", "Health -" + c.tax); }
+  }
+
+  /* ---------- renegotiation ---------- */
+  // A window opens when you are promoted or your contract runs out. One concession per window.
+  function openWindow(p, why) { p.negotiate = { age: p.age, why }; }
+
+  function negotiateChance(p) {
+    const V = G.cond.value, r = G.sects.rank(p), c = p.contract;
+    let ch = 0.4 + r * 0.06 + G.talents.score(p) * 0.04 + V(p, "intelligence") * 0.002 + V(p, "luck") * 0.001 + (p.stats.karma >= 60 ? 0.05 : 0) - (p.dutyMiss || 0) * 0.15;
+    if (c && c.tier === "elite") ch += 0.1;
+    if (G.sects.def(p.sect).alignment === "demonic") ch -= 0.08;
+    return U.clamp(ch, 0.1, 0.9);
+  }
+
+  function negotiateOptions(p) {
+    if (!p.sect || !p.negotiate) return [];
+    const c = p.contract, out = [];
+    if (!c || c.stipendMult < 2) out.push({ id: "pay", label: "Ask for better pay", desc: "Stipend +25%" });
+    if (c && c.dues > 0) out.push({ id: "dues", label: "Ask to lower the dues", desc: "Dues halved" });
+    if (c && c.until && c.until > p.age) out.push({ id: "term", label: "Ask to shorten the binding term", desc: "3 years off" + (G.sects.rank(p) >= 3 ? ", or free you entirely" : "") });
+    if (c && c.tax) out.push({ id: "oath", label: "Ask to loosen the blood oath", desc: "No more yearly health drain" });
+    out.push({ id: "gift", label: "Ask for a patron's gift", desc: "Gold and pills in proportion to your rank" });
+    return out;
+  }
+
+  function negotiate(p, id) {
+    const opt = negotiateOptions(p).find(o => o.id === id);
+    if (!opt) return false;
+    p.negotiate = null;
+    if (!U.chance(negotiateChance(p))) {
+      p.merit = Math.max(0, p.merit - 20);
+      G.state.addLog("The elders hear you out, and refuse. You are reminded of your place.", "bad", "Merit -20");
+      return true;
+    }
+    if (!p.contract) p.contract = { sect: p.sect, tier: "negotiated", until: 0, dues: 0, stipendMult: 1, tax: 0, leaveHp: 0, lines: [] };
+    const c = p.contract;
+    if (id === "pay") c.stipendMult = Math.min(2, Math.round((c.stipendMult + 0.25) * 100) / 100);
+    else if (id === "dues") c.dues = Math.round(c.dues * 50) / 100;
+    else if (id === "term") { c.until = G.sects.rank(p) >= 3 && U.chance(0.4) ? p.age : c.until - 3; }
+    else if (id === "oath") c.tax = 0;
+    else if (id === "gift") { const r = G.sects.rank(p); p.gold += 60 + r * 80; G.items.add(p, "healing_pill", 2); if (r >= 2) G.items.add(p, "breakthrough_pill", 1); }
+    c.tier = c.tier === "elite" ? "elite" : "negotiated";
+    c.lines = [c.until ? "bound until age " + c.until : "free to leave at any time", c.dues ? Math.round(c.dues * 100) + "% dues" : "", c.stipendMult !== 1 ? "stipend x" + c.stipendMult : "", c.tax ? "oath drains " + c.tax + " health a year" : ""].filter(Boolean);
+    G.state.addLog("The elders agree: " + opt.desc.toLowerCase() + ". Your contract is improved.", "good");
+    return true;
   }
 
   // Called when leaving a sect: breaking a binding contract hurts.
@@ -93,5 +170,5 @@
     p.contract = null;
   }
 
-  G.tournament = { PENDING, due, makeOffers, accept, decline, yearly, breakContract, tierFor, termsFor };
+  G.tournament = { openWindow, negotiateChance, negotiateOptions, negotiate, PENDING, due, makeOffers, scout, accept, decline, yearly, breakContract, tierFor, termsFor };
 })();

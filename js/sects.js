@@ -31,10 +31,12 @@
 
   // Joining (or switching) always starts at the bottom.
   function join(p, name) {
-    p.sect = name; p.sectRank = 0; p.merit = 0; p.board = null; p.contract = null;
+    p.sect = name; p.sectRank = 0; p.merit = 0; p.board = null; p.contract = null; p.negotiate = null;
+    if (!p.flags.personalManual) { p.flags.personalManual = p.age; const m = G.tech.makeCommon(p); G.tech.learn(p, m.id); G.state.addLog("A sect elder presents you with a common manual written for you alone: " + m.name + ".", "good", G.items.modText(m.mods)); }
     if (G.people) G.people.sectRoster(p);
   }
   function leave(p) {
+    if (p.estate && (p.estate.land || p.estate.disciples)) { G.state.addLog("Your sect holdings and disciples are no longer yours.", "bad"); p.estate = { land: 0, disciples: 0 }; }
     if (G.tournament) G.tournament.breakContract(p);
     if (G.people) G.people.clearRoster(p);
     p.sect = null; p.sectRank = 0; p.merit = 0; p.board = null;
@@ -89,10 +91,13 @@
 
   // The board for this age: a few weighted random missions, kept for the whole year. One is
   // compulsory (the least risky of them). Missions you took are removed from the board.
+  // Higher ranks are offered more missions and are expected to do more of them.
+  const missionsFor = p => Math.min(6, G.data.balance.sect.missionsPerYear + Math.floor(rank(p) / 2));
+  const dutiesFor = p => Math.min(3, 1 + Math.floor(rank(p) / 3));
   function ensureBoard(p) {
     if (!p.board || p.board.age !== p.age || !p.board.done) {
       const pool = eligibleMissions(p), ids = [];
-      const size = Math.min(G.data.balance.sect.missionsPerYear, pool.length);
+      const size = Math.min(missionsFor(p), pool.length);
       while (ids.length < size) {
         let r = U.random() * pool.reduce((s, m) => s + (m.weight || 1), 0), pick = pool[pool.length - 1];
         for (const m of pool) { r -= m.weight || 1; if (r <= 0) { pick = m; break; } }
@@ -100,8 +105,8 @@
         pool.splice(pool.indexOf(pick), 1);
       }
       const order = { low: 0, medium: 1, high: 2 };
-      const duty = ids.slice().sort((a, b) => order[missionById(a).risk] - order[missionById(b).risk])[0] || null;
-      p.board = { age: p.age, ids, duty, done: [] };
+      const duties = ids.slice().sort((a, b) => order[missionById(a).risk] - order[missionById(b).risk]).slice(0, dutiesFor(p));
+      p.board = { age: p.age, ids, duty: duties[0] || null, duties, done: [] };
     }
     return p.board;
   }
@@ -110,9 +115,11 @@
     const b = ensureBoard(p);
     return b.ids.filter(id => !b.done.includes(id)).map(missionById).filter(Boolean);
   }
-  const missionsLeft = p => (current(p) ? G.data.balance.sect.missionsPerYear - ensureBoard(p).done.length : 0);
-  const dutyUndone = p => { if (!current(p)) return false; const b = ensureBoard(p); return !!b.duty && !b.done.includes(b.duty); };
+  const missionsLeft = p => (current(p) ? missionsFor(p) - ensureBoard(p).done.length : 0);
+  const dutiesUndone = p => { if (!current(p)) return 0; const b = ensureBoard(p); return (b.duties || (b.duty ? [b.duty] : [])).filter(id => !b.done.includes(id)).length; };
+  const dutyUndone = p => dutiesUndone(p) > 0;
+  const isDuty = (p, id) => { const b = current(p) && ensureBoard(p); return !!b && (b.duties || [b.duty]).includes(id); };
   const dutyId = p => (current(p) ? ensureBoard(p).duty : null);
 
-  G.sects = { audition, def, all, names, current, rank, rankDef, rankName, nextRank, join, leave, mod, stipend, promotion, trialChance, eligibleMissions, missionById, board, missionsLeft, dutyUndone, dutyId };
+  G.sects = { audition, def, all, names, current, rank, rankDef, rankName, nextRank, join, leave, mod, stipend, promotion, trialChance, eligibleMissions, missionById, board, missionsLeft, missionsFor, dutiesFor, dutiesUndone, dutyUndone, isDuty, dutyId };
 })();

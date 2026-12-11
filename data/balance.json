@@ -142,7 +142,8 @@
     }
    ]
   },
-  "chosenLuck": 0.0025
+  "chosenLuck": 0.0025,
+  "priceMult": 8
  },
  "sect": {
   "boardSize": 3,

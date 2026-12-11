@@ -22,15 +22,16 @@
     const heavenlyChance = 0.05 + Math.min(0.15, meta.karma / 1000) + G.karma.heavenlyBonus(meta);
     let root = U.random() < heavenlyChance ? heavenlyIdx : U.rand(0, heavenlyIdx - 1);
     if (heir) root = heir.child.root;
+    const gifts = heir && heir.child.gifts;
     const p = (S.p = {
       name: heir ? heir.child.name : U.pick(D.flavor.names),
-      age: 0,
-      lifespan: 60 + U.rand(0, 20) + Math.min(20, Math.floor(meta.karma / 20)),
+      age: heir ? Math.max(0, heir.legacy.age - heir.child.born) : 0,
+      lifespan: Math.max(60 + U.rand(0, 20) + Math.min(20, Math.floor(meta.karma / 20)), heir ? Math.max(0, heir.legacy.age - heir.child.born) + 30 + U.rand(0, 20) : 0),
       realm: 0, highest: 0, qi: 0, root,
       stats: {
         health: 80 + U.rand(0, 15),
-        intelligence: 30 + U.rand(0, 40),
-        luck: U.clamp(30 + U.rand(0, 40) + Math.min(20, Math.floor(meta.karma / 15)), 0, 100),
+        intelligence: gifts ? gifts.intelligence : 30 + U.rand(0, 40),
+        luck: gifts ? U.clamp(gifts.luck + Math.min(10, Math.floor(meta.karma / 30)), 0, 100) : U.clamp(30 + U.rand(0, 40) + Math.min(20, Math.floor(meta.karma / 15)), 0, 100),
         karma: 50
       },
       gold: 10, inv: {}, equip: {}, tech: {}, techEquip: [], sect: null, sectRank: 0, merit: 0, board: null, partner: null, children: [], generation: heir ? heir.legacy.generation + 1 : 1, flags: {}, log: [],
@@ -38,6 +39,7 @@
       deathCause: null, retired: false, eventCount: 0
     });
     p.talents = G.talents.roll(heir);
+    p.paths = []; p.pathsEver = 0; p.ethos = []; p.status = []; p.customArts = {}; p.estate = { land: 0, disciples: 0 };
     G.karma.applyStart(p);
     D.balance.techniques.starter.forEach(id => G.tech.learn(p, id));
     const born = heir ? null : rollBackground(p);
@@ -45,7 +47,7 @@
     else G.people.birthFamily(p, born && born.bg.id === "cultivator", born && born.art);
     G.people.ensure(p);
     const r = D.roots[root].name;
-    S.addLog("Born to " + (born ? born.bg.name : "a line of heirs") + ", " + p.name + " opens their eyes. Spiritual root: " + r + (root === heavenlyIdx ? " (a legendary talent!)" : "") + ".", "sys");
+    S.addLog((heir ? p.name + ", aged " + p.age + ", takes up the bloodline." : "Born to " + (born ? born.bg.name : "a line of heirs") + ", " + p.name + " opens their eyes.") + " Spiritual root: " + r + (root === heavenlyIdx ? " (a legendary talent!)" : "") + ".", "sys");
     if (born && born.art) S.addLog(born.bg.secret ? "By luck, a battered cultivation manual came into your family's hands: the " + G.tech.def(born.art).name + ". Keep it secret. Those who covet manuals kill for them." : "Your clan has taught you the " + G.tech.def(born.art).name + " since you could walk.", "sys");
     else if (born) S.addLog("Nobody around you knows anything about cultivation. Without a manual, your qi will not stir.", "sys");
     if (heir) S.addLog("You are the child of " + heir.legacy.parent + ", generation " + p.generation + " of your bloodline." + (p.inheritance ? " " + p.inheritance : ""), "sys");
@@ -76,9 +78,12 @@
     const h = D.balance.family.heir, t = heir.child.talent, bits = [];
     const gold = Math.min(h.goldCap, Math.floor(heir.legacy.gold * h.goldShare));
     p.gold += gold;
-    p.stats.intelligence = U.clamp(p.stats.intelligence + Math.round(t * h.intelligencePerTalent), 0, 100);
-    p.stats.luck = U.clamp(p.stats.luck + Math.round(t * h.luckPerTalent), 0, 100);
+    if (!heir.child.gifts) { p.stats.intelligence = U.clamp(p.stats.intelligence + Math.round(t * h.intelligencePerTalent), 0, 100); p.stats.luck = U.clamp(p.stats.luck + Math.round(t * h.luckPerTalent), 0, 100); }
+    if (heir.child.note) bits.push("a nature that is " + heir.child.note);
+    if (heir.legacy.art_def) { p.customArts = p.customArts || {}; p.customArts[heir.legacy.art_def.id] = heir.legacy.art_def; G.tech.registerCustom(p); }
+    if (heir.child.art && G.tech.def(heir.child.art) && G.tech.learn(p, heir.child.art)) bits.push("the art " + G.tech.def(heir.child.art).name + " from your other parent");
     if (gold) bits.push(gold + " gold");
+    if (heir.legacy.path && G.paths.def(heir.legacy.path) && U.chance(0.5) && G.paths.learn(p, heir.legacy.path)) bits.push("the cultivation path " + G.paths.def(heir.legacy.path).name);
     if (heir.legacy.art && G.tech.def(heir.legacy.art) && G.tech.learn(p, heir.legacy.art)) bits.push("the art " + G.tech.def(heir.legacy.art).name);
     if (heir.legacy.item && G.items.def(heir.legacy.item)) { G.items.add(p, heir.legacy.item, 1); G.items.def(heir.legacy.item).type === "equipment" && (p.equip[G.items.def(heir.legacy.item).slot] = heir.legacy.item); bits.push("the heirloom " + G.items.def(heir.legacy.item).name); }
     p.inheritance = bits.length ? "You inherit " + bits.join(" and ") + "." : "";
@@ -137,6 +142,13 @@
     if (!(p.acts >= 0)) p.acts = 0;
     if (!Array.isArray(p.talents)) p.talents = [];
     G.quests.ensure(p);
+    G.paths.ensure(p);
+    G.status.ensure(p);
+    if (p.negotiate === undefined) p.negotiate = null;
+    if (!p.sect) p.negotiate = null;
+    if (!p.customArts) p.customArts = {};
+    if (!p.estate) p.estate = { land: 0, disciples: 0 };
+    G.tech.registerCustom(p);
     if (p.contract === undefined) p.contract = null;
     if (p.pending === "__offers__" && !(p.offers && p.offers.length)) p.pending = null;
     G.people.ensure(p);
