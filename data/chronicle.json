@@ -1,0 +1,1202 @@
+{
+ "config": {
+  "recent": 40,
+  "chance": 1.0,
+  "worldChange": {
+   "mood": 0.2,
+   "harvest": 0.5,
+   "prices": 0.45
+  }
+ },
+ "world": {
+  "rulers": [
+   "Emperor Zhao Yuan",
+   "Queen Mother Lin",
+   "Prince Regent Han",
+   "Emperor Xu Tian",
+   "Duke Bai",
+   "King Mo Shen"
+  ],
+  "places": [
+   "the river town",
+   "Willowmere",
+   "Stonebridge",
+   "the lantern district",
+   "Redmill",
+   "Cold Spring village"
+  ],
+  "moods": [
+   "peace",
+   "peace",
+   "peace",
+   "tense",
+   "war"
+  ],
+  "harvests": [
+   "lean",
+   "fair",
+   "fair",
+   "bountiful"
+  ],
+  "prices": [
+   "low",
+   "steady",
+   "steady",
+   "high"
+  ]
+ },
+ "pools": {
+  "color": [
+   "crimson",
+   "silver",
+   "violet",
+   "jade",
+   "golden",
+   "black",
+   "pale blue",
+   "copper"
+  ],
+  "kingdom": [
+   "Great Yan",
+   "the Southern Wei",
+   "Tang-lu",
+   "the Qin Marches",
+   "the Sea Kingdom of Min",
+   "Western Liang",
+   "Old Zhou"
+  ],
+  "beast": [
+   "a nine-tailed fox",
+   "a river dragon",
+   "a one-horned ox",
+   "a thunder crane",
+   "a white tiger",
+   "a mountain ape",
+   "a giant tortoise"
+  ],
+  "good": [
+   "spirit rice",
+   "iron ore",
+   "silk",
+   "medicinal ginseng",
+   "salt",
+   "jade dust",
+   "lamp oil",
+   "river pearls"
+  ],
+  "omen": [
+   "a comet",
+   "a double moon",
+   "a red dawn",
+   "a ring around the sun",
+   "a falling star",
+   "a rainbow at midnight",
+   "a day without wind"
+  ],
+  "trade": [
+   "a caravan of spice merchants",
+   "a troupe of acrobats",
+   "a travelling storyteller",
+   "a blind fortune teller",
+   "a peddler of charms",
+   "a company of mercenaries",
+   "a pilgrim choir"
+  ],
+  "weather": [
+   "an early frost",
+   "a long drought",
+   "a month of rain",
+   "a cold spring",
+   "a hot, still summer",
+   "a mild autumn",
+   "a winter of heavy snow"
+  ],
+  "virtue": [
+   "honest",
+   "stubborn",
+   "clever",
+   "generous",
+   "quarrelsome",
+   "tired",
+   "cheerful"
+  ],
+  "gossip": [
+   "swears the mountain spirit has moved house",
+   "says the magistrate takes bribes in rice",
+   "claims to have seen a ghost on the bridge",
+   "says the new well is cursed",
+   "insists the river changed course overnight",
+   "is certain a cultivator lives under the hill"
+  ]
+ },
+ "templates": [
+  {
+   "id": "w_omen",
+   "cat": "world",
+   "text": "The villagers talk of {pool:omen}. Nobody agrees what it meant."
+  },
+  {
+   "id": "w_kingdom_trade",
+   "cat": "world",
+   "text": "News from {pool:kingdom}: {pool:trade} arrived with stories of distant places."
+  },
+  {
+   "id": "w_weather",
+   "cat": "world",
+   "text": "{pool:weather} marks the year. People remember it for months."
+  },
+  {
+   "id": "w_peace1",
+   "cat": "world",
+   "text": "Under {ruler}, the roads are safe this year, and travellers are bold.",
+   "when": {
+    "mood": "peace"
+   }
+  },
+  {
+   "id": "w_peace2",
+   "cat": "world",
+   "text": "Taxes are light in {place}. Even the beggars hum while they work.",
+   "when": {
+    "mood": "peace",
+    "prices": "low"
+   }
+  },
+  {
+   "id": "w_tense1",
+   "cat": "world",
+   "text": "Soldiers of {ruler} march through {place} and ask more questions than usual.",
+   "when": {
+    "mood": "tense"
+   }
+  },
+  {
+   "id": "w_tense2",
+   "cat": "world",
+   "text": "Rumours of a coming war make mothers hold their children closer.",
+   "when": {
+    "mood": "tense"
+   }
+  },
+  {
+   "id": "w_war1",
+   "cat": "world",
+   "text": "War between {pool:kingdom} and {ruler}'s realm drags on. The names of the dead are read in the market.",
+   "when": {
+    "mood": "war"
+   }
+  },
+  {
+   "id": "w_war2",
+   "cat": "world",
+   "text": "Conscription officers pass through {place}. Young men disappear for the winter.",
+   "when": {
+    "mood": "war"
+   },
+   "minAge": 14
+  },
+  {
+   "id": "w_war3",
+   "cat": "world",
+   "text": "A burned village to the east sends refugees to {place}. Some bring stories you do not want to hear.",
+   "when": {
+    "mood": "war"
+   }
+  },
+  {
+   "id": "w_lean1",
+   "cat": "world",
+   "text": "The harvest is lean this year. People eat less and complain more.",
+   "when": {
+    "harvest": "lean"
+   }
+  },
+  {
+   "id": "w_lean2",
+   "cat": "world",
+   "text": "Hunger comes early to {place}. Grain sellers grow rich and unloved.",
+   "when": {
+    "harvest": "lean",
+    "prices": "high"
+   }
+  },
+  {
+   "id": "w_bounty1",
+   "cat": "world",
+   "text": "A bountiful harvest fills the granaries of {place}. The autumn festival lasts three days.",
+   "when": {
+    "harvest": "bountiful"
+   }
+  },
+  {
+   "id": "w_bounty2",
+   "cat": "world",
+   "text": "Plump children and full barns: even the old men admit it has been a good year.",
+   "when": {
+    "harvest": "bountiful"
+   }
+  },
+  {
+   "id": "w_fair",
+   "cat": "world",
+   "text": "An ordinary year: planting, weeding, harvest. The kind of year the old call a blessing.",
+   "when": {
+    "harvest": "fair",
+    "mood": "peace"
+   }
+  },
+  {
+   "id": "w_price_high",
+   "cat": "market",
+   "text": "The price of {pool:good} has doubled. Merchants blame the roads, the weather, and each other.",
+   "when": {
+    "prices": "high"
+   }
+  },
+  {
+   "id": "w_price_low",
+   "cat": "market",
+   "text": "{pool:good} is so cheap that farmers leave it to rot rather than carry it to market.",
+   "when": {
+    "prices": "low"
+   }
+  },
+  {
+   "id": "w_price_steady",
+   "cat": "market",
+   "text": "Prices hold steady. The market gossip is all about who married whom.",
+   "when": {
+    "prices": "steady"
+   }
+  },
+  {
+   "id": "w_ruler_old",
+   "cat": "world",
+   "text": "{ruler} is said to be unwell. Courtiers whisper about heirs.",
+   "minAge": 10
+  },
+  {
+   "id": "w_gossip",
+   "cat": "world",
+   "text": "An old woman at the well {pool:gossip}."
+  },
+  {
+   "id": "w_beast",
+   "cat": "world",
+   "text": "Hunters report tracks of {pool:beast} near {place}. Children are kept indoors after dusk."
+  },
+  {
+   "id": "w_omen_qi",
+   "cat": "world",
+   "text": "A thick tide of spirit qi passes over {place}. For a few days, sleepers dream vividly.",
+   "minRealm": 1
+  },
+  {
+   "id": "w_cult_rumor",
+   "cat": "world",
+   "text": "Travellers speak of a cultivator who walked on water. The ferryman rolls his eyes."
+  },
+  {
+   "id": "w_festival",
+   "cat": "world",
+   "text": "The lantern festival in {place} is brighter than anyone remembers. Strangers share cups with strangers."
+  },
+  {
+   "id": "w_plague",
+   "cat": "world",
+   "text": "A cough goes through the lower town. Most recover. Some do not.",
+   "when": {
+    "harvest": "lean"
+   }
+  },
+  {
+   "id": "w_flood",
+   "cat": "world",
+   "text": "The river swells and takes a ferry. For a week, nobody crosses it."
+  },
+  {
+   "id": "w_bandits",
+   "cat": "world",
+   "text": "A bandit gang in the hills is said to be led by a former sect disciple.",
+   "when": {
+    "mood": "tense"
+   }
+  },
+  {
+   "id": "w_magistrate",
+   "cat": "world",
+   "text": "A new magistrate arrives in {place} with six trunks and a nervous smile."
+  },
+  {
+   "id": "w_school",
+   "cat": "world",
+   "text": "A village school opens. The teacher is {pool:virtue}, and the children are mostly asleep.",
+   "maxAge": 16
+  },
+  {
+   "id": "w_toys",
+   "cat": "world",
+   "text": "A toy-maker sets up near the temple. Every child in {place} owns a wooden sword by autumn.",
+   "maxAge": 12
+  },
+  {
+   "id": "w_spring",
+   "cat": "world",
+   "text": "Spring comes early. The first plum blossom is declared an omen by three different priests."
+  },
+  {
+   "id": "w_winter",
+   "cat": "world",
+   "text": "The winter is bitter. Wood is dearer than meat."
+  },
+  {
+   "id": "s_roster",
+   "cat": "sect",
+   "text": "A banner goes up at {sect}: the outer courtyard is being enlarged for new disciples.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_elder",
+   "cat": "sect",
+   "text": "An elder of {sect} announces a century of closed-door cultivation. The halls are quieter.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_feast",
+   "cat": "sect",
+   "text": "{sect} holds its yearly feast. Disciples of every rank sit, however uneasily, at the same long tables.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_rumor",
+   "cat": "sect",
+   "text": "They say a rival sect has been seen watching the gates of {sect}.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_peak",
+   "cat": "sect",
+   "text": "Someone repaints the old peak markers at {sect}. For a few days, the mountain smells of lacquer.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_garden",
+   "cat": "sect",
+   "text": "The medicine garden of {sect} gives a record yield. The alchemists are insufferable about it.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_gate",
+   "cat": "sect",
+   "text": "A disciple of {sect} is whipped for sleeping on night watch. Nobody argues.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_visit",
+   "cat": "sect",
+   "text": "An envoy from {othersect} visits {sect}. Smiles are exchanged; weapons are not.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_ranking",
+   "cat": "sect",
+   "text": "The disciples of {sect} whisper about this year's rank list, and who will fall off it.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_ghost",
+   "cat": "sect",
+   "text": "A ghost story spreads through {sect}: the old library lamp lights itself at midnight.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_rain",
+   "cat": "sect",
+   "text": "Rain drums on the roofs of {sect}. In the practice yard, the stubborn keep training.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_supply",
+   "cat": "sect",
+   "text": "The storehouse of {sect} is short of pills this season. The stewards look haunted.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_stranger",
+   "cat": "sect",
+   "text": "A stranger asks the gate guards of {sect} for a night's shelter. They refuse. He bows anyway and goes.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s_member1",
+   "cat": "sect",
+   "text": "{npc} of {sect} is seen late at the pill hall, hunched over a ledger.",
+   "when": {
+    "sect": true,
+    "rel": "member"
+   }
+  },
+  {
+   "id": "s_member2",
+   "cat": "sect",
+   "text": "{npc} of {sect} wins a sparring match nobody expected, and is insufferable about it for a week.",
+   "when": {
+    "sect": true,
+    "rel": "member"
+   }
+  },
+  {
+   "id": "s_member3",
+   "cat": "sect",
+   "text": "{npc} of {sect} is punished for a small offence. The yard pretends not to look.",
+   "when": {
+    "sect": true,
+    "rel": "member"
+   }
+  },
+  {
+   "id": "n_recruit",
+   "cat": "sect",
+   "text": "Recruiters from {othersect} hang a notice by the market well. A few of the village boys read it twice.",
+   "when": {
+    "sect": false
+   },
+   "minAge": 10
+  },
+  {
+   "id": "n_wander",
+   "cat": "sect",
+   "text": "A wandering cultivator buys rice in {place} and pays with a coin from a vanished dynasty.",
+   "when": {
+    "sect": false
+   }
+  },
+  {
+   "id": "r_friend1",
+   "cat": "relations",
+   "text": "{npc} sends news from the road. The pages smell of woodsmoke and cheap wine.",
+   "when": {
+    "rel": "friend"
+   }
+  },
+  {
+   "id": "r_friend2",
+   "cat": "relations",
+   "text": "{npc} laughs about something you said years ago. You had forgotten it entirely.",
+   "when": {
+    "rel": "friend"
+   }
+  },
+  {
+   "id": "r_friend3",
+   "cat": "relations",
+   "text": "{npc} is seen at the market buying a gift. For whom, nobody will say.",
+   "when": {
+    "rel": "friend"
+   }
+  },
+  {
+   "id": "r_rival1",
+   "cat": "relations",
+   "text": "{npc} has been telling people you cheat. Nobody believes it, and everybody repeats it.",
+   "when": {
+    "rel": "rival"
+   }
+  },
+  {
+   "id": "r_rival2",
+   "cat": "relations",
+   "text": "{npc} trains at dawn, alone, with a fury you can hear from across the village.",
+   "when": {
+    "rel": "rival"
+   }
+  },
+  {
+   "id": "r_rival3",
+   "cat": "relations",
+   "text": "{npc} was spotted wearing new clothes and a worse temper.",
+   "when": {
+    "rel": "rival"
+   }
+  },
+  {
+   "id": "r_mentor1",
+   "cat": "relations",
+   "text": "{npc} would never admit it, but the old lessons ring clearer each year.",
+   "when": {
+    "rel": "mentor"
+   }
+  },
+  {
+   "id": "r_mentor2",
+   "cat": "relations",
+   "text": "{npc} leaves a note outside your door: only a line of verse, no explanation.",
+   "when": {
+    "rel": "mentor"
+   }
+  },
+  {
+   "id": "r_father",
+   "cat": "relations",
+   "text": "{npc} has gone grey this year. The change is startling, as if overnight.",
+   "when": {
+    "rel": "father"
+   }
+  },
+  {
+   "id": "r_mother",
+   "cat": "relations",
+   "text": "{npc} mends your old clothes by lamplight and says it is no trouble.",
+   "when": {
+    "rel": "mother"
+   }
+  },
+  {
+   "id": "r_sibling1",
+   "cat": "relations",
+   "text": "{npc} boasts to the neighbours about you, shamelessly.",
+   "when": {
+    "rel": "sibling"
+   }
+  },
+  {
+   "id": "r_sibling2",
+   "cat": "relations",
+   "text": "{npc} breaks a cup and blames you. It is exactly like old times.",
+   "when": {
+    "rel": "sibling"
+   }
+  },
+  {
+   "id": "r_partner1",
+   "cat": "relations",
+   "text": "{npc} hums while sorting laundry. You realize you know the song.",
+   "when": {
+    "rel": "partner"
+   }
+  },
+  {
+   "id": "r_partner2",
+   "cat": "relations",
+   "text": "{npc} and you share a quiet evening. Nothing happens, and you remember it for years.",
+   "when": {
+    "rel": "partner"
+   }
+  },
+  {
+   "id": "r_partner3",
+   "cat": "relations",
+   "text": "{npc} takes up a new hobby in secret. The truth comes out at dinner.",
+   "when": {
+    "rel": "partner"
+   }
+  },
+  {
+   "id": "r_child1",
+   "cat": "relations",
+   "text": "{npc} asks why the sky is blue, and then why you do not know.",
+   "when": {
+    "rel": "child"
+   }
+  },
+  {
+   "id": "r_child2",
+   "cat": "relations",
+   "text": "{npc} draws your face on the wall in charcoal. It is a good likeness, apart from the nose.",
+   "when": {
+    "rel": "child"
+   }
+  },
+  {
+   "id": "r_pet1",
+   "cat": "relations",
+   "text": "{npc} the pet brings you a gift, alive, which you politely decline.",
+   "when": {
+    "rel": "pet"
+   }
+  },
+  {
+   "id": "r_pet2",
+   "cat": "relations",
+   "text": "{npc} the pet sleeps in a sunbeam and snores like an old man.",
+   "when": {
+    "rel": "pet"
+   }
+  },
+  {
+   "id": "a_child",
+   "cat": "life",
+   "text": "You spend the year chasing frogs. The frogs win.",
+   "maxAge": 10
+  },
+  {
+   "id": "a_teen",
+   "cat": "life",
+   "text": "You hear a voice in the market and spend a month trying to find its owner.",
+   "minAge": 13,
+   "maxAge": 22
+  },
+  {
+   "id": "a_young",
+   "cat": "life",
+   "text": "You are older than you were. The mirror remarks on this at length.",
+   "minAge": 20,
+   "maxAge": 45
+  },
+  {
+   "id": "a_old",
+   "cat": "life",
+   "text": "Your joints ache before rain. Your memory is still sharp, though, for the old days.",
+   "minAge": 60
+  },
+  {
+   "id": "a_wealth",
+   "cat": "life",
+   "text": "A neighbour asks to borrow money. You do not have much, but you do not say no.",
+   "maxRealm": 2
+  },
+  {
+   "id": "a_dream",
+   "cat": "life",
+   "text": "You dream of mountains you have never seen, and wake with the taste of snow."
+  },
+  {
+   "id": "a_cult",
+   "cat": "life",
+   "text": "Your qi settles a little deeper this year, like silt in a slow river.",
+   "minRealm": 1
+  },
+  {
+   "id": "a_high",
+   "cat": "life",
+   "text": "At your height, rumours of you travel faster than you do.",
+   "minRealm": 4
+  },
+  {
+   "id": "a_tavern",
+   "cat": "life",
+   "text": "A tavern singer sings a ballad that sounds uncomfortably like your life.",
+   "minRealm": 2
+  },
+  {
+   "id": "w2_heron",
+   "cat": "world",
+   "text": "A heron nests on the temple roof in {place}. The monks take it as a sign, and charge for the explanation."
+  },
+  {
+   "id": "w2_bridge",
+   "cat": "world",
+   "text": "The old bridge of {place} is mended at last. The mason asks for credit; the magistrate takes it."
+  },
+  {
+   "id": "w2_market",
+   "cat": "market",
+   "text": "A fire in the cloth quarter ruins three shops. By spring, five new ones stand in the same place."
+  },
+  {
+   "id": "w2_tax",
+   "cat": "world",
+   "text": "The tax collector for {ruler} visits {place}. Doors close one by one down the lane.",
+   "when": {
+    "mood": "tense"
+   }
+  },
+  {
+   "id": "w2_quiet",
+   "cat": "world",
+   "text": "It is a quiet year. Quiet years are the ones people later wish they had enjoyed.",
+   "when": {
+    "mood": "peace"
+   }
+  },
+  {
+   "id": "w2_deserters",
+   "cat": "world",
+   "text": "Deserters from the war camp at the river hide in the barns of {place}. Nobody reports them.",
+   "when": {
+    "mood": "war"
+   }
+  },
+  {
+   "id": "w2_ruin",
+   "cat": "world",
+   "text": "A shepherd finds a collapsed shrine on the hill. The priests ask him to keep quiet about the inscriptions."
+  },
+  {
+   "id": "w2_wedding",
+   "cat": "world",
+   "text": "A grand wedding in {place} is talked about for months. The bride's family is rich; the groom's is nervous."
+  },
+  {
+   "id": "w2_sword",
+   "cat": "world",
+   "text": "A swordsman crosses {place} without speaking to anyone. Dogs stop barking as he passes."
+  },
+  {
+   "id": "w2_storyteller",
+   "cat": "world",
+   "text": "A storyteller spends a week in {place} with a tale of a dragon that was friends with a fisherman. Children copy the voices."
+  },
+  {
+   "id": "w2_mushroom",
+   "cat": "world",
+   "text": "A rare mushroom grows on the north slope this year. Foragers come from three counties and leave arguing."
+  },
+  {
+   "id": "w2_locusts",
+   "cat": "world",
+   "text": "Locusts darken the eastern fields. The village burns offerings and, on the third day, sensibly, the fields too.",
+   "when": {
+    "harvest": "lean"
+   }
+  },
+  {
+   "id": "w2_granary",
+   "cat": "world",
+   "text": "The granary of {place} is robbed. The thief is caught, and turns out to be the granary keeper's brother.",
+   "when": {
+    "harvest": "lean"
+   }
+  },
+  {
+   "id": "w2_fishing",
+   "cat": "world",
+   "text": "The fishing is excellent. Even the cats of {place} turn their noses up at herring.",
+   "when": {
+    "harvest": "bountiful"
+   }
+  },
+  {
+   "id": "w2_horse",
+   "cat": "market",
+   "text": "A horse trader sells a fine mare at a suspiciously low price. She is, within a week, found to be lame."
+  },
+  {
+   "id": "w2_tea",
+   "cat": "market",
+   "text": "A new tea house opens in {place}. Rival tea houses discover that they, too, serve very good tea."
+  },
+  {
+   "id": "w2_pills",
+   "cat": "market",
+   "text": "Fake healing pills are sold in {place}. Three people recover from nothing, which the crowd takes as a miracle.",
+   "minAge": 10
+  },
+  {
+   "id": "w2_book",
+   "cat": "market",
+   "text": "A blind bookseller sells a manual with every third page missing. People buy it anyway, sure they will find the rest."
+  },
+  {
+   "id": "w2_thief",
+   "cat": "market",
+   "text": "A pickpocket becomes the talk of {place}: nimble, polite, and only ever robbing the unpleasant."
+  },
+  {
+   "id": "w2_ghosts",
+   "cat": "world",
+   "text": "The Hungry Ghost month brings lanterns, food on doorsteps and a quiet fear. Not a single voice rises after dusk."
+  },
+  {
+   "id": "w2_snowfall",
+   "cat": "world",
+   "text": "The first snow falls on a night with no wind. The whole of {place} is white by morning, and silent."
+  },
+  {
+   "id": "w2_thunder",
+   "cat": "world",
+   "text": "A dry storm of thunder passes over {place}. A tree on the hill is split in two, and not burned."
+  },
+  {
+   "id": "w2_pilgrims",
+   "cat": "world",
+   "text": "Pilgrims pass through {place} on their way to a sacred mountain. Several are sincere; several are selling something."
+  },
+  {
+   "id": "w2_orphans",
+   "cat": "world",
+   "text": "A boy of ten, found alone at the gate, is taken in by the baker of {place}. He eats like a small army."
+  },
+  {
+   "id": "w2_duel",
+   "cat": "world",
+   "text": "Two scholars fight a duel of verse in the square. The crowd declares both the loser."
+  },
+  {
+   "id": "w2_mirror",
+   "cat": "world",
+   "text": "A merchant sells a silver mirror that is said never to show a lie. Nobody buys it twice."
+  },
+  {
+   "id": "w2_lantern",
+   "cat": "world",
+   "text": "A thousand lanterns are released on the river in {place}. For an hour, the water has stars."
+  },
+  {
+   "id": "w2_bell",
+   "cat": "world",
+   "text": "The temple bell of {place} cracks on a cold night, and no one is surprised. It had been ringing flat for years."
+  },
+  {
+   "id": "w2_fox",
+   "cat": "world",
+   "text": "Folk say a fox spirit has taken the shape of a widow on the east road. The widow, who is quite real, is furious."
+  },
+  {
+   "id": "s2_0",
+   "cat": "sect",
+   "text": "{sect} lets the outer disciples use the hot springs for a day. The older ones pretend not to care.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_1",
+   "cat": "sect",
+   "text": "Beggars gather at the gate of {sect} on the first of the month. The sect gives rice and no answers.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_2",
+   "cat": "sect",
+   "text": "A senior disciple of {sect} is caught copying a manual that is not his to copy.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_3",
+   "cat": "sect",
+   "text": "{sect} celebrates its founding day. For one evening, rank means nothing and the wine is not rationed.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_4",
+   "cat": "sect",
+   "text": "Two disciples of {sect} duel on the practice ground. Both limp for a week and refuse to say who won.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_5",
+   "cat": "sect",
+   "text": "A cat takes up residence in the Scripture Pavilion of {sect}. Within a month, three elders are feeding it.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_6",
+   "cat": "sect",
+   "text": "Snow buries the paths of {sect}. Disciples clear them at dawn, grumbling in perfect rhythm.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_7",
+   "cat": "sect",
+   "text": "The elders of {sect} argue for a day about whether the new tea is better than the old tea. It is not resolved.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_8",
+   "cat": "sect",
+   "text": "The pill hall of {sect} burns its third batch of the season. Nobody discusses it in front of the alchemist.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_9",
+   "cat": "sect",
+   "text": "A disciple of {sect} returns from a mission with a limp and a story he refuses to tell.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_10",
+   "cat": "sect",
+   "text": "The morning mist on the mountain of {sect} is so thick you can lean on it. Classes are cancelled.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_11",
+   "cat": "sect",
+   "text": "This year's rank list is posted at {sect}. A small crowd forms, then a smaller one, then a single person staring.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_12",
+   "cat": "sect",
+   "text": "The bamboo grove of {sect} rustles all night. Some say it is the wind; the older disciples say otherwise.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_13",
+   "cat": "sect",
+   "text": "{sect} welcomes a fresh class of outer disciples. Their robes are too big and their eyes are bigger.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "s2_14",
+   "cat": "sect",
+   "text": "A disciple of {othersect} insults {sect} at a market. The insult is repeated, improved, and eventually avenged.",
+   "when": {
+    "sect": true
+   }
+  },
+  {
+   "id": "r2_0",
+   "cat": "relations",
+   "text": "{npc} turns up unannounced with a bag of chestnuts and a long, long story.",
+   "when": {
+    "rel": "friend"
+   }
+  },
+  {
+   "id": "r2_1",
+   "cat": "relations",
+   "text": "{npc} has a new scar and a better laugh.",
+   "when": {
+    "rel": "friend"
+   }
+  },
+  {
+   "id": "r2_2",
+   "cat": "relations",
+   "text": "You and {npc} quarrel over nothing for an hour, and make up over nothing for another.",
+   "when": {
+    "rel": "friend"
+   }
+  },
+  {
+   "id": "r2_3",
+   "cat": "relations",
+   "text": "{npc} borrows your best cloak and returns it smelling of incense and bad decisions.",
+   "when": {
+    "rel": "friend"
+   }
+  },
+  {
+   "id": "r2_4",
+   "cat": "relations",
+   "text": "Someone tells you {npc} has been asking about you. The way it was said was not friendly.",
+   "when": {
+    "rel": "rival"
+   }
+  },
+  {
+   "id": "r2_5",
+   "cat": "relations",
+   "text": "You glimpse {npc} across the street. For one second, you both almost nod.",
+   "when": {
+    "rel": "rival"
+   }
+  },
+  {
+   "id": "r2_6",
+   "cat": "relations",
+   "text": "{npc} is rumoured to have found a new teacher. You decide not to care, loudly.",
+   "when": {
+    "rel": "rival"
+   }
+  },
+  {
+   "id": "r2_7",
+   "cat": "relations",
+   "text": "{npc} sends you a single line: 'Still practising?' You find that you are.",
+   "when": {
+    "rel": "mentor"
+   }
+  },
+  {
+   "id": "r2_8",
+   "cat": "relations",
+   "text": "{npc} sits beside you and says nothing for an hour. It is, somehow, the best lesson of the year.",
+   "when": {
+    "rel": "mentor"
+   }
+  },
+  {
+   "id": "r2_9",
+   "cat": "relations",
+   "text": "{npc} fixes the roof alone, refusing help, and falls off it with great dignity.",
+   "when": {
+    "rel": "father"
+   }
+  },
+  {
+   "id": "r2_10",
+   "cat": "relations",
+   "text": "{npc} presses a small cake into your hand and tells you not to tell anyone it is for you.",
+   "when": {
+    "rel": "mother"
+   }
+  },
+  {
+   "id": "r2_11",
+   "cat": "relations",
+   "text": "{npc} comes home with a story that is almost certainly not true, and delivers it flawlessly.",
+   "when": {
+    "rel": "sibling"
+   }
+  },
+  {
+   "id": "r2_12",
+   "cat": "relations",
+   "text": "{npc} and you stay up late talking about the house you grew up in.",
+   "when": {
+    "rel": "sibling"
+   }
+  },
+  {
+   "id": "r2_13",
+   "cat": "relations",
+   "text": "{npc} gives you a look across the room, the kind that says everything and requests nothing.",
+   "when": {
+    "rel": "partner"
+   }
+  },
+  {
+   "id": "r2_14",
+   "cat": "relations",
+   "text": "{npc} laughs at your joke, which was not good, and you love them for it.",
+   "when": {
+    "rel": "partner"
+   }
+  },
+  {
+   "id": "r2_15",
+   "cat": "relations",
+   "text": "{npc} learns a new word and uses it on everyone.",
+   "when": {
+    "rel": "child"
+   }
+  },
+  {
+   "id": "r2_16",
+   "cat": "relations",
+   "text": "{npc} falls asleep on your shoulder and you do not move for an hour.",
+   "when": {
+    "rel": "child"
+   }
+  },
+  {
+   "id": "r2_17",
+   "cat": "relations",
+   "text": "{npc} the pet is caught on the table with a stolen fish and no remorse.",
+   "when": {
+    "rel": "pet"
+   }
+  },
+  {
+   "id": "a2_0",
+   "cat": "life",
+   "text": "You notice dust on an old keepsake, and clean it carefully, and say nothing."
+  },
+  {
+   "id": "a2_1",
+   "cat": "life",
+   "text": "You sit outside on a clear night and name the stars you know. It takes less time than it used to."
+  },
+  {
+   "id": "a2_2",
+   "cat": "life",
+   "text": "A letter comes for you. It is only a bill, but you read it twice."
+  },
+  {
+   "id": "a2_3",
+   "cat": "life",
+   "text": "You walk further than usual one afternoon, just to see where the road goes."
+  },
+  {
+   "id": "a2_4",
+   "cat": "life",
+   "text": "You catch a cold, and learn who in your life can be trusted with soup."
+  },
+  {
+   "id": "a2_5",
+   "cat": "life",
+   "text": "You find a coin in an old coat pocket. It buys you more joy than its worth."
+  },
+  {
+   "id": "a2_6",
+   "cat": "life",
+   "text": "You catch a glimpse of yourself in a window and do not quite recognise the stranger. They look rather good."
+  },
+  {
+   "id": "a2_7",
+   "cat": "life",
+   "text": "A thought settles in your mind like a bird on a branch: this, now, is cultivation too.",
+   "minRealm": 1
+  },
+  {
+   "id": "a2_8",
+   "cat": "life",
+   "text": "You stand on a high place, breathe, and feel the whole valley breathe with you.",
+   "minRealm": 2
+  },
+  {
+   "id": "a2_9",
+   "cat": "life",
+   "text": "You are old enough that people hold doors open for you without thinking. You decide not to be offended.",
+   "minAge": 65
+  },
+  {
+   "id": "a2_10",
+   "cat": "life",
+   "text": "You and a friend race to the end of the lane. You lose, laughing.",
+   "maxAge": 14
+  },
+  {
+   "id": "a2_11",
+   "cat": "life",
+   "text": "You practise a fierce expression in a bucket of water for the whole of an afternoon.",
+   "minAge": 11,
+   "maxAge": 19
+  }
+ ]
+}

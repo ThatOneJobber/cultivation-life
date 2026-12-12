@@ -71,7 +71,7 @@
       G.state.addLog("You use " + it.name + " and the " + d.name.toLowerCase() + " lifts.", "good");
       return true;
     }
-    if (o.kind === "path") { remove(p, id); G.state.addLog("Your cultivation path burns the " + d.name.toLowerCase() + " out of you.", "good"); return true; }
+    if (o.kind === "path") { remove(p, id); G.state.addLog("Your cultivation manual burns the " + d.name.toLowerCase() + " out of you.", "good"); return true; }
     p.merit -= o.cost.merit || 0; p.gold -= o.cost.gold || 0;
     if (o.cost.karma) p.stats.karma = Math.max(0, p.stats.karma - o.cost.karma);
     if (U.chance(o.chance)) { remove(p, id); G.state.addLog("The " + cfg().services[o.service].label.toLowerCase() + " cures your " + d.name.toLowerCase() + ".", "good"); return true; }

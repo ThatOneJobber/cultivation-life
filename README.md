@@ -13,21 +13,21 @@ No build step is needed to play. **Open `index.html` in any browser.** Your prog
 - When you die, you earn **karma** that makes your next life a little better. There is no ending to win: you live, cultivate and grow until you die of old age, an accident or a bad choice. Your realm (Mortal up to True Immortal, 11 in all, each split into Early, Middle, Late and Peak) is how far your life got. If you have children, you can also **retire** at any time after age 30 and pass the legacy on, handing your best equipment down as an heirloom.
 - **🎒 Bag** holds your pills and equipment. Use pills, and equip a weapon, armor and talisman for bonuses. The **Market** tab sells common items for gold, and rarer ones turn up in events.
 - **Manuals are rare.** Most mortals are born without one, and without a manual your qi does not stir at all. You may be born into a clan that has one, or find one by luck (but those who covet manuals will kill for them), or a passing cultivator or sect recruiter may take an interest in you.
-- **📜 Arts** are cultivation techniques, in six grades (Yellow to Primordial) and five types (cultivation, vitality, attack, defense, support). The top grades choose their own reader. You can learn many, but only equip a few at a time (more slots open as your realm grows). Equipped arts are practiced every year and level up from Initiate to Adept to Master. Elemental arts are strongest when they match your spiritual root. Find arts in sect pavilions and rare events, or buy manuals at the Market.
+- **📜 Cultivation manuals** are the one system for everything you cultivate. You can follow at most **three in a lifetime**. Every manual has **nine ranks** (Initiate, Novice, Adept, Proficient, Master, Venerable, Grandmaster, Sage, Transcendent) that arrive with years of practice and your realm, and **every rank lets you choose a skill** from three on offer. Lesser manuals (Yellow to Primordial grade) are sold at the market or found in the world; great manuals (Soul Devouring Canon, Heavenly Sword Canon and more) also face a tribulation at ranks 3, 5, 7 and 9, shape your personality, and can evolve in secret or merge into hybrids.
 - **🖥 System:** a manhwa-style status window with your stats, talents, skills and titles. The System also hands out **quests** (reach a realm, make a friend, win battles, join a sect...) with deadlines and rewards.
 - **✨ Talents:** some people are born suited to a path: blood cultivation, beast taming, sword bones, alchemy, formations, poison, thunder, soul and more (common to legendary). Talents give passive bonuses, unlock special arts and special Do activities, and may pass to your heirs.
 - **🏟 The age-18 tournament:** the year you turn 18 (if you have no sect) every sect holds an open tournament. Three automatic rounds decide your placement, and recruiters who like you offer **contracts**. Most are harsh (yearly dues, a cut stipend, being bound for years, and for demonic sects a blood oath that drains your health), because the only thing you really get is a way to cultivate. Place well, or have remarkable talent or a heavenly root, and the terms improve, up to a free **elite** contract. Breaking a contract early costs health and brings hunters.
-- **🐉 Cultivation paths:** great manuals such as Soul Devouring Canon, Crimson Hunger Scripture (vampirism), Nine Graves Corpse Art, Heavenly Sword Canon, Ten Thousand Poisons, Wild Titan Body Art and more (17 paths). You may follow at most **three in a whole life**. Each has five tiers: practice and realm unlock the next tier, each tier is guarded by a **tribulation**, adds lifespan, and lets you choose skills from a list. Certain skill choices secretly **evolve** a path into a higher grade, and two paths at tier 3 can be **merged into a hybrid** by a clever enough cultivator. Paths shape your personality (Ravenous, Resolute, Compassionate...), which opens different choices in events.
+- **🗡 Skills with real effects:** about 2,500 skills across 107 manuals, each with its own mix of 29 battle effects: bleeding, burning, poison that worsens each turn, lifesteal, armour-breaking, marks, seals, counter-strikes, reflection, haste, charged blows, executions and more. See `data/skillfx.json`.
 - **☠ Pill toxin:** every pill adds toxin, which fades slowly. Take too many and your hands shake, then you can die of an overdose. Antidotes, purging pills and antitoxin lotus clear it.
 - **⚖ Sect duty:** higher ranks get more missions and more compulsory ones. Neglect them and the sect takes merit and blood, sends a watchdog, humiliates you in public, demotes you, and finally expels you.
 - **💍 Propose** to a friend or sect member once your bond is high enough. The higher the bond, the better your odds.
 - **🧭 Do** is a menu of things to spend spare time on (three a year): practise in the woods, hunt, tame a wild beast, explore ruins, work odd jobs, gamble, visit shops (herbalist, blacksmith, black market, animal market, manual stall), and darker deeds such as stealing, robbing travellers, killing a stranger or seeking a fling. Everything has consequences for karma, health and the people around you.
-- **🏯 Sects**: join one of seven sects (righteous Azure Cloud and Heavenly Sword Pavilion, demonic Blood Moon and Shadow Lotus Cult, the alchemist Verdant Pill Pavilion, the merchant Golden Ledger Guild, and Hundred Beasts Valley) through recruiters who judge you (talent, learning, arts, karma and alignment all count). Each has seven ranks, and a **roster of members** you can befriend, win as backers, learn from or offend (offend a senior and you may face a mock battle to the death). Each year the **mission board** offers up to three missions (low, some or high risk, some long and interactive; one is compulsory) to earn **merit**, then pass a promotion trial to rise. Every rank pays a yearly gold stipend, gives bonuses, and rewards you with items, qi or lifespan. Joining a different sect starts you over at the bottom.
-- **👪 People**: you are born with parents and maybe siblings, and meet friends, rivals, mentors and pets along the way. Each year you can spend time with a few of them (talk, gifts, advice, ask to be taught a manual, spar, make peace, duel to the death, hire an assassin, feed a pet...). They have their own events: illness, betrayal, weddings, deaths, ambushes. Family: you may meet a partner (a mortal, or a fellow cultivator as a dao companion), strengthen your bond, and have up to three children. A strong bond gives a small luck bonus. Mortal partners grow old and pass away. Train your children with events. When you die, you can **continue as one of your children**: they keep their root, get a boost to intelligence and luck from their talent, and inherit some gold and your best art. Or reincarnate as a new soul.
+- **🏯 Sects**: join one of seven sects (righteous Azure Cloud and Heavenly Sword Pavilion, demonic Blood Moon and Shadow Lotus Cult, the alchemist Verdant Pill Pavilion, the merchant Golden Ledger Guild, and Hundred Beasts Valley) through recruiters who judge you (talent, learning, methods, karma and alignment all count). Each has seven ranks, and a **roster of members** you can befriend, win as backers, learn from or offend (offend a senior and you may face a mock battle to the death). Each year the **mission board** offers up to three missions (low, some or high risk, some long and interactive; one is compulsory) to earn **merit**, then pass a promotion trial to rise. Every rank pays a yearly gold stipend, gives bonuses, and rewards you with items, qi or lifespan. Joining a different sect starts you over at the bottom.
+- **👪 People**: you are born with parents and maybe siblings, and meet friends, rivals, mentors and pets along the way. Each year you can spend time with a few of them (talk, gifts, advice, ask to be taught a manual, spar, make peace, duel to the death, hire an assassin, feed a pet...). They have their own events: illness, betrayal, weddings, deaths, ambushes. Family: you may meet a partner (a mortal, or a fellow cultivator as a dao companion), strengthen your bond, and have up to three children. A strong bond gives a small luck bonus. Mortal partners grow old and pass away. Train your children with events. When you die, you can **continue as one of your children**: they keep their root, get a boost to intelligence and luck from their talent, and inherit some gold and your best method. Or reincarnate as a new soul.
 - **☯ Karma tree:** karma you earn when you die buys permanent upgrades. Take one **vow**: the Righteous path (works while your karma is 60 or higher), the Wicked path (40 or lower) or the Path of Balance (41-59). Each path has real benefits and a real price (for example the wicked gain power but suffer bad luck and fragile bodies, while the righteous heal and are blessed but lose their edge and are held to a higher standard). Roots of Fate upgrades help every path. You can forget your vows later for a partial refund.
-- **⚔ Battles are automatic.** Your equipped arts become your skills: attack arts hit (blades crit, spells ignore guard, fist arts can stun), defense arts guard, dodge or shield, vitality arts heal, support arts buff you or curse the enemy. The fight plays out on its own, and the log keeps a collapsible **battle report**. Some fights are to the death, and battle wounds carry over.
+- **⚔ Battles are automatic.** Your methods and paths become your skills: attack skills hit (blades crit, spells ignore guard, fist skills can stun), defense skills guard, dodge or shield, vitality skills heal, support skills buff you or curse the enemy. The fight plays out on its own, and the log keeps a collapsible **battle report**. Some fights are to the death, and battle wounds carry over.
 - **More to happen:** most years bring an event, and some bring a second one right after it.
-- **🏆 Feats (achievements):** 63 permanent milestones across cultivation, long life, wealth, sects, family, arts and many lives. Each unlocks once and pays a little karma. Some are hidden until you earn them.
+- **🏆 Feats (achievements):** 63 permanent milestones across cultivation, long life, wealth, sects, family, methods and many lives. Each unlocks once and pays a little karma. Some are hidden until you earn them.
 - **? Help** reopens the how-to-play guide (it opens by itself the first time). **🔊 Sound**, **🎵 Music** and **Aa Text size** are in the footer; sound effects and the soft generated music are made in your browser, no audio files. Your name glows brighter as your realm rises. Music mood follows your karma.
 - **Install / offline:** served from GitHub Pages (https), the game can be installed as an app from your browser menu (or the Install button) and keeps working offline.
 - **Export Save / Import Save** let you back up your game or move it between devices.
@@ -45,7 +45,7 @@ js/
   settings.js       sound, music, text size and tutorial settings
   audio.js          generated sound effects and music (WebAudio, no files)
   items.js          inventory and equipment helpers
-  techniques.js     learning, equipping and mastering arts
+  chronicle.js      the yearly world, market, sect and relations notes
   sects.js          sect ranks, merit, stipends, recruiter auditions and the mission board
   family.js         partner, children and heirs
   activities.js     the Do menu (data/activities.json)
@@ -66,12 +66,14 @@ data/
   realms.json       cultivation realms (qi needed, lifespan gained)
   roots.json        spiritual roots
   items.json        pills and equipment
-  techniques.json   arts (techniques) and the manuals sold at the market
+  paths.json        the cultivation manuals
+  skills.json       the skills each rank of each manual offers (made by tools/gen-skills.js)
+  skillfx.json      the list of skill effects
   sects.json        sects, their ranks, stipends and bonuses
   missions.json     the missions on the sect mission board
   karma.json        the karma upgrade tree (three paths and a trunk)
   achievements.json the achievements
-  balance.json      tuning numbers: health regen, old-age decline, risks, art slots and mastery
+  balance.json      tuning numbers: health regen, old-age decline, risks, equipment sets and refining
   flavor.json       names and "quiet year" text
   events/*.json     all life events (this is where most contributions go)
   bundle.js         GENERATED from the above by tools/build.js
@@ -113,14 +115,14 @@ You can try numbers **without editing any file**, and compare runs by fixing the
 node tools/simulate.js 1000 --seed=5 --set=balance.regen.max=2 --set=realms.3.need=3000
 node tools/simulate.js 1000 --meditate=0.3     # a player who meditates only 30% of years
 node tools/simulate.js 1000 --no-items         # ignore the inventory system
-node tools/simulate.js 1000 --no-techniques    # the bot stops buying and swapping arts
+node tools/simulate.js 1000 --no-techniques    # the bot stops buying methods
 node tools/simulate.js 1000 --path=evil       # everyone owns the whole Wicked path (good, evil or neutral)
 node tools/simulate.js 1000 --heirs            # each life continues as the most talented child
 node tools/simulate.js 1000 --missions=0       # sect members never take missions (default 0.5 of years)
-node tools/simulate.js 1000 --grant=void_meditation   # everyone starts with this art
+node tools/simulate.js 1000 --grant=void_meditation   # everyone starts with this path or method
 ```
 
-`--grant` is handy for checking one art's strength. To compare arts fairly, also remove the slot limit, for example with `--no-techniques` plus `--set=balance.techniques.slots.0=10` for each realm slot.
+`--grant` is handy for checking one path or method on its own.
 
 Current target (bot that meditates every year): about 12% of lives reach Void Refinement (realm 6) or beyond, deeper realms get rarer, most lives end of old age, and under 10% die young or from danger. A player who meditates less usually peaks around Nascent Soul.
 
@@ -139,12 +141,27 @@ Requires [Node.js](https://nodejs.org) 16 or newer for the tools. The game itsel
 - Battle strategies (`data/strategies.json`, `js/strategies.js`): 20 Chinese and European strategies, learned over time and equipped in slots; skills can be toggled off.
 - Equipment: helm and boots slots, refinement, set bonuses, comparison, sell and Equip best (`balance.json` > `equipment`).
 
+## v0.22 highlights
+
+- Methods are now **cultivation manuals**. The cap is three per life, and every manual (lesser or great) has nine ranks.
+- **A skill choice at every rank** of every manual, with 2,493 generated skills and 29 distinct battle effects (`data/skills.json`, `data/skillfx.json`, `tools/gen-skills.js`).
+- The tournament has a random number of rounds (3 to 5), a shuffled draw of the cast, and a pool of interludes.
+- Old saves migrate: ranks are recalculated and any missing skill choices appear in the Manuals tab.
+
+## v0.21 highlights
+
+- **Methods replace arts.** `data/techniques.json` and `js/techniques.js` are gone: every method is a `kind:"method"` entry in `data/paths.json`. Event effects `learn`/`learnRandom`/`forget` became `learnPath`/`forgetPath`; old saves migrate automatically.
+- Character creator at the start of a life (name, gender, family, root, stats, a starting talent).
+- Names in the story text are clickable and open that person in the People tab.
+- A short yearly note on the world, market, sects and your relations (`data/chronicle.json`, `js/chronicle.js`).
+- A four-round tournament with a cast (the rich kid, the bully, a friend, a crush, the prodigy) who stay in your life afterwards.
+
 ## Roadmap
 
 - [x] Playable core loop, 29 events, 3 story chains, realms, reincarnation
 - [x] Content in JSON, validation, balance simulator, time skip, save export/import
 - [x] Health and lifespan balance pass, inventory (pills, equipment), market
-- [x] Techniques: learn, equip in limited slots, mastery levels, root affinity
+- [x] Methods and paths: mastery levels, root affinity, tribulations, evolution
 - [x] Sect ranks and missions: three sects, five ranks each, mission board, promotion trials
 - [x] Relationships and heirs: partner, children, bloodline
 - [x] Karma upgrade tree with good, wicked and balanced paths

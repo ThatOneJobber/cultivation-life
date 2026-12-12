@@ -1772,11 +1772,12 @@
       "text": "You leave with a sheet of notes and a slight headache.",
       "effects": {
        "gold": -250,
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          2,
          3
-        ]
+        ],
+        "method": true
        }
       }
      },

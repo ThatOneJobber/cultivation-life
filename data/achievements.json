@@ -412,7 +412,7 @@
  },
  {
   "id": "saint",
-  "cat": "Karma and Arts",
+  "cat": "Karma and Paths",
   "name": "Saint",
   "desc": "Reach 95 karma.",
   "if": [
@@ -422,7 +422,7 @@
  },
  {
   "id": "fiend",
-  "cat": "Karma and Arts",
+  "cat": "Karma and Paths",
   "name": "Fiend",
   "desc": "Fall to 5 karma or less.",
   "if": [
@@ -432,7 +432,7 @@
  },
  {
   "id": "perfect_balance",
-  "cat": "Karma and Arts",
+  "cat": "Karma and Paths",
   "name": "Perfect Balance",
   "desc": "Be perfectly balanced (karma 48 to 52) at age 100 or older.",
   "if": [
@@ -445,19 +445,19 @@
  },
  {
   "id": "student",
-  "cat": "Karma and Arts",
-  "name": "Student of Many Arts",
-  "desc": "Know five arts.",
+  "cat": "Karma and Paths",
+  "name": "Student of Many Manuals",
+  "desc": "Know five manuals.",
   "if": [
-   "arts>=5"
+   "paths>=5"
   ],
   "reward": 10
  },
  {
   "id": "master_art",
-  "cat": "Karma and Arts",
-  "name": "Master of an Art",
-  "desc": "Master one art.",
+  "cat": "Karma and Paths",
+  "name": "Master of a Manual",
+  "desc": "Master one manual.",
   "if": [
    "masters>=1"
   ],
@@ -465,9 +465,9 @@
  },
  {
   "id": "master_three",
-  "cat": "Karma and Arts",
+  "cat": "Karma and Paths",
   "name": "Master of Masters",
-  "desc": "Master three arts.",
+  "desc": "Master three manuals.",
   "if": [
    "masters>=3"
   ],
@@ -475,7 +475,7 @@
  },
  {
   "id": "legendary_blade",
-  "cat": "Karma and Arts",
+  "cat": "Karma and Paths",
   "name": "Blade of Legend",
   "desc": "Own the Void Splitter or Heavenpiercer.",
   "if": [
@@ -486,11 +486,11 @@
  },
  {
   "id": "chaos_scholar",
-  "cat": "Karma and Arts",
+  "cat": "Karma and Paths",
   "name": "Chaos Scholar",
   "desc": "Learn the Primordial Chaos Scripture.",
   "if": [
-   "tech:primordial_chaos_scripture"
+   "path:primordial_chaos_scripture"
   ],
   "reward": 30,
   "hidden": true

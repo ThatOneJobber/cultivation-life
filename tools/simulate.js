@@ -31,10 +31,10 @@ const meditateRate = medArg ? parseFloat(medArg.slice(11)) : 1; // share of year
 
 const ctx = vm.createContext({ console, Math });
 vm.runInContext("globalThis.Game = {}", ctx);
-for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js", "js/people.js", "js/activities.js", "js/talents.js", "js/paths.js", "js/status.js", "js/strategies.js", "js/raids.js", "js/quests.js", "js/tournament.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"]) {
+for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/sects.js", "js/family.js", "js/people.js", "js/chronicle.js", "js/activities.js", "js/talents.js", "js/paths.js", "js/status.js", "js/strategies.js", "js/raids.js", "js/quests.js", "js/tournament.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"]) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 }
-const G = ctx.Game, X = ctx.Game.sects, S = G.state, E = G.engine, C = G.cond, U = G.util, D = G.data, I = G.items, T = G.tech;
+const G = ctx.Game, X = ctx.Game.sects, S = G.state, E = G.engine, C = G.cond, U = G.util, D = G.data, I = G.items;
 const useTech = !args.includes("--no-techniques");
 
 // Try numbers without editing files:  --set=balance.breakthrough.base=0.3 --set=realms.2.life=40
@@ -52,20 +52,11 @@ let a = seed >>> 0;
 U.random = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 // Rough value of an art for the bot: how much it is worth to a careful player.
-const ART_WEIGHT = { power: 1, guard: 60, regen: 6, qiMult: 100, breakBonus: 100, luck: 1, intelligence: 1, meditation: 50, safety: 100, vitality: 40 };
-const artScore = (p, id) => { const d = T.def(id), s = T.scale(p, id); return Object.keys(d.mods).reduce((sum, k) => sum + d.mods[k] * s * (ART_WEIGHT[k] || 0), 0); };
-
 function manageArts(p) {
-  // buy a manual when rich enough (sometimes), then keep the best arts equipped
+  // buy a method when rich enough (sometimes)
   if (!p.pending && U.chance(0.3)) {
-    const options = T.all().filter(d => E.canBuyTechnique(p, d));
-    if (options.length) E.buyTechnique(options[U.rand(0, options.length - 1)].id);
-  }
-  for (const id of Object.keys(p.tech)) {
-    if (T.equipped(p).includes(id)) continue;
-    if (T.equipped(p).length < T.slots(p)) { E.equipTechnique(id); continue; }
-    const weakest = T.equipped(p).reduce((w, x) => (artScore(p, x) < artScore(p, w) ? x : w));
-    if (artScore(p, id) > artScore(p, weakest) * 1.2) { E.unequipTechnique(weakest); E.equipTechnique(id); }
+    const options = G.paths.methods().filter(d => E.canBuyPath(p, d.id));
+    if (options.length) E.buyPath(options[U.rand(0, options.length - 1)].id);
   }
 }
 
@@ -116,7 +107,7 @@ function startLife() {
     const child = prev.children.slice().sort((a, b) => b.talent - a.talent)[0];
     S.newLife({ child, legacy: G.family.legacy(prev) });
   } else S.newLife();
-  for (const id of grant) T.learn(S.p, id); }
+  for (const id of grant) G.paths.learn(S.p, id); }
 
 const pathStats = { n: 0, tier: 0, evolved: 0, ids: {} };
 const raidStats = { n: 0, out: 0, clear: 0 };
@@ -137,10 +128,10 @@ for (let l = 0; l < lives; l++) {
       const ev = E.eventById(p.pending);
       const ok = ev.choices.map((c, i) => i).filter(i => C.testAll(p, ev.choices[i].if));
       lastAction = "event: " + p.pending;
-      const hadArt = !!p.everArt;
+      const hadArt = (p.pathsEver > 0 || G.paths.count(p) > 0);
       E.choose(ok[U.rand(0, ok.length - 1)]);
       if (p.battle) { battleStats.n++; G.battle.auto(p); }
-      if (!hadArt && p.everArt) firstArt[ev.id] = (firstArt[ev.id] || 0) + 1;
+      if (!hadArt && (p.pathsEver > 0 || G.paths.count(p) > 0)) firstArt[ev.id] = (firstArt[ev.id] || 0) + 1;
     } else if (E.isBreakthroughReady(p) && !E.breakthroughIsRisky(p)) { lastAction = "failed breakthrough"; E.breakthrough(); }
     else {
       // a careful-ish player only meditates while healthy, and rests (ages up) before risky breakthroughs
@@ -162,8 +153,8 @@ for (let l = 0; l < lives; l++) {
   if (p.deathCause === "Succumbed to wounds and exhaustion") killer[lastAction] = (killer[lastAction] || 0) + 1;
   if (!(p.highest >= DEEP) && p.age < 25) youngDeaths.n++;
   realmHist[p.highest]++;
-    if (p.pathsEver) { pathStats.n++; pathStats.tier += G.paths.maxTier(p); if (G.paths.held(p).some(e => G.paths.def(e.id).kind !== "base")) pathStats.evolved++; pathStats.ids[G.paths.held(p).map(e => e.id).join("+")] = 1 + (pathStats.ids[G.paths.held(p).map(e => e.id).join("+")] || 0); }
-    { const had = !!p.everArt; artStats.n++; if (p.bornArt) artStats.born++; if (had) { artStats.ever++; if (p.highest >= DEEP) artStats.deep++; if (p.highest >= 1) artStats.cult++; } }
+    if (G.paths.held(p).some(e => G.paths.def(e.id).kind !== "method" && G.paths.def(e.id).kind !== "common")) { pathStats.n++; pathStats.tier += G.paths.maxTier(p); if (G.paths.held(p).some(e => ["evolved", "hybrid"].includes(G.paths.def(e.id).kind))) pathStats.evolved++; pathStats.ids[G.paths.held(p).map(e => e.id).join("+")] = 1 + (pathStats.ids[G.paths.held(p).map(e => e.id).join("+")] || 0); }
+    { const had = (p.pathsEver > 0 || G.paths.count(p) > 0); artStats.n++; if (p.bornArt) artStats.born++; if (had) { artStats.ever++; if (p.highest >= DEEP) artStats.deep++; if (p.highest >= 1) artStats.cult++; } }
   { const bnd = G.karma.band(p); bandEnd[bnd] = (bandEnd[bnd] || 0) + 1; }
   famStats.n++; if (p.partner || p.flags.widowed) famStats.partner++; famStats.kids += p.children.length; if (p.children.length) famStats.withKids++;
   famStats.gen[p.generation] = (famStats.gen[p.generation] || 0) + 1;

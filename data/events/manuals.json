@@ -17,11 +17,12 @@
       },
       "text": "Among the ruin is a manual that still hums with qi.",
       "effects": {
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          3,
          4
-        ]
+        ],
+        "method": true
        }
       }
      },
@@ -66,12 +67,13 @@
       },
       "text": "Among the ruin is a manual that still hums with qi.",
       "effects": {
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          3,
          4
         ],
-        "type": "attack"
+        "type": "attack",
+        "method": true
        }
       }
      },
@@ -116,12 +118,13 @@
       },
       "text": "Among the ruin is a manual that still hums with qi.",
       "effects": {
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          3,
          4
         ],
-        "type": "cultivation"
+        "type": "cultivation",
+        "method": true
        }
       }
      },
@@ -165,12 +168,13 @@
       },
       "text": "Among the ruin is a manual that still hums with qi.",
       "effects": {
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          3,
          5
         ],
-        "type": "vitality"
+        "type": "vitality",
+        "method": true
        }
       }
      },
@@ -218,12 +222,13 @@
       },
       "text": "Among the ruin is a manual that still hums with qi.",
       "effects": {
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          4,
          5
         ],
-        "type": "attack"
+        "type": "attack",
+        "method": true
        }
       }
      },
@@ -269,12 +274,13 @@
       },
       "text": "Among the ruin is a manual that still hums with qi.",
       "effects": {
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          4,
          6
         ],
-        "type": "cultivation"
+        "type": "cultivation",
+        "method": true
        }
       }
      },
@@ -316,12 +322,13 @@
       },
       "text": "Among the ruin is a manual that still hums with qi.",
       "effects": {
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          3,
          5
         ],
-        "type": "defense"
+        "type": "defense",
+        "method": true
        }
       }
      },
@@ -367,11 +374,12 @@
       },
       "text": "Among the ruin is a manual that still hums with qi.",
       "effects": {
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          5,
          6
-        ]
+        ],
+        "method": true
        }
       }
      },
@@ -416,12 +424,13 @@
       },
       "text": "Among the ruin is a manual that still hums with qi.",
       "effects": {
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          3,
          5
         ],
-        "type": "support"
+        "type": "support",
+        "method": true
        }
       }
      },

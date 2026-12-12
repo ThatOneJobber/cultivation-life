@@ -11,7 +11,7 @@
    "desc": "Open your qi gate and reach Qi Condensation (realm 1).",
    "if": [
     "realm<1",
-    "arts>=1"
+    "paths>=1"
    ],
    "goal": [
     "realm>=1"
@@ -96,27 +96,28 @@
   },
   {
    "id": "find_a_method",
-   "name": "Find a Method",
+   "name": "Find a Manual",
    "desc": "Obtain a cultivation art, by any means.",
    "if": [
-    "arts<2",
+    "paths<2",
     "age>=8"
    ],
    "goal": [
-    "arts>=2"
+    "paths>=2"
    ],
    "years": 20,
    "weight": 4,
    "reward": {
     "text": "The System points you at a hidden manual.",
     "effects": {
-     "learnRandom": {
+     "intelligence": 1,
+     "learnPath": {
       "grade": [
        1,
        1
-      ]
-     },
-     "intelligence": 1
+      ],
+      "method": true
+     }
     }
    },
    "fail": {
@@ -131,7 +132,7 @@
    "name": "Prove Your Strength",
    "desc": "Win 3 battles.",
    "if": [
-    "arts>=1"
+    "paths>=1"
    ],
    "goal": [],
    "delta": {
@@ -608,9 +609,9 @@
   {
    "id": "master_an_art",
    "name": "Mastery",
-   "desc": "Raise an art to level 3.",
+   "desc": "Raise a manual to level 3.",
    "if": [
-    "arts>=1",
+    "paths>=1",
     "masters<1"
    ],
    "goal": [
@@ -619,7 +620,7 @@
    "years": 25,
    "weight": 3,
    "reward": {
-    "text": "Mastery. The System reveals a hidden layer of your art.",
+    "text": "Mastery. The System reveals a hidden layer of your manual.",
     "effects": {
      "intelligence": 3,
      "qi": 50,
@@ -636,26 +637,27 @@
   {
    "id": "third_art",
    "name": "Many Paths",
-   "desc": "Learn three arts.",
+   "desc": "Learn three manuals.",
    "if": [
-    "arts>=2",
-    "arts<3"
+    "paths>=2",
+    "paths<3"
    ],
    "goal": [
-    "arts>=3"
+    "paths>=3"
    ],
    "years": 30,
    "weight": 2,
    "reward": {
     "text": "A wide road. The System grants a manual.",
     "effects": {
-     "learnRandom": {
+     "intelligence": 2,
+     "learnPath": {
       "grade": [
        1,
        2
-      ]
-     },
-     "intelligence": 2
+      ],
+      "method": true
+     }
     }
    },
    "fail": {
@@ -756,7 +758,7 @@
    "name": "Break the Bottleneck",
    "desc": "Reach 100% of the qi needed for your realm.",
    "if": [
-    "arts>=1",
+    "paths>=1",
     "qiRatio<1",
     "realm>=1"
    ],

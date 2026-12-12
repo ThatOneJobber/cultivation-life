@@ -216,7 +216,7 @@
   "once": true,
   "if": [
    "!sect",
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {

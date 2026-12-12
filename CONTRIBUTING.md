@@ -77,10 +77,9 @@ Inside an outcome's `"effects"`:
 | `health`, `intelligence`, `luck`, `karma` | Change a stat (kept between 0 and 100). |
 | `qi`, `gold` | Change the amount (never below 0). |
 | `lifespan` | Change how many years the character can live. |
-| `learn` | Teach the player arts: `["blazing_palm"]`. Ids come from `data/techniques.json`. It is equipped automatically if a slot is free. Arts that "choose their reader" may refuse the player. |
-| `learnRandom` | Teach one random art: `{ "grade": [1, 2], "type": "attack" }` (`type` is optional). Great for treasure events. |
+| `learnPath` | Teach a path or method: an id `"blazing_palm"`, a list of ids, `"random"`, or a spec `{ "grade": [1, 2], "type": "attack", "method": true }` (`method: true` only picks methods, `noMethod: true` excludes them). Grades that "choose their reader" may refuse the player. |
 | `battle` | Start a turn-based fight (see **Battles** below). It should be the only thing in an outcome's effects besides `win`/`lose`/`flee` text. |
-| `forget` | Remove arts: `"all"` or `["art_id"]`. Use it when a manual is stolen or sold. |
+| `forgetPath` | Remove paths or methods: `"all"` or `["id"]`. Use it when a manual is stolen or sold. |
 | `items` | Give or take items: `{ "healing_pill": 2 }` gives two, `{ "antidote": -1 }` removes one. Ids come from `data/items.json`. |
 | `setFlags` | List of story flags to set, e.g. `["savedStranger"]`. |
 | `sect` | Join a sect, e.g. `"Azure Cloud Sect"` (names come from `data/sects.json`). You start at its lowest rank. Joining a different sect resets your rank. |
@@ -118,7 +117,7 @@ Armor reduces any negative `health` effect an event deals, so write damage as pl
 | `"rank>=2"` | Sect rank, 0 being the lowest. `"rank>=1"` is also a quick way to say "in a sect and promoted at least once". |
 | `"merit>=100"` | Merit earned with the current sect. |
 | `"root:Fire"` | Spiritual root is Fire. |
-| `"tech:blazing_palm"` | The player knows that art (use `!tech:...` for "does not know"). |
+| `"path:blazing_palm"` | The player holds that path or method (use `!path:...` for "does not"). |
 | `"item:antidote"` | The player owns at least one Antidote. Also `"item:healing_pill>=3"`. Great for "use your item" choices. |
 
 ## Items (`data/items.json`)
@@ -151,8 +150,8 @@ A sect has a `name` (letters, numbers and spaces only), `alignment` (`righteous`
 
 - `merit` is the total merit needed (the first rank needs 0, and each rank needs more than the one before). `minRealm` is the realm index required too.
 - `stipend` is the gold paid every year. `mods` uses the same bonus keys as equipment and apply only while the rank is held. `reward` uses normal effects and is given when promoted.
-- A new sect needs recruiting. Use the **audition** effect in an event outcome: `"audition": "Your Sect"` (or `{ "sect": "Your Sect", "bonus": 0.2 }`). The recruiter judges the player (root, intelligence, luck, arts, realm, karma against the sect's `alignment`, earlier refusals) using `balance.json` `sect.audition`; see `recruiters_visit` in `data/events/sect-life.json`.
-- Joining fills the sect with disciples (`balance.json` `sect.roster`): people of every rank, with realms and arts, who grow, get promoted and die. Their interactions are the `member` actions in `data/people.json`; use `rankGap` (their rank minus yours) in conditions, and `with: { rel: "member" }` in events.
+- A new sect needs recruiting. Use the **audition** effect in an event outcome: `"audition": "Your Sect"` (or `{ "sect": "Your Sect", "bonus": 0.2 }`). The recruiter judges the player (root, intelligence, luck, methods, realm, karma against the sect's `alignment`, earlier refusals) using `balance.json` `sect.audition`; see `recruiters_visit` in `data/events/sect-life.json`.
+- Joining fills the sect with disciples (`balance.json` `sect.roster`): people of every rank, with realms and methods, who grow, get promoted and die. Their interactions are the `member` actions in `data/people.json`; use `rankGap` (their rank minus yours) in conditions, and `with: { rel: "member" }` in events.
 
 A mission is a job from the yearly board (up to `missionsPerYear`, one of them compulsory), with outcomes written just like an event choice:
 
@@ -173,7 +172,7 @@ A mission is a job from the yearly board (up to `missionsPerYear`, one of them c
 
 ## Battles (`data/enemies.json`)
 
-An outcome can start a fight with `battle`. The player's equipped arts become their skills, and the enemy fights with the arts and `moves` listed in `data/enemies.json`:
+An outcome can start a fight with `battle`. The player's paths and methods become their skills, and the enemy fights with the arts and `moves` listed in `data/enemies.json`:
 
 ```json
 { "text": "The wolf lunges.",
@@ -190,7 +189,7 @@ An outcome can start a fight with `battle`. The player's equipped arts become th
 - `{ "kind": "beast", "offset": 0 }` picks the enemy of that kind closest to your realm (plus offset), so one event stays fair from realm 0 to realm 9.
 - Do not put `health` in win or lose effects: battle wounds already carry over to your health.
 - Each enemy may list `loot`, which is paid automatically on a win.
-- Enemy fields: `kind`, `realm`, `hp` and `dmg` (multipliers), `power`, `guard` (0 to 0.6), `arts` (ids from `data/techniques.json`), `moves` (natural attacks: `{ "name": "bites", "mult": 1, "cost": 0, "stun": 0.2, "crit": 0.2, "pierce": true }`) and `intro`.
+- Enemy fields: `kind`, `realm`, `hp` and `dmg` (multipliers), `power`, `guard` (0 to 0.6), `methods` (ids of methods in `data/paths.json`), `moves` (natural attacks: `{ "name": "bites", "mult": 1, "cost": 0, "stun": 0.2, "crit": 0.2, "pierce": true }`) and `intro`.
 - To check the balance after you add an enemy: `node tools/battle-sim.js --kit=good --enemy=your_id`. Aim for about 90% wins for weak foes, 70% for ordinary ones, 50% for elites and 35% for bosses with a character whose arts match their realm.
 
 ## People (`data/people.json`)
@@ -220,7 +219,7 @@ The **Do** tab. `config.perYear` limits how many a player can take per year, `gr
 
 ## Talents (`data/talents.json`)
 
-Each talent has `id`, `name`, `rarity` (common, rare, epic, legendary), `weight`, `desc` and `mods` (the same modifier keys as items). Arts in `data/techniques.json` can carry `"talent": "id"` so only people with that talent can learn or buy them. In conditions use `talent:id`.
+Each talent has `id`, `name`, `rarity` (common, rare, epic, legendary), `weight`, `desc` and `mods` (the same modifier keys as items). Methods in `data/paths.json` can carry `"talent": "id"` so only people with that talent can learn or buy them. In conditions use `talent:id`.
 
 ## Quests (`data/quests.json`)
 
@@ -237,7 +236,7 @@ The age-18 tournament lives in `data/events/tournament.json` (a chain of events 
   "desc": "Live to 100.", "if": ["age>=100"], "reward": 10 }
 ```
 
-- `if` uses the normal conditions, checked after every action. Extra names for achievements: `highest` (best realm this life), `lives` (lives lived), `totalKarma`, `arts` (arts known), `masters` (arts at Master level), `retired`, `alive` (1 or 0), and `cause:old age` (true once dead with a cause of death containing that text). To check a death, add `"alive==0"`.
+- `if` uses the normal conditions, checked after every action. Extra names for achievements: `highest` (best realm this life), `lives` (lives lived), `totalKarma`, `paths` (paths and methods held), `masters` (at the top tier), `retired`, `alive` (1 or 0), and `cause:old age` (true once dead with a cause of death containing that text). To check a death, add `"alive==0"`.
 - `reward` is karma paid once. `hidden: true` shows "???" until it is earned. `cat` groups achievements in the Feats tab.
 - The simulator prints which achievements it never saw unlocked, to catch ones that are impossible or too hard.
 
@@ -258,24 +257,25 @@ The age-18 tournament lives in `data/events/tournament.json` (a chain of events 
 - `requires` lists nodes that must be owned first. `excludes` lists nodes that cannot be owned together (that is how each save commits to one vow).
 - Keep the paths balanced: run `node tools/simulate.js 3000 --path=good`, `--path=evil` and `--path=neutral` and compare the "Reached realm 6+" lines. They should be close, with each path stronger in a different way and each paying a different price.
 
-## Techniques / arts (`data/techniques.json`)
+## Cultivation manuals (`data/paths.json`, `data/skills.json`, `data/skillfx.json`)
+
+Everything a character cultivates is a manual in `data/paths.json`. Kinds: `method` (a lesser manual, no tribulation, may be sold), `base` (a great manual with a tribulation, ethos, optional `evolve`), `evolved`, `hybrid`. `common` is made per character by sects.
 
 ```json
-{ "id": "blazing_palm", "name": "Blazing Palm", "element": "Fire",
-  "desc": "Strikes wreathed in true flame.",
-  "mods": { "power": 14 }, "price": 170, "minRealm": 1 }
+{ "id": "blazing_palm", "name": "Blazing Palm", "kind": "method", "grade": 1, "type": "attack", "sub": "fist",
+  "element": "Fire", "desc": "Strikes wreathed in true flame.", "mods": { "power": 14 }, "price": 170, "minRealm": 1 }
 ```
 
-- `mods` uses the same bonus keys as equipment (`power guard regen qiMult breakBonus luck intelligence`) plus three that arts and gear can both use: `meditation` (extra fraction of qi from meditating), `safety` (lowers the meditation deviation chance, in points, capped at 0.10) and `vitality` (slows old-age health decline, capped at 0.8).
-- `element` (optional) names a spiritual root. The art is stronger (x1.3) for that root and weaker (x0.7) for others.
-- `price` (optional) puts the art in the Market's Manuals list. Arts without a price can only be learned from events, which is how to make rare, special ones. `minRealm` (optional) is the realm index needed to buy it.
-- Every art has a `grade` (1 Yellow, 2 Mystic, 3 Earth, 4 Heaven, 5 Divine, 6 Primordial), a `type` (`cultivation`, `vitality`, `attack`, `defense`, `support`) and a `sub` type (a free word such as `blade`, `healing`, `barrier`, `curse`). Subtypes are used for battles later.
-- Higher grades are stronger, but a cheap low-grade art may have one outstanding number (a gimmick). That is intended: a Yellow art can beat a Heaven art at one job.
-- Only grades 1 to 3 can have a `price`. Grades 5 and 6 must have `chosen`: `{ "chance": 0.2, "if": ["luck>=45"] }`. The art refuses anyone who fails the conditions, and others only get it with that chance (plus a little luck).
-- Cultivators are rare: most mortals are born with no manual and cannot gain qi at all without one. Manuals reach mortals through the events in `data/events/mortal.json` and the birth odds in `data/balance.json` (`techniques.birth`).
-- Players only equip a few at once, so each art needs a clear identity: what kind of life does it suit?
-- To teach an art from an event, add `"learn": ["art_id"]` to an outcome's effects. Look at `data/events/techniques.json` for examples, including one that gives a different art depending on the player's root.
-- Numbers for slots per realm, mastery years and level multipliers are in `data/balance.json` under `techniques`.
+- `config` holds the nine rank names, `tierYears` and `tierRealm` (what each rank asks), `tierMult` (strength per rank), `picks` (skills chosen per rank), `trialRanks` (great manuals face a tribulation at these ranks), `methodYearsMult` (lesser manuals practise more slowly) and `maxPaths` (the cap per life, currently 3).
+- `mods` uses the equipment bonus keys (`power guard regen qiMult breakBonus luck intelligence meditation safety vitality`) and scales with rank. `element` makes a manual stronger for a matching root.
+- `price` lists it in the Market (grades 1 to 3 only). Grades 5 and 6 need `chosen`: `{ "chance": 0.2, "if": ["luck>=45"] }`.
+- `learnPath` teaches one from an event: an id, a list, `"random"`, or `{ "grade": [1, 2], "type": "attack", "method": true }`.
+
+### Skills
+
+`data/skills.json` maps a manual id to its skills: `{ "id": "sword_king_r3a", "name": "...", "tier": 3, "type": "attack", "sub": "blade", "fx": ["keen", "bleed"], "mods": { "power": 2.1 } }`. Every rank needs at least three. `type` decides the core action (attack, defense, vitality, support, cultivation), `sub` tunes it (blade crits, fist stuns, evasion dodges, barrier shields and so on), and `fx` lists riders from `data/skillfx.json`. The numbers of each rider are in `js/battle.js` (the `R` table) and grow with rank and grade. `evolve.needs` lists skill ids that secretly evolve a great manual.
+
+`node tools/gen-skills.js` regenerates the whole file; run it only if you want to throw away hand edits. To add a new effect: add it to `data/skillfx.json`, then to the `R` table in `js/battle.js`, then handle its status in `strike`, `afterHit`, `applySupport` or `tick`.
 
 ## Balance (`data/balance.json` and `data/realms.json`)
 
@@ -305,6 +305,9 @@ Give the follow-up a high `weight` and `once: true` so it shows up reasonably so
 - The game runs with no build step and no dependencies, and that should stay true. Plain JavaScript, no frameworks.
 - `engine.js` and `state.js` must not touch the DOM (so `tools/simulate.js` can run them).
 - Open an issue before a big change so we can agree on the direction.
+
+## Tournament cast
+An event outcome with `"cast": true` makes the tournament cast: `rich`, `bully`, `genius` (rivals), `friend` and `crush` (friends). Use `{rich}`, `{bully.he}`, `{crush.his}` etc. in text, `"castBond": { "friend": 8 }` to change bonds, and `"battle": { "enemy": { "cast": "bully" } }` to fight one. `next` may be a list of ids; one is picked at random. See `data/events/tournament.json`. The bracket is drawn at random: `"tourney": "start"|"draw"|"win"|"lose"` moves the bracket along, scenes are events named `tf_<role>_a/_b` (a fight against a cast member), interludes are `ti_*`, and `"enemy": { "cast": "foe" }` fights whoever was drawn (use `{foe}` in text).
 
 ## Art and audio
 

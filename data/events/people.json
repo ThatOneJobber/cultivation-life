@@ -141,11 +141,12 @@
       "text": "{name} presses an old, hand-copied manual into your hand. \"This was my father's. Take it. Be careful.\"",
       "effects": {
        "karma": 4,
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          1,
          2
-        ]
+        ],
+        "method": true
        }
       },
       "npc": {
@@ -561,7 +562,7 @@
   "minRealm": 0,
   "weight": 5,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1004,13 +1005,14 @@
       },
       "text": "You and {name} spend months deciphering the manual, and both come out wiser.",
       "effects": {
-       "learnRandom": {
+       "intelligence": 1,
+       "learnPath": {
         "grade": [
          1,
          2
-        ]
-       },
-       "intelligence": 1
+        ],
+        "method": true
+       }
       },
       "npc": {
        "bond": [
@@ -1036,11 +1038,11 @@
    {
     "label": "Trade one of your own",
     "if": [
-     "arts>=2"
+     "paths>=2"
     ],
     "outcomes": [
      {
-      "text": "{name} copies out one of your arts in exchange, carefully.",
+      "text": "{name} copies out one of your manuals in exchange, carefully.",
       "effects": {
        "karma": 1
       },
@@ -1780,13 +1782,14 @@
       "chance": 0.5,
       "text": "A manual, copied in {name}'s own hand.",
       "effects": {
-       "learnRandom": {
+       "karma": 2,
+       "learnPath": {
         "grade": [
          2,
          3
-        ]
-       },
-       "karma": 2
+        ],
+        "method": true
+       }
       },
       "npc": {
        "bond": [
@@ -1838,11 +1841,12 @@
       "effects": {
        "karma": 4,
        "intelligence": 3,
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          2,
          3
-        ]
+        ],
+        "method": true
        }
       },
       "npc": {
@@ -3157,7 +3161,7 @@
   "weight": 5,
   "if": [
    "mentors<1",
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {

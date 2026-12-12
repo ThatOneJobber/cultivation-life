@@ -1,9 +1,9 @@
 [
  {
   "id": "tourney_start",
-  "text": "This year the great sects hold their open tournament in the valley below the market town. Every eighteen-year-old with a pulse and a little nerve may enter, and recruiters in robes of every colour sit on the high stand: white and silver, gold, green and fur, and a few in black who say nothing at all. It is your one chance to be seen.",
+  "text": "This year the great sects hold their open tournament in the valley below the market town. Every eighteen-year-old with a pulse and a little nerve may enter, and recruiters in robes of every colour sit on the high stand: white and silver, gold, green and fur, and a few in black who say nothing at all. It is your one chance to be seen. The registration yard is already crowded, and some of the faces in it you know.",
   "minAge": 18,
-  "maxAge": 18,
+  "maxAge": 19,
   "weight": 0,
   "mission": true,
   "choices": [
@@ -11,12 +11,14 @@
     "label": "Enter the tournament",
     "outcomes": [
      {
-      "text": "You give your name to the registrar. Three rounds, single elimination.",
+      "text": "You give your name to the registrar. The bracket will be drawn as the day goes on, and nobody can say how many rounds it will take. Behind you, the line fills with the sort of people who always seem to be in it.",
       "effects": {
        "setFlags": [
         "tourney"
        ],
-       "next": "tourney_r1"
+       "cast": true,
+       "tourney": "start",
+       "next": "tourney_eve"
       }
      }
     ]
@@ -38,8 +40,106 @@
   ]
  },
  {
-  "id": "tourney_r1",
-  "text": "First round. Your opponent is a broad-shouldered farm boy who has clearly been told he will win.",
+  "id": "tourney_eve",
+  "text": "The night before the first bout, the inn yard is full of nervous fighters. {rich} is buying wine for half the room and being loud about it. {bully} sits at the corner table cracking {bully.his} knuckles and looking at you. {friend} waves you over to the quiet end of the bench, and across the yard, {crush} is watching the lanterns and, once, you.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Sit with {friend} and eat a proper meal",
+    "outcomes": [
+     {
+      "text": "You eat, laugh, and sleep better than you expected. {friend} says that whoever you meet tomorrow had better be ready.",
+      "effects": {
+       "health": 2,
+       "castBond": {
+        "friend": 8
+       },
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Go and talk to {crush}",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": {
+       "luck": 0.004
+      },
+      "text": "You speak about nothing for an hour. Neither of you wants it to end. {crush} wishes you luck in a way that sounds like more than luck.",
+      "effects": {
+       "castBond": {
+        "crush": 14
+       },
+       "luck": 1,
+       "tourney": "draw"
+      }
+     },
+     {
+      "text": "You get the words wrong, twice. {crush} is kind about it, which is somehow worse.",
+      "effects": {
+       "castBond": {
+        "crush": 3
+       },
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Face {bully} down",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "intelligence": 0.002
+      },
+      "text": "You hold {bully.his} stare until {bully.he} looks away first. It costs nothing, and it is worth a lot.",
+      "effects": {
+       "castBond": {
+        "bully": -5
+       },
+       "luck": 1,
+       "tourney": "draw"
+      }
+     },
+     {
+      "text": "{bully} laughs, shoves your bowl into your lap and the whole yard sees. You go to bed angry.",
+      "effects": {
+       "castBond": {
+        "bully": -8
+       },
+       "health": -1,
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Drink with {rich} and listen",
+    "outcomes": [
+     {
+      "text": "{rich} lets slip which of the judges can be flattered, and which bouts are rumoured fixed. It is half true, and half useful.",
+      "effects": {
+       "gold": -10,
+       "castBond": {
+        "rich": 8
+       },
+       "intelligence": 1,
+       "tourney": "draw"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tf_bully_a",
+  "text": "The bracket posts your name against {bully}, who strides onto the platform as if the result were already written.",
   "minAge": 18,
   "maxAge": 19,
   "weight": 0,
@@ -53,23 +153,25 @@
       "effects": {
        "battle": {
         "enemy": {
-         "kind": "human",
-         "offset": 0
+         "cast": "foe"
         },
         "canFlee": false,
         "win": {
-         "text": "The crowd roars as your opponent yields.",
+         "text": "{bully} goes down hard, and the stand cheers a name that is not {bully.his}.",
          "effects": {
-          "setFlags": [
-           "t_r1w"
-          ],
-          "next": "tourney_r2"
+          "tourney": "win",
+          "castBond": {
+           "bully": -5
+          }
          }
         },
         "lose": {
-         "text": "You are carried off the platform.",
+         "text": "{bully} stands over you, grinning. \"Next time,\" {bully.he} says, loudly enough for the stand to hear.",
          "effects": {
-          "next": "tourney_end5"
+          "tourney": "lose",
+          "castBond": {
+           "bully": -3
+          }
          }
         }
        }
@@ -80,38 +182,340 @@
   ]
  },
  {
-  "id": "tourney_r2",
-  "text": "Second round. The crowd has grown, and so has the quality of the fighters.",
+  "id": "tf_bully_b",
+  "text": "Before the bout, {bully} finds you in the passage under the stand, with three friends leaning on the wall for company. \"Nobody told you to enter,\" {bully.he} says, and puts a hand on your chest.",
   "minAge": 18,
   "maxAge": 19,
   "weight": 0,
   "mission": true,
   "choices": [
    {
-    "label": "Step into the ring",
+    "label": "Take it, and save it for the ring",
     "outcomes": [
      {
-      "text": "The gong sounds.",
+      "text": "You let the hand fall away. The stand notices who stayed calm.",
       "effects": {
+       "karma": 1,
        "battle": {
         "enemy": {
-         "kind": "human",
-         "offset": 0
+         "cast": "foe"
         },
         "canFlee": false,
         "win": {
-         "text": "The crowd roars as your opponent yields.",
+         "text": "{bully} loses control halfway through and the referee warns {bully.him} twice. You win it clean.",
          "effects": {
-          "setFlags": [
-           "t_r2w"
-          ],
-          "next": "tourney_r3"
+          "tourney": "win",
+          "castBond": {
+           "bully": -6
+          }
          }
         },
         "lose": {
-         "text": "You are carried off the platform.",
+         "text": "{bully} wins, and takes {bully.his} time about it.",
          "effects": {
-          "next": "tourney_end4"
+          "tourney": "lose",
+          "castBond": {
+           "bully": -3
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Shove back first",
+    "outcomes": [
+     {
+      "text": "A shove, a shout, and an official pulling you apart. You are both sent to the ring at once.",
+      "effects": {
+       "karma": -1,
+       "castBond": {
+        "bully": -4
+       },
+       "battle": {
+        "enemy": {
+         "cast": "foe"
+        },
+        "canFlee": false,
+        "win": {
+         "text": "{bully} goes down hard and does not get up for a while.",
+         "effects": {
+          "tourney": "win"
+         }
+        },
+        "lose": {
+         "text": "{bully} wins, and the whole passage hears about it.",
+         "effects": {
+          "tourney": "lose"
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Walk away from the ring",
+    "outcomes": [
+     {
+      "text": "You tell the referee you are withdrawing. {bully} is awarded the bout and the stand jeers all of you equally.",
+      "effects": {
+       "karma": -1,
+       "tourney": "lose"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tf_friend_a",
+  "text": "The bracket lists {friend} on the other side of the sheet from you, and then, as the bout list is read, opposite you. {friend} looks at the board, and then at you, and does not say anything.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Fight in earnest",
+    "outcomes": [
+     {
+      "text": "You bow to each other. It is the kindest thing about the next minute.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "cast": "foe"
+        },
+        "canFlee": false,
+        "win": {
+         "text": "{friend} sits down in the dust and laughs, and offers a hand up all the same. \"You had better win this whole thing now,\" {friend.he} says.",
+         "effects": {
+          "tourney": "win",
+          "castBond": {
+           "friend": 4
+          }
+         }
+        },
+        "lose": {
+         "text": "{friend} helps you to your feet and refuses to let you apologise. \"Go and sit down. I will win it for both of us,\" {friend.he} says.",
+         "effects": {
+          "tourney": "lose",
+          "castBond": {
+           "friend": 6
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Concede and let {friend} through",
+    "outcomes": [
+     {
+      "text": "You raise your hand before the gong. The stand hisses. {friend} is furious, then quiet, then thankful, and the three feelings arrive in that order.",
+      "effects": {
+       "castBond": {
+        "friend": 12
+       },
+       "karma": 2,
+       "tourney": "lose"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Use a dirty trick",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "luck": 0.004
+      },
+      "text": "A pinch of dust in the right place, a knee in the wrong one. You win, and no one sees. {friend} sees.",
+      "effects": {
+       "karma": -3,
+       "castBond": {
+        "friend": -18
+       },
+       "setFlags": [
+        "t_dirty"
+       ],
+       "tourney": "win"
+      }
+     },
+     {
+      "text": "The referee sees it. You are disqualified in front of the whole stand, and {friend} will not meet your eye.",
+      "effects": {
+       "karma": -3,
+       "castBond": {
+        "friend": -18
+       },
+       "tourney": "lose"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tf_friend_b",
+  "text": "\"Of all the people,\" {friend} says, tying back {friend.his} sleeves at the edge of the platform. \"We should have made a pact not to be drawn together.\" The crowd does not care about pacts.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "\"Then let us make it a good one\"",
+    "outcomes": [
+     {
+      "text": "You raise your fists together in the old greeting.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "cast": "foe"
+        },
+        "canFlee": false,
+        "win": {
+         "text": "{friend} grins through a split lip. \"Good. That was a good one,\" {friend.he} says.",
+         "effects": {
+          "tourney": "win",
+          "castBond": {
+           "friend": 5
+          }
+         }
+        },
+        "lose": {
+         "text": "{friend} wins by a hair, and holds your arm up too, as if both of you had won.",
+         "effects": {
+          "tourney": "lose",
+          "castBond": {
+           "friend": 8
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "\"Take it. I owe you\"",
+    "outcomes": [
+     {
+      "text": "You step off the platform. {friend} stares after you, and then accepts it, because refusing would be a worse insult.",
+      "effects": {
+       "castBond": {
+        "friend": 14
+       },
+       "karma": 2,
+       "tourney": "lose"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tf_crush_a",
+  "text": "The bracket matches you with {crush}. A hush goes over the benches near the platform, because everyone in the inn yard last night saw the two of you talking. {crush} bows, slowly, with the ghost of a smile.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Fight honestly",
+    "outcomes": [
+     {
+      "text": "You fight as though no one were watching, which is a lie.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "cast": "foe"
+        },
+        "canFlee": false,
+        "win": {
+         "text": "{crush} laughs as {crush.he} goes down. \"I wanted that to be the real you,\" {crush.he} says, and it was.",
+         "effects": {
+          "tourney": "win",
+          "castBond": {
+           "crush": 8
+          }
+         }
+        },
+        "lose": {
+         "text": "{crush} wins, and then looks at you rather longer than a winner needs to.",
+         "effects": {
+          "tourney": "lose",
+          "castBond": {
+           "crush": 10
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Hold back and let {crush} win",
+    "outcomes": [
+     {
+      "text": "You go through the motions, and everyone sees what you did. {crush} sees it first, and is not as pleased as you had hoped.",
+      "effects": {
+       "castBond": {
+        "crush": -4
+       },
+       "tourney": "lose"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Make a joke to throw {crush} off",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "intelligence": 0.003
+      },
+      "text": "{crush} laughs out loud, drops guard for one breath, and that is all you need. You win, a little ashamed, and {crush} refuses to be angry about it.",
+      "effects": {
+       "castBond": {
+        "crush": 3
+       },
+       "tourney": "win"
+      }
+     },
+     {
+      "text": "The joke lands badly. {crush} narrows {crush.his} eyes, and you have made a real fight of it.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "cast": "foe"
+        },
+        "canFlee": false,
+        "win": {
+         "text": "You win it, but it costs you something with {crush}.",
+         "effects": {
+          "tourney": "win",
+          "castBond": {
+           "crush": -6
+          }
+         }
+        },
+        "lose": {
+         "text": "{crush} wins it, and says nothing at all.",
+         "effects": {
+          "tourney": "lose",
+          "castBond": {
+           "crush": -2
+          }
          }
         }
        }
@@ -122,8 +526,8 @@
   ]
  },
  {
-  "id": "tourney_r3",
-  "text": "The final. The stand falls quiet. Your opponent is the favourite of two different sects.",
+  "id": "tf_crush_b",
+  "text": "{crush} steps onto the platform lighter than anyone you have fought today. You remember what {crush.he} said last night about training alone at dawn, and you realise you did not ask what it meant.",
   "minAge": 18,
   "maxAge": 19,
   "weight": 0,
@@ -137,26 +541,756 @@
       "effects": {
        "battle": {
         "enemy": {
-         "kind": "human",
-         "offset": 0
+         "cast": "foe"
         },
         "canFlee": false,
         "win": {
-         "text": "The crowd roars as your opponent yields.",
+         "text": "{crush} goes down, breathing hard, and gets up smiling. \"Later,\" {crush.he} says, and you are not sure it is about the fight.",
          "effects": {
-          "setFlags": [
-           "t_r3w"
-          ],
-          "next": "tourney_end1"
+          "tourney": "win",
+          "castBond": {
+           "crush": 8
+          }
          }
         },
         "lose": {
-         "text": "You are carried off the platform.",
+         "text": "{crush} bows to you, a little breathless. \"Come and find me after,\" {crush.he} says.",
          "effects": {
-          "next": "tourney_end2"
+          "tourney": "lose",
+          "castBond": {
+           "crush": 8
+          }
          }
         }
        }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tf_rich_a",
+  "text": "A servant in good silk finds you at the water barrel before the bout. {rich} would like a word, and has a cushioned seat set out for the purpose.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Take the purse and promise to lose",
+    "outcomes": [
+     {
+      "text": "You take it. The coins are warm from {rich.his} hand. You walk out and fall over on the first strike, and your conscience is not as quiet as your purse.",
+      "effects": {
+       "gold": 90,
+       "karma": -3,
+       "castBond": {
+        "rich": 10
+       },
+       "setFlags": [
+        "t_bribed"
+       ],
+       "tourney": "lose"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Refuse politely, and fight",
+    "outcomes": [
+     {
+      "text": "{rich} shrugs. \"A pity. I did think you were clever.\" It is not quite a threat.",
+      "effects": {
+       "karma": 1,
+       "castBond": {
+        "rich": -8
+       },
+       "battle": {
+        "enemy": {
+         "cast": "foe"
+        },
+        "canFlee": false,
+        "win": {
+         "text": "{rich} lies flat on the platform, staring at the sky as though it had insulted {rich.him}.",
+         "effects": {
+          "tourney": "win",
+          "castBond": {
+           "rich": -6
+          }
+         }
+        },
+        "lose": {
+         "text": "{rich} stands over you and bows with a flourish that is not entirely mock. \"Nothing personal. Everything is business,\" {rich.he} says.",
+         "effects": {
+          "tourney": "lose",
+          "castBond": {
+           "rich": 2
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Refuse, and say what you think of it",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "intelligence": 0.002
+      },
+      "text": "{rich} goes red, then pale. A few fighters nearby heard every word. Whatever happens today, you will not be forgotten.",
+      "effects": {
+       "karma": 2,
+       "luck": 1,
+       "castBond": {
+        "rich": -15
+       },
+       "battle": {
+        "enemy": {
+         "cast": "foe"
+        },
+        "canFlee": false,
+        "win": {
+         "text": "{rich} goes down in front of {rich.his} own retinue, and the stand roars.",
+         "effects": {
+          "tourney": "win"
+         }
+        },
+        "lose": {
+         "text": "{rich} wins, and the retinue claps with real enthusiasm.",
+         "effects": {
+          "tourney": "lose"
+         }
+        }
+       }
+      }
+     },
+     {
+      "text": "{rich} laughs, and calls for a servant to see you out. Two of the judges look away as you go.",
+      "effects": {
+       "karma": 1,
+       "castBond": {
+        "rich": -15
+       },
+       "battle": {
+        "enemy": {
+         "cast": "foe"
+        },
+        "canFlee": false,
+        "win": {
+         "text": "{rich} loses, and for once has nothing clever to say.",
+         "effects": {
+          "tourney": "win"
+         }
+        },
+        "lose": {
+         "text": "{rich} wins, and the judges do not look away this time.",
+         "effects": {
+          "tourney": "lose"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tf_rich_b",
+  "text": "{rich} comes onto the platform in new lacquered armour, flanked by a retinue that has paid for good seats.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Step into the ring",
+    "outcomes": [
+     {
+      "text": "The gong sounds.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "cast": "foe"
+        },
+        "canFlee": false,
+        "win": {
+         "text": "{rich} lies flat on the platform, staring at the sky as though it had insulted {rich.him}. The stand roars.",
+         "effects": {
+          "tourney": "win",
+          "castBond": {
+           "rich": -6
+          }
+         }
+        },
+        "lose": {
+         "text": "{rich} stands over you and bows with a flourish that is not entirely mock. \"Nothing personal,\" {rich.he} says.",
+         "effects": {
+          "tourney": "lose",
+          "castBond": {
+           "rich": 2
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tf_genius_a",
+  "text": "The final. The stand falls quiet. {genius}, the favourite of two different sects, bows with the unhurried courtesy of someone who has never been surprised.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Step into the ring",
+    "outcomes": [
+     {
+      "text": "The gong sounds.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "cast": "foe"
+        },
+        "canFlee": false,
+        "win": {
+         "text": "The crowd roars as {genius} yields.",
+         "effects": {
+          "tourney": "win",
+          "castBond": {
+           "genius": -4
+          }
+         }
+        },
+        "lose": {
+         "text": "You are carried off the platform, and {genius} walks beside the stretcher with a respectful nod.",
+         "effects": {
+          "tourney": "lose",
+          "castBond": {
+           "genius": 6
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tf_genius_b",
+  "text": "The final. {genius} walks up to you before the gong, and says quietly: \"I have heard about you. Do not hold anything back. I should be insulted if you did.\"",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Give everything",
+    "outcomes": [
+     {
+      "text": "The gong sounds.",
+      "effects": {
+       "battle": {
+        "enemy": {
+         "cast": "foe"
+        },
+        "canFlee": false,
+        "win": {
+         "text": "{genius} bows low from the dust. \"Remember me,\" {genius.he} says, and means it.",
+         "effects": {
+          "tourney": "win",
+          "castBond": {
+           "genius": -3
+          }
+         }
+        },
+        "lose": {
+         "text": "{genius} wins, and presses a hand to {genius.his} chest in respect.",
+         "effects": {
+          "tourney": "lose",
+          "castBond": {
+           "genius": 8
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Swallow a restorative pill first",
+    "outcomes": [
+     {
+      "text": "It burns going down, and your head goes clear.",
+      "effects": {
+       "health": 6,
+       "gold": -15,
+       "battle": {
+        "enemy": {
+         "cast": "foe"
+        },
+        "canFlee": false,
+        "win": {
+         "text": "{genius} yields, breathing hard, and you hear gasps from the stand.",
+         "effects": {
+          "tourney": "win"
+         }
+        },
+        "lose": {
+         "text": "{genius} wins, but narrowly, and it is the pill the crowd talks about.",
+         "effects": {
+          "tourney": "lose"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ti_gang",
+  "text": "Between rounds, in the passage under the stand, three of {bully}'s friends find you.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Stand your ground",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "luck": 0.004
+      },
+      "text": "You do not lift a hand. You do not step back either, and when {friend} turns up with a water-skin and a stare, they go.",
+      "effects": {
+       "castBond": {
+        "friend": 6
+       },
+       "karma": 1,
+       "tourney": "draw"
+      }
+     },
+     {
+      "text": "A shoulder catches you on the way past. It is not a fight, merely a message, and your ribs ache for the rest of the day.",
+      "effects": {
+       "health": -3,
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Slip away through the crowd",
+    "outcomes": [
+     {
+      "text": "You lose them among the food stalls. {crush} presses a roll of clean bandage into your hand, \"in case,\" and is gone before you can answer.",
+      "effects": {
+       "castBond": {
+        "crush": 7
+       },
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Make it clear who you are",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "intelligence": 0.003
+      },
+      "text": "A little qi, a little menace. They think better of it. Word of that will reach the stand.",
+      "effects": {
+       "karma": -1,
+       "luck": 1,
+       "tourney": "draw"
+      }
+     },
+     {
+      "text": "They laugh. Then they stop laughing, and then it is a bad five minutes.",
+      "effects": {
+       "health": -4,
+       "castBond": {
+        "bully": -4
+       },
+       "tourney": "draw"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ti_food",
+  "text": "Bouts run late. A stall at the edge of the field is still frying bread, and {friend} is waiting there with a paper parcel and a worried face.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Share the meal",
+    "outcomes": [
+     {
+      "text": "The bread is hot and cheap and the best thing you have eaten all year. You feel your strength return.",
+      "effects": {
+       "health": 3,
+       "castBond": {
+        "friend": 6
+       },
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Hurry on, no time",
+    "outcomes": [
+     {
+      "text": "You decline, and {friend} nods as if that were exactly what {friend.he} expected.",
+      "effects": {
+       "castBond": {
+        "friend": -2
+       },
+       "tourney": "draw"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ti_bandage",
+  "text": "A bruise is blooming on your shoulder when {crush} appears at your elbow with a jar of salve and a very serious expression.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Let {crush} tend it",
+    "outcomes": [
+     {
+      "text": "{crush}'s hands are quick and careful. Neither of you says much, and the silence is warmer than speaking would have been.",
+      "effects": {
+       "health": 3,
+       "castBond": {
+        "crush": 12
+       },
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Wave it off",
+    "outcomes": [
+     {
+      "text": "You tell {crush} you are fine. It is not true, and {crush.he} knows it.",
+      "effects": {
+       "castBond": {
+        "crush": -3
+       },
+       "tourney": "draw"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ti_rumour",
+  "text": "The benches are full of rumour. Someone says one of the judges favours fighters who fight cleanly. Someone else says the opposite.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Fight clean, regardless",
+    "outcomes": [
+     {
+      "text": "It is simply how you want to win. A judge nods, once, in your direction.",
+      "effects": {
+       "karma": 1,
+       "luck": 1,
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Fight dirty if it comes to it",
+    "outcomes": [
+     {
+      "text": "You note every blind spot in the judges' seating. It might help, and it might not.",
+      "effects": {
+       "karma": -1,
+       "intelligence": 1,
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ignore it entirely",
+    "outcomes": [
+     {
+      "text": "You close your eyes and breathe, and the noise goes away.",
+      "effects": {
+       "health": 2,
+       "tourney": "draw"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ti_rain",
+  "text": "A shower comes off the mountains and the platform turns to slick wet stone. The officials argue about whether to wait.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Use the delay to rest",
+    "outcomes": [
+     {
+      "text": "You find a dry corner and let your qi settle.",
+      "effects": {
+       "health": 3,
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Study the wet stone",
+    "outcomes": [
+     {
+      "text": "You test your footing on the edge of the platform and watch where the others slip.",
+      "effects": {
+       "intelligence": 1,
+       "luck": 1,
+       "tourney": "draw"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ti_master",
+  "text": "An old man in a faded robe watches you from the fence, chewing a reed. \"You stand with your weight too far back,\" he says, to no one in particular.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Listen to him",
+    "outcomes": [
+     {
+      "text": "It is the most useful thing anyone has said all day. You correct your stance, and the old man is gone when you turn to thank him.",
+      "effects": {
+       "intelligence": 2,
+       "luck": 1,
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ignore the old man",
+    "outcomes": [
+     {
+      "text": "You have no time for cranks. Still, you shift your weight a little.",
+      "effects": {
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Give him a few coins",
+    "outcomes": [
+     {
+      "text": "He weighs them and looks pleased. \"The back foot,\" he says, \"and breathe out as you step.\" It helps.",
+      "effects": {
+       "gold": -8,
+       "intelligence": 1,
+       "karma": 1,
+       "tourney": "draw"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ti_bet",
+  "text": "A gambler is taking bets by the east gate, and your name is on his board, at long odds.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Bet on yourself",
+    "outcomes": [
+     {
+      "chance": 0.4,
+      "scale": {
+       "luck": 0.005
+      },
+      "text": "The gambler pays out on the spot, and eyes you with new respect.",
+      "effects": {
+       "gold": 60,
+       "tourney": "draw"
+      }
+     },
+     {
+      "text": "The coins vanish into his coat. It is a cheap price for a good feeling, you tell yourself.",
+      "effects": {
+       "gold": -30,
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it",
+    "outcomes": [
+     {
+      "text": "You keep your coins in your sleeve and your mind on the platform.",
+      "effects": {
+       "tourney": "draw"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ti_crowd",
+  "text": "The stand has begun to chant for a favourite, and it is not you. Someone throws a cabbage in your direction, more from enthusiasm than malice.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Bow to the crowd",
+    "outcomes": [
+     {
+      "text": "A ripple of laughter, and a little warmth. The cabbage is not repeated.",
+      "effects": {
+       "luck": 1,
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pretend not to hear",
+    "outcomes": [
+     {
+      "text": "You stare at the platform and let the noise slide off.",
+      "effects": {
+       "tourney": "draw"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tourney_eve2",
+  "text": "The next bout is the final, at sunset. In the long wait, the whole valley seems to hold its breath. The prodigy in the other half of the bracket, {genius}, is said to have cut through every round without being touched.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Rest quietly",
+    "outcomes": [
+     {
+      "text": "You sit in the shade with your eyes closed, and it helps more than you expected.",
+      "effects": {
+       "health": 4,
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Go over what you have learned",
+    "outcomes": [
+     {
+      "text": "You pick over the bouts of the day, and find an opening you had missed.",
+      "effects": {
+       "intelligence": 1,
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Find {crush} in the crowd",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "luck": 0.003
+      },
+      "text": "{crush} presses your hand once before the herald calls your name. It is not a long moment. It is enough.",
+      "effects": {
+       "castBond": {
+        "crush": 10
+       },
+       "luck": 2,
+       "tourney": "draw"
+      }
+     },
+     {
+      "text": "The crowd swallows you before you find {crush}. You carry on alone.",
+      "effects": {
+       "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Swallow a bitter restorative pill",
+    "outcomes": [
+     {
+      "text": "The pill burns going down, and your head goes clear.",
+      "effects": {
+       "health": 6,
+       "gold": -15,
+       "tourney": "draw"
       }
      }
     ]
@@ -208,6 +1342,28 @@
        "setFlags": [
         "t_finalist"
        ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tourney_end3",
+  "text": "You are beaten in the semi-final, and the recruiters in the stand make a note of the way you took it.",
+  "minAge": 18,
+  "maxAge": 19,
+  "weight": 0,
+  "mission": true,
+  "choices": [
+   {
+    "label": "Hear the offers",
+    "outcomes": [
+     {
+      "text": "The recruiters step down from the stand and gather round.",
+      "effects": {
+       "offers": 3,
+       "gold": 20
       }
      }
     ]

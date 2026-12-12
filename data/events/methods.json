@@ -1,0 +1,261 @@
+[
+ {
+  "id": "scripture_pavilion",
+  "text": "Your sect grants you a day in its Scripture Pavilion. You may study one manual.",
+  "minAge": 14,
+  "weight": 5,
+  "once": true,
+  "if": [
+   "sect"
+  ],
+  "choices": [
+   {
+    "label": "Study the Iron Body Sutra",
+    "outcomes": [
+     {
+      "text": "Weeks of drills harden your body.",
+      "effects": {
+       "learnPath": "iron_body"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Study the Clear Mind Scripture",
+    "outcomes": [
+     {
+      "text": "The words settle your thoughts like still water.",
+      "effects": {
+       "intelligence": 2,
+       "learnPath": "clear_mind"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Study Wind Step",
+    "outcomes": [
+     {
+      "text": "You practice until leaves no longer rustle beneath your feet.",
+      "effects": {
+       "learnPath": "wind_step"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wandering_master",
+  "text": "A traveling master studies you for a long moment. 'Your root has a natural voice,' he says. 'Let me teach you a manual that sings with it.'",
+  "minAge": 15,
+  "minRealm": 1,
+  "weight": 4,
+  "once": true,
+  "choices": [
+   {
+    "label": "Accept his teaching",
+    "outcomes": [
+     {
+      "if": [
+       "root:Fire"
+      ],
+      "text": "He teaches you to wrap your palms in true flame.",
+      "effects": {
+       "qi": 20,
+       "learnPath": "blazing_palm"
+      }
+     },
+     {
+      "if": [
+       "root:Water"
+      ],
+      "text": "He teaches you to let your qi flow like a river.",
+      "effects": {
+       "qi": 20,
+       "learnPath": "flowing_water_heart"
+      }
+     },
+     {
+      "if": [
+       "root:Wood"
+      ],
+      "text": "He teaches you to draw life from the green world.",
+      "effects": {
+       "qi": 20,
+       "learnPath": "verdant_life_art"
+      }
+     },
+     {
+      "if": [
+       "root:Metal"
+      ],
+      "text": "He teaches you a sword intent of cold, clean edges.",
+      "effects": {
+       "qi": 20,
+       "learnPath": "gleaming_edge"
+      }
+     },
+     {
+      "if": [
+       "root:Earth"
+      ],
+      "text": "He teaches you to stand firm as bedrock.",
+      "effects": {
+       "qi": 20,
+       "learnPath": "mountain_foundation"
+      }
+     },
+     {
+      "text": "He pauses, awed. 'A Heavenly root. I have only the oldest art to give you.'",
+      "effects": {
+       "qi": 40,
+       "karma": 2,
+       "learnPath": "void_meditation"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Decline politely",
+    "outcomes": [
+     {
+      "text": "He bows and wanders on. The chance does not return.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ancient_library",
+  "text": "Behind a collapsed wall you find a sealed library. Its door hums with a protective formation.",
+  "minAge": 20,
+  "minRealm": 1,
+  "weight": 2,
+  "once": true,
+  "choices": [
+   {
+    "label": "Break the seal",
+    "outcomes": [
+     {
+      "chance": 0.4,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "The formation yields. Among the dusty scrolls you find an art of perfect stillness.",
+      "effects": {
+       "intelligence": 3,
+       "learnPath": "void_meditation"
+      }
+     },
+     {
+      "text": "The seal's guardian drives you out, bruised.",
+      "effects": {
+       "health": -20
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it sealed",
+    "outcomes": [
+     {
+      "text": "Some doors are better left closed.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thunder_peak",
+  "text": "A mountain peak crackles with endless lightning. Old texts say a manual lies buried in its heart.",
+  "minAge": 25,
+  "minRealm": 2,
+  "weight": 2,
+  "once": true,
+  "choices": [
+   {
+    "label": "Meditate beneath the storm",
+    "outcomes": [
+     {
+      "chance": 0.3,
+      "scale": {
+       "health": 0.004
+      },
+      "text": "Lightning writes its own art across your meridians.",
+      "effects": {
+       "health": -10,
+       "learnPath": "nine_heavens_thunder"
+      }
+     },
+     {
+      "text": "The storm throws you down the slope.",
+      "effects": {
+       "health": -35,
+       "qi": -20
+      }
+     }
+    ]
+   },
+   {
+    "label": "Admire it from afar",
+    "outcomes": [
+     {
+      "text": "A humbling sight.",
+      "effects": {
+       "luck": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "phoenix_feather",
+  "text": "In a hidden grove a single red-gold feather drifts down, warm as a hearth. A phoenix once nested here.",
+  "minAge": 30,
+  "minRealm": 3,
+  "weight": 2,
+  "once": true,
+  "choices": [
+   {
+    "label": "Meditate with the feather",
+    "outcomes": [
+     {
+      "chance": 0.4,
+      "scale": {
+       "luck": 0.004
+      },
+      "text": "You wake with its memory in your bones: an art of flame and renewal.",
+      "effects": {
+       "learnPath": "phoenix_rebirth"
+      }
+     },
+     {
+      "text": "The feather's fire turns on you.",
+      "effects": {
+       "health": -30
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave it where it fell",
+    "outcomes": [
+     {
+      "text": "You let the grove keep its secret.",
+      "effects": {
+       "karma": 2
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

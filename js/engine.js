@@ -3,7 +3,7 @@
    Tunable numbers live in data/balance.json. */
 (function () {
   const G = (globalThis.Game = globalThis.Game || {});
-  const D = G.data, S = G.state, U = G.util, C = G.cond, I = G.items, T = G.tech, X = G.sects, F = G.family;
+  const D = G.data, S = G.state, U = G.util, C = G.cond, I = G.items, PA = G.paths, X = G.sects, F = G.family;
   const B = D.balance;
 
   const NUM_KEYS = ["health", "intelligence", "luck", "karma", "qi", "gold", "lifespan", "merit", "bond"];
@@ -16,7 +16,7 @@
 
   /* ---------- derived numbers ---------- */
   function passiveQi(p) {
-    if (p.age < 6 || !T.hasMethod(p)) return 0; // with no method at all, nothing stirs
+    if (p.age < 6 || !PA.hasMethod(p)) return 0; // with no method at all, nothing stirs
     return Math.round((3 + p.realm * 6) * D.roots[p.root].mult * (1 + eff(p, "intelligence") / 250) * (1 + I.mod(p, "qiMult")));
   }
 
@@ -51,8 +51,8 @@
     return need != null && p.qi >= need;
   }
 
-  const canMeditate = p => p.alive && !p.pending && !p.meditated && p.age >= 3 && T.hasMethod(p);
-  const canSeclude = p => p.alive && !p.pending && p.age >= 6 && !isBreakthroughReady(p) && T.hasMethod(p);
+  const canMeditate = p => p.alive && !p.pending && !p.meditated && p.age >= 3 && PA.hasMethod(p);
+  const canSeclude = p => p.alive && !p.pending && p.age >= 6 && !isBreakthroughReady(p) && PA.hasMethod(p);
 
   // True when a failed breakthrough could kill the character right now.
   const breakthroughIsRisky = p => p.stats.health <= failDamageRange(p)[1];
@@ -163,6 +163,9 @@
   function applyEffects(p, fx, text) {
     fx = fx || {};
     if (fx.meet) G.people.meet(p, fx.meet);
+    if (fx.cast) G.people.makeCast(p);
+    if (fx.tourney) G.tournament.step(p, fx.tourney);
+    if (fx.castBond) G.people.castBond(p, fx.castBond);
     text = G.people.fill(p, text);
     const deltas = {};
     const promoBefore = X.promotion(p);
@@ -175,7 +178,7 @@
       let amount = resolveValue(fx[k], p, k);
       if (k === "karma" && amount) amount = G.karma.flow(amount);
       if (k === "merit" && amount > 0 && p.onMission) amount = Math.max(1, Math.round(amount * B.sect.missionMerit));
-      if (k === "qi" && amount > 0 && !T.hasMethod(p)) amount = 0; // no method, nothing to absorb it
+      if (k === "qi" && amount > 0 && !PA.hasMethod(p)) amount = 0; // no method, nothing to absorb it
       if (k === "health" && amount < 0) amount = -guarded(p, -amount);
       const before = current(p, k);
       setValue(p, k, before + amount);
@@ -191,23 +194,23 @@
     }
     const learned = [];
     const refused = [];
-    const tryLearn = id => {
-      if (!T.def(id) || T.known(p, id)) return;
-      if (!T.chosenBy(p, id)) { refused.push(T.def(id).name); return; }
-      if (T.learn(p, id)) learned.push({ name: T.def(id).name, worn: p.techEquip.includes(id) });
+    const learnOne = pid => {
+      const d = pid && PA.def(pid);
+      if (!d) return;
+      if (PA.has(p, pid)) return;
+      if (!PA.chosenBy(p, pid)) { refused.push(d.name); return; }
+      if (PA.learn(p, pid)) learned.push({ name: d.name + (d.kind === "base" ? " (cultivation manual)" : " (manual)"), worn: true });
+      else refused.push(d.name + " (" + PA.whyNot(p, pid) + ")");
     };
-    if (fx.learn) fx.learn.forEach(tryLearn);
     if (fx.learnPath) {
-      const pid = fx.learnPath === "random" ? G.paths.randomPath(p) : typeof fx.learnPath === "object" ? G.paths.randomPath(p, fx.learnPath) : fx.learnPath;
-      if (pid && G.paths.learn(p, pid)) learned.push({ name: G.paths.def(pid).name + " (cultivation path)", worn: true });
-      else if (pid) refused.push(G.paths.def(pid).name + " (" + G.paths.whyNot(p, pid) + ")");
+      const lp = fx.learnPath;
+      if (Array.isArray(lp)) lp.forEach(learnOne);
+      else learnOne(lp === "random" ? PA.randomPath(p) : typeof lp === "object" ? PA.randomPath(p, lp) : lp);
     }
-    if (fx.learnRandom) { const id = T.randomArt(p, fx.learnRandom); if (id) tryLearn(id); }
     const forgot = [];
-    if (fx.forget) {
-      const ids = fx.forget === "all" ? Object.keys(p.tech) : fx.forget.filter(id => T.known(p, id));
-      ids.forEach(id => { forgot.push(T.def(id).name); delete p.tech[id]; });
-      p.techEquip = p.techEquip.filter(id => T.known(p, id));
+    if (fx.forgetPath) {
+      const ids = fx.forgetPath === "all" ? PA.held(p).filter(e => PA.def(e.id).kind !== "base").map(e => e.id) : fx.forgetPath.filter(id => PA.has(p, id));
+      ids.forEach(id => { forgot.push(PA.def(id).name); p.paths = p.paths.filter(e => e.id !== id && e.origin !== id); });
     }
     if (fx.setFlags) fx.setFlags.forEach(f => (p.flags[f] = p.age));
     if (fx.sect && fx.sect !== p.sect) X.join(p, fx.sect);
@@ -229,18 +232,17 @@
     if (fx.losePartner && p.partner) { family.push(p.partner.name + " is gone"); p.partner = null; p.flags.widowed = p.age; }
     if (fx.npc) G.people.apply(p, fx.npc).forEach(s => family.push(s));
     if (fx.meet && p.withNpc) { const n = G.people.cur(p); if (n) family.push("You meet " + n.name + " (" + G.data.people.relations[n.rel].label.toLowerCase() + ")"); }
-    if (fx.next && p.alive && !fx.die) p.queued = fx.next;
+    if (fx.next && p.alive && !fx.die) p.queued = Array.isArray(fx.next) ? U.pick(fx.next) : fx.next;
     if (fx.die) p.deathCause = fx.die;
 
     const keys = Object.keys(deltas);
     const bad = !!fx.die || forgot.length > 0 || NEG_IS_BAD.some(k => deltas[k] < 0);
     const good = keys.some(k => deltas[k] > 0) || gained.some(g => g.n > 0) || learned.length > 0;
-    if (forgot.length && !good) { /* losing an art is a bad outcome */ }
     const cls = fx.die ? "bad" : bad && !good ? "bad" : good && !bad ? "good" : "";
     const parts = keys.map(k => LABEL[k] + " " + (deltas[k] > 0 ? "+" : "") + deltas[k])
       .concat(gained.map(g => (g.n > 0 ? "+" : "") + g.n + " " + g.name))
       .concat(family)
-      .concat(learned.map(l => "Learned " + l.name + (l.worn ? "" : " (no free slot, see Arts)")))
+      .concat(learned.map(l => "Learned " + l.name))
       .concat(refused.map(n => /\(/.test(n) ? n : n + " did not choose you"))
       .concat(forgot.map(n => "Lost " + n));
     S.addLog(text || "Nothing much happens.", cls, parts.join(", "));
@@ -312,14 +314,14 @@
       ? -Math.round(U.rand(B.oldAge.drainMin, B.oldAge.drainMax) * (1 - I.mod(p, "vitality")))
       : U.rand(B.regen.min, B.regen.max) + Math.round(p.realm * B.regen.perRealm);
     p.stats.health = U.clamp(p.stats.health + change + I.mod(p, "regen"), 0, 100);
-    const ups = T.practice(p, secluded ? B.techniques.practice.seclusion : B.techniques.practice.year);
     G.paths.yearly(p, secluded);
     G.status.yearly(p);
     G.strategies.yearly(p);
+    G.chronicle.yearly(p);
     if (G.raids && !p.pending && !p.raid && p.age >= 14 && U.chance(G.data.dungeons.config.gateChance) && G.raids.eligible(p, true).length) G.raids.start(p, "gate");
     estateYearly(p);
     const ev = p.dutyEvent && p.sect ? eventById(p.dutyEvent) : G.tournament.due(p) ? eventById("tourney_start") : U.chance(eventChance !== undefined ? eventChance : secluded ? B.seclusion.eventChance : B.eventChance) ? pickEvent(p) : null;
-    return { gain, stipend, event: ev, ups };
+    return { gain, stipend, event: ev, ups: [] };
   }
 
   function logLevelUps(ups) {
@@ -364,11 +366,10 @@
   function meditate() {
     const p = S.p;
     if (!p.alive || p.pending || p.meditated) return;
-    if (!T.hasMethod(p)) { S.addLog("You sit and breathe, but without a method of cultivation nothing stirs.", "dim", "You need a manual first"); S.save(); return; }
+    if (!PA.hasMethod(p)) { S.addLog("You sit and breathe, but without a manual of cultivation nothing stirs.", "dim", "You need a manual or path first"); S.save(); return; }
     p.meditated = true;
     const gain = Math.round((passiveQi(p) * 2 + U.rand(5, 15)) * (1 + I.mod(p, "meditation")));
     const risk = Math.max(0, B.meditation.riskChance - I.mod(p, "safety"));
-    logLevelUps(T.practice(p, B.techniques.practice.meditate));
     if (U.chance(risk)) {
       const dmg = U.rand(B.meditation.riskDamageMin, B.meditation.riskDamageMax), half = Math.round(gain / 2);
       p.qi += half; p.stats.health = U.clamp(p.stats.health - dmg, 0, 100);
@@ -530,14 +531,12 @@
     const chance = breakChance(p);
     if (pill) I.add(p, pill.id, -1);
     if (U.random() < chance) {
-      const slotsBefore = T.slots(p);
       p.realm++; p.highest = Math.max(p.highest, p.realm); p.qi = 0;
       const bonus = D.realms[p.realm].life, heal = B.breakthrough.successHeal;
       p.lifespan += bonus;
       if (heal) p.stats.health = U.clamp(p.stats.health + heal, 0, 100);
       S.addLog("BREAKTHROUGH! You ascend to " + D.realms[p.realm].name + "!" + (pill ? " (" + pill.name + " aided you)" : ""), "good",
         "Lifespan +" + bonus + (heal ? ", Health +" + heal : ""));
-      if (T.slots(p) > slotsBefore) S.addLog("Your understanding deepens: you can now hold " + T.slots(p) + " arts.", "good", "Open the Arts tab to equip");
     } else {
       const b = B.breakthrough, fr = failDamageRange(p);
       const dmg = guarded(p, U.rand(fr[0], fr[1]));
@@ -572,7 +571,8 @@
   }
 
   /* ---------- cultivation paths ---------- */
-  const canBuyPath = (p, id) => { const d = G.paths.def(id); return !!d && p.alive && !p.pending && d.kind === "base" && d.grade <= G.data.paths.config.shopMaxGrade && p.gold >= d.price && p.realm >= 1 && !G.paths.whyNot(p, id); };
+  // Great paths are sold by grade; common methods are cheap manuals. Nobody sells either to a bare mortal.
+  const canBuyPath = (p, id) => { const d = G.paths.def(id); return !!d && p.alive && !p.pending && (d.kind === "base" ? d.grade <= G.data.paths.config.shopMaxGrade : d.kind === "method") && d.price > 0 && p.gold >= d.price && (p.realm >= 1 || G.paths.count(p) > 0) && p.realm >= (d.minRealm || 0) && !G.paths.whyNot(p, id); };
   function buyPath(id) {
     const p = S.p, d = G.paths.def(id);
     if (!canBuyPath(p, id)) return;
@@ -653,33 +653,6 @@
     S.save();
   }
 
-  /* ---------- techniques ---------- */
-  function equipTechnique(id) {
-    const p = S.p;
-    if (!p.alive || !T.equip(p, id)) return;
-    S.addLog("You settle into the " + T.def(id).name + ".", "dim");
-    S.save();
-  }
-
-  function unequipTechnique(id) {
-    const p = S.p;
-    if (!p.alive || !T.unequip(p, id)) return;
-    S.addLog("You set aside the " + T.def(id).name + ".", "dim");
-    S.save();
-  }
-
-  const canBuyTechnique = (p, d) => !!d && p.alive && !p.pending && d.price > 0 && p.gold >= T.price(d) &&
-    !T.known(p, d.id) && p.realm >= (d.minRealm || 0) && (p.realm >= 1 || Object.keys(p.tech).length > 0); // nobody sells manuals to a bare mortal
-
-  function buyTechnique(id) {
-    const p = S.p, d = T.def(id);
-    if (!canBuyTechnique(p, d)) return;
-    p.gold -= T.price(d);
-    T.learn(p, id);
-    S.addLog("You buy and study the " + d.name + " manual.", "good", "Gold -" + T.price(d) + (p.techEquip.includes(id) ? "" : ", no free slot (see Arts)"));
-    S.save();
-  }
-
   /* ---------- death ---------- */
   function deathCause(p) {
     if (p.deathCause) return p.deathCause;
@@ -718,7 +691,6 @@
     finishBattle, battleAct, battleAuto, passiveQi, breakChance, breakCap, canMeditate, failDamageRange, bestPill, isBreakthroughReady, breakthroughIsRisky, canSeclude, eventById, eligibleEvents,
     ageUp, seclude, meditate, choose, social, activity, breakthrough, checkDeath, retire,
     useItem, equipItem, unequipSlot, buyItem, canBuy,
-    equipTechnique, unequipTechnique, buyTechnique, canBuyTechnique,
     refineItem, sellItem, equipBest,
     strategyToggle: id => { const p = S.p; if (!p.alive || p.pending) return; if (G.strategies.equipped(p).includes(id)) G.strategies.unequip(p, id); else G.strategies.equip(p, id); S.save(); },
     skillToggle: id => { const p = S.p; if (!p.alive) return; G.strategies.toggleSkill(p, id); S.save(); },

@@ -437,9 +437,7 @@
       "effects": {
        "gold": -10,
        "intelligence": 2,
-       "learn": [
-        "wind_step"
-       ]
+       "learnPath": "wind_step"
       }
      },
      {
@@ -475,7 +473,7 @@
    }
   ],
   "if": [
-   "arts>=1"
+   "paths>=1"
   ]
  },
  {

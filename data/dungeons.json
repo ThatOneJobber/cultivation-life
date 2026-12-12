@@ -246,14 +246,14 @@
      300,
      600
     ],
-    "learnRandom": {
+    "items": {
+     "greater_qi_pill": 1
+    },
+    "learnPath": {
      "grade": [
       2,
       3
      ]
-    },
-    "items": {
-     "greater_qi_pill": 1
     }
    },
    "status": null,
@@ -548,7 +548,7 @@
      900
     ],
     "intelligence": 3,
-    "learnRandom": {
+    "learnPath": {
      "grade": [
       2,
       3

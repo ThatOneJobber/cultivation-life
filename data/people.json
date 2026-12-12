@@ -333,11 +333,12 @@
        },
        "text": "{name} considers you for a long time, then takes down an old, much-copied scroll.",
        "effects": {
-        "learnRandom": {
+        "learnPath": {
          "grade": [
           1,
           2
-         ]
+         ],
+         "method": true
         }
        },
        "npc": {
@@ -488,11 +489,12 @@
        },
        "text": "{name} considers you for a long time, then takes down an old, much-copied scroll.",
        "effects": {
-        "learnRandom": {
+        "learnPath": {
          "grade": [
           1,
           2
-         ]
+         ],
+         "method": true
         }
        },
        "npc": {
@@ -670,10 +672,10 @@
      "id": "teach",
      "label": "Teach {name} what you know",
      "if": [
-      "arts>=1",
+      "paths>=1",
       "!npc:cultivator"
      ],
-     "desc": "Share an art with them.",
+     "desc": "Share a manual with them.",
      "outcomes": [
       {
        "text": "You go over your techniques with {name}, patiently.",
@@ -692,13 +694,13 @@
     },
     {
      "id": "teach_cult",
-     "label": "Share an art with {name}",
+     "label": "Share a manual with {name}",
      "if": [
-      "arts>=1",
+      "paths>=1",
       "npc:cultivator",
-      "npcArts<3"
+      "npcMethods<3"
      ],
-     "desc": "They learn one of your arts.",
+     "desc": "They learn one of your manuals.",
      "outcomes": [
       {
        "text": "You trade insights, and {name} learns something new from you.",
@@ -790,7 +792,7 @@
      "label": "Share your insights",
      "if": [
       "!npc:cultivator",
-      "arts>=1"
+      "paths>=1"
      ],
      "outcomes": [
       {
@@ -956,9 +958,9 @@
     },
     {
      "id": "teach",
-     "label": "Teach {name} an art",
+     "label": "Teach {name} a manual",
      "if": [
-      "arts>=1"
+      "paths>=1"
      ],
      "outcomes": [
       {
@@ -1249,10 +1251,10 @@
      "id": "teach",
      "label": "Teach {name} what you know",
      "if": [
-      "arts>=1",
+      "paths>=1",
       "!npc:cultivator"
      ],
-     "desc": "Share an art with them.",
+     "desc": "Share a manual with them.",
      "outcomes": [
       {
        "text": "You go over your techniques with {name}, patiently.",
@@ -1271,13 +1273,13 @@
     },
     {
      "id": "teach_cult",
-     "label": "Share an art with {name}",
+     "label": "Share a manual with {name}",
      "if": [
-      "arts>=1",
+      "paths>=1",
       "npc:cultivator",
-      "npcArts<3"
+      "npcMethods<3"
      ],
-     "desc": "They learn one of your arts.",
+     "desc": "They learn one of your manuals.",
      "outcomes": [
       {
        "text": "You trade insights, and {name} learns something new from you.",
@@ -1618,11 +1620,12 @@
        },
        "text": "{name} hesitates, then fetches a worn volume. \"Do not waste it.\"",
        "effects": {
-        "learnRandom": {
+        "learnPath": {
          "grade": [
           2,
           3
-         ]
+         ],
+         "method": true
         }
        },
        "npc": {
@@ -1969,7 +1972,7 @@
     },
     {
      "id": "arts",
-     "label": "Ask about {name}'s arts",
+     "label": "Ask about {name}'s manuals",
      "if": [
       "rankGap>=1",
       "npcBond>=45"
@@ -1983,11 +1986,12 @@
        },
        "text": "After a long talk, {name} lends you a worn copy of a manual.",
        "effects": {
-        "learnRandom": {
+        "learnPath": {
          "grade": [
           1,
           3
-         ]
+         ],
+         "method": true
         }
        },
        "npc": {

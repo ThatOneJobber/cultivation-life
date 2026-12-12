@@ -1,6 +1,6 @@
 /* People: the family, friends, rivals, mentors and pets who share your life. No DOM access.
 
-   p.people     [{ id, rel, name, gender, age, lifespan, bond 0-100, cultivator, realm, arts[], trait,
+   p.people     [{ id, rel, name, gender, age, lifespan, bond 0-100, cultivator, realm, methods[], trait,
                    level, species, flags, seen }]  everyone except the partner and children
    p.nextNpc    counter for ids
    p.social     social actions used this year (limit: data/people.json config.actionsPerYear)
@@ -28,20 +28,11 @@
   const mortalLife = () => U.rand(60, 82);
   const cultLife = realm => U.rand(100, 130) + realm * 35;
 
-  // A cultivator NPC knows a couple of arts fit for their realm.
-  function randomArts(realm) {
-    const top = Math.min(4, 1 + Math.floor(realm / 2) + (realm ? 1 : 0));
-    const pool = G.tech.all().filter(d => d.grade <= top && !d.chosen && !d.talent);
-    const arts = [];
-    for (let i = 0; i < (realm >= 3 ? 3 : realm >= 1 ? 2 : 1) && pool.length; i++) {
-      const d = U.pick(pool);
-      if (!arts.includes(d.id)) arts.push(d.id);
-    }
-    return arts;
-  }
+  // A cultivator NPC follows a couple of methods fit for their realm.
+  const randomArts = realm => G.paths.npcMethods(realm);
 
   /* ---------- creating people ---------- */
-  // o: gender, name, age, bond, cultivator, realm, arts, species
+  // o: gender, name, age, bond, cultivator, realm, methods, species
   function make(p, rel, o) {
     o = o || {};
     ensure(p);
@@ -56,7 +47,7 @@
       age: o.age !== undefined ? o.age : pet ? U.rand(0, 2) : p.age + U.rand(-4, 6),
       lifespan: pet ? U.rand(sp.lifespan[0], sp.lifespan[1]) : cult ? cultLife(realm) : mortalLife(),
       bond: o.bond !== undefined ? o.bond : pet ? U.rand(30, 45) : rel === "rival" ? U.rand(10, 25) : U.rand(30, 50),
-      cultivator: cult, realm, arts: cult ? (o.arts || randomArts(realm)) : [],
+      cultivator: cult, realm, methods: cult ? (o.methods || randomArts(realm)) : [],
       trait: U.pick(P().traits), level: 0, flags: {}, seen: p.age
     };
     if (pet) { npc.species = sp.id; npc.level = 0; }
@@ -78,13 +69,41 @@
     return npc;
   }
 
+  /* ---------- the tournament cast ---------- */
+  // Rivals and friends who turn up at the tournament: made once, kept as people in your life.
+  const CAST = {
+    rich:   { rel: "rival", bond: [5, 15], realm: 0, label: "the rich kid" },
+    bully:  { rel: "rival", bond: [5, 15], realm: 0, label: "the bully" },
+    genius: { rel: "rival", bond: [10, 25], realm: 1, label: "the prodigy" },
+    friend: { rel: "friend", bond: [40, 55], realm: 0, label: "your friend" },
+    crush:  { rel: "friend", bond: [38, 50], realm: 0, label: "someone you can't stop noticing" }
+  };
+  function makeCast(p) {
+    ensure(p);
+    const out = {};
+    Object.keys(CAST).forEach(role => {
+      const c = CAST[role];
+      const gender = role === "crush" ? (p.gender === "female" ? "male" : "female") : undefined;
+      const n = make(p, c.rel, { cultivator: true, realm: c.realm, gender, age: Math.max(16, p.age + U.rand(-1, 2)), bond: U.rand(c.bond[0], c.bond[1]) });
+      n.flags.cast = role;
+      if (role === "crush") n.flags.crush = true;
+      out[role] = n.id;
+    });
+    p.cast = out;
+    return out;
+  }
+  const castNpc = (p, role) => (p.cast && p.cast[role] ? get(p, p.cast[role]) : null);
+  function castBond(p, deltas) {
+    Object.keys(deltas || {}).forEach(role => { const n = castNpc(p, role); if (n) n.bond = U.clamp(n.bond + deltas[role], 0, 100); });
+  }
+
   // Family you are born into. `bg` is the background chosen for this life.
   function birthFamily(p, clan, art) {
     ensure(p);
     const bond = () => U.rand(cfg().parentBond[0], cfg().parentBond[1]);
     ["father", "mother"].forEach(rel => {
       const cult = clan && (rel === "father" ? U.chance(0.6) : U.chance(0.5));
-      make(p, rel, { cultivator: cult, realm: cult ? 1 : 0, age: p.age + U.rand(19, 34), bond: bond(), arts: cult ? (art ? [art] : undefined) : undefined });
+      make(p, rel, { cultivator: cult, realm: cult ? 1 : 0, age: p.age + U.rand(19, 34), bond: bond(), methods: cult ? (art ? [art] : undefined) : undefined });
     });
     const w = cfg().siblingWeights;
     let r = U.random() * w.reduce((a, b) => a + b, 0), n = 0;
@@ -108,9 +127,9 @@
     const out = [];
     if (p.partner) {
       const pt = p.partner;
-      out.push({ id: "partner", rel: "partner", name: pt.name, gender: pt.gender || "other", age: pt.age, lifespan: pt.lifespan, bond: pt.bond, cultivator: !!pt.cultivator, realm: pt.cultivator ? p.realm : 0, arts: [], trait: pt.trait, level: 0, flags: pt.flags || {}, virtual: true, pt });
+      out.push({ id: "partner", rel: "partner", name: pt.name, gender: pt.gender || "other", age: pt.age, lifespan: pt.lifespan, bond: pt.bond, cultivator: !!pt.cultivator, realm: pt.cultivator ? p.realm : 0, methods: [], trait: pt.trait, level: 0, flags: pt.flags || {}, virtual: true, pt });
     }
-    p.children.forEach((c, i) => out.push({ id: "child:" + i, rel: "child", name: c.name, gender: c.gender || "other", age: p.age - c.born, lifespan: 80, bond: c.bond, cultivator: false, realm: 0, arts: [], trait: c.trait, level: 0, talent: c.talent, flags: c.flags || {}, virtual: true, child: c }));
+    p.children.forEach((c, i) => out.push({ id: "child:" + i, rel: "child", name: c.name, gender: c.gender || "other", age: p.age - c.born, lifespan: 80, bond: c.bond, cultivator: false, realm: 0, methods: [], trait: c.trait, level: 0, talent: c.talent, flags: c.flags || {}, virtual: true, child: c }));
     return out;
   }
   const list = p => (p.people || []).concat(virtuals(p));
@@ -130,12 +149,17 @@
   function fill(p, s) {
     if (typeof s !== "string" || s.indexOf("{") < 0) return s;
     const n = cur(p), pr = PRON[(n && n.gender) || "other"];
+    if (p.cast) s = s.replace(/\{(rich|bully|friend|crush|genius|foe)(?:\.(he|him|his))?\}/g, (m, role, w) => {
+      const c = castNpc(p, role === "foe" ? p.castFoe : role);
+      if (!c) return w ? PRON.other[["he", "him", "his"].indexOf(w)] : "someone";
+      return w ? PRON[c.gender || "other"][["he", "him", "his"].indexOf(w)] : c.name;
+    });
     return s.replace(/\{name\}/g, n ? n.name : "someone").replace(/\{he\}/g, pr[0]).replace(/\{him\}/g, pr[1]).replace(/\{his\}/g, pr[2])
       .replace(/\{Rel\}/g, n ? P().relations[n.rel].label.toLowerCase() : "someone");
   }
 
   const COUNTS = { friends: "friend", rivals: "rival", pets: "pet", siblings: "sibling", mentors: "mentor" };
-  const NPC_NUMS = ["npcAge", "npcBond", "npcRealm", "npcLevel", "npcArts", "npcTalent"];
+  const NPC_NUMS = ["npcAge", "npcBond", "npcRealm", "npcLevel", "npcMethods", "npcTalent"];
   const COUNT_NAMES = Object.keys(COUNTS).concat(["parentsAlive", "npcs"]);
 
   function value(p, name) {
@@ -149,7 +173,7 @@
       case "npcBond": return n.bond;
       case "npcRealm": return n.realm;
       case "npcLevel": return n.level || 0;
-      case "npcArts": return (n.arts || []).length;
+      case "npcMethods": return (n.methods || []).length;
       case "npcTalent": return n.talent || 0;
       case "npcRank": return n.rank || 0;
       case "rankGap": return n.rel === "member" ? (n.rank || 0) - G.sects.rank(p) : 0;
@@ -203,7 +227,7 @@
     p.people.forEach(n => {
       if (n.cultivator && n.rel !== "pet" && n.rel !== "member" && n.realm < D.realms.length - 2 && n.realm <= p.realm + 1 && U.chance(cfg().npcGrowth + (n.rel === "rival" ? 0.015 : 0))) {
         n.realm++; n.lifespan += D.realms[n.realm].life;
-        if (n.arts.length < 3 && U.chance(0.5)) n.arts = n.arts.concat(randomArts(n.realm).filter(a => !n.arts.includes(a)).slice(0, 1));
+        if (n.methods.length < 3 && U.chance(0.5)) n.methods = n.methods.concat(randomArts(n.realm).filter(a => !n.methods.includes(a)).slice(0, 1));
         if (n.rel === "rival" || n.rel === "friend" || n.rel === "mentor") out.push({ text: n.name + " (" + P().relations[n.rel].label.toLowerCase() + ") breaks through to " + D.realms[n.realm].name + ".", cls: n.rel === "rival" ? "dim" : "good" });
       }
       if ((n.rel === "friend" || n.rel === "sibling") && p.age - (n.seen || 0) >= cfg().driftYears && n.bond > 20 && U.chance(0.35)) n.bond--;
@@ -250,7 +274,7 @@
       if (n.rank < sect.ranks.length - 1 && U.chance(rc.promoteChance * (n.rank >= 4 ? 0.3 : 1))) {
         n.rank++; n.realm = Math.max(n.realm, Math.min(D.realms.length - 1, sect.ranks[n.rank].minRealm));
         n.lifespan = Math.max(n.lifespan, n.age + 30 + n.realm * 20);
-        if (n.arts.length < 3) n.arts = n.arts.concat(randomArts(n.realm).filter(a => !n.arts.includes(a)).slice(0, 1));
+        if (n.methods.length < 3) n.methods = n.methods.concat(randomArts(n.realm).filter(a => !n.methods.includes(a)).slice(0, 1));
         if (n.bond >= 40) out.push({ text: n.name + " has been promoted to " + sect.ranks[n.rank].name + ".", cls: "dim" });
       }
       if (n.flags.backer && n.bond >= 40) merit += U.rand(rc.backerMerit[0], rc.backerMerit[1]);
@@ -288,7 +312,7 @@
     if (bondD) { const b = n.bond; n.bond = U.clamp(b + bondD, 0, 100); if (n.bond !== b) parts.push(n.name + " bond " + (n.bond - b > 0 ? "+" : "") + (n.bond - b)); }
     if (ops.level) { n.level = U.clamp((n.level || 0) + ops.level, 0, 10); parts.push(n.name + " grows stronger"); }
     if (ops.realm && n.cultivator) { n.realm = U.clamp(n.realm + ops.realm, 0, D.realms.length - 1); parts.push(n.name + (ops.realm > 0 ? " advances" : " is set back") + " (" + D.realms[n.realm].name + ")"); }
-    if (ops.cultivator && !n.cultivator) { n.cultivator = true; n.realm = Math.max(1, n.realm); n.arts = randomArts(n.realm); n.lifespan += 60; parts.push(n.name + " begins to cultivate"); }
+    if (ops.cultivator && !n.cultivator) { n.cultivator = true; n.realm = Math.max(1, n.realm); n.methods = randomArts(n.realm); n.lifespan += 60; parts.push(n.name + " begins to cultivate"); }
     if (ops.rel) { n.rel = ops.rel; parts.push(n.name + " is now your " + P().relations[ops.rel].label.toLowerCase()); }
     if (ops.marry && !p.partner) {
       p.partner = { name: n.name, bond: Math.max(60, n.bond), cultivator: !!n.cultivator, age: n.age, lifespan: n.lifespan, gender: n.gender, trait: n.trait, flags: n.flags || {} };
@@ -299,8 +323,8 @@
     }
     if (ops.setFlags) ops.setFlags.forEach(f => (n.flags[f] = p.age));
     if (ops.teach && n.cultivator) {
-      const mine = Object.keys(p.tech).filter(id => !G.data.balance.techniques.starter.includes(id) && !n.arts.includes(id));
-      if (mine.length && n.arts.length < 3) { const id = U.pick(mine); n.arts.push(id); parts.push(n.name + " learns " + G.tech.def(id).name); }
+      const mine = G.paths.held(p).map(e => e.id).filter(id => G.paths.isMethod(G.paths.def(id)) && G.paths.def(id).kind === "method" && !n.methods.includes(id));
+      if (mine.length && n.methods.length < 3) { const id = U.pick(mine); n.methods.push(id); parts.push(n.name + " learns " + G.paths.def(id).name); }
     }
     n.seen = p.age;
     if (ops.die || ops.leave) {
@@ -349,14 +373,14 @@
   }
 
   // A fighter definition for battles against this person (see battle.js).
-  function fightDef(p) {
-    const n = cur(p);
+  function fightDef(p, who) {
+    const n = who || cur(p);
     if (!n) return null;
     const realm = n.cultivator ? n.realm : 0;
     return { id: "npc", npc: true, name: n.name, kind: "person", realm, hp: 1, dmg: 0.55 + 0.2 * realm, power: realm * 2, luck: 15,
-      arts: n.cultivator ? n.arts.slice() : [], moves: [], intro: n.name + " faces you." };
+      methods: n.cultivator ? n.methods.slice() : [], moves: [], intro: n.name + " faces you.", id_npc: n.id };
   }
 
-  G.people = { ensure, make, meet, birthFamily, heirFamily, list, get, cur, ofRel, groups, any, members, sectRoster, clearRoster, fill, value, test, npcArgOk, mod, yearly, apply, candidates, bindEvent, actions, budget, fightDef,
+  G.people = { ensure, make, meet, birthFamily, heirFamily, list, get, cur, ofRel, groups, any, members, sectRoster, clearRoster, fill, makeCast, castNpc, castBond, CAST, value, test, npcArgOk, mod, yearly, apply, candidates, bindEvent, actions, budget, fightDef,
     NPC_NUMS, COUNT_NAMES, PRON };
 })();

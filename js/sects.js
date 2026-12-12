@@ -32,7 +32,7 @@
   // Joining (or switching) always starts at the bottom.
   function join(p, name) {
     p.sect = name; p.sectRank = 0; p.merit = 0; p.board = null; p.contract = null; p.negotiate = null;
-    if (!p.flags.personalManual) { p.flags.personalManual = p.age; const m = G.tech.makeCommon(p); G.tech.learn(p, m.id); G.state.addLog("A sect elder presents you with a common manual written for you alone: " + m.name + ".", "good", G.items.modText(m.mods)); }
+    if (!p.flags.personalManual) { p.flags.personalManual = p.age; const m = G.paths.makeCommon(p); G.state.addLog("A sect elder presents you with a common manual written for you alone: " + m.name + ".", "good", G.items.modText(m.mods)); }
     if (G.people) G.people.sectRoster(p);
   }
   function leave(p) {
@@ -47,9 +47,9 @@
   function audition(p, name) {
     const a = G.data.balance.sect.audition, s = def(name), C = G.cond, why = [];
     let c = a.base + (G.data.roots[p.root].mult - 1) * a.root + C.value(p, "intelligence") * a.intelligence + C.value(p, "luck") * a.luck;
-    const arts = Math.min(3, Object.keys(p.tech).filter(id => !G.data.balance.techniques.starter.includes(id)).length);
+    const arts = Math.min(3, G.paths.count(p));
     c += arts * a.art + p.realm * a.realm;
-    if (!G.tech.equipped(p).length) { c -= 0.15; why.push("no method of cultivation"); }
+    if (!G.paths.hasMethod(p)) { c -= 0.15; why.push("no manual of cultivation"); }
     const k = C.value(p, "karma");
     if (s.alignment === "righteous") { if (k >= 50) c += a.aligned; else { c += a.misaligned; why.push("a stained reputation"); } }
     else if (s.alignment === "demonic") { if (k <= 45) c += a.aligned; else { c += a.misaligned / 2; why.push("a soft heart"); } }

@@ -73,8 +73,7 @@
     const tal = [];
     mine.talents.concat(yours.talents).forEach(id => { if (!tal.includes(id) && U.chance(0.45) && tal.length < 3) tal.push(id); });
     if (tal.length) notes.push("born with " + tal.length + " inherited talent" + (tal.length > 1 ? "s" : ""));
-    const art = p.partner && p.partner.art && U.chance(0.3) ? p.partner.art : null;
-    const child = { name: U.pick(D.flavor.childNames), born: p.age, root, talent: U.clamp(Math.round(talent), 1, 100), bond: 50, gifts: { intelligence: U.clamp(Math.round(intelligence), 5, 100), luck: U.clamp(Math.round(luck), 5, 100) }, talents: tal, note: notes.join(", "), art };
+    const child = { name: U.pick(D.flavor.childNames), born: p.age, root, talent: U.clamp(Math.round(talent), 1, 100), bond: 50, gifts: { intelligence: U.clamp(Math.round(intelligence), 5, 100), luck: U.clamp(Math.round(luck), 5, 100) }, talents: tal, note: notes.join(", ") };
     p.children.push(child);
     return child;
   }
@@ -103,21 +102,15 @@
 
   // Everything an heir could inherit from this life.
   function legacy(p) {
-    let art = null, best = -1;
-    Object.keys(p.tech).forEach(id => {
-      if (D.balance.techniques.starter.includes(id)) return;
-      const lv = G.tech.grade(id) * 10 + G.tech.level(p, id); // finest grade first, then mastery
-      if (lv > best) { best = lv; art = id; }
-    });
     // A parent who retires on their own hands down their finest piece of equipment too.
     let item = null, price = -1;
     if (p.retired) I_equipped(p).forEach(d => { const v = (d.price || 0) + (d.mods ? Object.values(d.mods).reduce((a, b) => a + Math.abs(b), 0) * 100 : 0); if (v > price) { price = v; item = d.id; } });
-    const bestPath = G.paths.held(p).slice().sort((a, b) => b.tier - a.tier || b.years - a.years)[0];
+    const bestMethod = G.paths.held(p).filter(e => (G.paths.def(e.id) || {}).kind === "method").sort((a, b) => G.paths.def(b.id).grade - G.paths.def(a.id).grade || b.tier - a.tier)[0];
+    const bestPath = G.paths.held(p).filter(e => (G.paths.def(e.id) || {}).kind !== "method" && (G.paths.def(e.id) || {}).kind !== "common").slice().sort((a, b) => b.tier - a.tier || b.years - a.years)[0];
     return {
-      path: bestPath ? bestPath.origin : null,
-      parent: p.name, generation: p.generation || 1, gold: p.gold, art, item, age: p.age,
+      path: bestPath ? bestPath.origin : null, method: bestMethod ? bestMethod.id : null,
+      parent: p.name, generation: p.generation || 1, gold: p.gold, item, age: p.age,
       partner: p.partner ? { name: p.partner.name, age: p.partner.age, lifespan: p.partner.lifespan, cultivator: !!p.partner.cultivator, gender: p.partner.gender } : null,
-      art_def: art && G.tech.def(art) && G.tech.def(art).personal ? G.tech.def(art) : null,
       children: p.children.map(c => c.name), talents: (p.talents || []).slice()
     };
   }

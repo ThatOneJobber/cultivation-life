@@ -10,7 +10,7 @@ const opt = (k, d) => { const a = args.find(x => x.startsWith("--" + k + "=")); 
 const N = parseInt(opt("n", "300"), 10), seed = parseInt(opt("seed", "1"), 10), kit = opt("kit", "basic"), health = parseInt(opt("health", "80"), 10), only = opt("enemy", null);
 const ctx = vm.createContext({ console, Math });
 vm.runInContext("globalThis.Game = {}", ctx);
-for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/techniques.js", "js/sects.js", "js/family.js", "js/people.js", "js/activities.js", "js/talents.js", "js/paths.js", "js/status.js", "js/strategies.js", "js/raids.js", "js/quests.js", "js/tournament.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"])
+for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/sects.js", "js/family.js", "js/people.js", "js/chronicle.js", "js/activities.js", "js/talents.js", "js/paths.js", "js/status.js", "js/strategies.js", "js/raids.js", "js/quests.js", "js/tournament.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"])
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 const G = ctx.Game, U = G.util, S = G.state;
 let a = seed >>> 0;
@@ -20,14 +20,14 @@ const KITS = { none: [], basic: ["three_foot_sword", "iron_body"], good: ["blazi
 function fresh(realm) {
   S.newLife();
   const p = S.p;
-  p.tech = {}; p.techEquip = []; p.realm = realm; p.age = 30; p.alive = true; p.stats.intelligence = 50; p.stats.luck = 40;
+  p.paths = []; p.realm = realm; p.age = 30; p.alive = true; p.stats.intelligence = 50; p.stats.luck = 40;
   // Arts follow the realm: a character of realm r is assumed to hold arts around grade 1 + 0.65 r
   // ("good" kit) or one grade lower ("basic" kit): an attack art, a defense art and a healing art.
   if (kit !== "none") {
     const g = Math.max(1, Math.min(6, 1 + Math.floor(realm * 0.65) - (kit === "basic" ? 1 : 0)));
     ["attack", "defense", "vitality"].forEach(type => {
-      const pool = G.tech.all().filter(d => d.type === type && d.grade <= g).sort((x, y) => y.grade - x.grade);
-      if (pool.length) G.tech.learn(p, pool[0].id);
+      const pool = G.paths.methods().filter(d => d.type === type && d.grade <= g).sort((x, y) => y.grade - x.grade);
+      if (pool.length) { const e = { id: pool[0].id, origin: pool[0].id, years: 20, tier: Math.min(9, 2 + Math.floor(realm * 0.8)), picks: [], pending: [] }; p.paths.push(e); G.paths.settle(p, e); }
     });
   }
   p.stats.health = health;

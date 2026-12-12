@@ -142,3 +142,10 @@ button.gold:hover:not(:disabled){box-shadow:0 0 14px rgba(212,175,55,.35)}
 .sysbtn{border-color:#6fd7ff!important;color:#bfeeff}
 .offer{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0}.offer.elite{border-color:var(--gold)}.offer .nm{color:var(--text)}.offer .ds{font-size:12px;color:var(--dim)}.offer .term{color:#d9a066}
 .irow.status.sev1{border-left:3px solid #d9b44a}.irow.status.sev2{border-left:3px solid #e28b3d}.irow.status.sev3{border-left:3px solid #e5645a}
+.creatorName{width:100%;box-sizing:border-box;padding:10px;margin:6px 0;font:inherit;background:#0c1713;color:inherit;border:1px solid #2c4a3d;border-radius:8px}
+#creator .card{max-height:92dvh;overflow-y:auto}
+#creator .btnrow{flex-wrap:wrap}
+a.npcname{color:#e8c872;text-decoration:underline dotted;cursor:pointer}
+a.npcname:hover{color:#ffe9a8}
+.irow.flash{animation:flashrow 1.6s ease-out}
+@keyframes flashrow{from{background:rgba(232,200,114,.35)}to{background:transparent}}

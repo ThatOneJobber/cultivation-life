@@ -1452,7 +1452,7 @@
   "maxAge": 200,
   "weight": 4,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1500,7 +1500,7 @@
   "maxAge": 200,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1540,7 +1540,7 @@
   "maxAge": 200,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1587,7 +1587,7 @@
   "minRealm": 1,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1632,7 +1632,7 @@
   "maxAge": 200,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1677,7 +1677,7 @@
   "maxAge": 200,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1711,7 +1711,7 @@
   "maxAge": 200,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1756,7 +1756,7 @@
   "maxAge": 200,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1799,7 +1799,7 @@
   "maxAge": 200,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1840,7 +1840,7 @@
   "maxAge": 200,
   "weight": 2,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1881,7 +1881,7 @@
   "minRealm": 1,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1936,7 +1936,7 @@
   "maxAge": 200,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -1988,7 +1988,7 @@
   "minRealm": 1,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -2040,7 +2040,7 @@
   "minRealm": 1,
   "weight": 2,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -2089,7 +2089,7 @@
   "maxAge": 200,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -2131,7 +2131,7 @@
   "maxAge": 200,
   "weight": 2,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -2169,7 +2169,7 @@
   "maxAge": 200,
   "weight": 2,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -2217,7 +2217,7 @@
   "maxAge": 200,
   "weight": 2,
   "if": [
-   "arts>=1",
+   "paths>=1",
    "pets<3"
   ],
   "choices": [
@@ -2254,7 +2254,7 @@
   "minRealm": 1,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -2300,7 +2300,7 @@
   "maxAge": 200,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -2351,7 +2351,7 @@
   "maxAge": 200,
   "weight": 3,
   "if": [
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {

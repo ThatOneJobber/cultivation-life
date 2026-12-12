@@ -141,9 +141,6 @@
   "realm": 2,
   "hp": 0.9,
   "dmg": 1.64,
-  "arts": [
-   "shadow_step_art"
-  ],
   "moves": [
    {
     "name": "claws",
@@ -160,7 +157,10 @@
     "perRealm": 12
    }
   },
-  "intro": "A fox with too many tails (and too much intelligence) bars your path."
+  "intro": "A fox with too many tails (and too much intelligence) bars your path.",
+  "methods": [
+   "shadow_step_art"
+  ]
  },
  {
   "id": "iron_back_bear",
@@ -169,9 +169,6 @@
   "realm": 2,
   "hp": 1.4,
   "guard": 0.2,
-  "arts": [
-   "plough_ox_body"
-  ],
   "moves": [
    {
     "name": "mauls",
@@ -195,16 +192,16 @@
    }
   },
   "intro": "An enormous bear rises on its hind legs. Spirit qi shimmers on its back.",
-  "dmg": 0.56
+  "dmg": 0.56,
+  "methods": [
+   "plough_ox_body"
+  ]
  },
  {
   "id": "thunder_eagle",
   "name": "Thunder Eagle",
   "kind": "beast",
   "realm": 3,
-  "arts": [
-   "nine_heavens_thunder"
-  ],
   "moves": [
    {
     "name": "dives",
@@ -222,7 +219,10 @@
    }
   },
   "intro": "Lightning crawls over the wings of an eagle that has circled you for hours.",
-  "dmg": 0.54
+  "dmg": 0.54,
+  "methods": [
+   "nine_heavens_thunder"
+  ]
  },
  {
   "id": "ghost_wolf_alpha",
@@ -231,9 +231,6 @@
   "realm": 3,
   "hp": 1.2,
   "power": 10,
-  "arts": [
-   "frost_needle_art"
-  ],
   "moves": [
    {
     "name": "bites",
@@ -261,7 +258,10 @@
    }
   },
   "intro": "A pale wolf as big as an ox leads the pack out of the fog.",
-  "dmg": 0.59
+  "dmg": 0.59,
+  "methods": [
+   "frost_needle_art"
+  ]
  },
  {
   "id": "flame_lizard",
@@ -269,9 +269,6 @@
   "kind": "beast",
   "realm": 4,
   "dmg": 0.85,
-  "arts": [
-   "crimson_lotus_fire"
-  ],
   "moves": [
    {
     "name": "lashes",
@@ -288,7 +285,10 @@
     "perRealm": 25
    }
   },
-  "intro": "The cave floor glows. Something is breathing fire in the dark."
+  "intro": "The cave floor glows. Something is breathing fire in the dark.",
+  "methods": [
+   "crimson_lotus_fire"
+  ]
  },
  {
   "id": "jade_python",
@@ -297,9 +297,6 @@
   "realm": 4,
   "hp": 1.5,
   "guard": 0.2,
-  "arts": [
-   "ever_spring_art"
-  ],
   "moves": [
    {
     "name": "constricts",
@@ -323,7 +320,10 @@
    }
   },
   "intro": "The jade pillar you were leaning on starts to move.",
-  "dmg": 0.53
+  "dmg": 0.53,
+  "methods": [
+   "ever_spring_art"
+  ]
  },
  {
   "id": "moon_fox_matriarch",
@@ -332,10 +332,6 @@
   "realm": 5,
   "hp": 1.2,
   "dmg": 1.83,
-  "arts": [
-   "heaven_deceiving_hex",
-   "shadow_step_art"
-  ],
   "moves": [
    {
     "name": "claws",
@@ -358,7 +354,11 @@
     "perRealm": 35
    }
   },
-  "intro": "Nine pale tails fan out in the moonlight."
+  "intro": "Nine pale tails fan out in the moonlight.",
+  "methods": [
+   "heaven_deceiving_hex",
+   "shadow_step_art"
+  ]
  },
  {
   "id": "ice_qilin",
@@ -367,10 +367,6 @@
   "realm": 6,
   "hp": 1.4,
   "dmg": 0.91,
-  "arts": [
-   "frost_needle_art",
-   "golden_bell_shield"
-  ],
   "moves": [
    {
     "name": "tramples",
@@ -387,7 +383,11 @@
     "perRealm": 50
    }
   },
-  "intro": "Frost spreads from the hooves of a qilin."
+  "intro": "Frost spreads from the hooves of a qilin.",
+  "methods": [
+   "frost_needle_art",
+   "golden_bell_shield"
+  ]
  },
  {
   "id": "void_roc",
@@ -396,10 +396,6 @@
   "realm": 7,
   "hp": 1.3,
   "dmg": 2.25,
-  "arts": [
-   "void_walking_step",
-   "thunder_dragon_roar"
-  ],
   "moves": [
    {
     "name": "rakes",
@@ -416,7 +412,11 @@
     "perRealm": 70
    }
   },
-  "intro": "The sky tears open and a roc as big as a mountain looks down."
+  "intro": "The sky tears open and a roc as big as a mountain looks down.",
+  "methods": [
+   "void_walking_step",
+   "thunder_dragon_roar"
+  ]
  },
  {
   "id": "dragon_spawn",
@@ -425,10 +425,6 @@
   "realm": 8,
   "hp": 1.6,
   "dmg": 2.31,
-  "arts": [
-   "thunder_dragon_roar",
-   "tribulation_tempered_body"
-  ],
   "moves": [
    {
     "name": "lashes",
@@ -451,7 +447,11 @@
     "perRealm": 90
    }
   },
-  "intro": "A young dragon, proud and bored, uncoils above the clouds."
+  "intro": "A young dragon, proud and bored, uncoils above the clouds.",
+  "methods": [
+   "thunder_dragon_roar",
+   "tribulation_tempered_body"
+  ]
  },
  {
   "id": "chaos_behemoth",
@@ -460,10 +460,6 @@
   "realm": 9,
   "hp": 2,
   "dmg": 1.6,
-  "arts": [
-   "unbroken_vajra",
-   "heart_of_the_sun"
-  ],
   "moves": [
    {
     "name": "tramples",
@@ -480,7 +476,11 @@
     "perRealm": 150
    }
   },
-  "intro": "The ground itself pushes back at you."
+  "intro": "The ground itself pushes back at you.",
+  "methods": [
+   "unbroken_vajra",
+   "heart_of_the_sun"
+  ]
  },
  {
   "id": "village_bully",
@@ -516,9 +516,6 @@
   "realm": 0,
   "hp": 0.8,
   "dmg": 0.46,
-  "arts": [
-   "beggar_fortune_palm"
-  ],
   "moves": [
    {
     "name": "swings",
@@ -531,7 +528,10 @@
     "perRealm": 3
    }
   },
-  "intro": "A thug steps out of the alley with a cudgel."
+  "intro": "A thug steps out of the alley with a cudgel.",
+  "methods": [
+   "beggar_fortune_palm"
+  ]
  },
  {
   "id": "bandit",
@@ -540,16 +540,16 @@
   "realm": 0,
   "hp": 0.9,
   "dmg": 0.44,
-  "arts": [
-   "three_foot_sword"
-  ],
   "loot": {
    "gold": {
     "base": 8,
     "perRealm": 6
    }
   },
-  "intro": "A bandit leaps out, blade drawn. “Your purse, or your life!”"
+  "intro": "A bandit leaps out, blade drawn. “Your purse, or your life!”",
+  "methods": [
+   "three_foot_sword"
+  ]
  },
  {
   "id": "bandit_chief",
@@ -558,10 +558,6 @@
   "realm": 1,
   "hp": 1.3,
   "guard": 0.1,
-  "arts": [
-   "three_foot_sword",
-   "iron_body"
-  ],
   "loot": {
    "gold": {
     "base": 20,
@@ -573,17 +569,17 @@
    }
   },
   "intro": "The chief of the bandits wants a word. His men are not talking.",
-  "dmg": 0.87
+  "dmg": 0.87,
+  "methods": [
+   "three_foot_sword",
+   "iron_body"
+  ]
  },
  {
   "id": "rogue_cultivator",
   "name": "Rogue Cultivator",
   "kind": "human",
   "realm": 2,
-  "arts": [
-   "blazing_palm",
-   "wind_step"
-  ],
   "loot": {
    "gold": {
     "base": 25,
@@ -595,7 +591,11 @@
    }
   },
   "intro": "A rogue cultivator in patched robes sizes you up for your pouch.",
-  "dmg": 0.76
+  "dmg": 0.76,
+  "methods": [
+   "blazing_palm",
+   "wind_step"
+  ]
  },
  {
   "id": "sect_renegade",
@@ -604,11 +604,6 @@
   "realm": 3,
   "hp": 1.1,
   "dmg": 0.67,
-  "arts": [
-   "gleaming_edge",
-   "lantern_ward",
-   "clear_mind"
-  ],
   "loot": {
    "gold": {
     "base": 40,
@@ -619,7 +614,12 @@
     "perRealm": 18
    }
   },
-  "intro": "A renegade disciple, hunted by his sect, will not be taken alive."
+  "intro": "A renegade disciple, hunted by his sect, will not be taken alive.",
+  "methods": [
+   "gleaming_edge",
+   "lantern_ward",
+   "clear_mind"
+  ]
  },
  {
   "id": "blood_cultivator",
@@ -628,11 +628,6 @@
   "realm": 4,
   "hp": 1.1,
   "dmg": 1.18,
-  "arts": [
-   "soul_rending_whisper",
-   "thorn_vine_curse",
-   "stubborn_weed"
-  ],
   "loot": {
    "gold": {
     "base": 60,
@@ -643,7 +638,12 @@
     "perRealm": 28
    }
   },
-  "intro": "The smell of iron reaches you before the man does."
+  "intro": "The smell of iron reaches you before the man does.",
+  "methods": [
+   "soul_rending_whisper",
+   "thorn_vine_curse",
+   "stubborn_weed"
+  ]
  },
  {
   "id": "demonic_elder",
@@ -652,11 +652,6 @@
   "realm": 5,
   "hp": 1.3,
   "dmg": 0.46,
-  "arts": [
-   "soul_rending_whisper",
-   "heaven_deceiving_hex",
-   "nine_lives_art"
-  ],
   "loot": {
    "gold": {
     "base": 90,
@@ -667,7 +662,12 @@
     "perRealm": 40
    }
   },
-  "intro": "An elder of the demonic path steps from the shadows. Behind him, nothing casts a shadow."
+  "intro": "An elder of the demonic path steps from the shadows. Behind him, nothing casts a shadow.",
+  "methods": [
+   "soul_rending_whisper",
+   "heaven_deceiving_hex",
+   "nine_lives_art"
+  ]
  },
  {
   "id": "heretic_patriarch",
@@ -676,11 +676,6 @@
   "realm": 6,
   "hp": 1.5,
   "dmg": 2.4,
-  "arts": [
-   "thousand_blade_rain",
-   "dao_of_causality",
-   "tribulation_tempered_body"
-  ],
   "loot": {
    "gold": {
     "base": 130,
@@ -697,6 +692,11 @@
     "name": "strikes",
     "mult": 1.3
    }
+  ],
+  "methods": [
+   "thousand_blade_rain",
+   "dao_of_causality",
+   "tribulation_tempered_body"
   ]
  },
  {
@@ -706,10 +706,6 @@
   "realm": 7,
   "hp": 1.3,
   "dmg": 3.08,
-  "arts": [
-   "sword_dao_unity",
-   "void_walking_step"
-  ],
   "loot": {
    "gold": {
     "base": 180,
@@ -726,6 +722,10 @@
     "name": "strikes",
     "mult": 1.3
    }
+  ],
+  "methods": [
+   "sword_dao_unity",
+   "void_walking_step"
   ]
  },
  {
@@ -735,11 +735,6 @@
   "realm": 8,
   "hp": 1.8,
   "dmg": 1.71,
-  "arts": [
-   "heaven_thunder_dao",
-   "undying_emperor_body",
-   "dao_of_causality"
-  ],
   "loot": {
    "gold": {
     "base": 250,
@@ -756,6 +751,11 @@
     "name": "strikes",
     "mult": 1.3
    }
+  ],
+  "methods": [
+   "heaven_thunder_dao",
+   "undying_emperor_body",
+   "dao_of_causality"
   ]
  },
  {
@@ -817,9 +817,6 @@
   "name": "Blood Wraith",
   "kind": "spirit",
   "realm": 3,
-  "arts": [
-   "soul_rending_whisper"
-  ],
   "moves": [
    {
     "name": "claws",
@@ -833,7 +830,10 @@
    }
   },
   "intro": "A red mist coalesces into a face.",
-  "dmg": 0.43
+  "dmg": 0.43,
+  "methods": [
+   "soul_rending_whisper"
+  ]
  },
  {
   "id": "formation_guardian",
@@ -842,9 +842,6 @@
   "realm": 4,
   "hp": 1.5,
   "guard": 0.25,
-  "arts": [
-   "golden_bell_shield"
-  ],
   "moves": [
    {
     "name": "slams",
@@ -862,7 +859,10 @@
    }
   },
   "intro": "The ancient stone figure turns its head.",
-  "dmg": 0.32
+  "dmg": 0.32,
+  "methods": [
+   "golden_bell_shield"
+  ]
  },
  {
   "id": "stone_giant",
@@ -872,9 +872,6 @@
   "hp": 2,
   "dmg": 1.33,
   "guard": 0.3,
-  "arts": [
-   "tribulation_tempered_body"
-  ],
   "moves": [
    {
     "name": "slams",
@@ -892,7 +889,10 @@
     "perRealm": 35
    }
   },
-  "intro": "The mountain stands up."
+  "intro": "The mountain stands up.",
+  "methods": [
+   "tribulation_tempered_body"
+  ]
  },
  {
   "id": "heart_demon",
@@ -901,9 +901,6 @@
   "realm": 5,
   "hp": 1.2,
   "dmg": 1.54,
-  "arts": [
-   "heaven_deceiving_hex"
-  ],
   "moves": [
    {
     "name": "whispers",
@@ -917,7 +914,10 @@
     "perRealm": 40
    }
   },
-  "intro": "Your own voice speaks, from a mouth that is not yours. “You are not worthy.”"
+  "intro": "Your own voice speaks, from a mouth that is not yours. “You are not worthy.”",
+  "methods": [
+   "heaven_deceiving_hex"
+  ]
  },
  {
   "id": "tribulation_phantom",
@@ -926,10 +926,6 @@
   "realm": 6,
   "hp": 1.4,
   "dmg": 1.74,
-  "arts": [
-   "thunder_dragon_roar",
-   "tribulation_tempered_body"
-  ],
   "moves": [
    {
     "name": "strikes",
@@ -942,6 +938,10 @@
     "perRealm": 60
    }
   },
-  "intro": "Lightning takes the shape of a man."
+  "intro": "Lightning takes the shape of a man.",
+  "methods": [
+   "thunder_dragon_roar",
+   "tribulation_tempered_body"
+  ]
  }
 ]

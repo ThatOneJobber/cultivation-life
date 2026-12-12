@@ -18,7 +18,7 @@
    "label": "Practise in the woods",
    "desc": "Train alone among the trees. Beasts may notice.",
    "if": [
-    "arts>=1"
+    "paths>=1"
    ],
    "outcomes": [
     {
@@ -51,7 +51,7 @@
         "offset": 0
        },
        "win": {
-        "text": "You drive the beast off, and feel your art improve in the fight.",
+        "text": "You drive the beast off, and feel your manual improve in the fight.",
         "effects": {
          "qi": {
           "base": 12,
@@ -345,11 +345,12 @@
      },
      "text": "A mouldy scroll with fragments of an old technique.",
      "effects": {
-      "learnRandom": {
+      "learnPath": {
        "grade": [
         1,
         2
-       ]
+       ],
+       "method": true
       }
      }
     },
@@ -396,7 +397,7 @@
    "label": "Meditate under a waterfall",
    "desc": "Cold, loud and clarifying.",
    "if": [
-    "arts>=1"
+    "paths>=1"
    ],
    "outcomes": [
     {
@@ -623,13 +624,14 @@
      "chance": 0.1,
      "text": "You discover an old, unread manual in the stacks.",
      "effects": {
-      "learnRandom": {
+      "intelligence": 1,
+      "learnPath": {
        "grade": [
         1,
         1
-       ]
-      },
-      "intelligence": 1
+       ],
+       "method": true
+      }
      }
     },
     {
@@ -826,11 +828,12 @@
      },
      "text": "Among the dross, a genuine old manual.",
      "effects": {
-      "learnRandom": {
+      "learnPath": {
        "grade": [
         1,
         2
-       ]
+       ],
+       "method": true
       }
      }
     },
@@ -1657,11 +1660,12 @@
      "chance": 0.25,
      "text": "A drunk recruiter lets slip where a forgotten manual is kept. You find it, a little damp.",
      "effects": {
-      "learnRandom": {
+      "learnPath": {
        "grade": [
         1,
         2
-       ]
+       ],
+       "method": true
       }
      }
     },
@@ -1940,7 +1944,7 @@
    "desc": "Two cultivators, one meditation mat.",
    "if": [
     "partner:cultivator",
-    "arts>=1"
+    "paths>=1"
    ],
    "outcomes": [
     {
@@ -1980,13 +1984,14 @@
     {
      "text": "An old scroll on a low shelf teaches you something useful.",
      "effects": {
-      "learnRandom": {
+      "intelligence": 1,
+      "learnPath": {
        "grade": [
         1,
         1
-       ]
-      },
-      "intelligence": 1
+       ],
+       "method": true
+      }
      },
      "chance": 0.2
     },
@@ -2043,13 +2048,14 @@
     {
      "text": "A manual from a high shelf calls to you.",
      "effects": {
-      "learnRandom": {
+      "intelligence": 1,
+      "learnPath": {
        "grade": [
         1,
         2
-       ]
-      },
-      "intelligence": 1
+       ],
+       "method": true
+      }
      },
      "chance": 0.45
     },
@@ -2367,7 +2373,7 @@
    "if": [
     "age>=14",
     "health>=50",
-    "arts>=1"
+    "paths>=1"
    ],
    "outcomes": [
     {

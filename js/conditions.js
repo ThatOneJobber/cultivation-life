@@ -16,16 +16,15 @@
      "merit>=100"            merit earned with the sect
      "root:Fire"             spiritual root is Fire
      "cause:old age"         the life ended with a cause of death containing this text
-     "highest>=6", "lives>=5", "totalKarma>=500", "arts>=5", "masters>=1", "retired", "alive"  (used by achievements)
+     "highest>=6", "lives>=5", "totalKarma>=500", "paths>=3", "masters>=1" (paths at Master stage), "retired", "alive"  (used by achievements)
      "item:antidote"         you own at least one Antidote
      "item:healing_pill>=3"  you own three or more Healing Pills
-     "tech:blazing_palm"     you know the Blazing Palm technique
      "path:vampirism"        you follow (or evolved from) this cultivation path; "pathTier>=3", "paths>=2"
      "ethos:ruthless"        your paths gave you this personality (see data/paths.json)
      "talent:blood_affinity" you were born with that talent (see data/talents.json)
      People (see data/people.json). In an event with a "with" clause, or a social action, these describe the person it is about:
      "npc:cultivator", "npc:male", "npc:female", "npc:old", "npc:young", "npc:proud" (a trait)
-     "npcBond>=50", "npcAge>=60", "npcRealm>=2", "npcLevel<10", "npcArts<3", "npcTalent>=40"
+     "npcBond>=50", "npcAge>=60", "npcRealm>=2", "npcLevel<10", "npcMethods<3", "npcTalent>=40"
      "rankGap>=1" (a sect member who outranks you by at least one rank), "npcRank>=3"
      "friends>=2", "rivals>=1", "pets>=1", "siblings>=1", "mentors>=1", "parentsAlive>=1", "npcs>=3"   counts of living people
    Stat names (health, luck, ...) include equipment bonuses. "power" is the total
@@ -37,7 +36,7 @@
 
   const STAT_NAMES = ["health", "intelligence", "luck", "karma"];
   const NUM_NAMES = STAT_NAMES.concat(["gold", "qi", "power", "age", "realm", "lifespan", "ageRatio", "qiRatio", "rank", "merit", "bond", "children", "partnerAge", "generation", "highest", "lives", "totalKarma", "arts", "masters", "retired", "alive", "wins", "paths", "pathTier", "land", "disciples",
-    "friends", "rivals", "pets", "siblings", "mentors", "parentsAlive", "npcs", "npcAge", "npcBond", "npcRealm", "npcLevel", "npcArts", "npcTalent", "npcRank", "rankGap"]);
+    "friends", "rivals", "pets", "siblings", "mentors", "parentsAlive", "npcs", "npcAge", "npcBond", "npcRealm", "npcLevel", "npcMethods", "npcTalent", "npcRank", "rankGap"]);
   const RE = /^(!?)([A-Za-z]+)(?::([A-Za-z0-9_ ]+?))?\s*(?:(>=|<=|==|!=|>|<)\s*(-?\d+(?:\.\d+)?))?$/;
 
   const NPC_ARGS = ["cultivator", "male", "female", "old", "young", "backer"];
@@ -85,13 +84,12 @@
       case "disciples": return (p.estate || {}).disciples || 0;
       case "paths": return G.paths.count(p);
       case "pathTier": return G.paths.maxTier(p);
-      case "arts": return Object.keys(p.tech).length;
-      case "masters": return Object.keys(p.tech).filter(id => G.tech.level(p, id) >= 3).length;
+      case "masters": return G.paths.masters(p);
       case "retired": return p.retired ? 1 : 0;
       case "alive": return p.alive ? 1 : 0;
       case "wins": return p.wins || 0;
       case "friends": case "rivals": case "pets": case "siblings": case "mentors": case "parentsAlive": case "npcs":
-      case "npcAge": case "npcBond": case "npcRealm": case "npcLevel": case "npcArts": case "npcTalent": case "npcRank": case "rankGap": return G.people ? G.people.value(p, name) : 0;
+      case "npcAge": case "npcBond": case "npcRealm": case "npcLevel": case "npcMethods": case "npcTalent": case "npcRank": case "rankGap": return G.people ? G.people.value(p, name) : 0;
       case "ageRatio": return p.age / p.lifespan;
       case "qiRatio": {
         const need = G.data.realms[p.realm].need;
@@ -113,7 +111,6 @@
       case "cause": r = !p.alive && String(p.deathCause || "").toLowerCase().includes(e.arg.toLowerCase()); break;
       case "partner": r = e.arg === "cultivator" ? !!(p.partner && p.partner.cultivator) : e.arg === "mortal" ? !!(p.partner && !p.partner.cultivator) : !!p.partner; break;
       case "item": { const n = G.items.count(p, e.arg); r = e.op ? compare(n, e.op, e.num) : n > 0; break; }
-      case "tech": r = G.tech.known(p, e.arg); break;
       case "talent": r = G.talents.has(p, e.arg); break;
       case "path": r = G.paths.has(p, e.arg); break;
       case "ethos": r = G.paths.ethos(p, e.arg); break;
@@ -141,7 +138,6 @@
       case "path": return pathIds.includes(e.arg) ? null : "unknown path \"" + e.arg + "\" (see data/paths.json)";
       case "ethos": return ethosIds.includes(e.arg) ? null : "unknown ethos \"" + e.arg + "\" (see data/paths.json)";
       case "talent": return talentIds.includes(e.arg) ? null : "unknown talent \"" + e.arg + "\" (see data/talents.json)";
-      case "tech": return techIds.includes(e.arg) ? null : "unknown technique \"" + e.arg + "\" (see data/techniques.json)";
       case "npc": return e.arg && !e.op && (NPC_ARGS.includes(e.arg) || npcTraits.includes(e.arg)) ? null : "npc: needs one of " + NPC_ARGS.concat(npcTraits).join(", ") + " (e.g. npc:cultivator)";
       default:
         if (!NUM_NAMES.includes(e.name)) return "unknown name \"" + e.name + "\" in \"" + expr + "\"";

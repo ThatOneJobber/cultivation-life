@@ -533,9 +533,7 @@
       "text": "You spend a year at the forge and learn the secrets of forging with spirit fire.",
       "effects": {
        "intelligence": 3,
-       "learn": [
-        "crimson_lotus_fire"
-       ]
+       "learnPath": "crimson_lotus_fire"
       }
      }
     ]

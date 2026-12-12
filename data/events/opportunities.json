@@ -190,7 +190,7 @@
   "once": true,
   "if": [
    "!sect",
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -211,7 +211,7 @@
     "label": "Join the shadowy Blood Moon Sect",
     "outcomes": [
      {
-      "text": "The Blood Moon Sect teaches fast but ruthless methods.",
+      "text": "The Blood Moon Sect teaches fast but ruthless manuals.",
       "effects": {
        "qi": 45,
        "karma": -15,

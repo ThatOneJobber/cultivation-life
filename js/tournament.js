@@ -54,7 +54,7 @@
     const f = FAVOR[name] || {}, w = k => f[k] || 1, why = [], C = G.cond;
     let s = 0;
     const add = (v, k, txt) => { if (v > 0.01) { s += v * w(k); if (v * w(k) > 0.08) why.push(txt); } };
-    const arts = Object.keys(p.tech).filter(id => !G.data.balance.techniques.starter.includes(id)).length;
+    const arts = G.paths.count(p);
     add(p.realm * 0.08 + Math.min(3, arts) * 0.03 + (G.paths ? G.paths.count(p) * 0.1 : 0), "cult", "your cultivation");
     const bg = p.background, rich = { merchant: 0.18, noble: 0.22, sect_family: 0.22, cultivator: 0.15 }[bg] || 0;
     add(rich + Math.min(0.15, (p.gold || 0) / 3000), "wealth", "your family's wealth and connections");
@@ -170,5 +170,34 @@
     p.contract = null;
   }
 
-  G.tournament = { openWindow, negotiateChance, negotiateOptions, negotiate, PENDING, due, makeOffers, scout, accept, decline, yearly, breakContract, tierFor, termsFor };
+  /* ---------- the bracket ---------- */
+  // p.tourney = { total (3-5 rounds), round, used: [cast roles already fought] }. Scenes are events named
+  // tf_<role>_a / tf_<role>_b (a fight against that cast member), ti_* (interludes) and tourney_end1-5.
+  const NONFINAL = ["bully", "rich", "friend", "crush"];
+  const hasEvent = id => D.events.some(e => e.id === id);
+  function step(p, what) {
+    const t = p.tourney = p.tourney || { total: 3, round: 0, used: [] };
+    if (what === "start") { p.tourney = { total: U.rand(3, 5), round: 0, used: [] }; return; }
+    if (what === "draw") {
+      t.round++;
+      let role = "genius";
+      if (t.round < t.total) { const pool = NONFINAL.filter(r => !t.used.includes(r)); role = U.pick(pool.length ? pool : NONFINAL); }
+      t.used.push(role); p.castFoe = role;
+      const ids = ["a", "b"].map(v => "tf_" + role + "_" + v).filter(hasEvent);
+      p.queued = U.pick(ids);
+      return;
+    }
+    if (what === "win") {
+      if (t.round >= t.total) { p.queued = "tourney_end1"; return; }
+      const pool = D.events.filter(e => e.id.indexOf("ti_") === 0).map(e => e.id);
+      p.queued = t.round === t.total - 1 ? "tourney_eve2" : (pool.length ? U.pick(pool) : null);
+      if (!p.queued) step(p, "draw");
+      return;
+    }
+    if (what === "lose") {
+      p.queued = t.round >= t.total ? "tourney_end2" : t.round === t.total - 1 ? "tourney_end3" : t.round <= 1 ? "tourney_end5" : "tourney_end4";
+    }
+  }
+
+  G.tournament = { step, openWindow, negotiateChance, negotiateOptions, negotiate, PENDING, due, makeOffers, scout, accept, decline, yearly, breakContract, tierFor, termsFor };
 })();

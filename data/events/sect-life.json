@@ -189,11 +189,12 @@
         "perRealm": 14
        },
        "karma": 4,
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          1,
          2
-        ]
+        ],
+        "method": true
        }
       }
      },
@@ -563,13 +564,14 @@
            "base": 65,
            "perRealm": 24
           },
-          "learnRandom": {
+          "karma": 1,
+          "learnPath": {
            "grade": [
             2,
             3
-           ]
-          },
-          "karma": 1
+           ],
+           "method": true
+          }
          }
         },
         "lose": {
@@ -1277,7 +1279,7 @@
   "maxAge": 60,
   "if": [
    "!sect",
-   "arts>=2"
+   "paths>=2"
   ],
   "choices": [
    {
@@ -1862,11 +1864,12 @@
         "base": 14,
         "perRealm": 5
        },
-       "learnRandom": {
+       "learnPath": {
         "grade": [
          1,
          3
-        ]
+        ],
+        "method": true
        }
       },
       "npc": {
@@ -1895,13 +1898,14 @@
       "chance": 0.25,
       "text": "{name} considers the request for a long time.",
       "effects": {
-       "learnRandom": {
+       "karma": 0,
+       "learnPath": {
         "grade": [
          2,
          3
-        ]
-       },
-       "karma": 0
+        ],
+        "method": true
+       }
       },
       "npc": {
        "bond": 5

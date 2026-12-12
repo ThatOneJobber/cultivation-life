@@ -20,7 +20,7 @@
    "name": "Blood Affinity",
    "rarity": "common",
    "weight": 6,
-   "desc": "Your blood hums with spare vitality. Blood arts come easily, and wounds close faster.",
+   "desc": "Your blood hums with spare vitality. Blood manuals come easily, and wounds close faster.",
    "mods": {
     "vitality": 0.04,
     "regen": 1

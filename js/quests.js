@@ -36,8 +36,8 @@
     return pick;
   }
 
-  // Plain-language text for a goal condition such as "arts>=2".
-  const NAMES = { arts: "Know {n} art(s)", friends: "Have {n} friend(s)", mentors: "Have a mentor", pets: "Have a pet", children: "Have {n} child(ren)", gold: "Hold {n} gold", intelligence: "Intelligence {n}", luck: "Luck {n}", karma: "Karma {n}", health: "Health {n}", lifespan: "Lifespan {n}", age: "Reach age {n}", masters: "Master an art", rank: "Reach sect rank {n}", wins: "Win {n} battles" };
+  // Plain-language text for a goal condition such as "paths>=2".
+  const NAMES = { paths: "Follow {n} manual(s) or path(s)", friends: "Have {n} friend(s)", mentors: "Have a mentor", pets: "Have a pet", children: "Have {n} child(ren)", gold: "Hold {n} gold", intelligence: "Intelligence {n}", luck: "Luck {n}", karma: "Karma {n}", health: "Health {n}", lifespan: "Lifespan {n}", age: "Reach age {n}", masters: "Master a manual or path", rank: "Reach sect rank {n}", wins: "Win {n} battles" };
   function describe(expr) {
     const e = G.cond.parse(expr);
     if (!e) return expr;

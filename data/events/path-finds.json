@@ -63,7 +63,7 @@
     "outcomes": [
      {
       "chance": 0.7,
-      "text": "You carry the wood. You learn the art. You have found the Wild Titan Body Art.",
+      "text": "You carry the wood. You learn the manual. You have found the Wild Titan Body Art.",
       "effects": {
        "learnPath": "barbarian",
        "intelligence": 1

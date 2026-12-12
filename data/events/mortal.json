@@ -8,7 +8,7 @@
   "weight": 0.22,
   "once": true,
   "if": [
-   "arts<1"
+   "paths<1"
   ],
   "choices": [
    {
@@ -22,15 +22,16 @@
       },
       "text": "He sighs, then recites a short manual. \"Never say where you learned it.\"",
       "effects": {
-       "learnRandom": {
+       "setFlags": [
+        "secret"
+       ],
+       "learnPath": {
         "grade": [
          1,
          1
-        ]
-       },
-       "setFlags": [
-        "secret"
-       ]
+        ],
+        "method": true
+       }
       }
      },
      {
@@ -51,15 +52,16 @@
       },
       "text": "On his last night he tosses you a scroll. \"Payment.\"",
       "effects": {
-       "learnRandom": {
+       "setFlags": [
+        "secret"
+       ],
+       "learnPath": {
         "grade": [
          1,
          1
-        ]
-       },
-       "setFlags": [
-        "secret"
-       ]
+        ],
+        "method": true
+       }
       }
      },
      {
@@ -98,7 +100,7 @@
   "weight": 0.15,
   "once": true,
   "if": [
-   "arts<1",
+   "paths<1",
    "karma>=40"
   ],
   "choices": [
@@ -112,16 +114,17 @@
       },
       "text": "His last breath is a request: keep the bundle, and keep it hidden. Inside is a cultivation manual.",
       "effects": {
-       "learnRandom": {
-        "grade": [
-         1,
-         1
-        ]
-       },
        "karma": 5,
        "setFlags": [
         "secret"
-       ]
+       ],
+       "learnPath": {
+        "grade": [
+         1,
+         1
+        ],
+        "method": true
+       }
       }
      },
      {
@@ -139,12 +142,6 @@
       "chance": 0.5,
       "text": "Under the coins is a scroll. You run before the hunters return.",
       "effects": {
-       "learnRandom": {
-        "grade": [
-         1,
-         1
-        ]
-       },
        "gold": [
         10,
         30
@@ -152,7 +149,14 @@
        "karma": -6,
        "setFlags": [
         "secret"
-       ]
+       ],
+       "learnPath": {
+        "grade": [
+         1,
+         1
+        ],
+        "method": true
+       }
       }
      },
      {
@@ -178,7 +182,7 @@
   "weight": 0.15,
   "once": true,
   "if": [
-   "arts<1"
+   "paths<1"
   ],
   "choices": [
    {
@@ -191,15 +195,16 @@
       },
       "text": "Behind the altar, wrapped in waxed cloth, is a manual.",
       "effects": {
-       "learnRandom": {
+       "setFlags": [
+        "secret"
+       ],
+       "learnPath": {
         "grade": [
          1,
          2
-        ]
-       },
-       "setFlags": [
-        "secret"
-       ]
+        ],
+        "method": true
+       }
       }
      },
      {
@@ -235,7 +240,7 @@
   "weight": 0.15,
   "once": true,
   "if": [
-   "arts<1",
+   "paths<1",
    "gold>=80"
   ],
   "choices": [
@@ -249,16 +254,17 @@
       },
       "text": "In an hour you copy what you can, and a manual's worth of it is real.",
       "effects": {
-       "learnRandom": {
-        "grade": [
-         1,
-         1
-        ]
-       },
        "gold": -80,
        "setFlags": [
         "secret"
-       ]
+       ],
+       "learnPath": {
+        "grade": [
+         1,
+         1
+        ],
+        "method": true
+       }
       }
      },
      {
@@ -289,7 +295,7 @@
   "weight": 0.15,
   "once": true,
   "if": [
-   "arts<1"
+   "paths<1"
   ],
   "choices": [
    {
@@ -302,15 +308,16 @@
       },
       "text": "He teaches you a breathing rhyme. \"Say it to nobody.\"",
       "effects": {
-       "learnRandom": {
+       "setFlags": [
+        "secret"
+       ],
+       "learnPath": {
         "grade": [
          1,
          1
-        ]
-       },
-       "setFlags": [
-        "secret"
-       ]
+        ],
+        "method": true
+       }
       }
      },
      {
@@ -344,7 +351,7 @@
   "once": true,
   "if": [
    "flag:secret",
-   "arts>=1"
+   "paths>=1"
   ],
   "choices": [
    {
@@ -364,11 +371,11 @@
       "chance": 0.5,
       "text": "They find it. You are beaten and robbed, but not killed.",
       "effects": {
-       "forget": "all",
        "health": [
         -30,
         -15
-       ]
+       ],
+       "forgetPath": "all"
       }
      },
      {
@@ -395,11 +402,11 @@
      {
       "text": "They catch you on the road and take it all.",
       "effects": {
-       "forget": "all",
        "health": [
         -35,
         -20
-       ]
+       ],
+       "forgetPath": "all"
       }
      }
     ]
@@ -410,12 +417,12 @@
      {
       "text": "The lord pays well and smiles. You are forgotten, and so is the manual.",
       "effects": {
-       "forget": "all",
        "gold": [
         80,
         160
        ],
-       "karma": -2
+       "karma": -2,
+       "forgetPath": "all"
       }
      }
     ]
@@ -431,7 +438,7 @@
   "weight": 0.2,
   "once": true,
   "if": [
-   "arts<1"
+   "paths<1"
   ],
   "choices": [
    {
@@ -446,13 +453,14 @@
       "text": "The elder's stone glows. \"A little crude, but there is something here.\" You are taken in as an outer disciple and given a basic manual.",
       "effects": {
        "sect": "Azure Cloud Sect",
-       "learnRandom": {
+       "karma": 2,
+       "learnPath": {
         "grade": [
          1,
          1
-        ]
-       },
-       "karma": 2
+        ],
+        "method": true
+       }
       }
      },
      {
@@ -475,13 +483,14 @@
       "text": "The recruiter smiles with too many teeth. \"Strong. Hungry. You will do.\"",
       "effects": {
        "sect": "Blood Moon Sect",
-       "learnRandom": {
+       "karma": -8,
+       "learnPath": {
         "grade": [
          1,
          1
-        ]
-       },
-       "karma": -8
+        ],
+        "method": true
+       }
       }
      },
      {
@@ -503,13 +512,14 @@
       "text": "They check your hands, your eyes, and your patience. \"Clever enough to learn herbs.\" You get a manual and a job.",
       "effects": {
        "sect": "Verdant Pill Pavilion",
-       "learnRandom": {
+       "intelligence": 3,
+       "learnPath": {
         "grade": [
          1,
          1
-        ]
-       },
-       "intelligence": 3
+        ],
+        "method": true
+       }
       }
      },
      {
