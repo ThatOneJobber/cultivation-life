@@ -8,42 +8,51 @@
 
 | Tool | Verified Version | Status | Notes |
 |---|---|---|---|
-| **Godot Engine** | `4.8.stable.official.6b1d9928d` | Available on `PATH` | Target runtime for Godot migration (`godot --version`) |
+| **Godot Engine** | `4.8.stable.official.6b1d9928d` | Available on `PATH` | Target runtime (`godot --version`) |
 | **Node.js** | `v26.15.0` | Available on `PATH` | Runs legacy baseline simulator (`node --version`) |
 
 ---
 
-## 2. Legacy Web Baseline Commands
+## 2. Running Automated Tests
 
-- **Life Balance Simulator (working):**
-  ```powershell
-  node tools/simulate.js 200 --seed=1
-  ```
-  Executes `data/bundle.js` + 20 headless JS modules in a Node `vm` and prints realm distribution, death causes, event coverage, sect stats, and achievement unlocks.
+### Godot Headless Test Suite (Phase 0+)
+```powershell
+Start-Process -FilePath "godot" -ArgumentList "--headless","--path",".","--script","tests/test_runner.gd","--log-file","tests/test_run.log" -Wait -PassThru
+Get-Content "tests/test_run.log"
+```
+*(Note: `--log-file` is used on Windows because `godot.exe` is a GUI subsystem executable and `Godot_v4.8-stable_win64_console.exe` expects `Godot_v4.8-stable_win64.exe`.)*
 
-- **Combat Matrix Simulator (working via `data/bundle.js`):**
-  ```powershell
-  node tools/battle-sim.js --n=300 --seed=1
-  ```
+### Godot Headless Boot Check
+```powershell
+Start-Process -FilePath "godot" -ArgumentList "--headless","--path",".","--quit-after","5","--log-file","tests/boot_run.log" -Wait -PassThru
+Get-Content "tests/boot_run.log"
+```
 
-- **Data Bundle Builder (`node tools/build.js`) — Known Legacy Issue:**
-  Currently exits with code `1` (`17` errors) without modifying `data/bundle.js` because `tools/build.js` scans all `data/events/*.json` files and collides with the orphaned legacy file `data/events/techniques.json` (5 old events whose IDs `scripture_pavilion`, `wandering_master`, `ancient_library`, `thunder_peak`, `phoenix_feather` were moved to `data/events/methods.json` and whose `"learn"` effect was replaced by `"learnPath"`). Until Phase 0 cleans/archives orphaned legacy files, `data/bundle.js` (`407` active events) remains the active runtime baseline for `tools/simulate.js`.
+### Legacy Web Baseline Simulator
+```powershell
+node tools/simulate.js 50 --seed=1
+node tools/battle-sim.js --n=300 --seed=1
+```
+*(Note: `node tools/build.js` currently fails with 17 errors due to orphaned `data/events/techniques.json`; `data/bundle.js` remains intact.)*
 
 ---
 
-## 3. Target Godot Test Structure (Pre-Phase 0 Plan)
+## 3. Target Godot Test Structure
 
-- `tests/unit/` — Condition DSL, modifier caps, cultivation/breakthrough math, genetics, riders, `ContentRegistry` validation
-- `tests/integration/` — Multi-system flows (character creation → cultivation → breakthrough → save/load; Phase 5 `combat_parity.gd`)
-- `tests/simulation/` — Headless GDScript Monte Carlo balance simulator (`balance_sim.gd`)
-- `tests/save_compatibility/` — Web `version: 1` save import + Godot `save_version: 2` round-trip tests
+- `tests/unit/` — `test_content_registry.gd`, `test_time_manager.gd` (Condition DSL, modifiers, formulas in Phase 1+)
+- `tests/save_compatibility/` — `test_save_manager.gd` (atomic v2 round-trip, `.bak` fallback, corrupt rejection, web v1 import)
+- `tests/integration/` — `test_phase0_boot.gd` (Phase 5 `combat_parity.gd` planned)
+- `tests/simulation/` — Headless GDScript Monte Carlo balance simulator (`balance_sim.gd`, Phase 1–3)
 
 ---
 
 ## 4. Verification Log
 
-### 2026-12-12 — Pre-Phase 0 Environment & Baseline Check
-- `godot --version` → `4.8.stable.official.6b1d9928d` (**PASS**)
-- `node --version` → `v26.15.0` (**PASS**)
-- `node tools/simulate.js 50 --seed=1` → Exited `0`. Avg age at death `105.4`, avg events/life `104.4`, `Events seen: 362/407`, `Achievements unlocked: 48/68` (**PASS**)
-- `node tools/build.js` → Exited `1` (`17` errors, all in orphaned `data/events/techniques.json`; `bundle.js was NOT updated`) (**KNOWN LEGACY ISSUE**)
+### 2026-12-12 — Phase 0 Migration Foundation Verification
+- **Godot Headless Boot (`godot --headless --path . --quit-after 5`):** Exit `0`, zero script/parse/runtime errors. (**PASS**)
+- **Godot Headless Test Runner (`tests/test_runner.gd`):** Exit `0`, **4/4 suites passed (98 assertions)**:
+  - `res://tests/unit/test_content_registry.gd` — **PASS** (`24` assertions: 21 root JSONs, 33 active event files, 407 events, 107 manuals, 2,493 skills, integer normalization, excluded orphaned `techniques.json`)
+  - `res://tests/unit/test_time_manager.gd` — **PASS** (`18` assertions: yearly ticks, budget resets, `EventBus` signals, pending/dead/listener-cancel guards)
+  - `res://tests/save_compatibility/test_save_manager.gd` — **PASS** (`39` assertions: atomic v2 save/load, `.bak` recovery, invalid JSON & future-version rejection, malformed nested field sanitization, persisted `meta` preservation on New Life, web v1 `p.tech`/`p.pills`/`__battle__` migration)
+  - `res://tests/integration/test_phase0_boot.gd` — **PASS** (`17` assertions: `GameManager` lifecycle, save preview, reload, scene load/instantiate for `boot.tscn`, `main_menu.tscn`, `life_simulation.tscn`)
+- **Legacy Web Baseline (`node tools/simulate.js 50 --seed=1`):** Exit `0` (unchanged, `Events seen: 362/407`, `Achievements unlocked: 48/68`). (**PASS**)

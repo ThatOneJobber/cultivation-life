@@ -1,7 +1,8 @@
 # Cultivation Life — Complete Godot 4 Migration Plan
 
 **Status:** PROPOSED — Awaiting Approval (No implementation started; original web repository untouched)  
-**Target Engine & Language:** Godot 4.x / GDScript (2D + selective 2.5D, Control-node UI, Offline-first, Android + PC)  
+**Target Engine & Language:** Godot `4.8.stable.official.6b1d9928d` / GDScript (2D + selective 2.5D, Control-node UI, Offline-first, Android + PC)  
+**Verified Local Reference Tooling:** `node v26.15.0` (`node tools/simulate.js` verified running from repo root; see [TESTING.md](file:///c:/Users/ADMIN/Downloads/cultivation-life/docs/TESTING.md))  
 **Baseline Audited:** `ThatOneJobber/cultivation-life` v0.22.0 (`993f944` + setup `32f2c24`)  
 **Audit Evidence:** [REPOSITORY_AUDIT.md](file:///c:/Users/ADMIN/Downloads/cultivation-life/docs/audit/REPOSITORY_AUDIT.md), [EXISTING_FEATURES.md](file:///c:/Users/ADMIN/Downloads/cultivation-life/docs/audit/EXISTING_FEATURES.md), [GAMEPLAY_SYSTEMS_MAP.md](file:///c:/Users/ADMIN/Downloads/cultivation-life/docs/audit/GAMEPLAY_SYSTEMS_MAP.md), [TECHNICAL_ASSESSMENT.md](file:///c:/Users/ADMIN/Downloads/cultivation-life/docs/audit/TECHNICAL_ASSESSMENT.md), [MIGRATION_STRATEGY.md](file:///c:/Users/ADMIN/Downloads/cultivation-life/docs/audit/MIGRATION_STRATEGY.md), [FEATURE_PARITY_CHECKLIST.md](file:///c:/Users/ADMIN/Downloads/cultivation-life/docs/audit/FEATURE_PARITY_CHECKLIST.md), [TECHNICAL_RISKS.md](file:///c:/Users/ADMIN/Downloads/cultivation-life/docs/audit/TECHNICAL_RISKS.md)
 
@@ -13,7 +14,7 @@
 2. **Life-Sim Foundation First:** Preserve every original life-simulation loop, balance formula (`data/balance.json`), and content dataset before layering 2D exploration (Phase 4) and real-time combat (Phase 5).
 3. **Strict Decoupling & Command Flow:** Replace the JS global-namespace coupling (`js/engine.js` mutating everything, `js/items.js:mod` calling 7 sibling modules, `js/ui.js` directly mutating `S.meta.lives` and `G.karma.buy`) with:
    `Player Input → Gameplay Command → System Validation → State Update → EventBus Signal → UI Refresh → Save`.
-4. **Ignore Orphaned Legacy Files:** Do **not** port `js/techniques.js` or `data/techniques.json` (superseded by `js/paths.js` and `data/paths.json` in v0.21/v0.22); preserve only the `p.tech → p.paths` save migration rule when importing legacy v1 web saves.
+4. **Exclude Orphaned Legacy Files:** Do **not** port `js/techniques.js`, `data/techniques.json`, or `data/events/techniques.json` (superseded by `js/paths.js`, `data/paths.json`, and `data/events/methods.json` in v0.21/v0.22; `data/events/techniques.json` duplicates 5 IDs and breaks `tools/build.js` with 17 errors). `ContentRegistry` must load the **407 active events** (33 active event files, excluding `data/events/techniques.json`), and preserve only the `p.tech → p.paths` save migration rule when importing legacy v1 web saves.
 5. **Offline-First & Zero External Runtimes:** Pure GDScript only (`.agents/rules/godot-architecture.md` #1); no JS runtime embedding, no network calls, no paid APIs.
 
 ---
@@ -69,7 +70,7 @@ All active content JSON datasets in `data/` (`~850 KB` raw, 100% valid JSON):
 - `sects.json` (7 sects / 49 ranks), `missions.json` (31), `enemies.json` (33), `dungeons.json` (11)
 - `people.json` (10 relations, 10 traits, 6 pets), `activities.json` (70), `talents.json` (16), `status.json` (12)
 - `strategies.json` (20), `quests.json` (27), `karma.json` (16 nodes), `achievements.json` (68), `chronicle.json` (152)
-- `data/events/*.json` (34 files, **412 events**)
+- `data/events/*.json` (33 active files, **407 active events**; excluding orphaned `data/events/techniques.json`)
 
 ### 3.2 Ported to Pure GDScript (`scripts/simulation/` & `scripts/systems/`)
 | JS Module(s) | Target GDScript Module(s) | Key Porting Requirements |
@@ -134,15 +135,62 @@ All active content JSON datasets in `data/` (`~850 KB` raw, 100% valid JSON):
 | **2. Parallel Separate Systems** | Keep turn-based auto-battle for old events and build an unrelated real-time system for exploration. | Zero risk to old events. | Fractured player experience: skills, weapons, and strategies behave inconsistently between "event fights" and "world fights"; violates "every major system should interact". | **Reject** |
 | **3. Unified Hybrid Combat Architecture (Recommended)** | **One unified `CombatSkill` / `CombatantStats` derivation layer** feeds **two execution modes**: **(a) Real-Time Arena (Primary RPG Mode)** for exploration encounters, boss fights, important duels, and player-chosen fights; and **(b) Fast Auto-Resolve Mode** (preserving `js/battle.js` logic) available as a toggleable option, for minor/routine event ambushes, or when a player prefers classic life-sim pacing. | Preserves 100% of manuals, 2,493 skills, 29 riders, and 20 strategies; delivers real-time RPG combat for Phase 5; prevents tedious grind on 400+ events; keeps automated balance simulation (`tools/simulate.js`) possible in headless tests. | Requires designing a clean shared rider-mapping table between turn-based and real-time behaviors. | **RECOMMENDED** |
 
-### How the Hybrid Proposal Works in Practice
-1. **Single Source of Truth (`CombatLoadoutBuilder`):** Both modes read the exact same player character (`realm`, `health`, `equipment`, `refine`, `sets`, `talents`, `paths`, chosen `skills`, `skillOff`, and `strategies`).
-2. **Unified 29-Rider Mapping (`skillfx.json`):**
-   - **Real-Time Mapping:** Turn-based riders translate cleanly to real-time seconds/charges (e.g., `turns: 3` → `duration: 4.5s` or `3` hits; `flurry` → multi-hit combo/burst projectiles; `riposte`/`reflect` → timed parry/thorns window; `haste` → cooldown & attack speed boost; `silence` → ability lockout debuff; `charge` → next-ability damage multiplier; `dodge` → i-frame/evasion window; `bleed`/`burn`/`poison` → timed DoT ticks).
-   - **Strategy Mapping (`strategies.json`):** `turnMax: 1` → opening `5s` / first strike; `turnMax: 3` → first `12s`; `hpBelow: 0.5` → HP < 50%; `foeStronger` → enemy realm > player realm.
-3. **Player Choice & Pacing Rules:**
-   - **Manual Real-Time Arena (Default for Phase 4/5 world encounters, dungeon bosses, major story duels):** Player moves, basic-attacks, dodges, and triggers up to 3–4 active skills (derived from equipped manual picks, or a player's active loadout) + healing pills on cooldowns, or clicks **Retreat** / **Auto-Fight** (AI pilot!).
-   - **Instant Auto-Resolve (Toggleable in Settings or "Quick Resolve" prompt before minor event/mission fights):** Uses ported `AutoBattleEngine` (`js/battle.js`) so pure life-sim players or late-game cultivators aren't forced into 50 repetitive wolf fights, while still applying `woundShare`, `loot`, `strategies` XP, and battle reports.
-   - **Consistent Outcomes:** Both modes emit the identical `combat_finished(result, remaining_hp_ratio, report)` signal to `EventResolver` / `RaidSystem`.
+### How the Hybrid Proposal Works in Practice (Concrete Equivalence Specification)
+
+To keep **Auto-Resolve** (`AutoBattleEngine`) and **Real-Time Arena** (`RealTimeCombatController`) behaviorally equivalent and driven by a single source of truth, both executors share four core modules and one data-driven rules file:
+
+#### 5.1 Single Source of Truth (`data/combat_rules.json` + Shared Simulation Layer)
+1. **`data/combat_rules.json` & `CombatRuleTable` (`scripts/simulation/combat_rule_table.gd`):**
+   Loaded once by `ContentRegistry`. Defines the canonical time/beat quantum and every rider/strategy translation rule so neither executor hard-codes magic numbers:
+   - `turn_seconds: 2.0` — **1 canonical combat beat = 1 turn** in Auto-Resolve and **`2.0s` of combat clock** in Real-Time (`turnLimit: 40` in `balance.json` → `80.0s` real-time draw limit).
+   - **Beat Clock (`CombatClock`):** Real-time tracks `elapsed_sec: float` and exposes `beat: int = 1 + int(floor(elapsed_sec / turn_seconds))` (beat 1 = `[0.0s, 2.0s)`, beat 2 = `[2.0s, 4.0s)`, etc.). Auto-resolve sets `beat = turn` directly (`1, 2, 3...`).
+   - **Shared Periodic Tick (`on_beat_advanced`):** Energy regen (`energyRegen: 3`), strategy periodic effects (`regen`, `heal`, `foeEn`), and DoT ticks (`bleed`, `burn`, `poison` with `x1.4` escalation) fire **once per beat** (every `2.0s` in real-time, once per round in auto-resolve).
+2. **`CombatLoadoutBuilder` (`scripts/simulation/combat_loadout_builder.gd`):**
+   Converts `GameState` + enemy definition into identical `CombatantState` & `CombatSkillDef` records (`skillOf` + `magOf` + `29` riders + `strategies` + `meInfo`/`foeInfo` caps).
+3. **`CombatMath` (`scripts/simulation/combat_math.gd`):**
+   Pure functions shared by both executors for `calc_hit_damage()`, `apply_shield_and_hp()`, `apply_after_hit()`, `calc_flee_chance()`, and `calc_post_battle_health()` (`woundShare: 0.6`).
+
+#### 5.2 Canonical Rider Equivalence Table (`skillfx.json` → `combat_rules.json`)
+Every rider in `data/skillfx.json` (plus strategy turn triggers) reads its parameters from `combat_rules.json`:
+
+| Rider / Trigger | Turn-Based Auto-Resolve Behavior | Canonical Real-Time Mapping (from `combat_rules.json`) | Shared State Field |
+|---|---|---|---|
+| `turnMax: N` (strategies) | Active while `turn <= N` (`turnMax: 1` = round 1) | Active while `clock.beat <= N` (e.g., `turnMax: 1` = `[0.0s, 2.0s)`) | `clock.beat <= N` |
+| `turnMin: N` (strategies) | Active while `turn >= N` (`turnMin: 4` = round 4+) | Active while `clock.beat >= N` (e.g., `turnMin: 4` = `elapsed >= 6.0s`) | `clock.beat >= N` |
+| `opener` | Bonus if `turn == 1 \|\| foe.hp >= foe.max` | Bonus if `clock.beat == 1 \|\| foe.hp >= foe.max` (same predicate) | `CombatMath.is_opener()` |
+| `flurry` | `hits` (2 or 3) blows at `hitMult` (`0.62`/`0.46`) | Multi-hit burst of `hits` hitbox/projectile pulses (`0.12s` stagger) at identical `hitMult` | `sk.hits`, `sk.hit_mult` |
+| `riposte` | `turns: 3`; counter-strikes each incoming hit for `basicOf * pct` | `duration_beats: 3` (`6.0s`); melee/ranged counter-pulse triggered on taking hit (internal ICD `0.35s`) | `fx.riposte` (`pct`, `beats_left`) |
+| `reflect` | `turns: 3`; returns `pct` of incoming damage | `duration_beats: 3` (`6.0s`); returns identical `pct` of incoming hit damage | `fx.reflect` (`pct`, `beats_left`) |
+| `silence` | `turns: 2..3`; locks skills (`action -> strike`) | `duration_beats: 2..3` (`4.0s`/`6.0s`); disables active skills, basic attack still allowed | `fx.silence` (`beats_left`) |
+| `haste` | `turns: 3`; `chance` per turn for extra basic `strike` | `duration_beats: 3` (`6.0s`); reduces attack/ability cooldowns by `chance * 0.45` **and** rolls bonus strike proc per beat | `fx.haste` (`chance`, `beats_left`) |
+| `charge` | Next `attack` skill deals `mult` damage, then clears | Next cast `attack` skill deals identical `mult`, then clears (`delete fx.charge`) | `fx.charge` (`mult`) |
+| `free` | Next skill costs `0` energy, then clears | Next cast skill with `cost > 0` costs `0` energy, then clears | `fx.free` (`bool`) |
+| `stun` | `1` turn lost | `stun_beats: 1` (`2.0s` action/movement lock); blocked by `stoneskin` | `fx.stun` (`beats_left`) |
+| `bleed` / `burn` / `poison` | `3` / `2` / `4` turns DoT (`poison` `x1.4`/turn) | `3` / `2` / `4` beat ticks (every `2.0s`, identical `dmg` & `x1.4` poison scaling) | `fx.dots[]` (`beats_left`) |
+| `guard` / `dodge` / `buff` / `hex` / `mark` / `sunder` / `absorb` / `stoneskin` / `regen` / `fortune` | `2..3` turns timed modifiers | `2..3` beats (`4.0s..6.0s`) evaluated via identical `CombatMath` multipliers | `fx.<key>.beats_left` |
+| `lifesteal`, `pierce`, `keen`, `drain`, `execute`, `recoil`, `desperate`, `cleanse`, `lifebloom`, `rally` | Instant / hit-time formulas | Identical `CombatMath` hit/cast formulas (zero divergence) | `CombatMath` |
+
+*Note on skill cooldowns in Real-Time:* Active skills get `cooldown_sec = max(1.0, (cost / 4.0) * turn_seconds)` (plus global GCD `0.6s`) so energy economy (`energyBase + energyPerRealm`, `energyRegen: 3/beat`, `strikeEnergy: 4`) paces identically to turn-based skill cadence.
+
+#### 5.3 Guaranteed Equivalent Strategy Evaluation (`StrategyEvaluator`)
+- **Single Evaluator:** `StrategyEvaluator.evaluate_mods(equipped_strategies, snapshot: CombatSnapshot) -> StrategyMods` is the **only** code in the project that reads `strategies.json` `when` blocks (`turnMax`, `turnMin`, `hpBelow`, `foeStronger`, `foeHpBelow`) and computes `levelBonus` scaling (`1 + 0.2 * (level - 1)`).
+- **Unified `CombatSnapshot`:** `{ beat: int, me_hp: int, me_max: int, foe_hp: int, foe_max: int, me_realm: int, foe_realm: int }`.
+- **Real-Time Evaluation Cadence (Hybrid Event-Driven + Beat-Aligned, Zero Per-Frame Polling):**
+  1. Re-evaluates **immediately** on discrete state transitions: `on_combat_start`, `on_hp_changed` (when either combatant takes damage or heals), and `on_beat_advanced` (whenever `clock.beat` increments every `2.0s`).
+  2. Updates `session.cached_strategy_mods` and emits `EventBus.combat_strategies_changed` only on change.
+  - Because `beat` advances at deterministic `2.0s` boundaries and `hp/max` ratios come from integer `hp`/`max`, for any given `(beat, me_hp, foe_hp)` state, **Real-Time and Auto-Resolve receive the exact same `StrategyMods` down to the bit.**
+
+#### 5.4 Divergence Prevention & Parity Testing (`tests/integration/combat_parity.gd`)
+Introduced in **Phase 5** (alongside Phase 3's `tests/unit/test_auto_battle.gd` baseline tests):
+1. **Deterministic Dual-Executor Parity Suite (`tests/integration/combat_parity.gd`):**
+   - Constructs a matrix of test characters via `CombatLoadoutBuilder` covering **all 29 riders**, **all 20 strategies**, and realms `0..10`.
+   - **Mode A (Lockstep Action Parity):** Runs `AutoBattleEngine` with a fixed `GameRng` seed and records the exact action sequence (`strike`, `defend`, `skill:<id>`, `item:<id>`). Feeds that identical action trace (spaced `1` action per `2.0s` beat, with spatial dodge disabled/canonicalized to `dodge` chance) into `RealTimeCombatController` stepped headlessly at fixed `delta = 1.0 / 60.0` with the same `GameRng` seed.
+   - **Assertions:** Asserts **exact equivalence** of:
+     - Final `combat_finished` signal (`result`: win/lose/flee, `end_beat`, `me_hp`, `foe_hp`, `wound_health` after `woundShare: 0.6`).
+     - Resource consumption (`energy_spent`, `items_consumed`, `strategy_uses` increments).
+     - Mid-fight `StrategyEvaluator` snapshots at every beat boundary.
+2. **Statistical Spatial Parity Gate (Real-Time Dodge/Movement Enabled):**
+   - Runs 100 seeded AI-vs-AI arena battles per archetype (`wolf`, `bandit_chief`, realm 3/6 bosses) in headless `RealTimeCombatController` vs. `AutoBattleEngine` and verifies win-rate and remaining-HP averages stay within calibrated tolerance bounds (`±12%`) so real-time combat never invalidates `balance.json` progression curves.
 
 ---
 
@@ -188,8 +236,8 @@ Phase 0: Core Shell (GameManager, EventBus, GameState, TimeManager, SaveManager,
 
 *(Full register in [TECHNICAL_RISKS.md](file:///c:/Users/ADMIN/Downloads/cultivation-life/docs/audit/TECHNICAL_RISKS.md))*
 
-1. **R-01 Environment Gap (No Godot 4 or Node installed locally):** Verify and install Godot 4.x (standard GDScript build + Android export templates) before Phase 0 starts.
-2. **R-02 Condition DSL & Effect Parity Drift:** Build comprehensive unit tests in Phase 1 testing every operator, `npc:` / `since:` / `flag:` prefix, and validating all 412 events on load.
+1. **R-01 Environment Status (Resolved for Core):** `godot 4.8.stable.official.6b1d9928d` and `node v26.15.0` are both installed and verified on `PATH` (see [TESTING.md](file:///c:/Users/ADMIN/Downloads/cultivation-life/docs/TESTING.md)). Only Android export template verification remains before Phase 10 mobile QA.
+2. **R-02 Condition DSL & Effect Parity Drift:** Build comprehensive unit tests in Phase 1 testing every operator, `npc:` / `since:` / `flag:` prefix, and validating all 407 active events on load.
 3. **R-03 Circular Coupling from `engine.js` / `items.js`:** Enforce `EventBus` + `ModifierRegistry` registration from Phase 0; forbid direct cross-system references.
 4. **R-04 Combat Mode Mismatch:** Mitigated by the Hybrid Combat Architecture (shared `CombatLoadoutBuilder` + explicit 29-rider real-time translation table).
 5. **R-05 JSON Float/Polymorphic Typing in GDScript:** Normalize integers and polymorphic `{base,perRealm}` / `[min,max]` / `"-all"` specs inside `ContentRegistry` schemas.
@@ -205,7 +253,7 @@ Phase 0: Core Shell (GameManager, EventBus, GameState, TimeManager, SaveManager,
 - **Deliverables:** `project.godot`, directory scaffold, `GameManager`, `GameState`, `TimeManager`, `EventBus`, `SaveManager` (v2 + atomic backup + v1 importer stub), `ContentRegistry` (loading & validating `data/*.json`), `MainMenu` scene, GUT/headless test runner, initial `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md`, `docs/TESTING.md`.
 - **Acceptance Criteria:**
   - Godot project opens cleanly and boots to `MainMenu` with zero errors/warnings.
-  - `ContentRegistry` loads and validates all 21 root JSON files and 34 event files (412 events, 107 manuals, 2,493 skills, 67 items, 7 sects, etc.).
+  - `ContentRegistry` loads and validates all 21 root JSON files and 33 active event files (407 active events, excluding orphaned `data/events/techniques.json`), 107 manuals, 2,493 skills, 67 items, 7 sects, etc.
   - Save/load round-trip and corrupt-save fallback pass automated tests in `tests/unit/` and `tests/save_compatibility/`.
   - Original web files in repo remain unmodified and playable.
 
@@ -238,10 +286,10 @@ Phase 0: Core Shell (GameManager, EventBus, GameState, TimeManager, SaveManager,
   - Entering dungeons/locations preserves state across save/load.
 
 ### Phase 5 — Hybrid Real-Time Combat & RPG Progression
-- **Deliverables:** `CombatLoadoutBuilder`, 2D real-time combat arena (player, basic attacks, dodge, 3+ active skills mapped from `skills.json` + 29 `skillfx.json` riders, cooldowns, status effects, 3 initial enemy archetypes + AI, retreat), Strategy real-time adapter, and optional Auto-Resolve mode (`AutoBattleEngine`).
+- **Deliverables:** `data/combat_rules.json`, `CombatRuleTable`, `CombatLoadoutBuilder`, `CombatMath`, `StrategyEvaluator`, 2D real-time combat arena (`RealTimeCombatController` with movement, basic attacks, dodge, active skills, cooldowns, 3 enemy archetypes + AI, retreat), `AutoBattleEngine` quick-resolve integration, and `tests/integration/combat_parity.gd`.
 - **Acceptance Criteria:**
   - Real-time combat starts from exploration/events, applies equipment/refining/strategy/manual stats, and concludes cleanly (win/lose/retreat) updating persistent HP/wounds, loot, and logs.
-  - Auto-Resolve option produces consistent outcomes for players preferring classic life-sim pacing.
+  - `tests/integration/combat_parity.gd` passes: identical `CombatLoadoutBuilder` inputs + fixed RNG seed + lockstep action traces produce matching outcomes, wound severity, strategy evaluations, and resource consumption across both `AutoBattleEngine` and headless `RealTimeCombatController`.
   - Touch controls (movement + skill/dodge buttons) are responsive on mobile aspect ratios.
 
 ### Phase 6 — Inventory, Equipment & Crafting
@@ -273,6 +321,6 @@ Phase 0: Core Shell (GameManager, EventBus, GameState, TimeManager, SaveManager,
 
 ## 9. Open Decisions Before Phase 0 Approval
 
-1. **Godot Version Pin:** Recommend **Godot 4.3+ (or latest stable 4.x GDScript)** — confirm your target installed version.
-2. **Phase 5 Combat Confirmation:** Confirm approval of the **Hybrid Combat Architecture** (Real-time 2D arena as primary RPG mode + shared skill/rider pipeline + optional Auto-Resolve for life-sim pacing).
-3. **Legacy JS Cleanup Timing:** Recommend keeping original web files untouched through Phase 3 as a reference oracle, archiving/removing them only after Phase 3 parity passes.
+1. **Godot Version Confirmed:** Target runtime pinned to verified local **`4.8.stable.official.6b1d9928d`** (with `node v26.15.0` available for `tools/simulate.js` baseline comparisons).
+2. **Phase 5 Combat Confirmation:** Confirm approval of the **Unified Hybrid Combat Architecture & Equivalence Specification** (Section 5.1–5.4: `data/combat_rules.json`, `2.0s` beat clock, shared `StrategyEvaluator` + `CombatMath`, and Phase 5 `tests/integration/combat_parity.gd`).
+3. **Legacy JS Cleanup Timing:** Keep original web files untouched through Phase 3 as a reference oracle; exclude orphaned `js/techniques.js`, `data/techniques.json`, and `data/events/techniques.json` from Godot `ContentRegistry` loading.

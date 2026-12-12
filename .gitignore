@@ -1,0 +1,14 @@
+# Godot 4
+.godot/
+*.translation
+export_presets.cfg
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log
+
+# Node (if ever installed locally)
+node_modules/

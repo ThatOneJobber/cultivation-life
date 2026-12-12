@@ -1,0 +1,169 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043, 0.078, 0.067, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Card" type="PanelContainer" parent="MarginContainer/CenterContainer"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/CenterContainer/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831, 0.686, 0.216, 1)
+theme_override_font_sizes/font_size = 34
+text = "CULTIVATION LIFE"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="MarginContainer/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.639, 0.588, 1)
+theme_override_font_sizes/font_size = 15
+text = "Hybrid Xianxia Life Simulator & RPG"
+horizontal_alignment = 1
+
+[node name="SavePreviewLabel" type="Label" parent="MarginContainer/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.239, 0.863, 0.592, 1)
+theme_override_font_sizes/font_size = 15
+text = "Checking save..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ContinueButton" type="Button" parent="MarginContainer/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Continue Cultivation"
+
+[node name="NewLifeButton" type="Button" parent="MarginContainer/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Begin New Life"
+
+[node name="ImportButton" type="Button" parent="MarginContainer/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Import Save (JSON)"
+
+[node name="SettingsButton" type="Button" parent="MarginContainer/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="MarginContainer/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Quit"
+
+[node name="FeedbackLabel" type="Label" parent="MarginContainer/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.878, 0.376, 0.369, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RegistryLabel" type="Label" parent="MarginContainer/CenterContainer/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.639, 0.588, 1)
+theme_override_font_sizes/font_size = 13
+text = "Content Registry"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SettingsPanel" type="PanelContainer" parent="MarginContainer/CenterContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+
+[node name="SettingsVBox" type="VBoxContainer" parent="MarginContainer/CenterContainer/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SettingsTitle" type="Label" parent="MarginContainer/CenterContainer/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831, 0.686, 0.216, 1)
+theme_override_font_sizes/font_size = 22
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="SoundCheck" type="CheckButton" parent="MarginContainer/CenterContainer/SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Sound Effects"
+
+[node name="MusicCheck" type="CheckButton" parent="MarginContainer/CenterContainer/SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Ambient Music"
+
+[node name="SystemCheck" type="CheckButton" parent="MarginContainer/CenterContainer/SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "System Quests Window"
+
+[node name="CloseSettingsButton" type="Button" parent="MarginContainer/CenterContainer/SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Close"
+
+[node name="ConfirmNewDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Begin New Life?"
+dialog_text = "Starting a new life will overwrite your current saved life. Continue?"
+
+[node name="ImportFileDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Open a File"
+ok_button_text = "Open"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.json ; Save JSON")
