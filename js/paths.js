@@ -34,7 +34,8 @@
   const held = p => { ensure(p); return p.paths; };
   const has = (p, id) => held(p).some(e => e.id === id || e.origin === id);
   const count = p => held(p).length;
-  const realCount = p => held(p).filter(e => (def(e.id) || {}).kind !== "common").length;
+  const realCount = p => held(p).length; // every manual counts, a sect's personal manual too
+  const canTake = p => realCount(p) < cfg().maxPaths && p.pathsEver < cfg().maxPaths;
   const hasMethod = p => count(p) > 0;
   const masters = p => held(p).filter(e => e.tier >= cfg().masterRank).length;
   const maxTier = p => held(p).reduce((m, e) => Math.max(m, e.tier), 0);
@@ -278,18 +279,42 @@
   // The common method a sect elder writes for an outer disciple: unique to this character, never counted in your limit.
   const ADJ = ["Quiet", "Wandering", "Steady", "Patchwork", "Sparrow", "Reed", "Dawn", "Mountain Stream", "Borrowed", "Humble", "Winter", "Firefly"];
   const NOUN = ["Rhyme", "Primer", "Notes", "Verses", "Sketch", "Cadence"];
-  function makeCommon(p) {
-    ensure(p);
+  // A personal manual written for one character. Not yet taken: see adoptCommon.
+  function designCommon(p) {
     const root = G.data.roots[p.root].name, id = "common_" + U.rand(1000, 99999), given = p.name.split(" ").pop();
     const extra = U.pick([["regen", [0.5, 1]], ["luck", [1, 2]], ["intelligence", [1, 2]], ["safety", [0.01, 0.02]], ["meditation", [0.05, 0.1]]]);
     const val = extra[1][0] < 1 && extra[0] !== "regen" ? Math.round((extra[1][0] + U.random() * (extra[1][1] - extra[1][0])) * 100) / 100 : Math.round(extra[1][0] + U.random() * (extra[1][1] - extra[1][0]));
     const mods = { qiMult: Math.round((0.06 + U.random() * 0.05) * 100) / 100 };
     mods[extra[0]] = val;
-    const d = { id, name: given + "'s " + U.pick(ADJ) + " " + root + " " + U.pick(NOUN), kind: "common", grade: 1, type: "cultivation", sub: "breathing", personal: true, desc: "A common manual written by the sect's elders for you alone, fitted to your " + root.toLowerCase() + " root and temperament.", mods };
-    p.customPaths[id] = d; custom[id] = d;
+    return { id, name: given + "'s " + U.pick(ADJ) + " " + root + " " + U.pick(NOUN), kind: "common", grade: 1, type: "cultivation", sub: "breathing", personal: true, desc: "A common manual written by the sect's elders for you alone, fitted to your " + root.toLowerCase() + " root and temperament.", mods };
+  }
+  function adoptCommon(p, d) {
+    ensure(p);
+    p.customPaths[d.id] = d; custom[d.id] = d;
     p.rankV = 22;
-    p.paths.push({ id, origin: id, years: 0, tier: 1, picks: [], pending: [] });
+    p.pathsEver++;
+    p.paths.push({ id: d.id, origin: d.id, years: 0, tier: 1, picks: [], pending: [] });
     return d;
+  }
+  const makeCommon = p => adoptCommon(p, designCommon(p));
+
+  // What a sect lays out for a new disciple: a personal manual or two and a few from its own library.
+  // The disciple may take one (it counts toward the cap of the life) or none at all.
+  function sectOffers(p) {
+    const sd = G.sects.current(p), want = sd && sd.alignment === "righteous" ? ["defense", "vitality", "cultivation"] : sd && sd.alignment === "demonic" ? ["attack", "support", "cultivation"] : ["attack", "defense", "vitality", "support", "cultivation"];
+    const pool = methods().filter(d => d.grade <= 2 && !d.chosen && !d.talent && !has(p, d.id) && !whyNot(p, d.id)), out = [];
+    const themed = pool.filter(d => want.includes(d.type));
+    for (let i = 0; i < 40 && out.length < 2 && (themed.length || pool.length); i++) { const d = U.pick(themed.length ? themed : pool); if (!out.includes(d.id)) out.push(d.id); }
+    const list = out.map(id => ({ id }));
+    list.unshift({ custom: designCommon(p) });
+    if (U.chance(0.5)) list.push({ custom: designCommon(p) });
+    return list.slice(0, 4);
+  }
+  function takeOffer(p, i) {
+    const o = (p.manualOffer || [])[i];
+    if (!o || !canTake(p)) return null;
+    if (o.custom) return adoptCommon(p, o.custom);
+    return learn(p, o.id) ? def(o.id) : null;
   }
 
   // A cultivator NPC's method: a random learnable one fit for their realm.
@@ -301,5 +326,5 @@
   const price = d => d.price || 0;
   const methods = () => all().filter(d => d.kind === "method");
 
-  G.paths = { migrate, settle, registerCustom, makeCommon, npcMethods, chosenBy, gradeName, typeName, isMethod, hasMethod, masters, realCount, price, methods, tierMult, all, def, skill, ensure, held, has, count, maxTier, tierName, ethosOf, ethos, options, whyNot, learn, randomPath, mod, battleDefs, picksNeeded, pickedAt, pick, autoPick, yearly, trialChance, nextTrial, trialAt, mergeOptions, mergeChance, merge };
+  G.paths = { canTake, migrate, settle, registerCustom, makeCommon, designCommon, sectOffers, takeOffer, npcMethods, chosenBy, gradeName, typeName, isMethod, hasMethod, masters, realCount, price, methods, tierMult, all, def, skill, ensure, held, has, count, maxTier, tierName, ethosOf, ethos, options, whyNot, learn, randomPath, mod, battleDefs, picksNeeded, pickedAt, pick, autoPick, yearly, trialChance, nextTrial, trialAt, mergeOptions, mergeChance, merge };
 })();

@@ -182,6 +182,19 @@
       addBtn(a, "🏃 Retreat with the loot", act(E.raidRetreat), "choice");
       return;
     }
+    if (p.pending === "__manuals__" && p.manualOffer) {
+      a.appendChild(el("div", "prompt", "The elders lay out their manuals. Choose one, or none (" + G.paths.count(p) + " of " + D.paths.config.maxPaths + " places used)"));
+      p.manualOffer.forEach((o, i) => {
+        const d = o.custom || G.paths.def(o.id), box = el("div", "offer standard");
+        box.appendChild(el("div", "nm", d.name + " · " + (o.custom ? "written for you" : G.paths.typeName(d.type) + ", " + G.paths.gradeName(d.grade))));
+        box.appendChild(el("div", "ds", d.desc));
+        box.appendChild(el("div", "ds term", I.modText(d.mods, 1)));
+        addBtn(box, "Take this manual", act(() => E.takeManual(i)), "choice");
+        a.appendChild(box);
+      });
+      addBtn(a, "Take none, and wait for something better", act(E.declineManuals), "choice");
+      return;
+    }
     if (p.pending === G.tournament.PENDING) {
       a.appendChild(el("div", "prompt", "The recruiters make their offers"));
       p.offers.forEach((o, i) => {
@@ -817,7 +830,9 @@
   function openCreator(done) {
     const o = $("creator"), card = $("creatorCard"), roots = D.roots, heav = roots.length - 1;
     const bgs = D.paths.config.birth.backgrounds;
-    const f = { name: "", gender: U.chance(0.5) ? "male" : "female", root: null, bg: "commoner", int: 0, luck: 0, talent: null };
+    const f = { name: "", gender: U.chance(0.5) ? "male" : "female", root: null, bg: "commoner", int: 0, luck: 0, talent: null, manual: null };
+    const mans = G.paths.methods().filter(d => d.grade <= 2 && !d.talent && !d.chosen), offeredM = [];
+    while (offeredM.length < 4 && mans.length) offeredM.push(mans.splice(U.rand(0, mans.length - 1), 1)[0]);
     const offered = [];
     const all = G.talents.all().filter(t => t.rarity === "common" || t.rarity === "rare");
     while (offered.length < 4 && all.length) offered.push(all.splice(U.rand(0, all.length - 1), 1)[0]);
@@ -858,10 +873,17 @@
       offered.forEach(x => t.appendChild(button((f.talent === x.id ? "● " : "○ ") + x.name, () => { f.talent = x.id; draw(); })));
       card.appendChild(t);
       if (f.talent) card.appendChild(el("div", "ds", G.talents.def(f.talent).desc));
+      card.appendChild(el("div", "note", "Starting cultivation manual (a life allows " + D.paths.config.maxPaths + ")"));
+      const mb = el("div", "btnrow");
+      mb.appendChild(button((f.manual === null ? "● " : "○ ") + "Random", () => { f.manual = null; draw(); }));
+      mb.appendChild(button((f.manual === "none" ? "● " : "○ ") + "None: keep my options open", () => { f.manual = "none"; draw(); }));
+      offeredM.forEach(x => mb.appendChild(button((f.manual === x.id ? "● " : "○ ") + x.name, () => { f.manual = x.id; draw(); })));
+      card.appendChild(mb);
+      if (f.manual && f.manual !== "none") { const d = G.paths.def(f.manual); card.appendChild(el("div", "ds", G.paths.gradeName(d) + " grade, " + G.paths.typeName(d) + ". " + d.desc + " " + I.modText(d.mods, 1))); }
       const go = el("div", "btns");
       go.appendChild(button("✔ Begin this life", () => {
         o.classList.add("hidden");
-        done({ name: f.name.trim() || null, gender: f.gender, root: f.root, bg: f.bg, intelligence: CR.base + f.int, luck: CR.base + f.luck, talent: f.talent });
+        done({ name: f.name.trim() || null, gender: f.gender, root: f.root, bg: f.bg, intelligence: CR.base + f.int, luck: CR.base + f.luck, talent: f.talent, manual: f.manual === null ? undefined : f.manual });
       }, cost() > CR.pool));
       go.firstChild.classList.add("primary");
       card.appendChild(go);

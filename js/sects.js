@@ -29,10 +29,16 @@
   const rankName = p => { const r = rankDef(p); return r ? r.name : null; };
   const nextRank = p => { const s = current(p); return s && s.ranks[rank(p) + 1] || null; };
 
+  // The sect's elders offer to write you a personal manual. It counts toward your cap, so you may decline.
+  function offerGift(p) {
+    if (!p.sectGift || p.queued || p.pending) return;
+    p.sectGift = false; p.queued = "sect_manual_offer";
+  }
+
   // Joining (or switching) always starts at the bottom.
   function join(p, name) {
     p.sect = name; p.sectRank = 0; p.merit = 0; p.board = null; p.contract = null; p.negotiate = null;
-    if (!p.flags.personalManual) { p.flags.personalManual = p.age; const m = G.paths.makeCommon(p); G.state.addLog("A sect elder presents you with a common manual written for you alone: " + m.name + ".", "good", G.items.modText(m.mods)); }
+    if (!p.flags.personalManual) { p.flags.personalManual = p.age; p.sectGift = true; offerGift(p); }
     if (G.people) G.people.sectRoster(p);
   }
   function leave(p) {
@@ -121,5 +127,5 @@
   const isDuty = (p, id) => { const b = current(p) && ensureBoard(p); return !!b && (b.duties || [b.duty]).includes(id); };
   const dutyId = p => (current(p) ? ensureBoard(p).duty : null);
 
-  G.sects = { audition, def, all, names, current, rank, rankDef, rankName, nextRank, join, leave, mod, stipend, promotion, trialChance, eligibleMissions, missionById, board, missionsLeft, missionsFor, dutiesFor, dutiesUndone, dutyUndone, isDuty, dutyId };
+  G.sects = { offerGift, audition, def, all, names, current, rank, rankDef, rankName, nextRank, join, leave, mod, stipend, promotion, trialChance, eligibleMissions, missionById, board, missionsLeft, missionsFor, dutiesFor, dutiesUndone, dutyUndone, isDuty, dutyId };
 })();

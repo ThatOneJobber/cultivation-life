@@ -1926,5 +1926,25 @@
     ]
    }
   ]
+ },
+ {
+  "id": "sect_manual_offer",
+  "text": "An elder of your sect beckons you aside. \"Every new disciple may choose a manual from what the sect can spare,\" the elder says, and spreads several scrolls across the table: some written for your own root and temper, some from the sect's own library. \"You may take only one, and a life allows only three manuals in all. Or you may take none, and keep your hands free for something greater.\"",
+  "mission": true,
+  "weight": 0,
+  "minAge": 0,
+  "choices": [
+   {
+    "label": "Listen to the elders",
+    "outcomes": [
+     {
+      "text": "The elder unrolls each scroll in turn.",
+      "effects": {
+       "sectManuals": true
+      }
+     }
+    ]
+   }
+  ]
  }
 ]

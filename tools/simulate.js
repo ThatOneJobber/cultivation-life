@@ -122,6 +122,7 @@ for (let l = 0; l < lives; l++) {
     if (!S.p.alive) break;
     if (p.battle) { battleStats.n++; G.battle.auto(p); }
     else if (p.pending === G.tournament.PENDING) { offerStats.n++; if (U.chance(0.6)) { offerStats.signed++; E.acceptOffer(U.rand(0, p.offers.length - 1)); } else E.declineOffers(); }
+    else if (p.pending === "__manuals__") { if (U.chance(0.8)) E.takeManual(U.rand(0, p.manualOffer.length - 1)); else E.declineManuals(); }
     else if (p.pending === G.raids.PENDING) { raidStats.n++; const hp = p.stats.health; if (hp < 45 || (p.raid.floor >= 1 && U.chance(0.2))) { E.raidRetreat(); raidStats.out++; } else E.raidPress(); if (!p.raid && p.alive && p.flags.raided === p.age) raidStats.clear++; }
     else if (p.pending) {
       eventCount[p.pending] = (eventCount[p.pending] || 0) + 1;

@@ -45,7 +45,7 @@
     if (custom) { if (custom.intelligence) p.stats.intelligence = custom.intelligence; if (custom.luck) p.stats.luck = custom.luck; }
     p.paths = []; p.rankV = 22; p.pathsEver = 0; p.ethos = []; p.status = []; p.refine = {}; p.strats = {}; p.stratEquip = []; p.skillOff = []; p.raid = null; p.customPaths = {}; p.estate = { land: 0, disciples: 0 };
     G.karma.applyStart(p);
-    const born = heir ? null : rollBackground(p, custom && custom.bg);
+    const born = heir ? null : rollBackground(p, custom && custom.bg, custom && custom.manual);
     if (heir) { inherit(p, heir); G.people.heirFamily(p, heir); }
     else G.people.birthFamily(p, born && born.bg.id === "cultivator", born && born.art);
     G.people.ensure(p);
@@ -61,7 +61,7 @@
   };
 
   // Most mortals are born with no cultivation manual at all (see balance.json techniques.birth).
-  function rollBackground(p, forced) {
+  function rollBackground(p, forced, chosen) {
     const bgs = D.paths.config.birth.backgrounds;
     let r = U.random(), bg = bgs[bgs.length - 1];
     for (const b of bgs) { r -= b.share; if (r <= 0) { bg = b; break; } }
@@ -70,7 +70,10 @@
     if (bg.gold) p.gold += U.rand(bg.gold[0], bg.gold[1]);
     if (bg.intelligence) p.stats.intelligence = U.clamp(p.stats.intelligence + bg.intelligence, 0, 100);
     let art = null;
-    if (U.random() < bg.chance + (S.forceManual || 0)) {
+    if (chosen !== undefined && chosen !== null) {
+      // the player chose: one offered manual, or nothing at all
+      if (chosen !== "none" && G.paths.def(chosen)) { art = chosen; p.bornArt = true; G.paths.learn(p, art); }
+    } else if (U.random() < bg.chance + (S.forceManual || 0)) {
       art = G.paths.randomPath(p, { grade: [1, bg.maxGrade], method: true });
       if (art) { p.bornArt = true; G.paths.learn(p, art); if (bg.secret) p.flags.secret = 0; }
     }
@@ -169,6 +172,7 @@
     G.paths.registerCustom(p);
     if (p.contract === undefined) p.contract = null;
     if (p.pending === "__offers__" && !(p.offers && p.offers.length)) p.pending = null;
+    if (p.pending === "__manuals__" && !(p.manualOffer && p.manualOffer.length)) p.pending = null;
     G.people.ensure(p);
     if (p.sect && !p.people.some(n => n.rel === "member")) G.people.sectRoster(p);
   }

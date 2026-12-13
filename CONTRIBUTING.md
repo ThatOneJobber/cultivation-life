@@ -259,7 +259,7 @@ The age-18 tournament lives in `data/events/tournament.json` (a chain of events 
 
 ## Cultivation manuals (`data/paths.json`, `data/skills.json`, `data/skillfx.json`)
 
-Everything a character cultivates is a manual in `data/paths.json`. Kinds: `method` (a lesser manual, no tribulation, may be sold), `base` (a great manual with a tribulation, ethos, optional `evolve`), `evolved`, `hybrid`. `common` is made per character by sects.
+Everything a character cultivates is a manual in `data/paths.json`. Kinds: `method` (a lesser manual, no tribulation, may be sold), `base` (a great manual with a tribulation, ethos, optional `evolve`), `evolved`, `hybrid`. `common` is made per character by sects (it counts toward the cap; the event `sect_manual_offer` lets the player accept or decline it with the effect `commonManual`).
 
 ```json
 { "id": "blazing_palm", "name": "Blazing Palm", "kind": "method", "grade": 1, "type": "attack", "sub": "fist",

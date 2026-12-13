@@ -163,6 +163,10 @@
   function applyEffects(p, fx, text) {
     fx = fx || {};
     if (fx.meet) G.people.meet(p, fx.meet);
+    if (fx.sectManuals) {
+      if (G.paths.canTake(p)) { p.manualOffer = G.paths.sectOffers(p); p.pending = "__manuals__"; }
+      else S.addLog("You have no room left for another manual.", "sys");
+    }
     if (fx.cast) G.people.makeCast(p);
     if (fx.tourney) G.tournament.step(p, fx.tourney);
     if (fx.castBond) G.people.castBond(p, fx.castBond);
@@ -318,6 +322,7 @@
     G.status.yearly(p);
     G.strategies.yearly(p);
     G.chronicle.yearly(p);
+    if (p.sectGift && p.sect) G.sects.offerGift(p);
     if (G.raids && !p.pending && !p.raid && p.age >= 14 && U.chance(G.data.dungeons.config.gateChance) && G.raids.eligible(p, true).length) G.raids.start(p, "gate");
     estateYearly(p);
     const ev = p.dutyEvent && p.sect ? eventById(p.dutyEvent) : G.tournament.due(p) ? eventById("tourney_start") : U.chance(eventChance !== undefined ? eventChance : secluded ? B.seclusion.eventChance : B.eventChance) ? pickEvent(p) : null;
@@ -385,7 +390,7 @@
   function choose(i) {
     const p = S.p;
     if (!p.alive || !p.pending) return;
-    if (p.pending === G.battle.PENDING || p.pending === G.tournament.PENDING || p.pending === G.raids.PENDING) return; // a battle or an offer must be settled first
+    if (p.pending === G.battle.PENDING || p.pending === G.tournament.PENDING || p.pending === G.raids.PENDING || p.pending === "__manuals__") return; // a battle or an offer must be settled first
     const ev = eventById(p.pending);
     if (!ev) { p.pending = null; return; }
     const c = ev.choices[i];
@@ -696,6 +701,19 @@
     skillToggle: id => { const p = S.p; if (!p.alive) return; G.strategies.toggleSkill(p, id); S.save(); },
     raidPress: () => { const p = S.p; if (p.alive && p.raid && p.pending === G.raids.PENDING) { G.raids.press(p); checkDeath(); if (p.alive && p.raid && !p.pending && !p.battle) p.pending = G.raids.PENDING; S.save(); } },
     raidRetreat: () => { const p = S.p; if (p.alive && p.raid && p.pending === G.raids.PENDING) { G.raids.retreat(p); S.save(); } },
+    takeManual: i => {
+      const p = S.p;
+      if (!p.alive || p.pending !== "__manuals__") return;
+      const m = G.paths.takeOffer(p, i);
+      if (m) S.addLog("You take up " + m.name + ".", "good", G.items.modText(m.mods));
+      p.manualOffer = null; p.pending = null; S.save();
+    },
+    declineManuals: () => {
+      const p = S.p;
+      if (!p.alive || p.pending !== "__manuals__") return;
+      S.addLog("You leave the elders' offer untouched. A cultivator with no manual is a blank page, and a better one may yet come.", "event");
+      p.manualOffer = null; p.pending = null; S.save();
+    },
     acceptOffer: i => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.accept(p, i); S.save(); } },
     declineOffers: () => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.decline(p); S.save(); } },
     negotiate, applyEffects, buyPath, canBuyPath, pickPathSkill, mergePaths, cureStatus,
