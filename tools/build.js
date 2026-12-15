@@ -734,6 +734,18 @@ if (!school || !Array.isArray(school.clubs) || !Array.isArray(school.tracks) || 
 if (!characters || !Array.isArray(characters.categories) || !Array.isArray(characters.characters)) err("data/characters.json", "needs categories and characters arrays");
 else {
   const chIds = new Set(), pIds = new Set((paths.paths || []).map(x => x.id));
+  const LOOK_KEYS = ["hair", "hairStyle", "skin", "robe", "trim", "weapon", "helm", "wings", "horns", "cloak", "mask", "motif", "collar", "aura"];
+  const LOOK_HEX = ["hair", "skin", "robe", "trim", "cloak", "aura"];
+  const LOOK_ENUMS = {
+    hairStyle: ["long", "short", "topknot", "bun", "twin", "wild", "braid"],
+    weapon: ["iron_sword", "spirit_blade", "cold_iron_saber", "thunderwood_sword", "void_splitter", "heavenpiercer", "ironbark_staff", "twin_jade_daggers", "wolf_fang_spear", "fan", "orb", "blood_staff", "halberd", "fists", "swords_halo"],
+    helm: ["none", "iron_cap", "jade_circlet", "storm_crown", "dragon_helm", "sage_crown", "emperor", "veil", "hood", "mask"],
+    wings: ["none", "seraph", "dragon", "shadow"],
+    horns: ["none", "dragon", "demon"],
+    mask: ["none", "theater", "half", "cloth"],
+    motif: ["none", "dragon", "shroud", "fur", "shadowfire", "tactical", "lotus", "cloud"],
+    collar: ["none", "high", "pelt"]
+  };
   characters.characters.forEach((c, idx) => {
     const cw = "data/characters.json[" + idx + "] (" + (c.id || "?") + ")";
     if (!c.id || chIds.has(c.id)) err(cw, "unique id required"); chIds.add(c.id);
@@ -742,6 +754,14 @@ else {
     if (c.sect && !sectNames.includes(c.sect)) err(cw, "unknown sect " + c.sect);
     if (c.realm !== undefined && (c.realm < 0 || c.realm >= realms.length)) err(cw, "realm out of range");
     (c.methods || []).forEach(m => { if (!pIds.has(m)) err(cw, "unknown manual id " + m); });
+    if (c.look !== undefined) {
+      if (!c.look || typeof c.look !== "object" || Array.isArray(c.look)) err(cw, "look must be an object");
+      else {
+        checkUnknown(c.look, LOOK_KEYS, cw + ".look");
+        LOOK_HEX.forEach(k => { if (c.look[k] !== undefined && (typeof c.look[k] !== "string" || !/^#[0-9a-fA-F]{6}$/.test(c.look[k]))) err(cw, "look." + k + " must be #RRGGBB hex"); });
+        Object.keys(LOOK_ENUMS).forEach(k => { if (c.look[k] !== undefined && !LOOK_ENUMS[k].includes(c.look[k])) err(cw, "look." + k + " unknown value \"" + c.look[k] + "\""); });
+      }
+    }
   });
 }
 

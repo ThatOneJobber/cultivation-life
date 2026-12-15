@@ -1,7 +1,7 @@
 /* Service worker: lets the game load offline and be installed as an app.
    Strategy: always try the network first (so edits and new versions show up straight away),
    and fall back to the last copy it saved when you are offline. */
-const CACHE = "cultivation-life-v0.26.0";
+const CACHE = "cultivation-life-v0.27.0";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/style.css", "data/bundle.js",
   "js/util.js", "js/settings.js", "js/audio.js", "js/items.js", "js/sects.js", "js/family.js", "js/characters.js", "js/people.js", "js/chronicle.js", "js/activities.js", "js/talents.js", "js/paths.js", "js/status.js", "js/strategies.js", "js/raids.js", "js/quests.js", "js/tournament.js",

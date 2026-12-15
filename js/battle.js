@@ -91,7 +91,7 @@
 
   function skillOf(d, s, realm) {
     const c = cfg(), g = d.grade, mag = 1 + (g - 1) * 0.25, S = scaleOf(realm);
-    const o = { id: d.id, name: d.name, type: d.type, sub: d.sub, grade: g, rank: d.rank || 0, cost: c.skill.costBase + c.skill.costPerGrade * g, fx: d.fx || [] };
+    const o = { id: d.id, name: d.name, manual: d.manualName || (d.kind ? d.name : ""), type: d.type, sub: d.sub, grade: g, rank: d.rank || 0, cost: c.skill.costBase + c.skill.costPerGrade * g, fx: d.fx || [] };
     switch (d.type) {
       case "attack":
         o.kind = "attack"; o.base = (c.skill.base + c.skill.perGrade * g) * s * S;
@@ -201,6 +201,7 @@
     if (fx.hegemony) out.push(["prohibit", 1, 1]);
     return out;
   }
+  const poseOf = sk => !sk ? "atk" : sk.kind === "attack" ? "atk" : sk.kind === "guard" ? "guard" : (sk.kind === "heal" || sk.kind === "focus") ? "channel" : "cast";
   function rec(b, kind, o) {
     const rp = b && b.replay;
     if (!rp) return;
@@ -216,7 +217,14 @@
       fH: Math.max(0, r1(foe.hp)), fM: r1(foe.max), fE: Math.max(0, Math.round(foe.en)),
       fA: r1(atkOf(foe, foe.fx) - (foe.atk || 0)), fX: fxSnap(foe)
     };
+    if (o.mn) {
+      rp.mns = rp.mns || [];
+      let mi = rp.mns.indexOf(o.mn);
+      if (mi < 0) { mi = rp.mns.length; rp.mns.push(o.mn); }
+      f.mi = mi;
+    }
     if (o.s) f.s = o.s;
+    if (o.st) f.st = o.st;
     if (o.fx && o.fx.length) f.fx = o.fx.slice(0, 3);
     if (o.n !== undefined) f.n = r1(o.n);
     if (o.c) f.c = 1;
@@ -227,7 +235,7 @@
     else rp.ev.push(f);
   }
 
-  function start(p, spec) {
+  function start(p, spec, ctxInfo) {
     const def = pickEnemy(p, spec.enemy);
     if (!def) return false;
     const c = cfg();
@@ -273,20 +281,46 @@
     if (eq.length) b.log.push("Strategy: " + eq.map(id => G.strategies.def(id).name).join(", ") + ".");
 
     const raidDef = p.raid && G.raids ? G.raids.def(p.raid.id) : null;
+    const npcObj = def.npc && G.people ? (def.id_npc ? G.people.get(p, def.id_npc) : (spec.enemy && spec.enemy.cast && G.people.castNpc ? G.people.castNpc(p, spec.enemy.cast === "foe" ? p.castFoe : spec.enemy.cast) : null)) : null;
+    const atkMan = meAtkSkills[0] || null;
+    const isBoss = !!((ctxInfo && ctxInfo.floorType === "boss") || er >= 6 || ["wild_boar", "chaos_behemoth", "dragon_spawn", "ancient_sovereign", "heretic_patriarch", "demonic_elder", "sword_hermit", "illusion_sovereign", "heart_demon", "blood_wraith", "formation_guardian", "stone_giant", "bandit_chief", "ice_qilin", "void_roc", "moon_fox_matriarch"].includes(def.id));
     b.replay = {
       v: 1,
       ctx: {
+        src: (ctxInfo && ctxInfo.src) || (p.raid ? "raid" : "event"),
+        id: (ctxInfo && ctxInfo.id) || (p.raid ? p.raid.id : ""),
+        floor: (ctxInfo && ctxInfo.floor) || (p.raid ? p.raid.floor : 0),
+        floorType: (ctxInfo && ctxInfo.floorType) || "",
         raid: p.raid ? p.raid.id : null,
         world: !!(raidDef && raidDef.world),
         sect: p.sect || null,
         kind: def.kind || "beast",
-        id: def.id || ""
+        enemyId: def.id || "",
+        lethal: !!spec.lethal,
+        age: p.age || 0,
+        ctxId: (ctxInfo && ctxInfo.id) || (p.raid ? p.raid.id : "")
       },
-      me: { name: p.name, realm: p.realm, align: alignOf(p), atk: b.me.atk, hp: myHp, max: myMax, en: myEn, enMax: myEn },
+      me: {
+        name: p.name, realm: p.realm, align: alignOf(p),
+        gender: p.gender || "male", root: p.root || 0, bg: p.background || "commoner",
+        restored: !!p.bodyRestored, age: p.age || 0, sect: p.sect || null,
+        equip: {
+          w: (p.equip && p.equip.weapon) || null,
+          a: (p.equip && p.equip.armor) || null,
+          h: (p.equip && p.equip.helm) || null
+        },
+        atkSub: atkMan ? atkMan.sub : "strike",
+        atk: b.me.atk, hp: myHp, max: myMax, en: myEn, enMax: myEn
+      },
       foe: {
         name: def.name, id: def.id || "", kind: def.kind || "beast", realm: er,
         methods: (def.methods || []).slice(0, 3),
-        boss: !!(er >= 6 || ["chaos_behemoth", "dragon_spawn", "ancient_sovereign", "heretic_patriarch", "illusion_sovereign", "stone_giant", "bandit_chief", "ice_qilin", "void_roc", "moon_fox_matriarch"].includes(def.id)),
+        boss: isBoss,
+        staticId: npcObj ? (npcObj.staticId || null) : null,
+        npcGender: npcObj ? (npcObj.gender || null) : null,
+        npcAge: npcObj ? npcObj.age : null,
+        npcSect: npcObj ? (npcObj.sect || npcObj.faction || null) : null,
+        npcRel: npcObj ? (npcObj.rel || null) : null,
         atk: b.foe.atk, atkDelta: heg ? r1(b.foe.atk - foeRawAtk) : 0, hp: foeMax, max: foeMax, en: foeEn, enMax: foeEn
       },
       beasts: beasts.map(x => x.name),
@@ -312,10 +346,10 @@
   // Damage one combatant does to another (one blow). Riders that follow a blow are in afterHit.
   function strike(b, who, a, t, aInfo, tInfo, base, sk) {
     const c = cfg(), wIdx = who === "me" ? 0 : 1, tIdx = 1 - wIdx;
-    const skName = sk ? sk.name : "Strike", skFx = sk && sk.fx ? sk.fx : [];
+    const skName = sk ? sk.name : "Strike", skMn = sk && sk.manual ? sk.manual : "", skSt = poseOf(sk), skFx = sk && sk.fx ? sk.fx : [];
     const dodge = t.fx.dodge;
-    if (!dodge && tInfo.dodgeAdd && U.random() < tInfo.dodgeAdd) { line(b, tInfo.name + " read the blow and slip away."); rec(b, "dodge", { w: wIdx, s: skName, fx: skFx }); return 0; }
-    if (dodge && U.random() < dodge.chance) { line(b, tInfo.name + " slips away from " + (sk ? sk.name : "the blow") + "."); rec(b, "dodge", { w: wIdx, s: skName, fx: skFx }); return 0; }
+    if (!dodge && tInfo.dodgeAdd && U.random() < tInfo.dodgeAdd) { line(b, tInfo.name + " read the blow and slip away."); rec(b, "dodge", { w: wIdx, mn: skMn, s: skName, st: skSt, fx: skFx }); return 0; }
+    if (dodge && U.random() < dodge.chance) { line(b, tInfo.name + " slips away from " + (sk ? sk.name : "the blow") + "."); rec(b, "dodge", { w: wIdx, mn: skMn, s: skName, st: skSt, fx: skFx }); return 0; }
     let dmg = base * (1 + Math.min(aInfo.power, c.powerCap) / c.powerDiv) * (0.9 + U.random() * 0.2);
     if (a.fx.buff) dmg *= a.fx.buff.mult;
     if (a.fx.curse) dmg *= a.fx.curse.mult;
@@ -344,8 +378,8 @@
     const me = aInfo.name === "You";
     const act = sk && (sk.type !== "move" || !/^[a-z]/.test(sk.name)) ? (me ? "use " : "uses ") + sk.name : sk ? sk.name : me ? "strike" : "strikes";
     line(b, aInfo.name + " " + act + (crit ? " (critical!)" : "") + ": " + dmg + " damage.");
-    if (ab > 0 && dmg === 0) rec(b, "block", { w: wIdx, s: skName, fx: skFx, n: ab });
-    else rec(b, "atk", { w: wIdx, s: skName, fx: skFx, n: dmg, c: crit ? 1 : 0, b: (ab > 0 || red >= 0.35) ? 1 : 0 });
+    if (ab > 0 && dmg === 0) rec(b, "block", { w: wIdx, mn: skMn, s: skName, st: skSt, fx: skFx, n: ab });
+    else rec(b, "atk", { w: wIdx, mn: skMn, s: skName, st: skSt, fx: skFx, n: dmg, c: crit ? 1 : 0, b: (ab > 0 || red >= 0.35) ? 1 : 0 });
     if (dmg > 0) {
       if (t.fx.reflect) { const r = Math.max(1, Math.round(dmg * t.fx.reflect.pct)); a.hp -= r; line(b, r + " damage is thrown back at " + aInfo.name.replace("You", "you") + "."); rec(b, "atk", { w: tIdx, s: "Reflect", fx: ["reflect"], n: r }); }
       if (t.fx.absorb) t.en = Math.min(t.enMax, t.en + Math.round(dmg * t.fx.absorb.pct * 0.5));
@@ -396,35 +430,35 @@
 
   // Self and foe effects of a skill. fromAttack: the damage has already been dealt, so foe-side riders are skipped.
   function applySupport(b, a, t, aInfo, tInfo, sk, fromAttack) {
-    const c = a, wIdx = a === b.me ? 0 : 1, fx = sk.fx || [];
+    const c = a, wIdx = a === b.me ? 0 : 1, fx = sk.fx || [], skMn = sk.manual || "", skSt = poseOf(sk);
     let didSup = false;
     if (sk.cleanse) { delete c.fx.dots; ["curse", "mark", "armorbreak", "silence", "stun"].forEach(k => delete c.fx[k]); line(b, aInfo.name + " purge" + (aInfo.name === "You" ? "" : "s") + " every lingering ill."); }
     if (!fromAttack || sk.kind !== "attack") {
-      if (sk.heal) { const h = Math.round(c.max * sk.heal); c.hp = Math.min(c.max, c.hp + h); line(b, aInfo.name + " recovers " + h + " health."); rec(b, "heal", { w: wIdx, s: sk.name, fx, n: h }); didSup = true; }
+      if (sk.heal) { const h = Math.round(c.max * sk.heal); c.hp = Math.min(c.max, c.hp + h); line(b, aInfo.name + " recovers " + h + " health."); rec(b, "heal", { w: wIdx, mn: skMn, s: sk.name, st: skSt, fx, n: h }); didSup = true; }
       if (sk.enPct) { const e = Math.round(c.enMax * sk.enPct); c.en = Math.min(c.enMax, c.en + e); line(b, aInfo.name + " gathers " + e + " energy."); }
       if (sk.en) c.en = Math.min(c.enMax, c.en + sk.en);
       if (sk.guard) { if (!c.fx.guard || c.fx.guard.pct < sk.guard.pct) c.fx.guard = { pct: sk.guard.pct, turns: sk.guard.turns }; line(b, aInfo.name + " braces."); }
       if (sk.dodge) { c.fx.dodge = { chance: sk.dodge.chance, turns: sk.dodge.turns }; line(b, aInfo.name + " becomes hard to hit."); }
-      if (sk.shield) { c.fx.shield = (c.fx.shield || 0) + sk.shield; line(b, aInfo.name + " raises a shield (" + sk.shield + ")."); rec(b, "shield", { w: wIdx, s: sk.name, fx, n: sk.shield }); didSup = true; }
+      if (sk.shield) { c.fx.shield = (c.fx.shield || 0) + sk.shield; line(b, aInfo.name + " raises a shield (" + sk.shield + ")."); rec(b, "shield", { w: wIdx, mn: skMn, s: sk.name, st: skSt, fx, n: sk.shield }); didSup = true; }
       if (sk.buff) { c.fx.buff = { mult: sk.buff.mult, turns: sk.buff.turns }; line(b, aInfo.name + " grows stronger."); }
       if (sk.curse) { t.fx.curse = { mult: sk.curse.mult, turns: sk.curse.turns }; line(b, tInfo.name + " is weakened."); }
       if (sk.mark) { t.fx.mark = { mult: sk.mark.mult, turns: sk.mark.turns }; line(b, tInfo.name + " is marked."); }
       if (sk.silence) { t.fx.silence = { turns: sk.silence.turns }; line(b, tInfo.name + "'s skills are sealed."); }
       if (sk.armorbreak) { t.fx.armorbreak = { pct: sk.armorbreak.pct, turns: sk.armorbreak.turns }; line(b, tInfo.name + "'s guard cracks."); }
-      if (sk.prohibit) { t.fx.prohibit = { turns: sk.prohibit.turns, strip: sk.prohibit.strip }; ["buff", "guard", "dodge", "shield", "reflect", "riposte", "absorb", "haste", "fortune", "hegemony"].forEach(k => delete t.fx[k]); line(b, tInfo.name + "'s manual powers are prohibited and buffs stripped!"); rec(b, "prohibit", { w: wIdx, s: sk.name, fx: ["prohibit"], d: 1 }); didSup = true; }
+      if (sk.prohibit) { t.fx.prohibit = { turns: sk.prohibit.turns, strip: sk.prohibit.strip }; ["buff", "guard", "dodge", "shield", "reflect", "riposte", "absorb", "haste", "fortune", "hegemony"].forEach(k => delete t.fx[k]); line(b, tInfo.name + "'s manual powers are prohibited and buffs stripped!"); rec(b, "prohibit", { w: wIdx, mn: skMn, s: sk.name, st: skSt, fx: ["prohibit"], d: 1 }); didSup = true; }
       if (sk.illusion) {
         const layers = sk.illusion.layers || 1, mdmg = Math.max(4, Math.round(basicOf(b, a, aInfo) * (0.7 + 0.35 * layers)));
         t.hp -= mdmg; t.fx.curse = { mult: Math.max(0.45, 0.8 - 0.08 * layers), turns: 2 };
         line(b, aInfo.name + " pulls " + tInfo.name + " into " + layers + " nested fantasy world" + (layers > 1 ? "s" : "") + " (" + mdmg + " mental damage).");
-        rec(b, "illusion", { w: wIdx, s: sk.name, fx: ["illusion"], n: mdmg, d: 1 }); didSup = true;
+        rec(b, "illusion", { w: wIdx, mn: skMn, s: sk.name, st: skSt, fx: ["illusion"], n: mdmg, d: 1 }); didSup = true;
       }
     } else if (sk.enPct) { c.en = Math.min(c.enMax, c.en + Math.round(c.enMax * sk.enPct)); }
-    if (sk.summon) { c.fx.summons = (c.fx.summons || []).slice(-2).concat([{ name: "Bound Spirit", pct: sk.summon.pct, turns: sk.summon.turns }]); line(b, aInfo.name + " summon" + (aInfo.name === "You" ? "" : "s") + " a Bound Spirit."); rec(b, "summon", { w: wIdx, s: "Bound Spirit", fx: ["summon"] }); didSup = true; }
+    if (sk.summon) { c.fx.summons = (c.fx.summons || []).slice(-2).concat([{ name: "Bound Spirit", pct: sk.summon.pct, turns: sk.summon.turns }]); line(b, aInfo.name + " summon" + (aInfo.name === "You" ? "" : "s") + " a Bound Spirit."); rec(b, "summon", { w: wIdx, mn: skMn, s: "Bound Spirit", st: "channel", fx: ["summon"] }); didSup = true; }
     if (sk.summon_hero) {
       const hero = U.pick(["General Bai Qi", "Sword Ancestor Xuan", "Empress Wu", "Dragon-Slaying Marshal"]);
       c.fx.summons = (c.fx.summons || []).slice(-2).concat([{ name: hero, pct: sk.summon_hero.pct, turns: sk.summon_hero.turns, hero: true }]);
       line(b, aInfo.name + " summon" + (aInfo.name === "You" ? "" : "s") + " the past hero " + hero + "!");
-      rec(b, "summon", { w: wIdx, s: hero, fx: ["summon_hero"] }); didSup = true;
+      rec(b, "summon", { w: wIdx, mn: skMn, s: hero, st: "channel", fx: ["summon_hero"] }); didSup = true;
     }
     ["reflect", "riposte", "absorb", "regen", "haste", "fortune"].forEach(k => { if (sk[k]) c.fx[k] = Object.assign({}, sk[k]); });
     if (sk.reflect) line(b, aInfo.name + (aInfo.name === "You" ? " are wrapped" : " is wrapped") + " in a rebounding force.");
@@ -435,7 +469,7 @@
     if (sk.charge) { c.fx.charge = { mult: sk.charge.mult }; line(b, aInfo.name + " gather" + (aInfo.name === "You" ? "" : "s") + " strength for the next blow."); }
     if (sk.free) c.fx.free = true;
     if (sk.revive) c.fx.revive = sk.revive;
-    if (!fromAttack && !didSup) rec(b, "status", { w: wIdx, s: sk.name, fx, d: (sk.curse || sk.mark || sk.silence || sk.armorbreak) ? 1 : 0 });
+    if (!fromAttack && !didSup) rec(b, "status", { w: wIdx, mn: skMn, s: sk.name, st: skSt, fx, d: (sk.curse || sk.mark || sk.silence || sk.armorbreak) ? 1 : 0 });
   }
 
   const meInfo = p => {
@@ -656,7 +690,7 @@
     if (b.foe.hp <= 0) return end(p, "win");
     if (b.me.hp <= 0) return end(p, "lose");
     b.turn++;
-    if (b.turn > cfg().turnLimit) { line(b, "Both of you are spent. The fight ends in a draw and you part ways."); rec(b, "flee", { w: 0, s: "Draw" }); end(p, "flee"); }
+    if (b.turn > cfg().turnLimit) { b.draw = true; line(b, "Both of you are spent. The fight ends in a draw and you part ways."); rec(b, "flee", { w: 0, s: "Draw" }); end(p, "flee"); }
   }
 
   function auto(p) {
@@ -668,8 +702,9 @@
     const b = p.battle;
     b.over = result;
     if (b.replay) {
-      b.replay.res = result;
-      rec(b, "end", { w: result === "win" ? 0 : 1, s: result === "win" ? "VICTORY" : result === "lose" ? "DEFEAT" : "ESCAPED" });
+      const rpRes = b.draw ? "draw" : result;
+      b.replay.res = rpRes;
+      rec(b, "end", { w: result === "win" ? 0 : 1, s: rpRes === "win" ? "VICTORY" : rpRes === "lose" ? "DEFEAT" : rpRes === "draw" ? "DRAW" : "ESCAPED" });
     }
     G.engine.finishBattle(p, result, b);
   }

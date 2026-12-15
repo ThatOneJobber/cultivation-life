@@ -155,7 +155,7 @@
       if (isSuppressed(p, e)) return;
       const d = def(e.id);
       if (isMethod(d) && d.type) out.push({ def: d, scale: tierMult(p, e, d) });
-      e.picks.forEach(sid => { const s = skill(sid); if (s && s.type) out.push({ def: { id: s.id, name: s.name, type: s.type, sub: s.sub, fx: s.fx, rank: s.tier, grade: Math.min(6, (d ? d.grade : 2) + Math.floor(s.tier / 5)), mods: s.mods }, scale: cfg().tierMult[e.tier - 1] * 0.7 + 0.3 }); });
+      e.picks.forEach(sid => { const s = skill(sid); if (s && s.type) out.push({ def: { id: s.id, name: s.name, manualName: d ? d.name : "", type: s.type, sub: s.sub, fx: s.fx, rank: s.tier, grade: Math.min(6, (d ? d.grade : 2) + Math.floor(s.tier / 5)), mods: s.mods }, scale: cfg().tierMult[e.tier - 1] * 0.7 + 0.3 }); });
     });
     return out;
   }

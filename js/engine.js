@@ -7,6 +7,7 @@
   const B = D.balance;
 
   const ST = () => G.stats;
+  let battleCtx = null;
   const NUM_KEYS = ["health", "hearts", "intelligence", "luck", "karma", "looks", "social", "charisma", "ruthlessness", "detachment", "influence", "proficiency", "river", "steel", "body", "mind", "qi", "gold", "lifespan", "merit", "bond"];
   const LABEL = { health: "Hearts", hearts: "Hearts", intelligence: "Intelligence", luck: "Luck", karma: "Karma", looks: "Looks", social: "Social", charisma: "Charisma", ruthlessness: "Ruthlessness", detachment: "Detachment", influence: "Influence", proficiency: "Proficiency", river: "River", steel: "Steel", body: "Body Endurance", mind: "Mind Endurance", qi: "Qi", gold: "Gold", lifespan: "Lifespan", merit: "Merit", bond: "Bond" };
   const NEG_IS_BAD = ["health", "hearts", "intelligence", "luck", "karma", "looks", "social", "charisma", "influence", "proficiency", "river", "steel", "body", "mind", "qi", "lifespan", "merit", "bond"];
@@ -272,7 +273,7 @@
       .concat(refused.map(n => /\(/.test(n) ? n : n + " did not choose you"))
       .concat(forgot.map(n => "Lost " + n));
     S.addLog(text || "Nothing much happens.", cls, parts.join(", "));
-    if (fx.battle && p.alive && !fx.die) { G.battle.start(p, fx.battle); G.battle.auto(p); } // battles always play out by themselves, using your learned skills
+    if (fx.battle && p.alive && !fx.die) { G.battle.start(p, fx.battle, battleCtx); battleCtx = null; G.battle.auto(p); } // battles always play out by themselves, using your learned skills
     const promoAfter = X.promotion(p);
     if (promoAfter && promoAfter.ready && !(promoBefore && promoBefore.ready && promoBefore.next === promoAfter.next))
       S.addLog("You are ready for promotion to " + promoAfter.next.name + ". Open the Sect tab to take the trial.", "good");
@@ -436,8 +437,10 @@
     const c = ev.choices[i];
     if (!c || !C.testAll(p, c.if)) return;
     const o = resolveOutcome(p, c);
+    battleCtx = { src: p.onMission ? "mission" : "event", id: ev.id, npcId: p.withNpc || null };
     p.pending = null;
     applyOutcome(p, o);
+    battleCtx = null;
     checkDeath();
     if (!p.pending) p.withNpc = null;
     nextQueued(p);
@@ -453,6 +456,7 @@
     else setValue(p, "health", Math.max(1, Math.round(b.me.startHealth * (1 - (1 - Math.min(1, b.me.hp / b.me.startHp)) * B.battle.woundShare))));
     p.pending = null;
     S.addLog("⚔ Battle with " + name + " (" + b.turn + " round" + (b.turn > 1 ? "s" : "") + "): " + (result === "win" ? "victory" : result === "lose" ? "defeat" : "you got away") + ".", "dim", "", b.log.slice(), b.replay || null);
+    const postStart = p.log.length;
     if (result === "win") {
       p.wins = (p.wins || 0) + 1;
       setValue(p, "steel", current(p, "steel") + 2.5);
@@ -481,8 +485,18 @@
     } else {
       applyEffects(p, sp.flee && sp.flee.effects, (sp.flee && sp.flee.text) || "You get away, hurt and out of breath.");
     }
+    if (b.replay) {
+      const bits = [];
+      for (let li = postStart; li < p.log.length; li++) {
+        const le = p.log[li];
+        if (!le) continue;
+        if (le.fx) bits.push(le.fx);
+        else if (le.text && /gluttony|devour|spoil|extract/i.test(le.text)) bits.push(le.text);
+      }
+      if (bits.length) b.replay.loot = bits.join(" · ").slice(0, 140);
+    }
     G.strategies.afterBattle(p, result, b.foe.realm);
-    p.battle = null; p.withNpc = null;
+    p.battle = null; p.withNpc = null; battleCtx = null;
     checkDeath(); nextQueued(p);
     if (!p.pending) p.onMission = false;
     S.save();
@@ -518,7 +532,9 @@
     setValue(p, "charisma", current(p, "charisma") + 0.6);
     if (["bully", "extort", "threaten", "insult"].includes(a.id)) setValue(p, "ruthlessness", current(p, "ruthlessness") + 2.5);
     const o = resolveOutcome(p, a);
+    battleCtx = { src: "social", id: actionId, npcId: id };
     applyOutcome(p, o);
+    battleCtx = null;
     checkDeath();
     if (!p.pending) p.withNpc = null;
     nextQueued(p);
@@ -538,7 +554,9 @@
     if (a.group === "Sect") p.affairs = (p.affairs || 0) + 1; else p.acts = (p.acts || 0) + 1;
     S.addLog("You decide to: " + a.label.replace(/ \(\d+ gold\)$/, "").toLowerCase() + ".", "dim");
     const o = resolveOutcome(p, a);
+    battleCtx = { src: "activity", id: id, group: a.group || "" };
     applyOutcome(p, o);
+    battleCtx = null;
     checkDeath();
     if (!p.pending) p.withNpc = null;
     nextQueued(p);
@@ -560,7 +578,7 @@
     p.onMission = true;
     S.addLog("Mission: " + m.name + (X.isDuty(p, id) ? " (compulsory)" : "") + ".", "dim");
     if (m.event && eventById(m.event)) startEvent(p, eventById(m.event));
-    else { const o = resolveOutcome(p, m); applyOutcome(p, o); }
+    else { battleCtx = { src: "mission", id: m.id }; const o = resolveOutcome(p, m); applyOutcome(p, o); battleCtx = null; }
     checkDeath();
     if (!p.pending) p.onMission = false;
     nextQueued(p);

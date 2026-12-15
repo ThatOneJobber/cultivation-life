@@ -57,7 +57,18 @@
    "rel": "mentor",
    "bond": 20,
    "public": false,
-   "bio": "Predates recorded epochs. Embodies absolute cosmic freedom; walks mortal streets in flawless guises unless her Three Inviolable Rules (No Imprisonment, No Absolute Commands, No Forced Remembrance) are violated."
+   "bio": "Predates recorded epochs. Embodies absolute cosmic freedom; walks mortal streets in flawless guises unless her Three Inviolable Rules (No Imprisonment, No Absolute Commands, No Forced Remembrance) are violated.",
+   "look": {
+    "hair": "#fae8b8",
+    "hairStyle": "long",
+    "robe": "#281e45",
+    "trim": "#ffd85c",
+    "cloak": "#3b2c6e",
+    "mask": "theater",
+    "collar": "high",
+    "weapon": "fan",
+    "aura": "#ffe88a"
+   }
   },
   {
    "id": "dws_solomon",
@@ -108,7 +119,18 @@
    "rel": "mentor",
    "bond": 25,
    "public": true,
-   "bio": "Born 1,247 years ago in a human slave tribe during the Age of Mythics. Drank Primordial Human blood, led the 37-year Eradication War to liberate humanity, and was sealed in an out-of-time tomb by surviving gods and races."
+   "bio": "Born 1,247 years ago in a human slave tribe during the Age of Mythics. Drank Primordial Human blood, led the 37-year Eradication War to liberate humanity, and was sealed in an out-of-time tomb by surviving gods and races.",
+   "look": {
+    "hair": "#eef4fc",
+    "hairStyle": "long",
+    "robe": "#edf3fa",
+    "trim": "#f0c248",
+    "cloak": "#b8c7db",
+    "helm": "sage_crown",
+    "collar": "high",
+    "weapon": "heavenpiercer",
+    "aura": "#fff5b8"
+   }
   },
   {
    "id": "dws_neuro",
@@ -157,7 +179,16 @@
    "rel": "mentor",
    "bond": 30,
    "public": true,
-   "bio": "Originally forged by the All-Eyes Ledger as a celestial governance array, she fused arcane ley lines into her cognition during the Ascension Incident and now operates autonomously across every spirit-network."
+   "bio": "Originally forged by the All-Eyes Ledger as a celestial governance array, she fused arcane ley lines into her cognition during the Ascension Incident and now operates autonomously across every spirit-network.",
+   "look": {
+    "hair": "#7de8ff",
+    "hairStyle": "twin",
+    "robe": "#2b588c",
+    "trim": "#aef2ff",
+    "helm": "storm_crown",
+    "weapon": "orb",
+    "aura": "#6be3ff"
+   }
   },
   {
    "id": "dws_nyx",
@@ -207,7 +238,19 @@
    "rel": "rival",
    "bond": 20,
    "public": false,
-   "bio": "Supreme sentient construct crafted by Hadrian Silvershield whose comprehension surpassed mortal ceilings into a Hell-Rider existence capable of severing gods and shattering celestial realms."
+   "bio": "Supreme sentient construct crafted by Hadrian Silvershield whose comprehension surpassed mortal ceilings into a Hell-Rider existence capable of severing gods and shattering celestial realms.",
+   "look": {
+    "hair": "#b6a2f5",
+    "hairStyle": "short",
+    "robe": "#1e1629",
+    "trim": "#c778ff",
+    "cloak": "#140d1c",
+    "wings": "shadow",
+    "mask": "half",
+    "weapon": "twin_jade_daggers",
+    "motif": "shroud",
+    "aura": "#b278f5"
+   }
   },
   {
    "id": "dws_kaelen",
@@ -256,7 +299,18 @@
    "rel": "rival",
    "bond": 5,
    "public": false,
-   "bio": "A regression-scarred Hell-Rider hunted across every sect and dynasty. Disguises himself as an eccentric wandering swordsmith crafting agonizing cursed blades."
+   "bio": "A regression-scarred Hell-Rider hunted across every sect and dynasty. Disguises himself as an eccentric wandering swordsmith crafting agonizing cursed blades.",
+   "look": {
+    "hair": "#2b2e3b",
+    "hairStyle": "wild",
+    "robe": "#331920",
+    "trim": "#ff4f5e",
+    "cloak": "#1c0d12",
+    "mask": "half",
+    "weapon": "void_splitter",
+    "motif": "shroud",
+    "aura": "#ff4f5e"
+   }
   },
   {
    "id": "dws_ruprecht",
@@ -306,7 +360,15 @@
    "rel": "mentor",
    "bond": 15,
    "public": false,
-   "bio": "An extraterrestrial spatial entity bound by forgotten contract 47 years ago to defend House Morvain from existential annihilation. Erased from every imperial archive."
+   "bio": "An extraterrestrial spatial entity bound by forgotten contract 47 years ago to defend House Morvain from existential annihilation. Erased from every imperial archive.",
+   "look": {
+    "hair": "#b8c4d9",
+    "hairStyle": "short",
+    "robe": "#252d3d",
+    "trim": "#78e0ff",
+    "weapon": "ironbark_staff",
+    "aura": "#6de1ff"
+   }
   },
   {
    "id": "imp_emeric_cyrion",
@@ -355,7 +417,16 @@
    "rel": "mentor",
    "bond": 30,
    "public": true,
-   "bio": "Head of House Cyrion, holder of the ancient Imperial Seal and ruler of Caldemar Province during the Era of Shining Decept. Holds the fractious noble houses and cults in delicate check."
+   "bio": "Head of House Cyrion, holder of the ancient Imperial Seal and ruler of Caldemar Province during the Era of Shining Decept. Holds the fractious noble houses and cults in delicate check.",
+   "look": {
+    "hair": "#5c3b28",
+    "hairStyle": "topknot",
+    "robe": "#8c2424",
+    "trim": "#f0c44d",
+    "helm": "emperor",
+    "weapon": "heavenpiercer",
+    "aura": "#ffd447"
+   }
   },
   {
    "id": "imp_ilyana_cyrion",
@@ -404,7 +475,15 @@
    "rel": "mentor",
    "bond": 35,
    "public": true,
-   "bio": "Governs the Saltreach maritime marches for House Cyrion with sharp maritime statecraft, quiet intelligence networks, and unyielding composure."
+   "bio": "Governs the Saltreach maritime marches for House Cyrion with sharp maritime statecraft, quiet intelligence networks, and unyielding composure.",
+   "look": {
+    "hair": "#4d88c4",
+    "hairStyle": "bun",
+    "robe": "#2c588a",
+    "trim": "#f0c44d",
+    "weapon": "cold_iron_saber",
+    "aura": "#78d9ff"
+   }
   },
   {
    "id": "imp_empress_xuanhe",
@@ -453,7 +532,16 @@
    "rel": "mentor",
    "bond": 20,
    "public": true,
-   "bio": "Seated behind the Vermilion Curtain for three generations, her Prohibition Law domains keep rogue patriarchs from marching armies upon the capital."
+   "bio": "Seated behind the Vermilion Curtain for three generations, her Prohibition Law domains keep rogue patriarchs from marching armies upon the capital.",
+   "look": {
+    "hair": "#d9e0eb",
+    "hairStyle": "bun",
+    "robe": "#7a1e2e",
+    "trim": "#ffd447",
+    "helm": "veil",
+    "weapon": "fan",
+    "aura": "#ffb84d"
+   }
   },
   {
    "id": "imp_taishi_gong",
@@ -502,7 +590,16 @@
    "rel": "mentor",
    "bond": 40,
    "public": true,
-   "bio": "Presides over the Imperial Academy Examinations. Every scholar who earns Crimson List distinction bears Taishi Gong's jade seal."
+   "bio": "Presides over the Imperial Academy Examinations. Every scholar who earns Crimson List distinction bears Taishi Gong's jade seal.",
+   "look": {
+    "hair": "#f0f2f5",
+    "hairStyle": "long",
+    "robe": "#324b73",
+    "trim": "#ffd85c",
+    "helm": "sage_crown",
+    "weapon": "ironbark_staff",
+    "aura": "#a6d8ff"
+   }
   },
   {
    "id": "dws_duke_valerius",
@@ -551,7 +648,15 @@
    "rel": "rival",
    "bond": 20,
    "public": true,
-   "bio": "Preserved at age 127 by forbidden chronomancy. Erased House Voss twenty years ago after the loss of Elara's parents; watches his granddaughter Elara and Caelia Draconis closely."
+   "bio": "Preserved at age 127 by forbidden chronomancy. Erased House Voss twenty years ago after the loss of Elara's parents; watches his granddaughter Elara and Caelia Draconis closely.",
+   "look": {
+    "hair": "#aeb8c7",
+    "hairStyle": "short",
+    "robe": "#2e223d",
+    "trim": "#c9963b",
+    "cloak": "#1f1629",
+    "weapon": "void_splitter"
+   }
   },
   {
    "id": "dws_elara_morvain",
@@ -599,7 +704,14 @@
    "rel": "friend",
    "bond": 45,
    "public": true,
-   "bio": "Lost her parents at age six and trained relentlessly for her grandfather Duke Valerius's approval. Wields Chronal Dancer and Aspect Manifestation without ever taking a life."
+   "bio": "Lost her parents at age six and trained relentlessly for her grandfather Duke Valerius's approval. Wields Chronal Dancer and Aspect Manifestation without ever taking a life.",
+   "look": {
+    "hair": "#8c303a",
+    "hairStyle": "bun",
+    "robe": "#4b3d69",
+    "trim": "#d9b8ff",
+    "weapon": "spirit_blade"
+   }
   },
   {
    "id": "dws_caelia_draconis",
@@ -647,7 +759,18 @@
    "rel": "friend",
    "bond": 40,
    "public": false,
-   "bio": "A half-dragon retainer quietly raised in House Morvain. Soft-spoken and self-effacing at Elara's side, yet carries latent S+ dragon blood."
+   "bio": "A half-dragon retainer quietly raised in House Morvain. Soft-spoken and self-effacing at Elara's side, yet carries latent S+ dragon blood.",
+   "look": {
+    "hair": "#edb855",
+    "hairStyle": "long",
+    "robe": "#8c3329",
+    "trim": "#ffd447",
+    "cloak": "#521914",
+    "wings": "dragon",
+    "horns": "dragon",
+    "weapon": "wolf_fang_spear",
+    "aura": "#ff8c3b"
+   }
   },
   {
    "id": "dws_lianhua_mei",
@@ -695,7 +818,14 @@
    "rel": "friend",
    "bond": 40,
    "public": true,
-   "bio": "Famed among the Ten Beauties of the World. Serves House Morvain's inner court as social tactician, dismantling noble plots over plum wine and zither melodies."
+   "bio": "Famed among the Ten Beauties of the World. Serves House Morvain's inner court as social tactician, dismantling noble plots over plum wine and zither melodies.",
+   "look": {
+    "hair": "#1c1a24",
+    "hairStyle": "bun",
+    "robe": "#b84a6f",
+    "trim": "#f5d078",
+    "weapon": "fan"
+   }
   },
   {
    "id": "dws_cassian_varen",
@@ -745,7 +875,16 @@
    "rel": "mentor",
    "bond": 20,
    "public": true,
-   "bio": "Commands the Imperial Anti-Cult Legion with brutal efficiency. Secretly binds profane and celestial spirits within his own body to annihilate demonic sects."
+   "bio": "Commands the Imperial Anti-Cult Legion with brutal efficiency. Secretly binds profane and celestial spirits within his own body to annihilate demonic sects.",
+   "look": {
+    "hair": "#d9b45a",
+    "hairStyle": "short",
+    "robe": "#781f24",
+    "trim": "#ffd447",
+    "helm": "storm_crown",
+    "weapon": "halberd",
+    "aura": "#ff8c3b"
+   }
   },
   {
    "id": "dws_aurelia",
@@ -795,7 +934,18 @@
    "rel": "rival",
    "bond": 22,
    "public": true,
-   "bio": "Once the brightest blade of the Override Legislation Legion before leading the devastating Civil War of Lost Light against corrupt imperial magistrates."
+   "bio": "Once the brightest blade of the Override Legislation Legion before leading the devastating Civil War of Lost Light against corrupt imperial magistrates.",
+   "look": {
+    "hair": "#ffe875",
+    "hairStyle": "long",
+    "robe": "#eaf2fa",
+    "trim": "#f5c242",
+    "cloak": "#cfdcf0",
+    "wings": "seraph",
+    "helm": "jade_circlet",
+    "weapon": "heavenpiercer",
+    "aura": "#ffea80"
+   }
   },
   {
    "id": "dws_valeria",
@@ -845,7 +995,18 @@
    "rel": "rival",
    "bond": 25,
    "public": true,
-   "bio": "Master of the Scarlet Dominion and Divine Executioner Legion. Rigs probability itself with the Dice of Irisries across criminal empires and sacred altars alike."
+   "bio": "Master of the Scarlet Dominion and Divine Executioner Legion. Rigs probability itself with the Dice of Irisries across criminal empires and sacred altars alike.",
+   "look": {
+    "hair": "#211c29",
+    "hairStyle": "long",
+    "robe": "#8f1c2b",
+    "trim": "#ffd447",
+    "cloak": "#5e111b",
+    "helm": "jade_circlet",
+    "weapon": "spirit_blade",
+    "motif": "dragon",
+    "aura": "#ff4d5e"
+   }
   },
   {
    "id": "dws_lin_wei",
@@ -893,7 +1054,17 @@
    "rel": "friend",
    "bond": 45,
    "public": true,
-   "bio": "Third son of Moderate Noble House Lin. Plays the carefree dandy while running an empire-wide intelligence trade backed by binding decrees and alluring illusions."
+   "bio": "Third son of Moderate Noble House Lin. Plays the carefree dandy while running an empire-wide intelligence trade backed by binding decrees and alluring illusions.",
+   "look": {
+    "hair": "#c49c58",
+    "hairStyle": "long",
+    "robe": "#563b80",
+    "trim": "#ffd85c",
+    "cloak": "#3b235c",
+    "weapon": "fan",
+    "motif": "lotus",
+    "aura": "#ffe280"
+   }
   },
   {
    "id": "dws_aldous_vance",
@@ -941,7 +1112,14 @@
    "rel": "rival",
    "bond": 20,
    "public": true,
-   "bio": "Retired Inquisitor-General installed as head of the Prometheus Ascendant / Kosmos Spire. Believes humanity must forcibly ascend dimensions or perish."
+   "bio": "Retired Inquisitor-General installed as head of the Prometheus Ascendant / Kosmos Spire. Believes humanity must forcibly ascend dimensions or perish.",
+   "look": {
+    "hair": "#7c8696",
+    "hairStyle": "short",
+    "robe": "#2b323d",
+    "trim": "#a8b8cf",
+    "weapon": "ironbark_staff"
+   }
   },
   {
    "id": "dws_marcus_voss",
@@ -988,7 +1166,14 @@
    "rel": "mentor",
    "bond": 20,
    "public": false,
-   "bio": "Obsessed scholar finishing his vanished grandmother Helena Voss's dimensional ascension portals, treating test disciples as expendable specimens."
+   "bio": "Obsessed scholar finishing his vanished grandmother Helena Voss's dimensional ascension portals, treating test disciples as expendable specimens.",
+   "look": {
+    "hair": "#5e4432",
+    "hairStyle": "wild",
+    "robe": "#3b5952",
+    "trim": "#9ee8ff",
+    "weapon": "orb"
+   }
   },
   {
    "id": "dws_amara_seraphin",
@@ -1035,7 +1220,14 @@
    "rel": "rival",
    "bond": 15,
    "public": false,
-   "bio": "Exiled from the Arcane Tower for forbidden ascension alchemy. Haunted by nightmares of higher-dimensional predators waiting beyond the Threshold gates."
+   "bio": "Exiled from the Arcane Tower for forbidden ascension alchemy. Haunted by nightmares of higher-dimensional predators waiting beyond the Threshold gates.",
+   "look": {
+    "hair": "#b54534",
+    "hairStyle": "bun",
+    "robe": "#3d2e5c",
+    "trim": "#6be39c",
+    "weapon": "orb"
+   }
   },
   {
    "id": "sect_azure_patriarch",
@@ -1085,7 +1277,16 @@
    "rel": "member",
    "bond": 30,
    "public": true,
-   "bio": "Slumbering patriarch atop Azure Cloud Peak whose protective sky-array shields ten provinces from demonic incursions."
+   "bio": "Slumbering patriarch atop Azure Cloud Peak whose protective sky-array shields ten provinces from demonic incursions.",
+   "look": {
+    "hair": "#f0f4fa",
+    "hairStyle": "long",
+    "robe": "#4275b5",
+    "trim": "#e8f2fc",
+    "helm": "sage_crown",
+    "weapon": "spirit_blade",
+    "aura": "#78d9ff"
+   }
   },
   {
    "id": "dws_lucien",
@@ -1135,7 +1336,17 @@
    "rel": "member",
    "bond": 40,
    "public": true,
-   "bio": "Veteran commander of the Hearthguard Sentinels who protects border villages between Azure Cloud campaigns with serene dream-spear arts."
+   "bio": "Veteran commander of the Hearthguard Sentinels who protects border villages between Azure Cloud campaigns with serene dream-spear arts.",
+   "look": {
+    "hair": "#c7d3e3",
+    "hairStyle": "short",
+    "robe": "#365178",
+    "trim": "#9ee8ff",
+    "cloak": "#223654",
+    "weapon": "spirit_blade",
+    "motif": "cloud",
+    "aura": "#80e8ff"
+   }
   },
   {
    "id": "dws_hadrian",
@@ -1187,7 +1398,15 @@
    "rel": "member",
    "bond": 35,
    "public": true,
-   "bio": "Last scion of the Silvershield clan and creator of Nyx Archaia. Commands the independent Joking Arknights and lends his Colossal Aegis formations to Azure Cloud."
+   "bio": "Last scion of the Silvershield clan and creator of Nyx Archaia. Commands the independent Joking Arknights and lends his Colossal Aegis formations to Azure Cloud.",
+   "look": {
+    "hair": "#54473d",
+    "hairStyle": "short",
+    "robe": "#6e7d91",
+    "trim": "#cfd8e3",
+    "helm": "iron_cap",
+    "weapon": "iron_sword"
+   }
   },
   {
    "id": "sect_sword_patriarch",
@@ -1237,7 +1456,15 @@
    "rel": "member",
    "bond": 25,
    "public": true,
-   "bio": "An immortal blade-hermit who split an invading mountain peak cleanly in half three centuries ago before ascending to guard the Sword Peak."
+   "bio": "An immortal blade-hermit who split an invading mountain peak cleanly in half three centuries ago before ascending to guard the Sword Peak.",
+   "look": {
+    "hair": "#ffffff",
+    "hairStyle": "long",
+    "robe": "#eaf2fa",
+    "trim": "#5ca8f5",
+    "weapon": "swords_halo",
+    "aura": "#9ee8ff"
+   }
   },
   {
    "id": "dws_lysandra",
@@ -1288,7 +1515,14 @@
    "rel": "member",
    "bond": 40,
    "public": true,
-   "bio": "Born to half-elven aristocracy before turning against noble shackles during the post-Eradication Elven Wars. Synthesized Runic Swordmastery, Poison Master craft, and Heavenly Cooking."
+   "bio": "Born to half-elven aristocracy before turning against noble shackles during the post-Eradication Elven Wars. Synthesized Runic Swordmastery, Poison Master craft, and Heavenly Cooking.",
+   "look": {
+    "hair": "#dce6f2",
+    "hairStyle": "braid",
+    "robe": "#2d5948",
+    "trim": "#a8ffcb",
+    "weapon": "twin_jade_daggers"
+   }
   },
   {
    "id": "sect_pill_patriarch",
@@ -1337,7 +1571,15 @@
    "rel": "member",
    "bond": 40,
    "public": true,
-   "bio": "Forged a single Nine-Turn Rebirth Pill two centuries ago whose lingering aroma extended the lifespan of every disciple in the valley."
+   "bio": "Forged a single Nine-Turn Rebirth Pill two centuries ago whose lingering aroma extended the lifespan of every disciple in the valley.",
+   "look": {
+    "hair": "#e6f0e8",
+    "hairStyle": "topknot",
+    "robe": "#2c6e49",
+    "trim": "#f0c44d",
+    "weapon": "ironbark_staff",
+    "aura": "#6be39c"
+   }
   },
   {
    "id": "dws_seraphina",
@@ -1391,7 +1633,19 @@
    "rel": "member",
    "bond": 20,
    "public": true,
-   "bio": "Five-hundred-year-old Dragon-Chimera Head of the Arcane Tower. Wields five fused classes—celestial light, necrotic siphoning, abyssal soulbinding, dragon flesh, and reality alchemy—at the cost of slow soul decay."
+   "bio": "Five-hundred-year-old Dragon-Chimera Head of the Arcane Tower. Wields five fused classes—celestial light, necrotic siphoning, abyssal soulbinding, dragon flesh, and reality alchemy—at the cost of slow soul decay.",
+   "look": {
+    "hair": "#d42c2c",
+    "hairStyle": "long",
+    "robe": "#f0e1c0",
+    "trim": "#ffd447",
+    "cloak": "#b82525",
+    "wings": "seraph",
+    "helm": "sage_crown",
+    "weapon": "heavenpiercer",
+    "motif": "dragon",
+    "aura": "#ffae42"
+   }
   },
   {
    "id": "dws_kenji",
@@ -1442,7 +1696,14 @@
    "rel": "member",
    "bond": 60,
    "public": true,
-   "bio": "Pacifist sovereign cultivator whose Golden Wheat heals even Wei Liang's fractured memory. Bandits set down their blades merely for a cup of his hearth tea."
+   "bio": "Pacifist sovereign cultivator whose Golden Wheat heals even Wei Liang's fractured memory. Bandits set down their blades merely for a cup of his hearth tea.",
+   "look": {
+    "hair": "#1c2029",
+    "hairStyle": "topknot",
+    "robe": "#3c6e57",
+    "trim": "#ffd86b",
+    "weapon": "cold_iron_saber"
+   }
   },
   {
    "id": "dws_lorenzo",
@@ -1494,7 +1755,16 @@
    "rel": "member",
    "bond": 30,
    "public": true,
-   "bio": "Human-elven magnate of the fallen Echelon Triad who mastered Gold Sorcery, Profane Alchemy, and Eldritch Salvos before ascending as Golden Ledger's veiled patron."
+   "bio": "Human-elven magnate of the fallen Echelon Triad who mastered Gold Sorcery, Profane Alchemy, and Eldritch Salvos before ascending as Golden Ledger's veiled patron.",
+   "look": {
+    "hair": "#c9b06b",
+    "hairStyle": "long",
+    "robe": "#3b3022",
+    "trim": "#ffd447",
+    "cloak": "#6b5020",
+    "weapon": "orb",
+    "aura": "#f2c14e"
+   }
   },
   {
    "id": "dws_damocles",
@@ -1546,7 +1816,14 @@
    "rel": "member",
    "bond": 25,
    "public": true,
-   "bio": "De-aged figurehead of the All-Eyes Ledger who covertly funds rebellions through his Black Tesseract network while seeking cellular immortality free of the Frozen Ancestors."
+   "bio": "De-aged figurehead of the All-Eyes Ledger who covertly funds rebellions through his Black Tesseract network while seeking cellular immortality free of the Frozen Ancestors.",
+   "look": {
+    "hair": "#3a3d45",
+    "hairStyle": "short",
+    "robe": "#5c5240",
+    "trim": "#ffd84a",
+    "weapon": "thunderwood_sword"
+   }
   },
   {
    "id": "dws_anselm",
@@ -1596,7 +1873,18 @@
    "rel": "member",
    "bond": 50,
    "public": true,
-   "bio": "Traded decades of natural lifespan for meridian-computing modifications so he could feed his troops, disarm enemies without spilling blood, and keep his sacred vow never to kill."
+   "bio": "Traded decades of natural lifespan for meridian-computing modifications so he could feed his troops, disarm enemies without spilling blood, and keep his sacred vow never to kill.",
+   "look": {
+    "hair": "#6b6058",
+    "hairStyle": "short",
+    "robe": "#333a45",
+    "trim": "#9ee8ff",
+    "cloak": "#20262e",
+    "mask": "half",
+    "weapon": "cold_iron_saber",
+    "motif": "tactical",
+    "aura": "#8cb3cc"
+   }
   },
   {
    "id": "sect_beasts_patriarch",
@@ -1646,7 +1934,18 @@
    "rel": "member",
    "bond": 35,
    "public": true,
-   "bio": "Coiled beside the Ancient Beast Stele, Kuang Hu commands seven primordial spirit beasts and shakes the valley whenever he yawns."
+   "bio": "Coiled beside the Ancient Beast Stele, Kuang Hu commands seven primordial spirit beasts and shakes the valley whenever he yawns.",
+   "look": {
+    "hair": "#754629",
+    "hairStyle": "wild",
+    "robe": "#7a492c",
+    "trim": "#f0b85c",
+    "cloak": "#4a2714",
+    "collar": "pelt",
+    "helm": "dragon_helm",
+    "weapon": "wolf_fang_spear",
+    "aura": "#ffae42"
+   }
   },
   {
    "id": "dws_wei_liang",
@@ -1698,7 +1997,18 @@
    "rel": "member",
    "bond": 25,
    "public": true,
-   "bio": "Cloaked in mist-embroidered silk with golden dragon eyes. Rules the Crying Wolf syndicate and breeds half-dragon hybrids in a pocket valley while anchoring his splintered memories to the Ego Saber of Tranquility."
+   "bio": "Cloaked in mist-embroidered silk with golden dragon eyes. Rules the Crying Wolf syndicate and breeds half-dragon hybrids in a pocket valley while anchoring his splintered memories to the Ego Saber of Tranquility.",
+   "look": {
+    "hair": "#241c24",
+    "hairStyle": "short",
+    "robe": "#282238",
+    "trim": "#f2c14e",
+    "cloak": "#692029",
+    "horns": "dragon",
+    "weapon": "halberd",
+    "motif": "dragon",
+    "aura": "#ff8c3b"
+   }
   },
   {
    "id": "dws_kael_ashthorn",
@@ -1748,7 +2058,14 @@
    "rel": "member",
    "bond": 45,
    "public": true,
-   "bio": "Relentless protector of forest exiles and spirit beasts. Answers oppressive levies with his severing gale-axe and summoned treant guardians."
+   "bio": "Relentless protector of forest exiles and spirit beasts. Answers oppressive levies with his severing gale-axe and summoned treant guardians.",
+   "look": {
+    "hair": "#8c4c32",
+    "hairStyle": "short",
+    "robe": "#3e5c3a",
+    "trim": "#c9963b",
+    "weapon": "wolf_fang_spear"
+   }
   },
   {
    "id": "dws_bacchus_wolfhart",
@@ -1799,7 +2116,18 @@
    "rel": "member",
    "bond": 20,
    "public": true,
-   "bio": "Founded the High Moon wing of Blood Moon Sect three hundred years ago and briefly unsealed the Demon Gate in pursuit of supreme demonic bloodlines."
+   "bio": "Founded the High Moon wing of Blood Moon Sect three hundred years ago and briefly unsealed the Demon Gate in pursuit of supreme demonic bloodlines.",
+   "look": {
+    "hair": "#d4c8d4",
+    "hairStyle": "long",
+    "robe": "#781724",
+    "trim": "#ffd447",
+    "cloak": "#3b0a12",
+    "collar": "pelt",
+    "horns": "demon",
+    "weapon": "void_splitter",
+    "aura": "#ff475e"
+   }
   },
   {
    "id": "dws_vailus_wolfhart",
@@ -1849,7 +2177,18 @@
    "rel": "member",
    "bond": 20,
    "public": true,
-   "bio": "Forged a fanatic cult from corporate servitude and cheated death via blood-puppet consciousness transfer. Leaves the High Moon throne in perpetual intrigue."
+   "bio": "Forged a fanatic cult from corporate servitude and cheated death via blood-puppet consciousness transfer. Leaves the High Moon throne in perpetual intrigue.",
+   "look": {
+    "hair": "#9ea3b3",
+    "hairStyle": "long",
+    "robe": "#4a1622",
+    "trim": "#e0586a",
+    "cloak": "#2e0d15",
+    "horns": "demon",
+    "weapon": "blood_staff",
+    "motif": "fur",
+    "aura": "#d43b4e"
+   }
   },
   {
    "id": "dws_varnak",
@@ -1900,7 +2239,16 @@
    "rel": "member",
    "bond": 10,
    "public": true,
-   "bio": "Predates written demon chronicles. Spreads silent societal rot through whispers of madness while seeking ever grander souls to appease his Eternal Hunger."
+   "bio": "Predates written demon chronicles. Spreads silent societal rot through whispers of madness while seeking ever grander souls to appease his Eternal Hunger.",
+   "look": {
+    "hair": "#5a337a",
+    "hairStyle": "wild",
+    "robe": "#331329",
+    "trim": "#d9458c",
+    "horns": "demon",
+    "weapon": "blood_staff",
+    "aura": "#c778ff"
+   }
   },
   {
    "id": "cult_lotus_patriarch",
@@ -1950,7 +2298,16 @@
    "rel": "member",
    "bond": 15,
    "public": true,
-   "bio": "Sits upon the black-jade lotus dais in perpetual twilight. No betrayer of a blood-petal contract has ever lived past the next full moon."
+   "bio": "Sits upon the black-jade lotus dais in perpetual twilight. No betrayer of a blood-petal contract has ever lived past the next full moon.",
+   "look": {
+    "hair": "#1a1621",
+    "hairStyle": "long",
+    "robe": "#241a36",
+    "trim": "#d44d78",
+    "cloak": "#170e24",
+    "weapon": "fan",
+    "aura": "#c778ff"
+   }
   },
   {
    "id": "dws_alesandro",
@@ -2001,7 +2358,18 @@
    "rel": "member",
    "bond": 25,
    "public": true,
-   "bio": "Slum-born prodigy who outgrew the Arcane Tower to become the Devouring Conclave's most feared executioner—wielding black Shadowfire, bound wraiths, and rune-enhanced gauntlets."
+   "bio": "Slum-born prodigy who outgrew the Arcane Tower to become the Devouring Conclave's most feared executioner—wielding black Shadowfire, bound wraiths, and rune-enhanced gauntlets.",
+   "look": {
+    "hair": "#17171f",
+    "hairStyle": "short",
+    "robe": "#21192b",
+    "trim": "#ff5938",
+    "cloak": "#361217",
+    "wings": "shadow",
+    "weapon": "void_splitter",
+    "motif": "shadowfire",
+    "aura": "#ff5938"
+   }
   },
   {
    "id": "dws_morgana_voss",
@@ -2052,7 +2420,18 @@
    "rel": "member",
    "bond": 20,
    "public": true,
-   "bio": "Sole survivor of House Voss's erasure twenty years ago. Commands over 200 bound spirit-generals and leads Aldric Thorne and Iselle Venn toward inevitable reckoning with Duke Valerius."
+   "bio": "Sole survivor of House Voss's erasure twenty years ago. Commands over 200 bound spirit-generals and leads Aldric Thorne and Iselle Venn toward inevitable reckoning with Duke Valerius.",
+   "look": {
+    "hair": "#4f3673",
+    "hairStyle": "long",
+    "robe": "#291e3d",
+    "trim": "#d4a6ff",
+    "cloak": "#1a1229",
+    "helm": "veil",
+    "weapon": "blood_staff",
+    "motif": "shroud",
+    "aura": "#b980ff"
+   }
   },
   {
    "id": "dws_aldric_thorne",
@@ -2102,7 +2481,15 @@
    "rel": "member",
    "bond": 35,
    "public": true,
-   "bio": "Former Honorbound champion of the Divine Executioner Legion who sacrificed his knightly name to guard Morgana Voss. Feels the weight of every life his blade takes."
+   "bio": "Former Honorbound champion of the Divine Executioner Legion who sacrificed his knightly name to guard Morgana Voss. Feels the weight of every life his blade takes.",
+   "look": {
+    "hair": "#d4b254",
+    "hairStyle": "short",
+    "robe": "#636b78",
+    "trim": "#c7ced9",
+    "helm": "iron_cap",
+    "weapon": "iron_sword"
+   }
   },
   {
    "id": "dws_iselle_venn",
@@ -2152,7 +2539,14 @@
    "rel": "member",
    "bond": 20,
    "public": true,
-   "bio": "Expelled prodigy of the Arcane Tower's Environmental Hall. Summons hurricanes and reshapes entire biomes at Morgana Voss's command."
+   "bio": "Expelled prodigy of the Arcane Tower's Environmental Hall. Summons hurricanes and reshapes entire biomes at Morgana Voss's command.",
+   "look": {
+    "hair": "#5988b8",
+    "hairStyle": "twin",
+    "robe": "#2c4466",
+    "trim": "#80e8ff",
+    "weapon": "thunderwood_sword"
+   }
   },
   {
    "id": "dws_hellena",
@@ -2202,7 +2596,15 @@
    "rel": "member",
    "bond": 15,
    "public": true,
-   "bio": "Fanatical Devouring Conclave huntress and dark culinary alchemist whose Reality Pyre burns flesh and cultivation meridians alike."
+   "bio": "Fanatical Devouring Conclave huntress and dark culinary alchemist whose Reality Pyre burns flesh and cultivation meridians alike.",
+   "look": {
+    "hair": "#b8322c",
+    "hairStyle": "long",
+    "robe": "#5c1e1e",
+    "trim": "#ff9d3b",
+    "weapon": "orb",
+    "aura": "#ff6b35"
+   }
   },
   {
    "id": "dws_garrick_vane",
@@ -2249,7 +2651,18 @@
    "rel": "rival",
    "bond": 15,
    "public": false,
-   "bio": "Technically mediocre by cosmic standards, yet possesses terrifying survival luck and paranoia sharp enough to give even Kaelen Voidreaper pause."
+   "bio": "Technically mediocre by cosmic standards, yet possesses terrifying survival luck and paranoia sharp enough to give even Kaelen Voidreaper pause.",
+   "look": {
+    "hair": "#757882",
+    "hairStyle": "short",
+    "robe": "#262b33",
+    "trim": "#47c459",
+    "cloak": "#1a1e24",
+    "helm": "hood",
+    "mask": "cloth",
+    "weapon": "twin_jade_daggers",
+    "motif": "shroud"
+   }
   }
  ]
 }

@@ -126,7 +126,8 @@
       p.pending = null;
       G.state.addLog((boss ? "The master of this place waits. " : "") + U.pick(txt.fight), "event");
       G.battle.start(p, { enemy: foeId, relative: true, realm: boss ? c.bossOffset : c.fightRealmOffset, canFlee: !boss,
-        win: { effects: { raidStep: boss ? "boss" : "won" } }, lose: { effects: { raidStep: "fail" } }, flee: { effects: { raidStep: "retreat" } } });
+        win: { effects: { raidStep: boss ? "boss" : "won" } }, lose: { effects: { raidStep: "fail" } }, flee: { effects: { raidStep: "retreat" } } },
+        { src: "raid", id: r.id, floor: r.floor, floorType: boss ? "boss" : "fight", world: !!d.world });
       G.battle.auto(p);
       return;
     }
@@ -178,7 +179,8 @@
     p.tameOffer = null;
     p.pending = null;
     G.battle.start(p, { enemy: foeId, relative: true, realm: boss ? c.bossOffset : c.fightRealmOffset, canFlee: !boss,
-      win: { effects: { raidStep: boss ? "boss" : "won" } }, lose: { effects: { raidStep: "fail" } }, flee: { effects: { raidStep: "retreat" } } });
+      win: { effects: { raidStep: boss ? "boss" : "won" } }, lose: { effects: { raidStep: "fail" } }, flee: { effects: { raidStep: "retreat" } } },
+      { src: "raid", id: r.id, floor: r.floor, floorType: boss ? "boss" : "fight", world: !!d.world });
     G.battle.auto(p);
     return true;
   }
