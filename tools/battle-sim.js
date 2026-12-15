@@ -10,7 +10,7 @@ const opt = (k, d) => { const a = args.find(x => x.startsWith("--" + k + "=")); 
 const N = parseInt(opt("n", "300"), 10), seed = parseInt(opt("seed", "1"), 10), kit = opt("kit", "basic"), health = parseInt(opt("health", "80"), 10), only = opt("enemy", null);
 const ctx = vm.createContext({ console, Math });
 vm.runInContext("globalThis.Game = {}", ctx);
-for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/sects.js", "js/family.js", "js/people.js", "js/chronicle.js", "js/activities.js", "js/talents.js", "js/paths.js", "js/status.js", "js/strategies.js", "js/raids.js", "js/quests.js", "js/tournament.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"])
+for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/sects.js", "js/family.js", "js/characters.js", "js/people.js", "js/chronicle.js", "js/activities.js", "js/talents.js", "js/paths.js", "js/status.js", "js/strategies.js", "js/raids.js", "js/quests.js", "js/tournament.js", "js/school.js", "js/karma.js", "js/achievements.js", "js/stats.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"])
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 const G = ctx.Game, U = G.util, S = G.state;
 let a = seed >>> 0;
@@ -30,7 +30,7 @@ function fresh(realm) {
       if (pool.length) { const e = { id: pool[0].id, origin: pool[0].id, years: 20, tier: Math.min(9, 2 + Math.floor(realm * 0.8)), picks: [], pending: [] }; p.paths.push(e); G.paths.settle(p, e); }
     });
   }
-  p.stats.health = health;
+  p.stats.health = Math.round(G.stats.maxHearts(p) * health / 100);
   return p;
 }
 console.log("kit=" + kit + " health=" + health + " fights per enemy=" + N);
@@ -40,7 +40,7 @@ for (const e of G.data.enemies) {
   const r = { win: 0, lose: 0, flee: 0, rounds: 0 };
   for (let i = 0; i < N; i++) {
     const p = fresh(e.realm);
-    p.stats.health = health;
+    p.stats.health = Math.round(G.stats.maxHearts(p) * health / 100);
     G.battle.start(p, { enemy: e.id, lethal: false });
     const b = p.battle;
     G.battle.auto(p);

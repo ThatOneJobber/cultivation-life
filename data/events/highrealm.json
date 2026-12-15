@@ -14,6 +14,7 @@
       "scale": {
        "power": 0.004,
        "luck": 0.003,
+       "steel": 0.001,
        "health": 0.002
       },
       "text": "Nine bolts fall and you stand through all of them. The sky clears, and your body feels reforged.",
@@ -23,6 +24,11 @@
         "perRealm": 200
        },
        "lifespan": 12,
+       "body": 24,
+       "steel": 22,
+       "proficiency": 14,
+       "looks": 10,
+       "influence": 18,
        "health": -10
       }
      },
@@ -72,7 +78,9 @@
       },
       "text": "The insight blooms into a flash of understanding about the Dao.",
       "effects": {
-       "intelligence": 3,
+       "intelligence": 16,
+       "mind": 18,
+       "river": 16,
        "qi": {
         "base": 80,
         "perRealm": 80
@@ -96,8 +104,9 @@
      {
       "text": "Your notes will help you, and others, for years.",
       "effects": {
-       "intelligence": 1,
-       "karma": 1
+       "intelligence": 8,
+       "influence": 10,
+       "karma": 2
       }
      }
     ]
@@ -627,6 +636,80 @@
        "qi": {
         "base": 30,
         "perRealm": 30
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mirage_sovereign_ambush",
+  "text": "The tea house around you turns silent. Across the table sits a cultivator in shifting silks whose eyes reflect three different rooms at once.",
+  "minAge": 22,
+  "minRealm": 4,
+  "weight": 0.45,
+  "once": true,
+  "choices": [
+   {
+    "label": "Draw your weapon and strike first",
+    "outcomes": [
+     {
+      "text": "You shatter the tea cup and lunge.",
+      "effects": {
+       "battle": {
+        "enemy": "illusion_sovereign",
+        "relative": true,
+        "realm": 0,
+        "canFlee": true,
+        "win": {
+         "text": "The Mirage Sovereign dissolves into harmless mist, leaving a pouch of spirit stones.",
+         "effects": {
+          "gold": { "base": 120, "perRealm": 50 },
+          "intelligence": 2
+         }
+        },
+        "lose": {
+         "text": "You wake hours later in an empty alley, your head pounding."
+        },
+        "flee": {
+         "text": "You tear yourself free of the mist before it closes."
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Focus your mind and look for the flaw",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": { "intelligence": 0.005 },
+      "text": "You notice the shadows bend toward the wrong candle. The illusionist bows and vanishes.",
+      "effects": {
+       "intelligence": 2,
+       "qi": { "base": 40, "perRealm": 30 }
+      }
+     },
+     {
+      "text": "The illusionist smiles and snaps their fingers.",
+      "effects": {
+       "battle": {
+        "enemy": "illusion_sovereign",
+        "relative": true,
+        "realm": 0,
+        "canFlee": true,
+        "win": {
+         "text": "You cut through the mist.",
+         "effects": { "gold": 100 }
+        },
+        "lose": {
+         "text": "You wake bruised on the cobbles."
+        },
+        "flee": {
+         "text": "You slip away."
+        }
        }
       }
      }

@@ -1,0 +1,409 @@
+[
+ {
+  "id": "parent_market_chore",
+  "text": "Dawn breaks crisp over the courtyard as your parents pack baskets for the morning market and call you to lend a hand.",
+  "minAge": 5,
+  "maxAge": 22,
+  "weight": 1.8,
+  "if": [
+   "parentsAlive>=1"
+  ],
+  "choices": [
+   {
+    "label": "Bargain at the stall and carry crates briskly",
+    "outcomes": [
+     {
+      "text": "Merchants praise your sharp tongue and sturdy shoulders; your parents slip a few bright coppers into your sleeve.",
+      "effects": {
+       "gold": [10, 26],
+       "social": 4,
+       "body": 3,
+       "karma": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Watch the crowd quietly and jot notes on guild prices",
+    "outcomes": [
+     {
+      "text": "You memorize who buys herbs, who cheats the scales, and how coin flows through town.",
+      "effects": {
+       "intelligence": 4,
+       "river": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "parent_report_card",
+  "text": "Over evening rice, your parents ask straight out how your studies and conduct at the academy are holding up.",
+  "minAge": 7,
+  "maxAge": 17,
+  "weight": 1.6,
+  "if": [
+   "school",
+   "parentsAlive>=1"
+  ],
+  "choices": [
+   {
+    "label": "Show your high grades proudly",
+    "if": [
+     "schoolGrade>=65"
+    ],
+    "outcomes": [
+     {
+      "text": "Your mother beams and ladles extra pork onto your bowl while your father counts out proud reward silver.",
+      "effects": {
+       "gold": [18, 40],
+       "charisma": 4,
+       "luck": 2,
+       "karma": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Admit things have been rough and vow to work harder",
+    "outcomes": [
+     {
+      "text": "After a stern lecture, they sit beside the oil lamp helping you drill until late.",
+      "effects": {
+       "intelligence": 4,
+       "steel": 4,
+       "mind": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "work_apothecary_runner",
+  "text": "Old Liu's apothecary posts a wooden board by the lane: need a nimble runner for wrapped herb parcels and ledger sorting.",
+  "minAge": 10,
+  "maxAge": 45,
+  "maxRealm": 3,
+  "weight": 1.7,
+  "choices": [
+   {
+    "label": "Take the shift and sort every drawer cleanly",
+    "outcomes": [
+     {
+      "chance": 0.75,
+      "scale": {
+       "intelligence": 0.003
+      },
+      "text": "Old Liu pays fair wages and tosses you a bruised healing pill from the back shelf.",
+      "effects": {
+       "gold": [18, 42],
+       "intelligence": 3,
+       "mind": 3,
+       "items": {
+        "healing_pill": 1
+       }
+      }
+     },
+     {
+      "text": "Heavy baskets ache your back by sundown, though the wages clink cleanly in your purse.",
+      "effects": {
+       "gold": [14, 28],
+       "body": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pass—you have your own path to walk",
+    "outcomes": [
+     {
+      "text": "You keep your afternoon free.",
+      "effects": {
+       "detachment": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "work_teahouse_shift",
+  "text": "At dusk the Jade Kettle Teahouse is packed three tables deep with caravan guards, gossiping clerks, and traveling swordsmen.",
+  "minAge": 12,
+  "maxAge": 60,
+  "weight": 1.6,
+  "choices": [
+   {
+    "label": "Pour tea, swap smiles, and catch every whispered rumor",
+    "outcomes": [
+     {
+      "text": "Between steaming cups you earn generous tips and learn half the county's secret rivalries.",
+      "effects": {
+       "gold": [20, 48],
+       "social": 5,
+       "charisma": 4,
+       "river": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Calm a drunken rowdy before tables flip",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": {
+       "steel": 0.003,
+       "charisma": 0.002
+      },
+      "text": "One cold stare and steady hand on his wrist settles the whole room. The owner pays double!",
+      "effects": {
+       "gold": [30, 60],
+       "steel": 5,
+       "influence": 4
+      }
+     },
+     {
+      "text": "A porcelain cup grazes your brow before guards drag him outside.",
+      "effects": {
+       "health": -5,
+       "gold": 15
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rel_bridge_outing",
+  "text": "Warm lanterns reflect across the canal. {name} waits beside the arched stone bridge, turning a small paper parcel in {his} hands.",
+  "minAge": 14,
+  "maxAge": 85,
+  "weight": 1.7,
+  "with": {
+   "rel": ["friend", "partner"]
+  },
+  "choices": [
+   {
+    "label": "Stroll the canal stalls and share candied hawthorns",
+    "outcomes": [
+     {
+      "chance": 0.72,
+      "scale": {
+       "charisma": 0.003,
+       "looks": 0.002
+      },
+      "text": "The evening passes effortlessly in laughter and warm glances. Your bond deepens naturally.",
+      "effects": {
+       "social": 5,
+       "charisma": 4,
+       "looks": 2,
+       "luck": 2
+      },
+      "npc": {
+       "bond": 10
+      }
+     },
+     {
+      "text": "An awkward silence lingers after you mention an old grudge, though {he} still walks you back.",
+      "effects": {
+       "social": 2
+      },
+      "npc": {
+       "bond": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Talk frankly about your ambitions and burdens",
+    "outcomes": [
+     {
+      "text": "{name} listens without interrupting, then nods firmly: 'Whatever storm comes next, count me in.'",
+      "effects": {
+       "mind": 4,
+       "river": 4,
+       "social": 4
+      },
+      "npc": {
+       "bond": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "trip_misty_ferry",
+  "text": "A merchant uncle spares two seats on a broad timber ferry drifting downriver toward Willowmere—reeds, white cranes, and travelers playing knucklebones on deck.",
+  "minAge": 7,
+  "maxAge": 80,
+  "weight": 1.5,
+  "choices": [
+   {
+    "label": "Watch the misty peaks and breathe the river wind",
+    "outcomes": [
+     {
+      "text": "For three unhurried days, nothing chases you. Both body and mind settle clear as glass.",
+      "effects": {
+       "health": 8,
+       "river": 6,
+       "mind": 5,
+       "looks": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Join the deck travelers' dice ring",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "luck": 0.004,
+       "river": 0.003
+      },
+      "text": "Three straight wins! The caravan hands over a clinking handful of silver.",
+      "effects": {
+       "gold": [25, 65],
+       "luck": 3,
+       "social": 4
+      }
+     },
+     {
+      "text": "Lady Luck glances elsewhere and you lose a small stake before laughing it off.",
+      "effects": {
+       "gold": -10,
+       "social": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "trip_mountain_pilgrimage",
+  "text": "You join an autumn excursion climbing the thousand mossy steps of White Cloud Peak, where pilgrims tie red ribbons and monks sweep fallen ginkgo leaves.",
+  "minAge": 9,
+  "maxAge": 90,
+  "weight": 1.4,
+  "choices": [
+   {
+    "label": "Climb all thousand steps without stopping",
+    "outcomes": [
+     {
+      "text": "Your calves burn and sweat steams into mountain mist, yet standing above the clouds makes your chest feel vast.",
+      "effects": {
+       "body": 7,
+       "steel": 6,
+       "mind": 4,
+       "lifespan": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Debate a sweeping monk over the meaning of karma",
+    "outcomes": [
+     {
+      "text": "He smiles without putting down his broom. 'Not what happens to you—only how you answer it.'",
+      "effects": {
+       "intelligence": 5,
+       "mind": 6,
+       "karma": 3,
+       "detachment": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rare_pine_bandits",
+  "text": "Hooves thunder out of a narrow pine hollow! Four masked hill-bandits block the cart track with iron axes—a rare ambush this close to town.",
+  "minAge": 14,
+  "maxAge": 85,
+  "weight": 0.4,
+  "choices": [
+   {
+    "label": "Stand your ground and fight the bandits",
+    "outcomes": [
+     {
+      "text": "You step ahead of the travelers and face the bandit leader.",
+      "effects": {
+       "battle": {
+        "enemy": "bandit",
+        "win": {
+         "text": "You scatter the gang into the pines and recover a stolen purse from their saddlebags!",
+         "effects": {
+          "gold": [35, 90],
+          "steel": 8,
+          "proficiency": 7,
+          "influence": 8,
+          "karma": 4
+         }
+        },
+        "lose": {
+         "text": "They knock you into the ditch and strip your spare coin before galloping off.",
+         "effects": {
+          "gold": -20,
+          "steel": 3
+         }
+        },
+        "flee": {
+         "text": "You dive into the dense brambles until hoofbeats fade.",
+         "effects": {
+          "river": 4
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bluff coldly that you belong to a sect patrol",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "charisma": 0.003,
+       "ruthlessness": 0.002,
+       "steel": 0.002
+      },
+      "text": "Your steady eyes and calm voice chill their nerve; the leader mutters an apology and wheels his horse around.",
+      "effects": {
+       "charisma": 6,
+       "river": 6,
+       "influence": 5
+      }
+     },
+     {
+      "text": "They laugh through yellowed teeth and take thirty gold anyway.",
+      "effects": {
+       "gold": -30,
+       "ruthlessness": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Toss a decoy pouch and slip away (20 gold)",
+    "if": [
+     "gold>=20"
+    ],
+    "outcomes": [
+     {
+      "text": "While they scramble in the mud for spilled coppers, you vanish behind the ridge.",
+      "effects": {
+       "gold": -20,
+       "river": 4
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

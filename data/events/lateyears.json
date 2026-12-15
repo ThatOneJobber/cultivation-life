@@ -26,7 +26,9 @@
      {
       "text": "You pour a cup of wine to the empty chair.",
       "effects": {
-       "intelligence": 1
+       "intelligence": 6,
+       "detachment": 8,
+       "river": 6
       }
      }
     ]
@@ -49,7 +51,10 @@
       "text": "A long breath, and a long-held weight falls from you.",
       "effects": {
        "karma": 3,
-       "health": 6
+       "health": 6,
+       "river": 12,
+       "detachment": 10,
+       "mind": 8
       }
      }
     ]
@@ -64,6 +69,8 @@
       },
       "text": "A fire kindles in your dantian that had gone dim for decades.",
       "effects": {
+       "steel": 12,
+       "body": 8,
        "qi": {
         "base": 40,
         "perRealm": 40

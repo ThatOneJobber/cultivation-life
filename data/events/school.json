@@ -1,0 +1,1083 @@
+[
+ {
+  "id": "school_enroll_lore",
+  "text": "On your first autumn morning at Qinghe Academy, Preceptor Zhou taps a bronze chime and unrolls a jade chart of the realm: 'Three manuals per lifetime, twelve realms above you, and pill toxin below your fingernails. Listen well if you wish to live past thirty.'",
+  "minAge": 6,
+  "maxAge": 11,
+  "weight": 1.6,
+  "once": true,
+  "if": [
+   "school"
+  ],
+  "choices": [
+   {
+    "label": "Take careful notes on sects, cults, and manuals",
+    "outcomes": [
+     {
+      "text": "You copy down the three-manual rule and the names of Righteous, Neutral, and Demonic houses. Your classmates whisper about flying swords while you memorize the basics.",
+      "effects": {
+       "intelligence": 5,
+       "mind": 4,
+       "setFlags": [
+        "schoolLore1"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pass a paper crane to your seatmate and doodle immortals",
+    "outcomes": [
+     {
+      "text": "Your seatmate grins and draws a hideous demon on your sleeve. Half the row stifles laughter behind their slates.",
+      "effects": {
+       "social": 5,
+       "luck": 2,
+       "setFlags": [
+        "schoolLore1"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_world_lecture",
+  "text": "Senior Tutor Shen invites a scarred rogue cultivator to guest-lecture the older class about the outside world—why demonic sects crave ruthlessness, why merchants control pill prices, and how the Age-18 Tournament decides fates.",
+  "minAge": 11,
+  "maxAge": 16,
+  "weight": 1.5,
+  "once": true,
+  "if": [
+   "school"
+  ],
+  "choices": [
+   {
+    "label": "Ask sharp questions about Power Tiers and Constitution",
+    "outcomes": [
+     {
+      "text": "The guest nods approvingly. 'Never think 100 is the ceiling, kid. Beyond mortals sit Worldbreakers and Cosmic monsters—train both Body and Mind.'",
+      "effects": {
+       "intelligence": 5,
+       "body": 3,
+       "mind": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ask how common youths enter Imperial Exams or Merchant Unions",
+    "outcomes": [
+     {
+      "text": "'Grades and coin,' the guest chuckles. 'At sixteen your dean lets top scorers pick the Imperial or Merchant track instead of bleeding for a sect.'",
+      "effects": {
+       "charisma": 4,
+       "influence": 4,
+       "intelligence": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_pop_quiz",
+  "text": "Preceptor calls a surprise mid-term scroll test covering spirit roots, pill toxin limits, and sect law. Ink brushes scratch furiously across the hall.",
+  "minAge": 7,
+  "maxAge": 17,
+  "weight": 1.6,
+  "if": [
+   "school"
+  ],
+  "choices": [
+   {
+    "label": "Trust your study and write cleanly",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "Top marks! Your name is brushed in vermilion on the academy board, along with a neat copper-coin prize.",
+      "effects": {
+       "intelligence": 4,
+       "mind": 3,
+       "influence": 3,
+       "gold": 12
+      }
+     },
+     {
+      "text": "You muddle up the difference between Soul Formation and Void Refinement, earning a sharp rap on the knuckles.",
+      "effects": {
+       "intelligence": 2,
+       "steel": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Glance subtly at a top scholar's answer sheet",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "luck": 0.004,
+       "river": 0.003
+      },
+      "text": "You lift three answers without the invigilator blinking once.",
+      "effects": {
+       "river": 4,
+       "karma": -2,
+       "ruthlessness": 3
+      }
+     },
+     {
+      "text": "Caught! You spend the afternoon copying ethical treatises ten times in the courtyard.",
+      "effects": {
+       "karma": -3,
+       "social": -3,
+       "steel": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_friend_lunch",
+  "text": "A cheerful classmate named {name} drops beside you under the courtyard willow, unwrapping warm sesame buns stolen—or 'rescued'—from the academy kitchen.",
+  "minAge": 6,
+  "maxAge": 17,
+  "weight": 1.4,
+  "if": [
+   "school"
+  ],
+  "with": {
+   "rel": "friend"
+  },
+  "choices": [
+   {
+    "label": "Split the buns and trade rumors about teachers",
+    "outcomes": [
+     {
+      "text": "You laugh until the warning bell rings twice. {name} promises to save you a seat at the next festival.",
+      "effects": {
+       "health": 4,
+       "social": 5,
+       "charisma": 3
+      },
+      "npc": {
+       "bond": 8
+      }
+     }
+    ]
+   },
+   {
+    "label": "Challenge {him} to race across the rooftop tiles instead",
+    "outcomes": [
+     {
+      "text": "You dash over mossy shingles while Preceptor shakes a bamboo rod below. Both of you feel unstoppable.",
+      "effects": {
+       "body": 5,
+       "steel": 4,
+       "social": 3
+      },
+      "npc": {
+       "bond": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_defend_classmate",
+  "text": "Behind the ink-shed, two towering upperclassmen have pinned a trembling younger student against the rain barrel, demanding their pocket silver.",
+  "minAge": 8,
+  "maxAge": 17,
+  "weight": 1.4,
+  "if": [
+   "school"
+  ],
+  "choices": [
+   {
+    "label": "Step in front and fight the bullies",
+    "outcomes": [
+     {
+      "text": "You plant your boots in the mud and glare up at them.",
+      "effects": {
+       "battle": {
+        "enemy": "village_bully",
+        "win": {
+         "text": "You drop the ringleader cleanly! Word spreads fast across every classroom.",
+         "effects": {
+          "karma": 5,
+          "steel": 6,
+          "influence": 5,
+          "charisma": 4,
+          "proficiency": 4
+         }
+        },
+        "lose": {
+         "text": "They rough you up before a tutor intervenes, yet the younger kid looks at you like a hero.",
+         "effects": {
+          "karma": 4,
+          "steel": 4,
+          "social": 3
+         }
+        },
+        "flee": {
+         "text": "You drag the kid out through the back hedge before blows land.",
+         "effects": {
+          "river": 4,
+          "karma": 2
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Talk them down with silver tongue and cool nerve",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "charisma": 0.004,
+       "river": 0.003
+      },
+      "text": "You casually mention the Dean's nephew is looking for his missing silver. The bullies mutter excuses and melt away.",
+      "effects": {
+       "charisma": 5,
+       "river": 5,
+       "karma": 3
+      }
+     },
+     {
+      "text": "They laugh in your face and shove you into the mud too.",
+      "effects": {
+       "health": -6,
+       "looks": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ignore it—weakness is their own lesson",
+    "outcomes": [
+     {
+      "text": "You walk past without turning your head. Nobody catches your eye all afternoon.",
+      "effects": {
+       "detachment": 5,
+       "ruthlessness": 4,
+       "karma": -2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_become_bully",
+  "text": "A timid merchant's son drops a jingling silk purse near the library steps. Nobody else is watching, and half the yard already steps aside when you walk by.",
+  "minAge": 8,
+  "maxAge": 17,
+  "weight": 1.3,
+  "if": [
+   "school"
+  ],
+  "choices": [
+   {
+    "label": "Corner him, pocket the silver, and warn him to stay quiet",
+    "outcomes": [
+     {
+      "chance": 0.72,
+      "scale": {
+       "steel": 0.003,
+       "ruthlessness": 0.002
+      },
+      "text": "He trembles and bows twice before bolting. Your pockets feel heavier—and the quiet power over the courtyard tastes strangely sweet.",
+      "effects": {
+       "gold": [15, 35],
+       "ruthlessness": 10,
+       "karma": -5,
+       "steel": 4,
+       "setFlags": [
+        "schoolBully"
+       ]
+      }
+     },
+     {
+      "text": "A senior prefect catches you red-handed! You suffer twenty cane strokes before the whole yard.",
+      "effects": {
+       "health": -12,
+       "ruthlessness": 5,
+       "karma": -4,
+       "social": -5,
+       "setFlags": [
+        "schoolBully"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Force him to do your calligraphy homework instead",
+    "outcomes": [
+     {
+      "text": "You lounge under the eaves chewing melon seeds while he copies out three chapters in tears.",
+      "effects": {
+       "ruthlessness": 7,
+       "karma": -3,
+       "influence": 3,
+       "setFlags": [
+        "schoolBully"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Hand the purse back with an easy smile",
+    "outcomes": [
+     {
+      "text": "His relief turns into grateful chatter; by noon half his family's stall snacks wind up on your desk.",
+      "effects": {
+       "karma": 4,
+       "social": 5,
+       "charisma": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_bully_turf_war",
+  "text": "Since gaining a fearsome name in the yard, a rival clique challenges your dominance behind the archery wall: 'One brawl decides who runs Qinghe's back courtyard!'",
+  "minAge": 10,
+  "maxAge": 17,
+  "weight": 1.2,
+  "if": [
+   "school",
+   "flag:schoolBully"
+  ],
+  "choices": [
+   {
+    "label": "Crush their leader in front of everyone",
+    "outcomes": [
+     {
+      "text": "You crack your knuckles and step forward.",
+      "effects": {
+       "battle": {
+        "enemy": "thug",
+        "win": {
+         "text": "The rival clique bows their heads and pays tribute in silver and medicinal salve.",
+         "effects": {
+          "gold": [20, 45],
+          "ruthlessness": 8,
+          "influence": 6,
+          "steel": 5
+         }
+        },
+        "lose": {
+         "text": "They swarm you down and leave your pride bleeding in the dust.",
+         "effects": {
+          "social": -5,
+          "steel": 3
+         }
+        },
+        "flee": {
+         "text": "You leap the courtyard wall before reinforcement arrives.",
+         "effects": {
+          "river": 4
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Form an alliance and extort the outer classes together",
+    "outcomes": [
+     {
+      "text": "Instead of bleeding each other, you divide the lunch-silver routes like tiny underworld bosses.",
+      "effects": {
+       "gold": [25, 50],
+       "ruthlessness": 9,
+       "influence": 5,
+       "charisma": 3,
+       "karma": -6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_club_penalty_game",
+  "text": "After lessons end, your club pushes the desks together for an insane Higurashi-style marathon of strategy dice and wooden talismans—and the iron club rule reads: last place wears painted whiskers and bows to passersby at the front gate!",
+  "minAge": 8,
+  "maxAge": 17,
+  "weight": 1.6,
+  "if": [
+   "school",
+   "schoolClub"
+  ],
+  "choices": [
+   {
+    "label": "Spring your wildest bluff to take first place",
+    "outcomes": [
+     {
+      "chance": 0.58,
+      "scale": {
+       "river": 0.004,
+       "luck": 0.003
+      },
+      "text": "Total clubroom pandemonium! Your shameless triple-bluff sends your rival straight into cat-whisker duty while the whole club howls with laughter.",
+      "effects": {
+       "river": 6,
+       "social": 6,
+       "charisma": 5,
+       "luck": 3
+      }
+     },
+     {
+      "text": "Your bluff backfires catastrophically! You end up marching down Main Street in painted cat whiskers chanting club slogans while your friends wheeze.",
+      "effects": {
+       "steel": 6,
+       "social": 5,
+       "looks": -1,
+       "charisma": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Team up secretly with the quiet clubmate to rig the deck",
+    "outcomes": [
+     {
+      "text": "Glances pass across the table, subtle knocks under the wood—together you sweep the board and share hidden honey cakes afterward.",
+      "effects": {
+       "intelligence": 4,
+       "river": 5,
+       "social": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_club_water_ambush",
+  "text": "Rumors say arrogant seniors from the Sword Hall plan to raid your clubroom and revoke its charter. Your clubmates stare at an arsenal of bamboo water-tubes, flour sacks, and greased corridor tiles.",
+  "minAge": 9,
+  "maxAge": 17,
+  "weight": 1.5,
+  "if": [
+   "school",
+   "schoolClub"
+  ],
+  "choices": [
+   {
+    "label": "Lead the glorious ambush from the rafters",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "scale": {
+       "intelligence": 0.003,
+       "proficiency": 0.003
+      },
+      "text": "SPLASH! Flour dust and freezing well-water rain down in perfect sequence! The seniors slip out the door drenched and humiliated while your club cheers wildly.",
+      "effects": {
+       "proficiency": 5,
+       "social": 6,
+       "influence": 5,
+       "luck": 3
+      }
+     },
+     {
+      "text": "You slip on your own greased tile and soak the senior tutor instead! Detention feels totally worth it.",
+      "effects": {
+       "steel": 4,
+       "social": 4,
+       "health": -4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Challenge their captain cleanly under club rules",
+    "outcomes": [
+     {
+      "text": "Your wooden practice blade blurs under afternoon sun, earning grudging respect from the upperclassmen.",
+      "effects": {
+       "steel": 6,
+       "body": 4,
+       "charisma": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_festival_booth",
+  "text": "Autumn Lantern Festival arrives! Paper garlands sway over Qinghe Academy, visitors pour in from town, and every club runs a booth or stage show until midnight fireworks.",
+  "minAge": 10,
+  "maxAge": 17,
+  "weight": 1.6,
+  "if": [
+   "school"
+  ],
+  "choices": [
+   {
+    "label": "Run a haunted phantom-maze & fortunetelling stall",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": {
+       "charisma": 0.003,
+       "looks": 0.003
+      },
+      "text": "Queues wrap twice around the courtyard! Between screaming townsfolk and glowing spirit lanterns, your stall wins Best Booth and a purse of prize silver.",
+      "effects": {
+       "gold": [25, 65],
+       "charisma": 6,
+       "social": 6,
+       "looks": 3,
+       "influence": 4
+      }
+     },
+     {
+      "text": "A lantern catches the paper curtain—chaos ensues, though nobody stops talking about your dramatic rescue.",
+      "effects": {
+       "steel": 4,
+       "social": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Give an exhibition duel on the central stage",
+    "outcomes": [
+     {
+      "text": "Sparks fly off wooden weapons beneath crimson banners. Sect scouts in the crowd nod quietly at your footwork.",
+      "effects": {
+       "proficiency": 6,
+       "steel": 5,
+       "influence": 5,
+       "looks": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_inter_academy_tourney",
+  "text": "Banners of Blue River Academy and Iron Bell Hall march into Qinghe's courtyard for the annual Inter-Academy Meet—both martial bouts and scholarly debates decide the regional trophy!",
+  "minAge": 11,
+  "maxAge": 17,
+  "weight": 1.5,
+  "if": [
+   "school"
+  ],
+  "choices": [
+   {
+    "label": "Step onto the martial ring for Qinghe",
+    "outcomes": [
+     {
+      "text": "Blue River's proud champion smirks and salutes with a bamboo spear.",
+      "effects": {
+       "battle": {
+        "enemy": "thug",
+        "win": {
+         "text": "You knock the Blue River champion cleanly off the platform! Qinghe's students hoist you on their shoulders!",
+         "effects": {
+          "proficiency": 7,
+          "steel": 6,
+          "influence": 8,
+          "charisma": 5,
+          "gold": 40,
+          "setFlags": [
+           "schoolChamp"
+          ]
+         }
+        },
+        "lose": {
+         "text": "Blue River wins this bout, yet your fierce stand wins deafening applause.",
+         "effects": {
+          "steel": 5,
+          "body": 4
+         }
+        },
+        "flee": {
+         "text": "You concede gracefully after testing their stance.",
+         "effects": {
+          "river": 3
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Represent the academy in the Classics & Strategy Debate",
+    "outcomes": [
+     {
+      "chance": 0.62,
+      "scale": {
+       "intelligence": 0.004,
+       "charisma": 0.003
+      },
+      "text": "Quote by quote you dismantle Iron Bell's prodigy until the judges award Qinghe full honors and a scholar's prize!",
+      "effects": {
+       "intelligence": 6,
+       "charisma": 6,
+       "influence": 7,
+       "gold": 35,
+       "setFlags": [
+        "schoolChamp"
+       ]
+      }
+     },
+     {
+      "text": "A sharp rebuttal catches you off-guard, teaching you humility and sharper rhetoric.",
+      "effects": {
+       "intelligence": 3,
+       "mind": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_romance_note",
+  "text": "Slipping your brush-box open after morning drill, you find a folded plum-blossom letter scented with tea: 'Meet me under the bell tower when sunset bells ring. Please don't laugh.'",
+  "minAge": 12,
+  "maxAge": 17,
+  "weight": 1.3,
+  "if": [
+   "school"
+  ],
+  "choices": [
+   {
+    "label": "Go to the bell tower at sunset",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "scale": {
+       "looks": 0.003,
+       "charisma": 0.003
+      },
+      "text": "Golden twilight washes the eaves as your admirer confesses with bright ears. A sweet, secret school sweetheart vows to stay close.",
+      "effects": {
+       "charisma": 6,
+       "social": 5,
+       "looks": 4,
+       "luck": 3,
+       "meet": {
+        "rel": "friend",
+        "bond": 68
+       }
+      }
+     },
+     {
+      "text": "It turns out a jealous rival forged the note to make a fool of you—but their clumsy plot backfires when classmates call them petty.",
+      "effects": {
+       "river": 5,
+       "social": 2,
+       "meet": {
+        "rel": "rival",
+        "bond": 15
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave a teasing poem behind and focus on your path",
+    "outcomes": [
+     {
+      "text": "Your witty reply circulates around the girls' and boys' dorms by next morning, making you an instant enigma.",
+      "effects": {
+       "charisma": 5,
+       "detachment": 4,
+       "looks": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_drama_triangle",
+  "text": "Whispered rumors echo down the academy cloister—someone claims you promised two different classmates the lantern-festival walk, and both are glaring straight at your table before lunch!",
+  "minAge": 13,
+  "maxAge": 17,
+  "weight": 1.2,
+  "if": [
+   "school"
+  ],
+  "choices": [
+   {
+    "label": "Own up honestly and smooth things over with grace",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": {
+       "charisma": 0.004,
+       "looks": 0.002
+      },
+      "text": "Instead of an explosion, your honesty turns awkward tension into a truce—and half the room envies your composure.",
+      "effects": {
+       "charisma": 6,
+       "social": 5,
+       "karma": 2
+      }
+     },
+     {
+      "text": "Teacups slam onto benches. You eat rice alone under scorching stares for a week.",
+      "effects": {
+       "social": -4,
+       "steel": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Turn it into a duel-by-games rule right then and there",
+    "outcomes": [
+     {
+      "text": "By evening both rivals are screaming over dice rolls instead of romance—a true slice-of-life miracle.",
+      "effects": {
+       "river": 6,
+       "social": 4,
+       "luck": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "school_teacher_mentorship",
+  "text": "After hours, your instructor waves you into the quiet calligraphy office and sets down two things: a worn bamboo ledger and a faint jade slip.",
+  "minAge": 10,
+  "maxAge": 16,
+  "weight": 1.4,
+  "once": true,
+  "if": [
+   "school",
+   "schoolGrade>=65"
+  ],
+  "choices": [
+   {
+    "label": "Ask for the hidden cultivation slip",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "intelligence": 0.003,
+       "luck": 0.002
+      },
+      "text": "'Don't wave this in the market,' the teacher murmurs, tapping your desk with a lesser manual.",
+      "effects": {
+       "learnPath": {
+        "grade": [1, 2],
+        "method": true
+       }
+      }
+     },
+     {
+      "text": "'Not yet—sharpen your mind first.' Still, the lecture adds leaps to your grades.",
+      "effects": {
+       "intelligence": 5,
+       "mind": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Take the classical commentaries and recommendation seal",
+    "outcomes": [
+     {
+      "text": "The teacher stamps a glowing letter of recommendation for your 16-year track and future exams.",
+      "effects": {
+       "intelligence": 6,
+       "influence": 6,
+       "charisma": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "club_treasure_map",
+  "text": "Your club pins a hand-drawn cipher map across the chalkboard—three hidden spirit-candy tins tucked somewhere between the library eaves and the old well!",
+  "minAge": 8,
+  "maxAge": 17,
+  "weight": 1.6,
+  "if": [
+   "school",
+   "schoolClub"
+  ],
+  "choices": [
+   {
+    "label": "Crack the ink cipher first and sprint across the yard",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": {
+       "intelligence": 0.004,
+       "river": 0.002
+      },
+      "text": "You read the reversed calligraphy on the third stone lantern and snatch all three tins before anyone else blinks!",
+      "effects": {
+       "intelligence": 5,
+       "luck": 4,
+       "social": 5,
+       "gold": 18
+      }
+     },
+     {
+      "text": "You chase a decoy clue straight into the goose pen, emerging covered in feathers to thunderous applause.",
+      "effects": {
+       "social": 6,
+       "steel": 3,
+       "river": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Split clues with a clubmate and hunt as a pair",
+    "outcomes": [
+     {
+      "text": "Tag-teaming between rooftops and shrubs, you uncover the grand tin and split warm honey-chestnuts at sunset.",
+      "effects": {
+       "social": 7,
+       "charisma": 4,
+       "health": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "club_midnight_cookoff",
+  "text": "Rain traps everyone inside the clubroom, so someone drags out a battered iron pot: a blind-ingredient snack cookoff where the worst dish gets fed to its own maker!",
+  "minAge": 9,
+  "maxAge": 17,
+  "weight": 1.5,
+  "if": [
+   "school",
+   "schoolClub"
+  ],
+  "choices": [
+   {
+    "label": "Slip fiery spirit-pepper into your rival's ladle when nobody looks",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "river": 0.004,
+       "luck": 0.002
+      },
+      "text": "Their broth glows suspiciously crimson—two bites in, they breathe smoke like a baby dragon while the club laughs until they cry!",
+      "effects": {
+       "river": 6,
+       "ruthlessness": 4,
+       "social": 5
+      }
+     },
+     {
+      "text": "Someone swaps the bowls at the last second—your own throat catches fire for half an hour!",
+      "effects": {
+       "health": -5,
+       "steel": 5,
+       "social": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Cook a surprisingly fragrant ginger-noodle pot honestly",
+    "outcomes": [
+     {
+      "text": "Even the pickiest senior scrapes the bowl clean. Warmth settles over the whole room.",
+      "effects": {
+       "health": 5,
+       "charisma": 5,
+       "social": 6,
+       "looks": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "club_budget_hearing",
+  "text": "The Academy Clerk and Vice Principal threaten to cut club funds unless your club proves its worth in front of the student assembly.",
+  "minAge": 11,
+  "maxAge": 17,
+  "weight": 1.4,
+  "if": [
+   "school",
+   "schoolClub"
+  ],
+  "choices": [
+   {
+    "label": "Deliver an impassioned defense with ledgers and poise",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": {
+       "charisma": 0.003,
+       "intelligence": 0.003
+      },
+      "text": "Even the Vice Principal nods slowly. Your club budget is doubled and the Clerk slips you extra tea silver!",
+      "effects": {
+       "gold": 35,
+       "charisma": 6,
+       "influence": 6,
+       "intelligence": 3
+      }
+     },
+     {
+      "text": "Your budget is trimmed, yet your clubmates rally tighter than ever around handmade banners.",
+      "effects": {
+       "steel": 5,
+       "social": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "club_summer_camp",
+  "text": "Your club secures travel passes for a three-day camp beside Green Mist Gorge—swimming under waterfalls, midnight ghost tales, and roasting river fish.",
+  "minAge": 10,
+  "maxAge": 17,
+  "weight": 1.5,
+  "if": [
+   "school",
+   "schoolClub"
+  ],
+  "choices": [
+   {
+    "label": "Lead the midnight ghost-story & lantern walk",
+    "outcomes": [
+     {
+      "text": "Half the club clings to each other's sleeves when an owl hoots above the pines, before breaking into laughter around the fire.",
+      "effects": {
+       "charisma": 5,
+       "social": 7,
+       "mind": 4,
+       "looks": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Train under the cold gorge waterfall before dawn",
+    "outcomes": [
+     {
+      "text": "Ice-cold spray hammers your shoulders while stars fade overhead. Your body feels noticeably denser.",
+      "effects": {
+       "body": 7,
+       "steel": 6,
+       "health": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "club_all_school_relay",
+  "text": "Every club fields four runners for the Chaos Relay across academy rooftops, greased beams, and bell-tower ropes—with zero rules against clever sabotage!",
+  "minAge": 9,
+  "maxAge": 17,
+  "weight": 1.5,
+  "if": [
+   "school",
+   "schoolClub"
+  ],
+  "choices": [
+   {
+    "label": "Run the anchor leg at breakneck speed",
+    "outcomes": [
+     {
+      "chance": 0.62,
+      "scale": {
+       "body": 0.003,
+       "proficiency": 0.003
+      },
+      "text": "You vault the final brick wall in a cloud of petals and snap the silk ribbon first!",
+      "effects": {
+       "body": 5,
+       "steel": 5,
+       "influence": 6,
+       "gold": 25
+      }
+     },
+     {
+      "text": "A rival club's flour bomb catches your shins at the turn, landing your team in second place amid cheers.",
+      "effects": {
+       "steel": 4,
+       "social": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "club_hidden_locker",
+  "text": "While sweeping behind a warped pine cabinet in the old clubroom, your broom strikes a loose floorboard hiding a dust-sealed lacquered box.",
+  "minAge": 8,
+  "maxAge": 17,
+  "weight": 1.0,
+  "once": true,
+  "if": [
+   "school",
+   "schoolClub"
+  ],
+  "choices": [
+   {
+    "label": "Pry it open with the whole club watching",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "text": "Inside rest a pouch of tarnished silver coins and a Healing Pill left by graduates twenty years ago!",
+      "effects": {
+       "gold": 40,
+       "luck": 4,
+       "items": {
+        "healing_pill": 1
+       }
+      }
+     },
+     {
+      "text": "Inside sits a hilarious time-capsule scroll listing old seniors' most embarrassing crushes and failed pranks.",
+      "effects": {
+       "social": 6,
+       "intelligence": 3
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -55,7 +55,10 @@
       "effects": {
        "qi": 120,
        "lifespan": 10,
-       "luck": 8,
+       "luck": 14,
+       "looks": 8,
+       "influence": 14,
+       "charisma": 10,
        "items": {
         "breakthrough_pill": 1,
         "jade_robe": 1
@@ -70,7 +73,9 @@
      {
       "text": "He guides your understanding and shares his star charts.",
       "effects": {
-       "intelligence": 10,
+       "intelligence": 16,
+       "mind": 14,
+       "river": 12,
        "qi": 60,
        "karma": 3,
        "learnPath": "fortune_star"

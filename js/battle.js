@@ -15,8 +15,13 @@
   const cfg = () => G.data.balance.battle;
   const PENDING = "__battle__";
 
-  const scaleOf = realm => 1 + cfg().realmScale * realm;
-  const maxHpOf = (realm, mult) => Math.round((cfg().hpBase + cfg().hpPerRealm * realm) * (mult || 1));
+  const scaleOf = realm => {
+    const oldScale = 1 + cfg().realmScale * realm;
+    const oldHp = cfg().hpBase + cfg().hpPerRealm * realm;
+    const hp = G.stats ? G.stats.realmBaseHp(realm) : oldHp;
+    return oldScale * (hp / Math.max(1, oldHp));
+  };
+  const maxHpOf = (realm, mult) => Math.round((G.stats ? G.stats.realmBaseHp(realm) : (cfg().hpBase + cfg().hpPerRealm * realm)) * (mult || 1));
   const maxEnOf = (realm, intel) => Math.round(cfg().energyBase + cfg().energyPerRealm * realm + (intel || 0) * cfg().energyInt);
 
   /* ---------- enemies ---------- */
@@ -71,12 +76,17 @@
     haste: (o, m) => { o.haste = { chance: Math.min(0.75, 0.3 + 0.1 * m), turns: 3 }; return "quickens you: chance to act twice"; },
     charge: (o, m) => { o.charge = { mult: 1.4 + 0.2 * m }; return "your next skill hits much harder"; },
     fortune: (o, m) => { o.fortune = { crit: Math.min(0.5, 0.15 + 0.05 * m), turns: 3 }; return "crits become likelier for 3 turns"; },
-    free: o => { o.free = true; return "your next skill costs nothing"; }
+    free: o => { o.free = true; return "your next skill costs nothing"; },
+    summon: (o, m) => { o.summon = { pct: 0.45 + 0.12 * m, turns: 3 }; return "summons an allied spirit for 3 turns"; },
+    summon_hero: (o, m) => { o.summon_hero = { pct: 0.75 + 0.2 * m, turns: 3 }; return "summons a past hero echo for 3 turns"; },
+    prohibit: (o, m) => { o.prohibit = { turns: m > 1.5 ? 3 : 2, strip: m > 1.7 }; return "seals the foe's manual powers and strips active buffs"; },
+    illusion: (o, m) => { o.illusion = { layers: Math.max(1, Math.min(4, Math.round(m * 1.4))), mult: 0.45 + 0.2 * m }; return "pulls the foe into a layered virtual world"; },
+    armory: (o, m) => { o.armory = 0.25 + 0.1 * m; o.pierce = true; return "unleashes stored weapons and spells through guard"; }
   };
   const RIDER_IDS = Object.keys(R);
   const FOE_RIDERS = ["mark", "silence", "sunder", "hex"];
   // Cost of carrying a rider, in energy.
-  const RIDER_COST = { flurry: 3, execute: 2, recoil: 0, opener: 1, desperate: 1, free: -2, charge: 1, haste: 2, absorb: 1, riposte: 1, reflect: 1 };
+  const RIDER_COST = { flurry: 3, execute: 2, recoil: 0, opener: 1, desperate: 1, free: -2, charge: 1, haste: 2, absorb: 1, riposte: 1, reflect: 1, summon: 2, summon_hero: 3, prohibit: 2, illusion: 2, armory: 1 };
   const magOf = (rank, g) => (0.8 + 0.14 * ((rank || 1) - 1)) * (1 + 0.1 * (g - 1));
 
   function skillOf(d, s, realm) {
@@ -143,9 +153,9 @@
     return G.paths.battleDefs(p).map(b => skillOf(b.def, b.scale, p.realm)).filter(s => !off.includes(s.id));
   }
 
-  function foeSkills(def, realm) {
+  function foeSkills(def, realm, prohibited) {
     const out = [];
-    (def.methods || []).forEach(id => { const d = G.paths.def(id); if (d) out.push(skillOf(d, cfg().foeMastery, realm)); });
+    if (!prohibited) (def.methods || []).forEach(id => { const d = G.paths.def(id); if (d) out.push(skillOf(d, cfg().foeMastery, realm)); });
     (def.moves || []).forEach(m => out.push({ id: "move:" + m.name, name: m.name, kind: m.kind || "attack", type: "move", sub: "natural", grade: 1, cost: m.cost || 0,
       base: (m.mult || 1) * cfg().strike * scaleOf(realm), tip: "", pierce: !!m.pierce, stun: m.stun || 0, crit: m.crit || 0, heal: m.heal || 0,
       buff: m.buff, curse: m.curse, guard: m.guard, dodge: m.dodge, shield: m.shield ? Math.round(m.shield * scaleOf(realm)) : 0, en: m.en || 0 }));
@@ -156,23 +166,134 @@
   /* ---------- starting a fight ---------- */
   function newFx() { return {}; }
 
+  const r1 = x => Math.round(x * 10) / 10;
+  const alignOf = p => {
+    const sc = p.sect && G.sects ? G.sects.def(p.sect) : null;
+    if (sc && sc.alignment === "demonic") return "demonic";
+    if (sc && (sc.alignment === "righteous" || sc.alignment === "alchemy")) return "orthodox";
+    return "rogue";
+  };
+  const atkOf = (c, fx) => r1((c.atk || 0) * ((fx && fx.buff ? fx.buff.mult : 1)) * ((fx && fx.curse ? fx.curse.mult : 1)));
+  function fxSnap(c) {
+    const out = [], fx = c.fx || {};
+    if (fx.buff) out.push(["buff", fx.buff.turns, 0]);
+    if (fx.guard) out.push(["guard", fx.guard.turns, 0]);
+    if (fx.dodge) out.push(["dodge", fx.dodge.turns, 0]);
+    if (fx.shield) out.push(["shield", Math.round(fx.shield), 0]);
+    if (fx.reflect) out.push(["reflect", fx.reflect.turns, 0]);
+    if (fx.riposte) out.push(["riposte", fx.riposte.turns, 0]);
+    if (fx.absorb) out.push(["absorb", fx.absorb.turns, 0]);
+    if (fx.regen) out.push(["regen", fx.regen.turns, 0]);
+    if (fx.haste) out.push(["haste", fx.haste.turns, 0]);
+    if (fx.fortune) out.push(["fortune", fx.fortune.turns, 0]);
+    if (fx.stunImmune) out.push(["stoneskin", fx.stunImmune.turns, 0]);
+    if (fx.charge) out.push(["charge", 1, 0]);
+    if (fx.free) out.push(["free", 1, 0]);
+    if (fx.revive) out.push(["revive", 1, 0]);
+    if (fx.summons && fx.summons.length) out.push(["summon", fx.summons.length, 0]);
+    if (fx.dots) fx.dots.forEach(d => out.push([d.k, d.turns, 1]));
+    if (fx.curse) out.push(["hex", fx.curse.turns, 1]);
+    if (fx.mark) out.push(["mark", fx.mark.turns, 1]);
+    if (fx.armorbreak) out.push(["sunder", fx.armorbreak.turns, 1]);
+    if (fx.silence) out.push(["silence", fx.silence.turns, 1]);
+    if (fx.stun) out.push(["stun", 1, 1]);
+    if (fx.prohibit) out.push(["prohibit", fx.prohibit.turns, 1]);
+    if (fx.hegemony) out.push(["prohibit", 1, 1]);
+    return out;
+  }
+  function rec(b, kind, o) {
+    const rp = b && b.replay;
+    if (!rp) return;
+    if (kind !== "end" && rp.ev.length >= 79) return;
+    o = o || {};
+    const me = b.me, foe = b.foe;
+    const f = {
+      k: kind,
+      t: b.turn,
+      w: o.w || 0,
+      mH: Math.max(0, r1(me.hp)), mM: r1(me.max), mE: Math.max(0, Math.round(me.en)),
+      mA: r1(atkOf(me, me.fx) - (me.atk || 0)), mX: fxSnap(me),
+      fH: Math.max(0, r1(foe.hp)), fM: r1(foe.max), fE: Math.max(0, Math.round(foe.en)),
+      fA: r1(atkOf(foe, foe.fx) - (foe.atk || 0)), fX: fxSnap(foe)
+    };
+    if (o.s) f.s = o.s;
+    if (o.fx && o.fx.length) f.fx = o.fx.slice(0, 3);
+    if (o.n !== undefined) f.n = r1(o.n);
+    if (o.c) f.c = 1;
+    if (o.b) f.b = 1;
+    if (o.d) f.d = 1;
+    if (me.fx.summons && me.fx.summons.length) f.mS = me.fx.summons.map(x => [x.name, x.hero ? 1 : 0]);
+    if (kind === "end" && rp.ev.length >= 80) rp.ev[79] = f;
+    else rp.ev.push(f);
+  }
+
   function start(p, spec) {
     const def = pickEnemy(p, spec.enemy);
     if (!def) return false;
     const c = cfg();
-    const er = Math.max(0, Math.min(10, (spec.relative ? p.realm : def.realm) + (spec.realm || 0)));
-    const health = p.stats.health;
-    const myMax = maxHpOf(p.realm, 1);
+    const er = Math.max(0, Math.min(G.data.realms.length - 1, (spec.relative ? p.realm : def.realm) + (spec.realm || 0)));
+    const health = G.stats ? G.stats.hpPct(p) : p.stats.health;
+    const heg = G.paths && G.paths.has(p, "imperial_hegemony") && !G.paths.isPowerSuppressed(p);
+    const myMax = Math.round((G.stats ? G.stats.maxHearts(p) : maxHpOf(p.realm, 1)) * (heg ? 1.2 : 1));
     const myHp = Math.max(1, Math.round(myMax * (c.healthFloor + (1 - c.healthFloor) * health / 100)));
     const myEn = maxEnOf(p.realm, G.cond.value(p, "intelligence"));
+    const foeMax = maxHpOf(er, def.hp);
+    const foeEn = maxEnOf(er, 30);
     p.battle = {
       spec: { lethal: !!spec.lethal, canFlee: spec.canFlee !== false, win: spec.win || null, lose: spec.lose || null, flee: spec.flee || null },
-      foe: { id: def.id, def: def.npc ? def : undefined, name: def.name, realm: er, hp: maxHpOf(er, def.hp), max: maxHpOf(er, def.hp), en: maxEnOf(er, 30), enMax: maxEnOf(er, 30), fx: newFx() },
-      me: { realm: p.realm, hp: myHp, max: myMax, startHp: myHp, startHealth: health, en: myEn, enMax: myEn, fx: newFx() },
+      foe: { id: def.id, def: def.npc ? def : undefined, name: def.name, kind: def.kind || "beast", realm: er, hp: foeMax, max: foeMax, en: foeEn, enMax: foeEn, fx: newFx() },
+      me: { realm: p.realm, hp: myHp, max: myMax, startHp: myHp, startHealth: p.stats.health, hpScale: G.stats ? G.stats.hpScale(p) : 1, en: myEn, enMax: myEn, fx: newFx() },
       turn: 1, over: null, log: [(def.intro || def.name + " stands in your way.")]
     };
+    const b = p.battle;
+    const suppressed = G.paths && G.paths.isPowerSuppressed(p);
+    if (suppressed) {
+      b.foe.fx.prohibit = { turns: 99, strip: G.paths.tierOf(p, "prohibition_land") >= 9 };
+      b.log.push("Prohibition Land silences all foreign cultivation manuals on the field.");
+    } else if (heg) {
+      b.foe.fx.hegemony = 0.9;
+      b.log.push("Imperial Hegemony Domain descends: " + def.name + "'s combat stats are suppressed by 90%!");
+    }
+    const mi = meInfo(p);
+    const meAtkSkills = playerSkills(p).filter(s => s.kind === "attack");
+    const meTopBase = Math.max(c.strike * scaleOf(p.realm), ...meAtkSkills.map(s => s.base * (s.hits || 1) * (s.hitMult || 1)));
+    b.me.atk = r1(meTopBase * (1 + Math.min(mi.power || 0, c.powerCap) / c.powerDiv) * (mi.dmgMult || 1));
+
+    const fiRaw = { power: def.power || 0, dmgMult: (def.dmg || 1) * (1 + G.strategies.mods(p, b).foeDmg) };
+    const fiCur = foeInfo(b, def, p);
+    const foeAtkSkills = foeSkills(def, er, !!b.foe.fx.prohibit).filter(s => s.kind === "attack");
+    const foeTopBase = Math.max(c.strike * scaleOf(er), ...foeAtkSkills.map(s => s.base * (s.hits || 1) * (s.hitMult || 1)));
+    b.foe.atk = r1(foeTopBase * (1 + Math.min(fiCur.power || 0, c.powerCap) / c.powerDiv) * (fiCur.dmgMult || 1));
+    const foeRawAtk = r1(foeTopBase * (1 + Math.min(fiRaw.power || 0, c.powerCap) / c.powerDiv) * (fiRaw.dmgMult || 1));
+    const beasts = (G.paths && G.paths.has(p, "beast_tamer") && !suppressed && p.tamedBeasts && p.tamedBeasts.length) ? p.tamedBeasts.slice(0, 3) : [];
+    if (beasts.length) {
+      b.log.push("Your beast soldiers join the fray: " + beasts.map(x => x.name).join(", ") + ".");
+    }
     const eq = G.strategies.equipped(p);
-    if (eq.length) p.battle.log.push("Strategy: " + eq.map(id => G.strategies.def(id).name).join(", ") + ".");
+    if (eq.length) b.log.push("Strategy: " + eq.map(id => G.strategies.def(id).name).join(", ") + ".");
+
+    const raidDef = p.raid && G.raids ? G.raids.def(p.raid.id) : null;
+    b.replay = {
+      v: 1,
+      ctx: {
+        raid: p.raid ? p.raid.id : null,
+        world: !!(raidDef && raidDef.world),
+        sect: p.sect || null,
+        kind: def.kind || "beast",
+        id: def.id || ""
+      },
+      me: { name: p.name, realm: p.realm, align: alignOf(p), atk: b.me.atk, hp: myHp, max: myMax, en: myEn, enMax: myEn },
+      foe: {
+        name: def.name, id: def.id || "", kind: def.kind || "beast", realm: er,
+        methods: (def.methods || []).slice(0, 3),
+        boss: !!(er >= 6 || ["chaos_behemoth", "dragon_spawn", "ancient_sovereign", "heretic_patriarch", "illusion_sovereign", "stone_giant", "bandit_chief", "ice_qilin", "void_roc", "moon_fox_matriarch"].includes(def.id)),
+        atk: b.foe.atk, atkDelta: heg ? r1(b.foe.atk - foeRawAtk) : 0, hp: foeMax, max: foeMax, en: foeEn, enMax: foeEn
+      },
+      beasts: beasts.map(x => x.name),
+      ev: []
+    };
+    if (suppressed || heg) rec(b, "prohibit", { w: 0, s: suppressed ? "Prohibition Land" : "Imperial Hegemony", fx: ["prohibit"] });
+    if (beasts.length) rec(b, "summon", { w: 0, s: beasts[0].name, fx: ["summon"] });
     p.pending = PENDING;
     return true;
   }
@@ -190,10 +311,11 @@
 
   // Damage one combatant does to another (one blow). Riders that follow a blow are in afterHit.
   function strike(b, who, a, t, aInfo, tInfo, base, sk) {
-    const c = cfg();
+    const c = cfg(), wIdx = who === "me" ? 0 : 1, tIdx = 1 - wIdx;
+    const skName = sk ? sk.name : "Strike", skFx = sk && sk.fx ? sk.fx : [];
     const dodge = t.fx.dodge;
-    if (!dodge && tInfo.dodgeAdd && U.random() < tInfo.dodgeAdd) { line(b, tInfo.name + " read the blow and slip away."); return 0; }
-    if (dodge && U.random() < dodge.chance) { line(b, tInfo.name + " slips away from " + (sk ? sk.name : "the blow") + "."); return 0; }
+    if (!dodge && tInfo.dodgeAdd && U.random() < tInfo.dodgeAdd) { line(b, tInfo.name + " read the blow and slip away."); rec(b, "dodge", { w: wIdx, s: skName, fx: skFx }); return 0; }
+    if (dodge && U.random() < dodge.chance) { line(b, tInfo.name + " slips away from " + (sk ? sk.name : "the blow") + "."); rec(b, "dodge", { w: wIdx, s: skName, fx: skFx }); return 0; }
     let dmg = base * (1 + Math.min(aInfo.power, c.powerCap) / c.powerDiv) * (0.9 + U.random() * 0.2);
     if (a.fx.buff) dmg *= a.fx.buff.mult;
     if (a.fx.curse) dmg *= a.fx.curse.mult;
@@ -203,9 +325,11 @@
       if (sk.opener && (b.turn === 1 || t.hp >= t.max)) dmg *= 1 + sk.opener;
       if (sk.execute && t.hp / t.max < 0.35) dmg *= 1 + sk.execute;
       if (sk.desperate) dmg *= 1 + sk.desperate * (1 - Math.max(0, a.hp) / a.max);
+      if (sk.armory) dmg *= 1 + sk.armory;
+      if (sk.illusion) dmg *= 1 + sk.illusion.mult;
     }
     if (t.fx.mark) dmg *= t.fx.mark.mult;
-    const critP = c.crit.base + aInfo.luck * c.crit.luck + (sk && sk.crit ? sk.crit : 0) + (aInfo.critAdd || 0) + (a.fx.fortune ? a.fx.fortune.crit : 0);
+    const critP = c.crit.base + Math.min(0.45, aInfo.luck * c.crit.luck) + (sk && sk.crit ? sk.crit : 0) + (aInfo.critAdd || 0) + (a.fx.fortune ? a.fx.fortune.crit : 0);
     let crit = false;
     if (U.random() < critP) { dmg *= c.crit.mult; crit = true; }
     let red = 0;
@@ -214,32 +338,50 @@
       dmg *= 1 - red;
     }
     dmg = Math.max(1, Math.round(dmg * (aInfo.dmgMult || 1)));
-    if (t.fx.shield) { const ab = Math.min(t.fx.shield, dmg); t.fx.shield -= ab; dmg -= ab; if (!t.fx.shield) delete t.fx.shield; }
+    let ab = 0;
+    if (t.fx.shield) { ab = Math.min(t.fx.shield, dmg); t.fx.shield -= ab; dmg -= ab; if (!t.fx.shield) delete t.fx.shield; }
     t.hp -= dmg;
     const me = aInfo.name === "You";
     const act = sk && (sk.type !== "move" || !/^[a-z]/.test(sk.name)) ? (me ? "use " : "uses ") + sk.name : sk ? sk.name : me ? "strike" : "strikes";
     line(b, aInfo.name + " " + act + (crit ? " (critical!)" : "") + ": " + dmg + " damage.");
+    if (ab > 0 && dmg === 0) rec(b, "block", { w: wIdx, s: skName, fx: skFx, n: ab });
+    else rec(b, "atk", { w: wIdx, s: skName, fx: skFx, n: dmg, c: crit ? 1 : 0, b: (ab > 0 || red >= 0.35) ? 1 : 0 });
     if (dmg > 0) {
-      if (t.fx.reflect) { const r = Math.max(1, Math.round(dmg * t.fx.reflect.pct)); a.hp -= r; line(b, r + " damage is thrown back at " + aInfo.name.replace("You", "you") + "."); }
+      if (t.fx.reflect) { const r = Math.max(1, Math.round(dmg * t.fx.reflect.pct)); a.hp -= r; line(b, r + " damage is thrown back at " + aInfo.name.replace("You", "you") + "."); rec(b, "atk", { w: tIdx, s: "Reflect", fx: ["reflect"], n: r }); }
       if (t.fx.absorb) t.en = Math.min(t.enMax, t.en + Math.round(dmg * t.fx.absorb.pct * 0.5));
-      if (t.fx.riposte && t.hp > 0 && a.hp > 0) { const r = Math.max(1, Math.round(basicOf(b, t, tInfo) * t.fx.riposte.pct)); a.hp -= r; line(b, tInfo.name + " answers with a counter-strike: " + r + " damage."); }
+      if (t.fx.riposte && t.hp > 0 && a.hp > 0) { const r = Math.max(1, Math.round(basicOf(b, t, tInfo) * t.fx.riposte.pct)); a.hp -= r; line(b, tInfo.name + " answers with a counter-strike: " + r + " damage."); rec(b, "atk", { w: tIdx, s: "Riposte", fx: ["riposte"], n: r }); }
     }
-    if (t.hp <= 0 && t.fx.revive) { t.hp = Math.round(t.max * t.fx.revive); delete t.fx.revive; line(b, tInfo.name + " rises again from the brink!"); }
+    if (t.hp <= 0 && t.fx.revive) { t.hp = Math.round(t.max * t.fx.revive); delete t.fx.revive; line(b, tInfo.name + " rises again from the brink!"); rec(b, "revive", { w: tIdx, s: "Rebirth", fx: ["regen"], n: t.hp }); }
     return dmg;
   }
 
   // What follows a landed attack: wounds, stuns, theft of life, curses.
   function afterHit(b, a, t, aInfo, tInfo, sk, total) {
-    if (sk.stun && U.random() < sk.stun && !t.fx.stunImmune && t.hp > 0) { t.fx.stun = 1; line(b, tInfo.name + " is stunned!"); }
+    const wIdx = a === b.me ? 0 : 1;
+    if (sk.stun && U.random() < sk.stun && !t.fx.stunImmune && t.hp > 0) { t.fx.stun = 1; line(b, tInfo.name + " is stunned!"); rec(b, "status", { w: wIdx, s: "Stun", fx: ["stun"], d: 1 }); }
     if (sk.drain) t.en = Math.max(0, t.en - sk.drain);
     const dm = (aInfo.dmgMult || 1) * (1 + Math.min(aInfo.power, cfg().powerCap) / cfg().powerDiv);
-    if (t.hp > 0) ["bleed", "burn", "poison"].forEach(k => { if (sk[k]) { addDot(t, k, Math.max(1, Math.round(sk.base * sk[k].pct * dm)), sk[k].turns); line(b, tInfo.name + (k === "bleed" ? " is bleeding." : k === "burn" ? " is burning." : " is poisoned.")); } });
-    if (sk.lifesteal) { const h = Math.max(1, Math.round(total * sk.lifesteal)); a.hp = Math.min(a.max, a.hp + h); line(b, aInfo.name + (aInfo.name === "You" ? " drink in " : " drinks in ") + h + " health."); }
-    if (sk.recoil) { const r = Math.max(1, Math.round(total * sk.recoil)); a.hp = Math.max(1, a.hp - r); line(b, "The reckless blow costs " + aInfo.name.replace("You", "you") + " " + r + " health."); }
-    if (sk.armorbreak && t.hp > 0) { t.fx.armorbreak = { pct: sk.armorbreak.pct, turns: sk.armorbreak.turns }; line(b, tInfo.name + "'s guard cracks."); }
-    if (sk.mark && t.hp > 0) { t.fx.mark = { mult: sk.mark.mult, turns: sk.mark.turns }; line(b, tInfo.name + " is marked."); }
-    if (sk.silence && t.hp > 0) { t.fx.silence = { turns: sk.silence.turns }; line(b, tInfo.name + "'s skills are sealed."); }
-    if (sk.curse && t.hp > 0) { t.fx.curse = { mult: sk.curse.mult, turns: sk.curse.turns }; line(b, tInfo.name + " is weakened."); }
+    if (t.hp > 0) ["bleed", "burn", "poison"].forEach(k => { if (sk[k]) { addDot(t, k, Math.max(1, Math.round(sk.base * sk[k].pct * dm)), sk[k].turns); line(b, tInfo.name + (k === "bleed" ? " is bleeding." : k === "burn" ? " is burning." : " is poisoned.")); rec(b, "status", { w: wIdx, s: k, fx: [k], d: 1 }); } });
+    if (sk.lifesteal) { const h = Math.max(1, Math.round(total * sk.lifesteal)); a.hp = Math.min(a.max, a.hp + h); line(b, aInfo.name + (aInfo.name === "You" ? " drink in " : " drinks in ") + h + " health."); rec(b, "heal", { w: wIdx, s: "Lifesteal", fx: ["lifesteal"], n: h }); }
+    if (sk.recoil) { const r = Math.max(1, Math.round(total * sk.recoil)); a.hp = Math.max(1, a.hp - r); line(b, "The reckless blow costs " + aInfo.name.replace("You", "you") + " " + r + " health."); rec(b, "dot", { w: 1 - wIdx, s: "Recoil", fx: ["recoil"], n: r }); }
+    if (sk.armorbreak && t.hp > 0) { t.fx.armorbreak = { pct: sk.armorbreak.pct, turns: sk.armorbreak.turns }; line(b, tInfo.name + "'s guard cracks."); rec(b, "status", { w: wIdx, s: "Sunder", fx: ["sunder"], d: 1 }); }
+    if (sk.mark && t.hp > 0) { t.fx.mark = { mult: sk.mark.mult, turns: sk.mark.turns }; line(b, tInfo.name + " is marked."); rec(b, "status", { w: wIdx, s: "Marked", fx: ["mark"], d: 1 }); }
+    if (sk.silence && t.hp > 0) { t.fx.silence = { turns: sk.silence.turns }; line(b, tInfo.name + "'s skills are sealed."); rec(b, "status", { w: wIdx, s: "Silence", fx: ["silence"], d: 1 }); }
+    if (sk.curse && t.hp > 0) { t.fx.curse = { mult: sk.curse.mult, turns: sk.curse.turns }; line(b, tInfo.name + " is weakened."); rec(b, "status", { w: wIdx, s: "Weakened", fx: ["hex"], d: 1 }); }
+    if (sk.illusion && t.hp > 0) {
+      const layers = sk.illusion.layers || 1;
+      t.fx.curse = { mult: Math.max(0.45, 0.8 - 0.08 * layers), turns: 2 };
+      const collapse = layers >= 2 && t.hp / t.max < 0.22 + 0.08 * layers && (tInfo.luck || 15) < 70 && U.chance(0.4);
+      if (collapse) { t.hp = 0; line(b, tInfo.name + " cannot distinguish reality across " + layers + " nested worlds and perishes inside the fantasy!"); }
+      else line(b, tInfo.name + " is pulled into " + layers + " layer" + (layers > 1 ? "s" : "") + " of false reality.");
+      rec(b, "illusion", { w: wIdx, s: sk.name, fx: ["illusion"], n: layers, d: 1 });
+    }
+    if (sk.prohibit && t.hp > 0) {
+      t.fx.prohibit = { turns: sk.prohibit.turns, strip: sk.prohibit.strip };
+      ["buff", "guard", "dodge", "shield", "reflect", "riposte", "absorb", "haste", "fortune", "hegemony"].forEach(k => delete t.fx[k]);
+      line(b, tInfo.name + "'s manual powers are prohibited and active buffs stripped!");
+      rec(b, "prohibit", { w: wIdx, s: sk.name, fx: ["prohibit"], d: 1 });
+    }
   }
 
   function useAttack(b, who, a, t, aInfo, tInfo, base, sk) {
@@ -254,21 +396,36 @@
 
   // Self and foe effects of a skill. fromAttack: the damage has already been dealt, so foe-side riders are skipped.
   function applySupport(b, a, t, aInfo, tInfo, sk, fromAttack) {
-    const c = a;
+    const c = a, wIdx = a === b.me ? 0 : 1, fx = sk.fx || [];
+    let didSup = false;
     if (sk.cleanse) { delete c.fx.dots; ["curse", "mark", "armorbreak", "silence", "stun"].forEach(k => delete c.fx[k]); line(b, aInfo.name + " purge" + (aInfo.name === "You" ? "" : "s") + " every lingering ill."); }
     if (!fromAttack || sk.kind !== "attack") {
-      if (sk.heal) { const h = Math.round(c.max * sk.heal); c.hp = Math.min(c.max, c.hp + h); line(b, aInfo.name + " recovers " + h + " health."); }
+      if (sk.heal) { const h = Math.round(c.max * sk.heal); c.hp = Math.min(c.max, c.hp + h); line(b, aInfo.name + " recovers " + h + " health."); rec(b, "heal", { w: wIdx, s: sk.name, fx, n: h }); didSup = true; }
       if (sk.enPct) { const e = Math.round(c.enMax * sk.enPct); c.en = Math.min(c.enMax, c.en + e); line(b, aInfo.name + " gathers " + e + " energy."); }
       if (sk.en) c.en = Math.min(c.enMax, c.en + sk.en);
       if (sk.guard) { if (!c.fx.guard || c.fx.guard.pct < sk.guard.pct) c.fx.guard = { pct: sk.guard.pct, turns: sk.guard.turns }; line(b, aInfo.name + " braces."); }
       if (sk.dodge) { c.fx.dodge = { chance: sk.dodge.chance, turns: sk.dodge.turns }; line(b, aInfo.name + " becomes hard to hit."); }
-      if (sk.shield) { c.fx.shield = (c.fx.shield || 0) + sk.shield; line(b, aInfo.name + " raises a shield (" + sk.shield + ")."); }
+      if (sk.shield) { c.fx.shield = (c.fx.shield || 0) + sk.shield; line(b, aInfo.name + " raises a shield (" + sk.shield + ")."); rec(b, "shield", { w: wIdx, s: sk.name, fx, n: sk.shield }); didSup = true; }
       if (sk.buff) { c.fx.buff = { mult: sk.buff.mult, turns: sk.buff.turns }; line(b, aInfo.name + " grows stronger."); }
       if (sk.curse) { t.fx.curse = { mult: sk.curse.mult, turns: sk.curse.turns }; line(b, tInfo.name + " is weakened."); }
       if (sk.mark) { t.fx.mark = { mult: sk.mark.mult, turns: sk.mark.turns }; line(b, tInfo.name + " is marked."); }
       if (sk.silence) { t.fx.silence = { turns: sk.silence.turns }; line(b, tInfo.name + "'s skills are sealed."); }
       if (sk.armorbreak) { t.fx.armorbreak = { pct: sk.armorbreak.pct, turns: sk.armorbreak.turns }; line(b, tInfo.name + "'s guard cracks."); }
+      if (sk.prohibit) { t.fx.prohibit = { turns: sk.prohibit.turns, strip: sk.prohibit.strip }; ["buff", "guard", "dodge", "shield", "reflect", "riposte", "absorb", "haste", "fortune", "hegemony"].forEach(k => delete t.fx[k]); line(b, tInfo.name + "'s manual powers are prohibited and buffs stripped!"); rec(b, "prohibit", { w: wIdx, s: sk.name, fx: ["prohibit"], d: 1 }); didSup = true; }
+      if (sk.illusion) {
+        const layers = sk.illusion.layers || 1, mdmg = Math.max(4, Math.round(basicOf(b, a, aInfo) * (0.7 + 0.35 * layers)));
+        t.hp -= mdmg; t.fx.curse = { mult: Math.max(0.45, 0.8 - 0.08 * layers), turns: 2 };
+        line(b, aInfo.name + " pulls " + tInfo.name + " into " + layers + " nested fantasy world" + (layers > 1 ? "s" : "") + " (" + mdmg + " mental damage).");
+        rec(b, "illusion", { w: wIdx, s: sk.name, fx: ["illusion"], n: mdmg, d: 1 }); didSup = true;
+      }
     } else if (sk.enPct) { c.en = Math.min(c.enMax, c.en + Math.round(c.enMax * sk.enPct)); }
+    if (sk.summon) { c.fx.summons = (c.fx.summons || []).slice(-2).concat([{ name: "Bound Spirit", pct: sk.summon.pct, turns: sk.summon.turns }]); line(b, aInfo.name + " summon" + (aInfo.name === "You" ? "" : "s") + " a Bound Spirit."); rec(b, "summon", { w: wIdx, s: "Bound Spirit", fx: ["summon"] }); didSup = true; }
+    if (sk.summon_hero) {
+      const hero = U.pick(["General Bai Qi", "Sword Ancestor Xuan", "Empress Wu", "Dragon-Slaying Marshal"]);
+      c.fx.summons = (c.fx.summons || []).slice(-2).concat([{ name: hero, pct: sk.summon_hero.pct, turns: sk.summon_hero.turns, hero: true }]);
+      line(b, aInfo.name + " summon" + (aInfo.name === "You" ? "" : "s") + " the past hero " + hero + "!");
+      rec(b, "summon", { w: wIdx, s: hero, fx: ["summon_hero"] }); didSup = true;
+    }
     ["reflect", "riposte", "absorb", "regen", "haste", "fortune"].forEach(k => { if (sk[k]) c.fx[k] = Object.assign({}, sk[k]); });
     if (sk.reflect) line(b, aInfo.name + (aInfo.name === "You" ? " are wrapped" : " is wrapped") + " in a rebounding force.");
     if (sk.riposte) line(b, aInfo.name + " take" + (aInfo.name === "You" ? "" : "s") + " a counter-stance.");
@@ -278,19 +435,53 @@
     if (sk.charge) { c.fx.charge = { mult: sk.charge.mult }; line(b, aInfo.name + " gather" + (aInfo.name === "You" ? "" : "s") + " strength for the next blow."); }
     if (sk.free) c.fx.free = true;
     if (sk.revive) c.fx.revive = sk.revive;
+    if (!fromAttack && !didSup) rec(b, "status", { w: wIdx, s: sk.name, fx, d: (sk.curse || sk.mark || sk.silence || sk.armorbreak) ? 1 : 0 });
   }
 
-  const meInfo = p => { const m = G.strategies.mods(p, p.battle); return { name: "You", power: G.items.mod(p, "power"), luck: G.cond.value(p, "luck"), guard: Math.max(0, Math.min(cfg().guardCap + 0.15, G.items.mod(p, "guard") * cfg().guardShare + m.guard)), dmgMult: 1 + m.dmg, critAdd: m.crit, dodgeAdd: m.dodge }; };
-  const foeInfo = (b, def, p) => ({ name: def.name, power: def.power || 0, luck: def.luck || 10, guard: def.guard || 0, dmgMult: (def.dmg || 1) * (1 + (p ? G.strategies.mods(p, b).foeDmg : 0)) });
+  const meInfo = p => {
+    const m = G.strategies.mods(p, p.battle);
+    const prof = G.cond.value(p, "proficiency"), profMult = 1 + Math.min(0.45, Math.max(0, prof - 30) * 0.0005);
+    return { name: "You", power: G.items.mod(p, "power"), luck: G.cond.value(p, "luck"), guard: Math.max(0, Math.min(cfg().guardCap + 0.15, G.items.mod(p, "guard") * cfg().guardShare + m.guard)), dmgMult: (1 + m.dmg) * profMult * (p.bodyRestored ? 1.25 : 1), critAdd: m.crit, dodgeAdd: m.dodge };
+  };
+  const foeInfo = (b, def, p) => {
+    const sup = b.foe.fx && b.foe.fx.hegemony ? (1 - b.foe.fx.hegemony) : 1;
+    return { name: def.name, power: (def.power || 0) * sup, luck: (def.luck || 10) * sup, guard: (def.guard || 0) * sup, dmgMult: (def.dmg || 1) * sup * (1 + (p ? G.strategies.mods(p, b).foeDmg : 0)) };
+  };
 
-  const TIMED = ["guard", "dodge", "buff", "curse", "mark", "armorbreak", "silence", "reflect", "riposte", "absorb", "regen", "haste", "fortune", "stunImmune"];
-  function tick(b, c, name, extra) {
+  const TIMED = ["guard", "dodge", "buff", "curse", "mark", "armorbreak", "silence", "reflect", "riposte", "absorb", "regen", "haste", "fortune", "stunImmune", "prohibit"];
+  function tick(b, c, name, extra, opp, oppInfo, p) {
+    const wIdx = c === b.me ? 0 : 1;
     if (extra) { c.en = Math.max(0, Math.min(c.enMax, c.en + (extra.en || 0))); if (extra.heal) c.hp = Math.min(c.max, c.hp + Math.round(c.max * extra.heal)); }
-    if (c.fx.regen) { const h = Math.max(1, Math.round(c.max * c.fx.regen.pct)); c.hp = Math.min(c.max, c.hp + h); line(b, name + (name === "You" ? " mend " : " mends ") + h + " health."); }
+    if (c.fx.regen) { const h = Math.max(1, Math.round(c.max * c.fx.regen.pct)); c.hp = Math.min(c.max, c.hp + h); line(b, name + (name === "You" ? " mend " : " mends ") + h + " health."); rec(b, "heal", { w: wIdx, s: "Regen", fx: ["regen"], n: h }); }
+    if (c.fx.summons && c.fx.summons.length && opp && opp.hp > 0) {
+      const info = c === b.me && p ? meInfo(p) : foeInfo(b, foeDefOf(b), p);
+      c.fx.summons.forEach(s => {
+        if (opp.hp <= 0) return;
+        let sdmg = Math.round(basicOf(b, c, info) * s.pct * (s.hero ? 1.2 : 1));
+        if (!s.hero && oppInfo && oppInfo.guard) sdmg = Math.max(1, Math.round(sdmg * (1 - oppInfo.guard * 0.5)));
+        opp.hp -= sdmg;
+        line(b, s.name + " strikes " + (opp === b.me ? "you" : oppInfo.name) + " for " + sdmg + " damage.");
+        s.turns--;
+        rec(b, "atk", { w: wIdx, s: s.name, fx: [s.hero ? "summon_hero" : "summon"], n: sdmg });
+      });
+      const left = c.fx.summons.some(s => s.turns <= 0);
+      c.fx.summons = c.fx.summons.filter(s => s.turns > 0);
+      if (!c.fx.summons.length) delete c.fx.summons;
+      if (left) rec(b, "summon", { w: wIdx, s: "Summon fades", fx: ["summon"] });
+    }
+    if (c === b.me && p && opp && opp.hp > 0 && G.paths && G.paths.has(p, "beast_tamer") && !G.paths.isPowerSuppressed(p) && !c.fx.prohibit && p.tamedBeasts && p.tamedBeasts.length) {
+      const squad = p.tamedBeasts.slice(0, 3);
+      const bdmg = Math.max(2, Math.round(squad.reduce((sum, x) => sum + (5 + x.realm * 6) * (x.dmg || 1) * (G.stats ? G.stats.realmBaseHp(x.realm) / 80 : 1), 0)));
+      opp.hp -= bdmg;
+      line(b, "Your beast soldiers (" + squad.map(x => x.name).join(", ") + ") strike for " + bdmg + " damage.");
+      rec(b, "atk", { w: 0, s: squad[0].name, fx: ["summon"], n: bdmg });
+    }
     if (c.fx.dots) {
       c.fx.dots.forEach(d => {
         c.hp -= d.dmg;
-        line(b, (d.k === "bleed" ? "Bleeding" : d.k === "burn" ? "Flames" : "Poison") + " cost" + (name === "You" ? "s you " : "s " + name + " ") + d.dmg + ".");
+        const lbl = d.k === "bleed" ? "Bleeding" : d.k === "burn" ? "Flames" : "Poison";
+        line(b, lbl + " cost" + (name === "You" ? "s you " : "s " + name + " ") + d.dmg + ".");
+        rec(b, "dot", { w: 1 - wIdx, s: lbl, fx: [d.k], n: d.dmg, d: 1 });
         if (d.k === "poison") d.dmg = Math.round(d.dmg * 1.4);
         d.turns--;
       });
@@ -303,29 +494,47 @@
 
   // One combatant takes an action. action: { type:"strike"|"defend"|"skill"|"item", id }
   function doAction(p, who, action) {
-    const b = p.battle, foeD = foeDefOf(b);
+    const b = p.battle, foeD = foeDefOf(b), wIdx = who === "me" ? 0 : 1;
     const a = who === "me" ? b.me : b.foe, t = who === "me" ? b.foe : b.me;
     const aInfo = who === "me" ? meInfo(p) : foeInfo(b, foeD, p), tInfo = who === "me" ? foeInfo(b, foeD, p) : meInfo(p);
-    if (a.fx.stun) { delete a.fx.stun; line(b, aInfo.name + (who === "me" ? " are" : " is") + " stunned and lose" + (who === "me" ? "" : "s") + " the turn."); return; }
+    if (a.fx.stun) { delete a.fx.stun; line(b, aInfo.name + (who === "me" ? " are" : " is") + " stunned and lose" + (who === "me" ? "" : "s") + " the turn."); rec(b, "status", { w: 1 - wIdx, s: "Stunned", fx: ["stun"], d: 1 }); return; }
     const c = cfg();
     if (action.type === "defend") {
       a.fx.guard = { pct: c.defendReduce, turns: 1 }; a.en = Math.min(a.enMax, a.en + c.defendEnergy);
-      line(b, aInfo.name + (who === "me" ? " guard" : " guards") + " and catch" + (who === "me" ? "" : "es") + " a breath."); return;
+      line(b, aInfo.name + (who === "me" ? " guard" : " guards") + " and catch" + (who === "me" ? "" : "es") + " a breath.");
+      rec(b, "shield", { w: wIdx, s: "Guard", fx: ["shield"], n: 0 }); return;
     }
     if (action.type === "item") {
       const d = G.items.def(action.id);
       if (!d || !d.use || !d.use.health || G.items.count(p, action.id) < 1) return;
       G.items.add(p, action.id, -1);
       const h = Math.round(a.max * Math.min(0.9, d.use.health / 100));
-      a.hp = Math.min(a.max, a.hp + h); line(b, "You swallow a " + d.name + " and recover " + h + " health."); return;
+      a.hp = Math.min(a.max, a.hp + h); line(b, "You swallow a " + d.name + " and recover " + h + " health.");
+      rec(b, "heal", { w: wIdx, s: d.name, fx: ["regen"], n: h }); return;
     }
     if (action.type === "skill" && a.fx.silence) { line(b, aInfo.name + (who === "me" ? " cannot call on your skills" : " cannot call on its skills") + "!"); action = { type: "strike" }; }
     if (action.type === "skill") {
-      const sk = (who === "me" ? playerSkills(p) : foeSkills(foeD, b.foe.realm)).find(s => s.id === action.id);
+      const sk = (who === "me" ? playerSkills(p) : foeSkills(foeD, b.foe.realm, !!b.foe.fx.prohibit)).find(s => s.id === action.id);
       if (sk) {
         const cost = a.fx.free ? 0 : sk.cost;
         if (a.en >= cost) {
           a.en -= cost; if (a.fx.free && sk.cost) delete a.fx.free;
+          if (who === "foe" && sk.name === "Virtual Reality Layer" && !p.realityTrap && !b.me.fx.prohibit) {
+            const resist = (G.cond.value(p, "intelligence") - 50) * 0.008 + (G.cond.value(p, "mind") - 40) * 0.004 + (G.paths && G.paths.has(p, "reality_master") ? 0.4 : 0);
+            if (!U.chance(U.clamp(resist, 0.1, 0.85))) {
+              const CLUES = [
+                { kind: "root", text: "Your spiritual root reads strangely on your status...", log: "Your spiritual root feels oddly blurred when you try to sense it." },
+                { kind: "karma", text: "Your Karma bar refuses to show a number...", log: "Nobody in the street casts a reflection in the puddle beside you." },
+                { kind: "gold", text: "Your coin purse weighs nothing at all...", log: "The shadow of your hand falls toward the candle instead of away from it." }
+              ];
+              const clue = U.pick(CLUES);
+              p.realityTrap = { foeName: foeD.name, foeId: foeD.id, foeRealm: b.foe.realm, turnsLeft: 4, clueKind: clue.kind, clueText: clue.text, clueLog: clue.log, active: true };
+              line(b, foeD.name + " weaves a Virtual Reality Layer! Suddenly, your final strike cuts through effortlessly.");
+              b.foe.hp = 0;
+              rec(b, "illusion", { w: 1, s: sk.name, fx: ["illusion"], n: 1, d: 1 });
+              return;
+            }
+          }
           if (sk.kind === "attack") useAttack(b, who, a, t, aInfo, tInfo, sk.base, sk);
           else applySupport(b, a, t, aInfo, tInfo, sk);
           return;
@@ -333,7 +542,7 @@
       }
     }
     // basic strike (also the fallback when a skill is unaffordable)
-    const sk = who === "foe" ? foeSkills(foeD, b.foe.realm).find(s => s.cost === 0 && s.kind === "attack") : null;
+    const sk = who === "foe" ? foeSkills(foeD, b.foe.realm, !!b.foe.fx.prohibit).find(s => s.cost === 0 && s.kind === "attack") : null;
     a.en = Math.min(a.enMax, a.en + c.strikeEnergy);
     useAttack(b, who, a, t, aInfo, tInfo, sk ? sk.base : c.strike * scaleOf(who === "me" ? p.realm : b.foe.realm), who === "foe" ? sk : null);
   }
@@ -347,12 +556,12 @@
 
   function fleeChance(p) {
     const b = p.battle, c = cfg();
-    return U.clamp(c.fleeBase + G.cond.value(p, "luck") * c.fleeLuck - (b.foe.realm - p.realm) * c.fleePerRealmGap + G.strategies.mods(p, b).flee, 0.05, 0.95);
+    return U.clamp(c.fleeBase + Math.min(0.4, G.cond.value(p, "luck") * c.fleeLuck) - (b.foe.realm - p.realm) * c.fleePerRealmGap + G.strategies.mods(p, b).flee, 0.05, 0.95);
   }
 
   // The enemy decides what to do.
   function foeChoice(p) {
-    const b = p.battle, def = foeDefOf(b), f = b.foe, sks = foeSkills(def, f.realm);
+    const b = p.battle, def = foeDefOf(b), f = b.foe, sks = foeSkills(def, f.realm, !!f.fx.prohibit);
     const hpR = f.hp / f.max;
     const usable = sks.filter(s => s.cost <= f.en);
     const heal = usable.find(s => s.kind === "heal" || (s.heal && s.kind !== "attack"));
@@ -393,6 +602,11 @@
     if (s.armorbreak && !foe.fx.armorbreak) v += 1.2;
     if ((s.enPct || s.en) && me.en < me.enMax * 0.35) v += 2;
     if (s.free && !me.fx.free && me.en < me.enMax * 0.5) v += 1;
+    if (s.summon && !(me.fx.summons && me.fx.summons.length >= 3)) v += 1.9;
+    if (s.summon_hero && !(me.fx.summons && me.fx.summons.length >= 3)) v += 2.3;
+    if (s.prohibit && !foe.fx.prohibit) v += 2.2;
+    if (s.illusion && !foe.fx.curse) v += 2.1;
+    if (s.armory) v += 1.7;
     return v;
   }
 
@@ -427,7 +641,7 @@
     if (!b || b.over) return;
     if (action.type === "flee") {
       if (!b.spec.canFlee) { line(b, "There is no way to run."); }
-      else if (U.random() < fleeChance(p)) { line(b, "You break away and run!"); return end(p, "flee"); }
+      else if (U.random() < fleeChance(p)) { line(b, "You break away and run!"); rec(b, "flee", { w: 0, s: "Fled" }); return end(p, "flee"); }
       else line(b, "You try to run, but " + b.foe.name + " cuts you off!");
     } else doAction(p, "me", action);
     if (b.foe.hp > 0 && b.me.hp > 0 && b.me.fx.haste && U.random() < b.me.fx.haste.chance) { line(b, "Quickened, you strike again."); doAction(p, "me", { type: "strike" }); }
@@ -437,11 +651,12 @@
     if (b.me.hp <= 0) return end(p, "lose");
     if (b.foe.hp <= 0) return end(p, "win");
     const sm = G.strategies.mods(p, b);
-    tick(b, b.me, "You", { en: sm.regen, heal: sm.heal }); tick(b, b.foe, b.foe.name, { en: -sm.foeEn });
+    tick(b, b.me, "You", { en: sm.regen, heal: sm.heal }, b.foe, foeInfo(b, foeDefOf(b), p), p);
+    tick(b, b.foe, b.foe.name, { en: -sm.foeEn }, b.me, meInfo(p), p);
     if (b.foe.hp <= 0) return end(p, "win");
     if (b.me.hp <= 0) return end(p, "lose");
     b.turn++;
-    if (b.turn > cfg().turnLimit) { line(b, "Both of you are spent. The fight ends in a draw and you part ways."); end(p, "flee"); }
+    if (b.turn > cfg().turnLimit) { line(b, "Both of you are spent. The fight ends in a draw and you part ways."); rec(b, "flee", { w: 0, s: "Draw" }); end(p, "flee"); }
   }
 
   function auto(p) {
@@ -452,6 +667,10 @@
   function end(p, result) {
     const b = p.battle;
     b.over = result;
+    if (b.replay) {
+      b.replay.res = result;
+      rec(b, "end", { w: result === "win" ? 0 : 1, s: result === "win" ? "VICTORY" : result === "lose" ? "DEFEAT" : "ESCAPED" });
+    }
     G.engine.finishBattle(p, result, b);
   }
 

@@ -1061,6 +1061,44 @@
    ]
   },
   {
+   "id": "secret_affair",
+   "group": "Dark deeds",
+   "label": "Slip away for a secret affair",
+   "desc": "Betray your vows for a stolen night of excitement.",
+   "if": [
+    "age>=18",
+    "partner",
+    "friends>=1"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.55,
+     "scale": {
+      "luck": 0.002
+     },
+     "text": "You return before dawn smelling of someone else's incense. For now, your partner suspects nothing.",
+     "effects": {
+      "luck": 2,
+      "karma": -4,
+      "bond": -15,
+      "setFlags": [
+       "cheated"
+      ]
+     }
+    },
+    {
+     "text": "A servant spots you leaving by the back gate. Your partner waits at home with cold eyes.",
+     "effects": {
+      "karma": -5,
+      "bond": -35,
+      "setFlags": [
+       "cheated"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "poison_well",
    "group": "Dark deeds",
    "label": "Poison a rival's well",
@@ -1973,6 +2011,169 @@
    ]
   },
   {
+   "id": "velvet_pavilion",
+   "group": "Love",
+   "label": "Visit the Velvet Cloud Pavilion (25 gold)",
+   "desc": "Silk curtains, warm wine, and discreet companionship for adults.",
+   "if": [
+    "age>=18",
+    "gold>=25"
+   ],
+   "gold": 25,
+   "outcomes": [
+    {
+     "if": [
+      "partner"
+     ],
+     "chance": 0.5,
+     "text": "A night of silk and wine eases your tension—until gossip reaches your household.",
+     "effects": {
+      "gold": -25,
+      "health": 5,
+      "karma": -3,
+      "bond": -25,
+      "setFlags": [
+       "cheated"
+      ]
+     }
+    },
+    {
+     "if": [
+      "partner"
+     ],
+     "text": "You slip home at dawn after an indulgent night, wiping rouge from your collar.",
+     "effects": {
+      "gold": -25,
+      "luck": 1,
+      "karma": -2,
+      "bond": -10,
+      "setFlags": [
+       "cheated"
+      ]
+     }
+    },
+    {
+     "chance": 0.45,
+     "text": "Behind the painted screens, you catch the eye of {name}, a cultivator resting between journeys.",
+     "effects": {
+      "gold": -25,
+      "luck": 2,
+      "meet": {
+       "rel": "friend",
+       "bond": 42,
+       "cultivator": true
+      }
+     }
+    },
+    {
+     "text": "Music, perfume, and warm company leave your body loose and rested.",
+     "effects": {
+      "gold": -25,
+      "health": 6,
+      "luck": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "midnight_dual_rite",
+   "group": "Love",
+   "label": "Attend a moonlit dual-cultivation rite",
+   "desc": "Masked cultivators pair up to trade yin and yang qi under the moon.",
+   "if": [
+    "age>=18",
+    "realm>=1",
+    "paths>=1"
+   ],
+   "outcomes": [
+    {
+     "if": [
+      "partner"
+     ],
+     "chance": 0.65,
+     "bonus": [
+      {
+       "if": [
+        "talent:dual_physique"
+       ],
+       "add": 0.25
+      }
+     ],
+     "text": "Behind a jade mask, your qi surges with a stranger's—an intoxicating breach of your vows.",
+     "effects": {
+      "qi": {
+       "base": 28,
+       "perRealm": 22
+      },
+      "karma": -3,
+      "bond": -18,
+      "setFlags": [
+       "cheated"
+      ]
+     }
+    },
+    {
+     "chance": 0.65,
+     "bonus": [
+      {
+       "if": [
+        "talent:dual_physique"
+       ],
+       "add": 0.25
+      }
+     ],
+     "text": "You match breaths with a masked partner ({name}) and part with tingling meridians.",
+     "effects": {
+      "qi": {
+       "base": 28,
+       "perRealm": 22
+      },
+      "meet": {
+       "rel": "friend",
+       "bond": 36,
+       "cultivator": true
+      }
+     }
+    },
+    {
+     "text": "Your qi clashes with an impatient stranger, leaving you drained.",
+     "effects": {
+      "health": -8,
+      "qi": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "lantern_quarter_flirt",
+   "group": "Love",
+   "label": "Sneak out to the lantern quarter",
+   "desc": "Late-night alleys, stolen kisses, and young recklessness.",
+   "if": [
+    "age>=16",
+    "!partner"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.55,
+     "text": "Under the red lanterns you share sweet wine and breathless promises with {name}.",
+     "effects": {
+      "luck": 1,
+      "meet": {
+       "rel": "friend",
+       "bond": 38
+      }
+     }
+    },
+    {
+     "text": "You stay out past midnight and catch a chill walking home alone.",
+     "effects": {
+      "health": -3
+     }
+    }
+   ]
+  },
+  {
    "id": "sect_library",
    "group": "Sect",
    "label": "Read in the sect library",
@@ -2411,6 +2612,94 @@
     }
    ],
    "gold": 60
+  },
+  {
+   "id": "temper_constitution",
+   "group": "Wilderness",
+   "label": "Temper body and mind",
+   "desc": "Stand under freezing falls and hold focus until bones and will harden together.",
+   "if": [
+    "age>=10",
+    "health>=45"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.72,
+     "scale": {
+      "steel": 0.002
+     },
+     "text": "Cold bites down to the marrow, yet your gaze never wavers. Both body and mind come away denser.",
+     "effects": {
+      "body": [4, 9],
+      "mind": [4, 9],
+      "steel": 3
+     }
+    },
+    {
+     "text": "The torrent knocks you onto the rocks, bruising your ribs.",
+     "effects": {
+      "health": -8,
+      "body": 2,
+      "steel": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "groom_presence",
+   "group": "Town",
+   "label": "Refine bearing and appearance (15 gold)",
+   "desc": "Bathe in herbal steam, press clean robes, and study the poise of noble courts.",
+   "if": [
+    "age>=12",
+    "gold>=15"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.65,
+     "text": "Passersby turn their heads as you step back onto the street.",
+     "effects": {
+      "looks": [4, 8],
+      "charisma": [3, 6],
+      "social": 2
+     }
+    },
+    {
+     "text": "You carry yourself with quieter composure than before.",
+     "effects": {
+      "looks": [2, 4],
+      "charisma": 2
+     }
+    }
+   ],
+   "gold": 15
+  },
+  {
+   "id": "river_contemplation",
+   "group": "Wilderness",
+   "label": "Watch the river flow",
+   "desc": "Sit beside a rushing stream, learning when to yield like water and when to cut.",
+   "if": [
+    "age>=10"
+   ],
+   "outcomes": [
+    {
+     "chance": 0.65,
+     "text": "Your thoughts settle like silt in still water. Guile, serenity, and insight deepen together.",
+     "effects": {
+      "river": [4, 8],
+      "mind": [2, 5],
+      "proficiency": 2
+     }
+    },
+    {
+     "text": "You watch the currents till dusk and return unhurried.",
+     "effects": {
+      "river": [2, 4],
+      "detachment": 2
+     }
+    }
+   ]
   }
  ]
 }

@@ -2877,5 +2877,289 @@
     ]
    }
   ]
+ },
+ {
+  "id": "r16_first_heartbreak",
+  "text": "At a spring blossom gathering, a spirited youth catches your hand behind a flowering plum tree and whispers that they have watched you for months.",
+  "minAge": 16,
+  "maxAge": 21,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "!partner"
+  ],
+  "choices": [
+   {
+    "label": "Sneak away together until dusk",
+    "outcomes": [
+     {
+      "text": "Stolen kisses, blossom petals in your hair, and a promise to meet again.",
+      "effects": {
+       "luck": 1,
+       "meet": {
+        "rel": "friend",
+        "bond": 45
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Keep your distance and focus on training",
+    "outcomes": [
+     {
+      "text": "You step back politely. Youthful distraction fades before a calm breath.",
+      "effects": {
+       "intelligence": 1,
+       "qi": {
+        "base": 8,
+        "perRealm": 5
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r18_red_lantern_courtesan",
+  "text": "The famed courtesan-cultivator of the Red Lantern Boat invites you past the silk screen for warm spirit wine, lingering touch, and an exchange of yin-yang qi.",
+  "minAge": 18,
+  "minRealm": 1,
+  "weight": 2.2,
+  "choices": [
+   {
+    "label": "Step behind the curtain (30 gold)",
+    "if": [
+     "gold>=30"
+    ],
+    "outcomes": [
+     {
+      "if": [
+       "partner"
+      ],
+      "text": "Silk, fragrance, and paired breaths fill your dantian—though the scent on your robe will be hard to explain at home.",
+      "effects": {
+       "gold": -30,
+       "qi": {
+        "base": 25,
+        "perRealm": 18
+       },
+       "luck": 2,
+       "karma": -3,
+       "bond": -20,
+       "setFlags": [
+        "cheated"
+       ]
+      }
+     },
+     {
+      "text": "You spend the night in silk and candlelit dual cultivation, waking with bright eyes and steady qi.",
+      "effects": {
+       "gold": -30,
+       "qi": {
+        "base": 25,
+        "perRealm": 18
+       },
+       "luck": 2,
+       "meet": {
+        "rel": "friend",
+        "bond": 40,
+        "cultivator": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Drink only a cup at the rail and leave",
+    "outcomes": [
+     {
+      "text": "You admire the lanterns over the water and depart with a clear head.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r18_hot_springs_encounter",
+  "text": "Steam rises from a hidden mountain hot spring. Halfway into the warm water, you realize another cultivator is already bathing behind the misted rocks.",
+  "minAge": 18,
+  "weight": 2.4,
+  "choices": [
+   {
+    "label": "Stay and share the quiet warmth",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "luck": 0.002,
+       "looks": 0.002,
+       "charisma": 0.002
+      },
+      "text": "After an awkward silence, laughter breaks the tension. You soak side by side and trade cultivation tips.",
+      "effects": {
+       "health": 8,
+       "looks": 4,
+       "charisma": 5,
+       "social": 5,
+       "qi": {
+        "base": 14,
+        "perRealm": 10
+       },
+       "meet": {
+        "rel": "friend",
+        "bond": 36,
+        "cultivator": true
+       }
+      }
+     },
+     {
+      "text": "A blade flashes through the steam! You scramble out barely dressed and bruised.",
+      "effects": {
+       "health": -14,
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Slip away quietly",
+    "outcomes": [
+     {
+      "text": "Discretion keeps your bones unbroken.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r18_yin_yang_furnace",
+  "text": "In a candlelit cellar, a rogue elder offers a forbidden dual-cultivation furnace rite: borrow captive cultivators' yang or yin essence to leap forward in qi.",
+  "minAge": 18,
+  "minRealm": 2,
+  "weight": 1.6,
+  "if": [
+   "karma<=55"
+  ],
+  "choices": [
+   {
+    "label": "Partake in the predatory rite",
+    "outcomes": [
+     {
+      "text": "Stolen vitality floods your meridians with dark, intoxicating heat.",
+      "effects": {
+       "qi": {
+        "base": 80,
+        "perRealm": 60
+       },
+       "health": 10,
+       "body": 10,
+       "looks": 4,
+       "ruthlessness": 14,
+       "karma": -8
+      }
+     }
+    ]
+   },
+   {
+    "label": "Smash the altar and fight the elder",
+    "outcomes": [
+     {
+      "text": "You overturn the bronze brazier and draw your weapon.",
+      "effects": {
+       "karma": 5,
+       "battle": {
+        "enemy": {
+         "kind": "human",
+         "offset": 0
+        },
+        "win": {
+         "text": "You scatter the cellar and free the captives.",
+         "effects": {
+          "karma": 4,
+          "gold": 60
+         }
+        },
+        "lose": {
+         "text": "You barely escape into the night."
+        },
+        "flee": {
+         "text": "You slip out through the cellar stairs."
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r18_aphrodisiac_incense",
+  "text": "At a decadent banquet, sweet crimson spirit-incense coils through the hall, clouding thought and waking reckless desire.",
+  "minAge": 18,
+  "minRealm": 1,
+  "weight": 2.2,
+  "choices": [
+   {
+    "label": "Clamp your meridians and resist the incense",
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "intelligence": 0.004,
+       "mind": 0.002
+      },
+      "text": "You bite your tongue and circulate cold qi until your mind clears.",
+      "effects": {
+       "intelligence": 6,
+       "mind": 8,
+       "steel": 5,
+       "karma": 1
+      }
+     },
+     {
+      "text": "The fumes overwhelm you before you reach the door, leaving your qi disordered.",
+      "effects": {
+       "health": -10,
+       "status": "qi_deviation"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Let go and follow the heat",
+    "outcomes": [
+     {
+      "if": [
+       "partner"
+      ],
+      "text": "You wake at noon in a stranger's silk robes with a splitting headache and a guilty secret.",
+      "effects": {
+       "luck": 1,
+       "karma": -3,
+       "bond": -20,
+       "setFlags": [
+        "cheated"
+       ]
+      }
+     },
+     {
+      "text": "A dizzying, reckless night leaves you spent—and strangely lucky.",
+      "effects": {
+       "health": -5,
+       "luck": 2,
+       "karma": -1
+      }
+     }
+    ]
+   }
+  ]
  }
 ]

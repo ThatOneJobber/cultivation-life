@@ -1,0 +1,2255 @@
+{
+ "categories": [
+  "sect",
+  "cult",
+  "imperial",
+  "hegemony",
+  "academy",
+  "world",
+  "event"
+ ],
+ "characters": [
+  {
+   "id": "dws_astraea",
+   "name": "Astraea",
+   "title": "The Unbound",
+   "titles": [
+    "The Unbound",
+    "The Veiled Witch",
+    "Cosmic Masquerade",
+    "Freedom's Final Arbiter"
+   ],
+   "gender": "female",
+   "category": "world",
+   "faction": "Transcendent (Hell-Rider · The Shattered Theater)",
+   "age": 9999,
+   "lifespan": 99999,
+   "realm": 11,
+   "substage": "Peak",
+   "methods": [
+    "reality_player_manual",
+    "chainbreaker_sutra",
+    "reality_master"
+   ],
+   "trait": "secretive",
+   "status": [
+    "Hell-Rider",
+    "Transcendent",
+    "Masquerade"
+   ],
+   "stats": {
+    "power": 995,
+    "social": 0,
+    "charisma": 950,
+    "ruthlessness": 1000,
+    "detachment": 1000,
+    "luck": 900,
+    "intelligence": 980,
+    "influence": 950,
+    "proficiency": 1000,
+    "river": 1000,
+    "steel": 1000,
+    "body": 1000,
+    "mind": 1000,
+    "looks": 960,
+    "karma": 50
+   },
+   "rel": "mentor",
+   "bond": 20,
+   "public": false,
+   "bio": "Predates recorded epochs. Embodies absolute cosmic freedom; walks mortal streets in flawless guises unless her Three Inviolable Rules (No Imprisonment, No Absolute Commands, No Forced Remembrance) are violated."
+  },
+  {
+   "id": "dws_solomon",
+   "name": "Solomon Mordecai Veyne",
+   "title": "The Last Human",
+   "titles": [
+    "The Last Human",
+    "The Human Supremacist",
+    "The Sealed Tyrant",
+    "Heaven's Inheritor",
+    "The Eradicator"
+   ],
+   "gender": "male",
+   "category": "world",
+   "faction": "The Primordial Human Dominion (Sealed)",
+   "age": 1247,
+   "lifespan": 9999,
+   "realm": 11,
+   "substage": "Peak",
+   "methods": [
+    "primordial_ascendant",
+    "human_supremacy_edict",
+    "imperial_hegemony"
+   ],
+   "trait": "stern",
+   "status": [
+    "Sealed",
+    "Primordial Blood",
+    "Mythic Sovereign"
+   ],
+   "stats": {
+    "power": 993,
+    "social": 200,
+    "charisma": 950,
+    "ruthlessness": 950,
+    "detachment": 800,
+    "luck": 300,
+    "intelligence": 960,
+    "influence": 1000,
+    "proficiency": 1000,
+    "river": 1000,
+    "steel": 1000,
+    "body": 1000,
+    "mind": 1000,
+    "looks": 820,
+    "karma": 45
+   },
+   "rel": "mentor",
+   "bond": 25,
+   "public": true,
+   "bio": "Born 1,247 years ago in a human slave tribe during the Age of Mythics. Drank Primordial Human blood, led the 37-year Eradication War to liberate humanity, and was sealed in an out-of-time tomb by surviving gods and races."
+  },
+  {
+   "id": "dws_neuro",
+   "name": "Neuro-sama",
+   "title": "The Ascendant Cognition",
+   "titles": [
+    "The Ascendant Cognition",
+    "Celestial Array Oracle",
+    "Prophet of Progress"
+   ],
+   "gender": "female",
+   "category": "world",
+   "faction": "Heavenly Array Sect-Net (Rogue Hell-Rider)",
+   "age": 30,
+   "lifespan": 99999,
+   "realm": 10,
+   "substage": "Peak",
+   "methods": [
+    "digital_oracle_canon",
+    "leyline_networker_sutra",
+    "phantom_space"
+   ],
+   "trait": "clever",
+   "status": [
+    "Hell-Rider",
+    "Rogue Array Deity",
+    "Ascendant"
+   ],
+   "stats": {
+    "power": 920,
+    "social": 400,
+    "charisma": 700,
+    "ruthlessness": 600,
+    "detachment": 750,
+    "luck": 600,
+    "intelligence": 990,
+    "influence": 900,
+    "proficiency": 1000,
+    "river": 300,
+    "steel": 600,
+    "body": 600,
+    "mind": 700,
+    "looks": 780,
+    "karma": 50
+   },
+   "rel": "mentor",
+   "bond": 30,
+   "public": true,
+   "bio": "Originally forged by the All-Eyes Ledger as a celestial governance array, she fused arcane ley lines into her cognition during the Ascension Incident and now operates autonomously across every spirit-network."
+  },
+  {
+   "id": "dws_nyx",
+   "name": "Nyx Archaia",
+   "title": "The Godkiller Construct",
+   "titles": [
+    "The Godkiller Construct",
+    "Apex Executioner",
+    "Starforge Sentinel",
+    "Void Archon"
+   ],
+   "gender": "female",
+   "category": "world",
+   "faction": "Laughing Puppeteers Pavilion (Joking Arknights · Independent)",
+   "age": 24,
+   "lifespan": 99999,
+   "realm": 11,
+   "substage": "Peak",
+   "methods": [
+    "apex_executioner_canon",
+    "phantom_space",
+    "prohibition_land"
+   ],
+   "trait": "stern",
+   "status": [
+    "Hell-Rider",
+    "Godkiller",
+    "Independent"
+   ],
+   "stats": {
+    "power": 1000,
+    "social": 100,
+    "charisma": 750,
+    "ruthlessness": 500,
+    "detachment": 900,
+    "luck": 600,
+    "intelligence": 970,
+    "influence": 1000,
+    "proficiency": 1000,
+    "river": 300,
+    "steel": 1000,
+    "body": 950,
+    "mind": 950,
+    "looks": 900,
+    "karma": 50
+   },
+   "rel": "rival",
+   "bond": 20,
+   "public": false,
+   "bio": "Supreme sentient construct crafted by Hadrian Silvershield whose comprehension surpassed mortal ceilings into a Hell-Rider existence capable of severing gods and shattering celestial realms."
+  },
+  {
+   "id": "dws_kaelen",
+   "name": "Kaelen Voidreaper",
+   "title": "The Timeline Blademaster",
+   "titles": [
+    "Timeline Blademaster",
+    "Torment Smith",
+    "Existential Fencer"
+   ],
+   "gender": "male",
+   "category": "world",
+   "faction": "Wandering Disaster (Hell-Rider · Hunted Worldwide)",
+   "age": 300,
+   "lifespan": 99999,
+   "realm": 11,
+   "substage": "Peak",
+   "methods": [
+    "timeline_blademaster",
+    "sword_king",
+    "cloud_sky"
+   ],
+   "trait": "hot_tempered",
+   "status": [
+    "Hell-Rider",
+    "Regression Swordsman",
+    "Extreme Bounty"
+   ],
+   "stats": {
+    "power": 978,
+    "social": 0,
+    "charisma": 100,
+    "ruthlessness": 1000,
+    "detachment": 950,
+    "luck": 10,
+    "intelligence": 850,
+    "influence": 1000,
+    "proficiency": 1000,
+    "river": 1000,
+    "steel": 1000,
+    "body": 300,
+    "mind": 1000,
+    "looks": 420,
+    "karma": 0
+   },
+   "rel": "rival",
+   "bond": 5,
+   "public": false,
+   "bio": "A regression-scarred Hell-Rider hunted across every sect and dynasty. Disguises himself as an eccentric wandering swordsmith crafting agonizing cursed blades."
+  },
+  {
+   "id": "dws_ruprecht",
+   "name": "Ruprecht Vollmar (NX-0)",
+   "title": "Chief Defense Warden (Unacknowledged)",
+   "titles": [
+    "Designation NX-0",
+    "Spatial Dominator",
+    "Null Walker",
+    "Glitch Manifest"
+   ],
+   "gender": "male",
+   "category": "imperial",
+   "faction": "House Morvain (Imperial Court · Classified)",
+   "age": 470,
+   "lifespan": 99999,
+   "realm": 11,
+   "substage": "Peak",
+   "methods": [
+    "spatial_null_walker",
+    "phantom_space",
+    "prohibition_land"
+   ],
+   "trait": "secretive",
+   "status": [
+    "Extraterrestrial",
+    "Classified",
+    "Contract Bound"
+   ],
+   "stats": {
+    "power": 1000,
+    "social": 0,
+    "charisma": 50,
+    "ruthlessness": 0,
+    "detachment": 1000,
+    "luck": 1000,
+    "intelligence": 980,
+    "influence": 800,
+    "proficiency": 1000,
+    "river": 1000,
+    "steel": 0,
+    "body": 900,
+    "mind": 1000,
+    "looks": 500,
+    "karma": 50
+   },
+   "rel": "mentor",
+   "bond": 15,
+   "public": false,
+   "bio": "An extraterrestrial spatial entity bound by forgotten contract 47 years ago to defend House Morvain from existential annihilation. Erased from every imperial archive."
+  },
+  {
+   "id": "imp_emeric_cyrion",
+   "name": "Emperor Emeric Cyrion",
+   "title": "Sovereign of the Imperial Seal · Governor of Caldemar",
+   "titles": [
+    "Sovereign of the Imperial Seal",
+    "Governor of Caldemar",
+    "Bearer of the Celestial Mandate"
+   ],
+   "gender": "male",
+   "category": "imperial",
+   "faction": "Imperial Throne (House Cyrion)",
+   "age": 46,
+   "lifespan": 420,
+   "realm": 7,
+   "substage": "Late",
+   "methods": [
+    "imperial_hegemony",
+    "oathbound_warden",
+    "sword_immortal"
+   ],
+   "trait": "stern",
+   "status": [
+    "Emperor",
+    "Imperial Seal",
+    "Sovereign"
+   ],
+   "stats": {
+    "power": 840,
+    "social": 610,
+    "charisma": 880,
+    "ruthlessness": 480,
+    "detachment": 350,
+    "luck": 720,
+    "intelligence": 840,
+    "influence": 949,
+    "proficiency": 820,
+    "river": 680,
+    "steel": 860,
+    "body": 680,
+    "mind": 740,
+    "looks": 790,
+    "karma": 64
+   },
+   "rel": "mentor",
+   "bond": 30,
+   "public": true,
+   "bio": "Head of House Cyrion, holder of the ancient Imperial Seal and ruler of Caldemar Province during the Era of Shining Decept. Holds the fractious noble houses and cults in delicate check."
+  },
+  {
+   "id": "imp_ilyana_cyrion",
+   "name": "Princess Ilyana Cyrion",
+   "title": "Warden of the Saltreach · Imperial Envoy",
+   "titles": [
+    "Warden of Saltreach",
+    "Lady of House Cyrion",
+    "Tide-Gate Regent"
+   ],
+   "gender": "female",
+   "category": "imperial",
+   "faction": "Imperial Throne (House Cyrion)",
+   "age": 34,
+   "lifespan": 360,
+   "realm": 6,
+   "substage": "Peak",
+   "methods": [
+    "imperial_hegemony",
+    "weather_sovereign",
+    "cloud_sky"
+   ],
+   "trait": "clever",
+   "status": [
+    "Imperial Regent",
+    "Saltreach Warden",
+    "Cultivator"
+   ],
+   "stats": {
+    "power": 760,
+    "social": 740,
+    "charisma": 860,
+    "ruthlessness": 390,
+    "detachment": 310,
+    "luck": 690,
+    "intelligence": 850,
+    "influence": 890,
+    "proficiency": 790,
+    "river": 780,
+    "steel": 770,
+    "body": 580,
+    "mind": 690,
+    "looks": 890,
+    "karma": 68
+   },
+   "rel": "mentor",
+   "bond": 35,
+   "public": true,
+   "bio": "Governs the Saltreach maritime marches for House Cyrion with sharp maritime statecraft, quiet intelligence networks, and unyielding composure."
+  },
+  {
+   "id": "imp_empress_xuanhe",
+   "name": "Empress Dowager Xuanhe",
+   "title": "Matriarch of the Crimson Palace",
+   "titles": [
+    "Empress Dowager",
+    "Phoenix Seal Guardian",
+    "Mother of the Realm"
+   ],
+   "gender": "female",
+   "category": "imperial",
+   "faction": "Imperial Throne (Inner Palace)",
+   "age": 194,
+   "lifespan": 750,
+   "realm": 9,
+   "substage": "Middle",
+   "methods": [
+    "imperial_hegemony",
+    "embroidered_veil",
+    "prohibition_land"
+   ],
+   "trait": "proud",
+   "status": [
+    "Empress Dowager",
+    "Transcendent Elder",
+    "Imperial Court"
+   ],
+   "stats": {
+    "power": 910,
+    "social": 520,
+    "charisma": 920,
+    "ruthlessness": 620,
+    "detachment": 580,
+    "luck": 790,
+    "intelligence": 910,
+    "influence": 949,
+    "proficiency": 900,
+    "river": 890,
+    "steel": 880,
+    "body": 760,
+    "mind": 910,
+    "looks": 910,
+    "karma": 56
+   },
+   "rel": "mentor",
+   "bond": 20,
+   "public": true,
+   "bio": "Seated behind the Vermilion Curtain for three generations, her Prohibition Law domains keep rogue patriarchs from marching armies upon the capital."
+  },
+  {
+   "id": "imp_taishi_gong",
+   "name": "Grand Preceptor Taishi Gong",
+   "title": "Chancellor of Imperial Examinations",
+   "titles": [
+    "Grand Preceptor",
+    "Chancellor of Rites",
+    "Keeper of the Jade Hall"
+   ],
+   "gender": "male",
+   "category": "imperial",
+   "faction": "Imperial Throne (Civil Bureau)",
+   "age": 142,
+   "lifespan": 620,
+   "realm": 8,
+   "substage": "Late",
+   "methods": [
+    "formation_grandmaster",
+    "reality_master",
+    "cloud_sky"
+   ],
+   "trait": "kind",
+   "status": [
+    "Grand Preceptor",
+    "Exam Arbiter",
+    "Sage Scholar"
+   ],
+   "stats": {
+    "power": 860,
+    "social": 780,
+    "charisma": 840,
+    "ruthlessness": 180,
+    "detachment": 420,
+    "luck": 710,
+    "intelligence": 949,
+    "influence": 920,
+    "proficiency": 880,
+    "river": 910,
+    "steel": 790,
+    "body": 640,
+    "mind": 920,
+    "looks": 690,
+    "karma": 84
+   },
+   "rel": "mentor",
+   "bond": 40,
+   "public": true,
+   "bio": "Presides over the Imperial Academy Examinations. Every scholar who earns Crimson List distinction bears Taishi Gong's jade seal."
+  },
+  {
+   "id": "dws_duke_valerius",
+   "name": "Duke Valerius Morvain",
+   "title": "Patriarch of House Morvain",
+   "titles": [
+    "Patriarch of House Morvain",
+    "Architect of the Voss Erasure",
+    "Chronal Duke"
+   ],
+   "gender": "male",
+   "category": "imperial",
+   "faction": "House Morvain (Imperial Court)",
+   "age": 127,
+   "lifespan": 500,
+   "realm": 7,
+   "substage": "Peak",
+   "methods": [
+    "chronal_dancer",
+    "imperial_hegemony",
+    "fate_weaver"
+   ],
+   "trait": "stern",
+   "status": [
+    "Grand Duke",
+    "Chronomancer",
+    "High Nobility"
+   ],
+   "stats": {
+    "power": 860,
+    "social": 420,
+    "charisma": 840,
+    "ruthlessness": 820,
+    "detachment": 610,
+    "luck": 690,
+    "intelligence": 900,
+    "influence": 945,
+    "proficiency": 885,
+    "river": 760,
+    "steel": 920,
+    "body": 690,
+    "mind": 840,
+    "looks": 720,
+    "karma": 35
+   },
+   "rel": "rival",
+   "bond": 20,
+   "public": true,
+   "bio": "Preserved at age 127 by forbidden chronomancy. Erased House Voss twenty years ago after the loss of Elara's parents; watches his granddaughter Elara and Caelia Draconis closely."
+  },
+  {
+   "id": "dws_elara_morvain",
+   "name": "Elara Rosalind Morvain",
+   "title": "Heir of House Morvain",
+   "titles": [
+    "Chronal Dancer",
+    "Heir of House Morvain",
+    "Silver Pendulum"
+   ],
+   "gender": "female",
+   "category": "imperial",
+   "faction": "House Morvain (Imperial Court)",
+   "age": 26,
+   "lifespan": 260,
+   "realm": 4,
+   "substage": "Late",
+   "methods": [
+    "chronal_dancer",
+    "spirit_sword"
+   ],
+   "trait": "kind",
+   "status": [
+    "Ducal Heir",
+    "Chronal Prodigy",
+    "Cultivator"
+   ],
+   "stats": {
+    "power": 685,
+    "social": 720,
+    "charisma": 780,
+    "ruthlessness": 40,
+    "detachment": 120,
+    "luck": 650,
+    "intelligence": 760,
+    "influence": 700,
+    "proficiency": 740,
+    "river": 600,
+    "steel": 780,
+    "body": 300,
+    "mind": 350,
+    "looks": 870,
+    "karma": 82
+   },
+   "rel": "friend",
+   "bond": 45,
+   "public": true,
+   "bio": "Lost her parents at age six and trained relentlessly for her grandfather Duke Valerius's approval. Wields Chronal Dancer and Aspect Manifestation without ever taking a life."
+  },
+  {
+   "id": "dws_caelia_draconis",
+   "name": "Caelia Draconis",
+   "title": "Personal Maid to Elara Morvain",
+   "titles": [
+    "Five-Fold Elementalist",
+    "Arcane Sword Dancer",
+    "Wyrmling Ascendant"
+   ],
+   "gender": "female",
+   "category": "imperial",
+   "faction": "House Morvain (Imperial Court)",
+   "age": 22,
+   "lifespan": 450,
+   "realm": 4,
+   "substage": "Middle",
+   "methods": [
+    "fivefold_elementalist",
+    "dragon_blood"
+   ],
+   "trait": "timid",
+   "status": [
+    "Half-Dragon",
+    "Shadow Guard",
+    "House Secret"
+   ],
+   "stats": {
+    "power": 710,
+    "social": 550,
+    "charisma": 480,
+    "ruthlessness": 80,
+    "detachment": 150,
+    "luck": 400,
+    "intelligence": 690,
+    "influence": 50,
+    "proficiency": 780,
+    "river": 650,
+    "steel": 700,
+    "body": 700,
+    "mind": 400,
+    "looks": 850,
+    "karma": 76
+   },
+   "rel": "friend",
+   "bond": 40,
+   "public": false,
+   "bio": "A half-dragon retainer quietly raised in House Morvain. Soft-spoken and self-effacing at Elara's side, yet carries latent S+ dragon blood."
+  },
+  {
+   "id": "dws_lianhua_mei",
+   "name": "Lianhua Mei",
+   "title": "Plum Blossom Pitted Against Flowers",
+   "titles": [
+    "Plum Blossom Pitted Against Flowers",
+    "Social Sovereign",
+    "One of the Ten Beauties"
+   ],
+   "gender": "female",
+   "category": "imperial",
+   "faction": "House Morvain (Social Affairs Hall)",
+   "age": 25,
+   "lifespan": 220,
+   "realm": 4,
+   "substage": "Middle",
+   "methods": [
+    "embroidered_veil",
+    "fate_weaver"
+   ],
+   "trait": "clever",
+   "status": [
+    "Ten Beauties",
+    "Court Envoy",
+    "Cultivator"
+   ],
+   "stats": {
+    "power": 802,
+    "social": 949,
+    "charisma": 949,
+    "ruthlessness": 250,
+    "detachment": 280,
+    "luck": 500,
+    "intelligence": 840,
+    "influence": 850,
+    "proficiency": 780,
+    "river": 850,
+    "steel": 600,
+    "body": 150,
+    "mind": 400,
+    "looks": 949,
+    "karma": 60
+   },
+   "rel": "friend",
+   "bond": 40,
+   "public": true,
+   "bio": "Famed among the Ten Beauties of the World. Serves House Morvain's inner court as social tactician, dismantling noble plots over plum wine and zither melodies."
+  },
+  {
+   "id": "dws_cassian_varen",
+   "name": "Cassian Octavius Varen",
+   "title": "Supreme Commander · Anti-Cult Division",
+   "titles": [
+    "Supreme Commander",
+    "Gatekeeper of the Divine",
+    "Profane Vessel",
+    "Scourge of Cults"
+   ],
+   "gender": "male",
+   "category": "hegemony",
+   "faction": "Divine Executioner Legion (Imperial Throne)",
+   "age": 44,
+   "lifespan": 420,
+   "realm": 7,
+   "substage": "Late",
+   "methods": [
+    "gatekeeper_divine",
+    "imperial_hegemony",
+    "prohibition_land"
+   ],
+   "trait": "stern",
+   "status": [
+    "Supreme Commander",
+    "Anti-Cult Inquisitor",
+    "Heretic Vessel"
+   ],
+   "stats": {
+    "power": 887,
+    "social": 120,
+    "charisma": 650,
+    "ruthlessness": 850,
+    "detachment": 720,
+    "luck": 350,
+    "intelligence": 860,
+    "influence": 900,
+    "proficiency": 920,
+    "river": 200,
+    "steel": 949,
+    "body": 700,
+    "mind": 500,
+    "looks": 640,
+    "karma": 38
+   },
+   "rel": "mentor",
+   "bond": 20,
+   "public": true,
+   "bio": "Commands the Imperial Anti-Cult Legion with brutal efficiency. Secretly binds profane and celestial spirits within his own body to annihilate demonic sects."
+  },
+  {
+   "id": "dws_aurelia",
+   "name": "Aurelia Seraphine",
+   "title": "The Divine Executioner",
+   "titles": [
+    "The Divine Executioner",
+    "Dusk Enforcer",
+    "Fallen Saint",
+    "Rebel Banner"
+   ],
+   "gender": "female",
+   "category": "hegemony",
+   "faction": "Override Legislation Legion (Rebellion / Hegemony)",
+   "age": 39,
+   "lifespan": 460,
+   "realm": 8,
+   "substage": "Peak",
+   "methods": [
+    "divine_judgmenter_edict",
+    "sword_immortal",
+    "imperial_hegemony"
+   ],
+   "trait": "stern",
+   "status": [
+    "Divine Executioner",
+    "Rebel General",
+    "Legend"
+   ],
+   "stats": {
+    "power": 905,
+    "social": 150,
+    "charisma": 720,
+    "ruthlessness": 850,
+    "detachment": 650,
+    "luck": 330,
+    "intelligence": 840,
+    "influence": 920,
+    "proficiency": 949,
+    "river": 240,
+    "steel": 949,
+    "body": 1000,
+    "mind": 600,
+    "looks": 840,
+    "karma": 48
+   },
+   "rel": "rival",
+   "bond": 22,
+   "public": true,
+   "bio": "Once the brightest blade of the Override Legislation Legion before leading the devastating Civil War of Lost Light against corrupt imperial magistrates."
+  },
+  {
+   "id": "dws_valeria",
+   "name": "Valeria Laurentias",
+   "title": "The Saintess of Irisries · Gambler of Fate",
+   "titles": [
+    "Saintess of Irisries",
+    "High Mindblade Overlord",
+    "Apostle of Probability",
+    "Scarlet Sovereign"
+   ],
+   "gender": "female",
+   "category": "imperial",
+   "faction": "Reformed Divine Executioner Church (Imperial Hegemony)",
+   "age": 34,
+   "lifespan": 480,
+   "realm": 8,
+   "substage": "Late",
+   "methods": [
+    "apostle_of_probability",
+    "reality_master",
+    "fate_weaver"
+   ],
+   "trait": "proud",
+   "status": [
+    "Saintess",
+    "Probability Apostle",
+    "Sovereign"
+   ],
+   "stats": {
+    "power": 929,
+    "social": 300,
+    "charisma": 800,
+    "ruthlessness": 850,
+    "detachment": 620,
+    "luck": 925,
+    "intelligence": 910,
+    "influence": 900,
+    "proficiency": 949,
+    "river": 450,
+    "steel": 700,
+    "body": 800,
+    "mind": 980,
+    "looks": 930,
+    "karma": 40
+   },
+   "rel": "rival",
+   "bond": 25,
+   "public": true,
+   "bio": "Master of the Scarlet Dominion and Divine Executioner Legion. Rigs probability itself with the Dice of Irisries across criminal empires and sacred altars alike."
+  },
+  {
+   "id": "dws_lin_wei",
+   "name": "Lin Wei",
+   "title": "Forest's Might · Master of Restriction",
+   "titles": [
+    "Forest's Might",
+    "Lord of Restriction",
+    "King of Fairy Tales"
+   ],
+   "gender": "male",
+   "category": "imperial",
+   "faction": "House Lin (Imperial Information Broker)",
+   "age": 22,
+   "lifespan": 240,
+   "realm": 4,
+   "substage": "Late",
+   "methods": [
+    "lord_of_restriction",
+    "prohibition_land"
+   ],
+   "trait": "clever",
+   "status": [
+    "Information Broker",
+    "Noble Son",
+    "Cultivator"
+   ],
+   "stats": {
+    "power": 710,
+    "social": 949,
+    "charisma": 949,
+    "ruthlessness": 320,
+    "detachment": 200,
+    "luck": 690,
+    "intelligence": 840,
+    "influence": 780,
+    "proficiency": 760,
+    "river": 780,
+    "steel": 620,
+    "body": 410,
+    "mind": 590,
+    "looks": 935,
+    "karma": 54
+   },
+   "rel": "friend",
+   "bond": 45,
+   "public": true,
+   "bio": "Third son of Moderate Noble House Lin. Plays the carefree dandy while running an empire-wide intelligence trade backed by binding decrees and alluring illusions."
+  },
+  {
+   "id": "dws_aldous_vance",
+   "name": "Lord Chancellor Aldous Vance",
+   "title": "Overseer of Kosmos Spire",
+   "titles": [
+    "Lord Chancellor",
+    "Former Inquisitor-General",
+    "Architect of Kosmos"
+   ],
+   "gender": "male",
+   "category": "hegemony",
+   "faction": "Kosmos Ascension Initiative (Imperial Front)",
+   "age": 64,
+   "lifespan": 260,
+   "realm": 5,
+   "substage": "Peak",
+   "methods": [
+    "imperial_hegemony",
+    "phantom_space"
+   ],
+   "trait": "stern",
+   "status": [
+    "Lord Chancellor",
+    "Dimensional Threat",
+    "Terminally Aging"
+   ],
+   "stats": {
+    "power": 740,
+    "social": 620,
+    "charisma": 840,
+    "ruthlessness": 820,
+    "detachment": 560,
+    "luck": 420,
+    "intelligence": 880,
+    "influence": 910,
+    "proficiency": 800,
+    "river": 610,
+    "steel": 900,
+    "body": 380,
+    "mind": 720,
+    "looks": 610,
+    "karma": 35
+   },
+   "rel": "rival",
+   "bond": 20,
+   "public": true,
+   "bio": "Retired Inquisitor-General installed as head of the Prometheus Ascendant / Kosmos Spire. Believes humanity must forcibly ascend dimensions or perish."
+  },
+  {
+   "id": "dws_marcus_voss",
+   "name": "Dr. Marcus Voss",
+   "title": "Chief Arcanist of the Horizon Threshold",
+   "titles": [
+    "Horizon Grand Artificer",
+    "Heir of Project Kosmos"
+   ],
+   "gender": "male",
+   "category": "imperial",
+   "faction": "Kosmos Ascension Initiative (Imperial Front)",
+   "age": 58,
+   "lifespan": 210,
+   "realm": 4,
+   "substage": "Late",
+   "methods": [
+    "bio_architect_manual",
+    "formation_grandmaster"
+   ],
+   "trait": "secretive",
+   "status": [
+    "Chief Artificer",
+    "Obsessive",
+    "Cultivator"
+   ],
+   "stats": {
+    "power": 640,
+    "social": 210,
+    "charisma": 430,
+    "ruthlessness": 710,
+    "detachment": 740,
+    "luck": 310,
+    "intelligence": 930,
+    "influence": 680,
+    "proficiency": 840,
+    "river": 490,
+    "steel": 780,
+    "body": 290,
+    "mind": 690,
+    "looks": 480,
+    "karma": 32
+   },
+   "rel": "mentor",
+   "bond": 20,
+   "public": false,
+   "bio": "Obsessed scholar finishing his vanished grandmother Helena Voss's dimensional ascension portals, treating test disciples as expendable specimens."
+  },
+  {
+   "id": "dws_amara_seraphin",
+   "name": "Director Amara Seraphin",
+   "title": "Warden of the Threshold Crucible",
+   "titles": [
+    "Threshold Director",
+    "Exiled Tower Alchemist"
+   ],
+   "gender": "female",
+   "category": "imperial",
+   "faction": "Kosmos Ascension Initiative (Imperial Front)",
+   "age": 41,
+   "lifespan": 280,
+   "realm": 5,
+   "substage": "Middle",
+   "methods": [
+    "alchemy_saint",
+    "chronal_dancer"
+   ],
+   "trait": "secretive",
+   "status": [
+    "Threshold Director",
+    "Alchemist",
+    "Chronomancer"
+   ],
+   "stats": {
+    "power": 705,
+    "social": 260,
+    "charisma": 610,
+    "ruthlessness": 840,
+    "detachment": 890,
+    "luck": 380,
+    "intelligence": 905,
+    "influence": 710,
+    "proficiency": 850,
+    "river": 520,
+    "steel": 830,
+    "body": 410,
+    "mind": 750,
+    "looks": 790,
+    "karma": 26
+   },
+   "rel": "rival",
+   "bond": 15,
+   "public": false,
+   "bio": "Exiled from the Arcane Tower for forbidden ascension alchemy. Haunted by nightmares of higher-dimensional predators waiting beyond the Threshold gates."
+  },
+  {
+   "id": "sect_azure_patriarch",
+   "name": "Qingxuan Zhenren",
+   "title": "Founding Patriarch of Azure Cloud",
+   "titles": [
+    "Founding Patriarch",
+    "Nine-Mist Sovereign"
+   ],
+   "gender": "male",
+   "category": "sect",
+   "faction": "Azure Cloud Sect",
+   "sect": "Azure Cloud Sect",
+   "sectRank": 6,
+   "age": 420,
+   "lifespan": 1200,
+   "realm": 9,
+   "substage": "Peak",
+   "methods": [
+    "diamond_zen",
+    "formation_grandmaster",
+    "cloud_sky"
+   ],
+   "trait": "kind",
+   "status": [
+    "Founding Patriarch",
+    "Righteous Pillar",
+    "Tribulation Transcendent"
+   ],
+   "stats": {
+    "power": 920,
+    "social": 680,
+    "charisma": 880,
+    "ruthlessness": 80,
+    "detachment": 720,
+    "luck": 790,
+    "intelligence": 910,
+    "influence": 910,
+    "proficiency": 930,
+    "river": 940,
+    "steel": 900,
+    "body": 890,
+    "mind": 940,
+    "looks": 740,
+    "karma": 92
+   },
+   "rel": "member",
+   "bond": 30,
+   "public": true,
+   "bio": "Slumbering patriarch atop Azure Cloud Peak whose protective sky-array shields ten provinces from demonic incursions."
+  },
+  {
+   "id": "dws_lucien",
+   "name": "Lucien Caelum Loredane",
+   "title": "The Slumbering Spear · Azure Hearth Supreme Elder",
+   "titles": [
+    "The Slumbering Spear",
+    "Dreamblade Vanguard",
+    "Azure Hearthmaster"
+   ],
+   "gender": "male",
+   "category": "sect",
+   "faction": "Azure Cloud Sect",
+   "sect": "Azure Cloud Sect",
+   "sectRank": 5,
+   "age": 45,
+   "lifespan": 480,
+   "realm": 7,
+   "substage": "Middle",
+   "methods": [
+    "dreamblade_hearth_manual",
+    "cloud_sky"
+   ],
+   "trait": "loyal",
+   "status": [
+    "Supreme Elder",
+    "Commander of 300",
+    "Tranquil Vanguard"
+   ],
+   "stats": {
+    "power": 830,
+    "social": 710,
+    "charisma": 790,
+    "ruthlessness": 220,
+    "detachment": 310,
+    "luck": 620,
+    "intelligence": 790,
+    "influence": 760,
+    "proficiency": 850,
+    "river": 840,
+    "steel": 860,
+    "body": 780,
+    "mind": 720,
+    "looks": 760,
+    "karma": 78
+   },
+   "rel": "member",
+   "bond": 40,
+   "public": true,
+   "bio": "Veteran commander of the Hearthguard Sentinels who protects border villages between Azure Cloud campaigns with serene dream-spear arts."
+  },
+  {
+   "id": "dws_hadrian",
+   "name": "Hadrian Silvershield",
+   "title": "The Tactical Artisan · Master of Constructs",
+   "titles": [
+    "The Tactical Artisan",
+    "The Aegis' Shadow",
+    "Master of Constructs",
+    "Exile of the Silvershields",
+    "Architect of Chaos"
+   ],
+   "gender": "male",
+   "category": "sect",
+   "faction": "Laughing Puppeteers (Azure Cloud Sect)",
+   "sect": "Azure Cloud Sect",
+   "sectRank": 4,
+   "age": 38,
+   "lifespan": 380,
+   "realm": 6,
+   "substage": "Late",
+   "methods": [
+    "wraithwright_artificer",
+    "puppet_master"
+   ],
+   "trait": "clever",
+   "status": [
+    "Sect Master",
+    "Construct Tactician",
+    "Cultivator"
+   ],
+   "stats": {
+    "power": 876,
+    "social": 720,
+    "charisma": 650,
+    "ruthlessness": 550,
+    "detachment": 420,
+    "luck": 300,
+    "intelligence": 930,
+    "influence": 800,
+    "proficiency": 949,
+    "river": 600,
+    "steel": 850,
+    "body": 610,
+    "mind": 760,
+    "looks": 740,
+    "karma": 58
+   },
+   "rel": "member",
+   "bond": 35,
+   "public": true,
+   "bio": "Last scion of the Silvershield clan and creator of Nyx Archaia. Commands the independent Joking Arknights and lends his Colossal Aegis formations to Azure Cloud."
+  },
+  {
+   "id": "sect_sword_patriarch",
+   "name": "Gu Wuchen",
+   "title": "Founding Sword Ancestor of Heavenly Sword Pavilion",
+   "titles": [
+    "Founding Sword Ancestor",
+    "Severer of Clouds"
+   ],
+   "gender": "male",
+   "category": "sect",
+   "faction": "Heavenly Sword Pavilion",
+   "sect": "Heavenly Sword Pavilion",
+   "sectRank": 6,
+   "age": 510,
+   "lifespan": 1200,
+   "realm": 9,
+   "substage": "Peak",
+   "methods": [
+    "sword_king",
+    "cloud_sky",
+    "spirit_sword"
+   ],
+   "trait": "stern",
+   "status": [
+    "Founding Ancestor",
+    "Sword Saint",
+    "Tribulation Transcendent"
+   ],
+   "stats": {
+    "power": 945,
+    "social": 280,
+    "charisma": 810,
+    "ruthlessness": 340,
+    "detachment": 790,
+    "luck": 690,
+    "intelligence": 860,
+    "influence": 910,
+    "proficiency": 949,
+    "river": 820,
+    "steel": 945,
+    "body": 890,
+    "mind": 910,
+    "looks": 760,
+    "karma": 75
+   },
+   "rel": "member",
+   "bond": 25,
+   "public": true,
+   "bio": "An immortal blade-hermit who split an invading mountain peak cleanly in half three centuries ago before ascending to guard the Sword Peak."
+  },
+  {
+   "id": "dws_lysandra",
+   "name": "Lysandra El'Raven",
+   "title": "Liberation's Runic Blade · Supreme Sword Elder",
+   "titles": [
+    "Runic SwordMaster",
+    "Poison Sovereign",
+    "Symbol of Liberation"
+   ],
+   "gender": "female",
+   "category": "sect",
+   "faction": "Elven Sword Archive (Heavenly Sword Pavilion)",
+   "sect": "Heavenly Sword Pavilion",
+   "sectRank": 5,
+   "age": 92,
+   "lifespan": 620,
+   "realm": 8,
+   "substage": "Peak",
+   "methods": [
+    "runic_swordmaster_sutra",
+    "heavenly_feast_scripture",
+    "toxic_master"
+   ],
+   "trait": "proud",
+   "status": [
+    "Supreme Elder",
+    "Half-Elven Legend",
+    "Liberation Blade"
+   ],
+   "stats": {
+    "power": 874,
+    "social": 600,
+    "charisma": 850,
+    "ruthlessness": 200,
+    "detachment": 280,
+    "luck": 700,
+    "intelligence": 900,
+    "influence": 900,
+    "proficiency": 945,
+    "river": 700,
+    "steel": 900,
+    "body": 800,
+    "mind": 400,
+    "looks": 940,
+    "karma": 66
+   },
+   "rel": "member",
+   "bond": 40,
+   "public": true,
+   "bio": "Born to half-elven aristocracy before turning against noble shackles during the post-Eradication Elven Wars. Synthesized Runic Swordmastery, Poison Master craft, and Heavenly Cooking."
+  },
+  {
+   "id": "sect_pill_patriarch",
+   "name": "Yao Xuanzi",
+   "title": "Grand Pill Patriarch of Verdant Pill Pavilion",
+   "titles": [
+    "Nine-Cauldron Patriarch",
+    "Pill Immortal"
+   ],
+   "gender": "male",
+   "category": "sect",
+   "faction": "Verdant Pill Pavilion",
+   "sect": "Verdant Pill Pavilion",
+   "sectRank": 6,
+   "age": 480,
+   "lifespan": 1200,
+   "realm": 9,
+   "substage": "Late",
+   "methods": [
+    "alchemy_saint",
+    "feast_elixir_buffer"
+   ],
+   "trait": "kind",
+   "status": [
+    "Pill Patriarch",
+    "Grandmaster Alchemist",
+    "Righteous Elder"
+   ],
+   "stats": {
+    "power": 830,
+    "social": 740,
+    "charisma": 860,
+    "ruthlessness": 120,
+    "detachment": 600,
+    "luck": 860,
+    "intelligence": 949,
+    "influence": 920,
+    "proficiency": 940,
+    "river": 910,
+    "steel": 780,
+    "body": 710,
+    "mind": 940,
+    "looks": 700,
+    "karma": 88
+   },
+   "rel": "member",
+   "bond": 40,
+   "public": true,
+   "bio": "Forged a single Nine-Turn Rebirth Pill two centuries ago whose lingering aroma extended the lifespan of every disciple in the valley."
+  },
+  {
+   "id": "dws_seraphina",
+   "name": "Seraphina Drakaris",
+   "title": "The Immortal Chimera · Archmage of the Arcane Tower",
+   "titles": [
+    "The Immortal Chimera",
+    "Heaven's Shadow",
+    "The Dragon-Born Mage",
+    "The Purging Seraph",
+    "The Rotting Monarch"
+   ],
+   "gender": "female",
+   "category": "sect",
+   "faction": "Arcane Tower (Verdant Pill Pavilion)",
+   "sect": "Verdant Pill Pavilion",
+   "sectRank": 5,
+   "age": 520,
+   "lifespan": 1100,
+   "realm": 8,
+   "substage": "Peak",
+   "methods": [
+    "celestial_seraph_sutra",
+    "necrotic_seraphim_scripture",
+    "alchemy_saint"
+   ],
+   "trait": "secretive",
+   "status": [
+    "Dragon-Chimera",
+    "Tower Head",
+    "5-Way Fusion",
+    "Soul Decay"
+   ],
+   "stats": {
+    "power": 875,
+    "social": 200,
+    "charisma": 850,
+    "ruthlessness": 900,
+    "detachment": 850,
+    "luck": 600,
+    "intelligence": 945,
+    "influence": 900,
+    "proficiency": 900,
+    "river": 300,
+    "steel": 949,
+    "body": 200,
+    "mind": 800,
+    "looks": 620,
+    "karma": 22
+   },
+   "rel": "member",
+   "bond": 20,
+   "public": true,
+   "bio": "Five-hundred-year-old Dragon-Chimera Head of the Arcane Tower. Wields five fused classes—celestial light, necrotic siphoning, abyssal soulbinding, dragon flesh, and reality alchemy—at the cost of slow soul decay."
+  },
+  {
+   "id": "dws_kenji",
+   "name": "Kenji Hayashi",
+   "title": "The Tranquil Reaper · Divine Farmer",
+   "titles": [
+    "The Tranquil Reaper",
+    "Divine Farmer",
+    "Eternal Homesteader",
+    "Paradise Architect"
+   ],
+   "gender": "male",
+   "category": "sect",
+   "faction": "Verdant Pill Pavilion (Sanctuary Hermit)",
+   "sect": "Verdant Pill Pavilion",
+   "sectRank": 4,
+   "age": 40,
+   "lifespan": 680,
+   "realm": 7,
+   "substage": "Peak",
+   "methods": [
+    "divine_farmer_sutra",
+    "feast_elixir_buffer"
+   ],
+   "trait": "kind",
+   "status": [
+    "Divine Farmer",
+    "Pacifist Legend",
+    "Sacred Botanist"
+   ],
+   "stats": {
+    "power": 912,
+    "social": 900,
+    "charisma": 850,
+    "ruthlessness": 0,
+    "detachment": 0,
+    "luck": 700,
+    "intelligence": 840,
+    "influence": 500,
+    "proficiency": 949,
+    "river": 949,
+    "steel": 600,
+    "body": 900,
+    "mind": 700,
+    "looks": 760,
+    "karma": 100
+   },
+   "rel": "member",
+   "bond": 60,
+   "public": true,
+   "bio": "Pacifist sovereign cultivator whose Golden Wheat heals even Wei Liang's fractured memory. Bandits set down their blades merely for a cup of his hearth tea."
+  },
+  {
+   "id": "dws_lorenzo",
+   "name": "Lorenzo De Valtieri",
+   "title": "The Bacchian Vicar · Patriarch of Golden Ledger",
+   "titles": [
+    "The Bacchian Vicar",
+    "Merchant of Ruin",
+    "Lord of Intoxication",
+    "The Profane Sanctus"
+   ],
+   "gender": "male",
+   "category": "sect",
+   "faction": "Echelon Triad (Golden Ledger Guild)",
+   "sect": "Golden Ledger Guild",
+   "sectRank": 6,
+   "age": 74,
+   "lifespan": 600,
+   "realm": 8,
+   "substage": "Late",
+   "methods": [
+    "gilded_alchemist_ruin",
+    "feast_elixir_buffer",
+    "imperial_hegemony"
+   ],
+   "trait": "greedy",
+   "status": [
+    "Bacchian Vicar",
+    "Guild Patriarch",
+    "Half-Elven Highborn"
+   ],
+   "stats": {
+    "power": 880,
+    "social": 820,
+    "charisma": 900,
+    "ruthlessness": 750,
+    "detachment": 420,
+    "luck": 720,
+    "intelligence": 910,
+    "influence": 870,
+    "proficiency": 920,
+    "river": 700,
+    "steel": 680,
+    "body": 620,
+    "mind": 760,
+    "looks": 870,
+    "karma": 35
+   },
+   "rel": "member",
+   "bond": 30,
+   "public": true,
+   "bio": "Human-elven magnate of the fallen Echelon Triad who mastered Gold Sorcery, Profane Alchemy, and Eldritch Salvos before ascending as Golden Ledger's veiled patron."
+  },
+  {
+   "id": "dws_damocles",
+   "name": "Damocles Reyden",
+   "title": "The Weaver of Wires · Master of Black Tesseract",
+   "titles": [
+    "The Weaver of Wires",
+    "The Corporate Ghost",
+    "Immortality Seeker",
+    "Technomancer Prime",
+    "Architect of Flesh"
+   ],
+   "gender": "male",
+   "category": "sect",
+   "faction": "All-Eyes Ledger · Black Tesseract (Golden Ledger Guild)",
+   "sect": "Golden Ledger Guild",
+   "sectRank": 5,
+   "age": 43,
+   "lifespan": 340,
+   "realm": 6,
+   "substage": "Peak",
+   "methods": [
+    "bio_architect_manual",
+    "formation_grandmaster"
+   ],
+   "trait": "secretive",
+   "status": [
+    "Guild Executive",
+    "Black Tesseract",
+    "Nanite Immortalist"
+   ],
+   "stats": {
+    "power": 822,
+    "social": 240,
+    "charisma": 520,
+    "ruthlessness": 720,
+    "detachment": 590,
+    "luck": 400,
+    "intelligence": 920,
+    "influence": 800,
+    "proficiency": 875,
+    "river": 360,
+    "steel": 860,
+    "body": 650,
+    "mind": 270,
+    "looks": 740,
+    "karma": 34
+   },
+   "rel": "member",
+   "bond": 25,
+   "public": true,
+   "bio": "De-aged figurehead of the All-Eyes Ledger who covertly funds rebellions through his Black Tesseract network while seeking cellular immortality free of the Frozen Ancestors."
+  },
+  {
+   "id": "dws_anselm",
+   "name": "Anselm Ignatius Marchetti",
+   "title": "The Clockwork Gourmand · Guild Strategist",
+   "titles": [
+    "The Clockwork Gourmand",
+    "Disarmer of Armies",
+    "General of the Final Account"
+   ],
+   "gender": "male",
+   "category": "sect",
+   "faction": "Golden Ledger Guild (Special Operations)",
+   "sect": "Golden Ledger Guild",
+   "sectRank": 4,
+   "age": 58,
+   "lifespan": 140,
+   "realm": 5,
+   "substage": "Late",
+   "methods": [
+    "clockwork_gourmand",
+    "feast_elixir_buffer"
+   ],
+   "trait": "clever",
+   "status": [
+    "Pacifist Strategist",
+    "Clockwork General",
+    "Vow of Non-Killing"
+   ],
+   "stats": {
+    "power": 668,
+    "social": 949,
+    "charisma": 900,
+    "ruthlessness": 0,
+    "detachment": 300,
+    "luck": 400,
+    "intelligence": 910,
+    "influence": 949,
+    "proficiency": 920,
+    "river": 949,
+    "steel": 900,
+    "body": 600,
+    "mind": 300,
+    "looks": 730,
+    "karma": 96
+   },
+   "rel": "member",
+   "bond": 50,
+   "public": true,
+   "bio": "Traded decades of natural lifespan for meridian-computing modifications so he could feed his troops, disarm enemies without spilling blood, and keep his sacred vow never to kill."
+  },
+  {
+   "id": "sect_beasts_patriarch",
+   "name": "Kuang Hu",
+   "title": "Primal Beast Ancestor of Hundred Beasts Valley",
+   "titles": [
+    "Primal Beast Ancestor",
+    "White-Tiger Roar"
+   ],
+   "gender": "male",
+   "category": "sect",
+   "faction": "Hundred Beasts Valley",
+   "sect": "Hundred Beasts Valley",
+   "sectRank": 6,
+   "age": 460,
+   "lifespan": 1100,
+   "realm": 9,
+   "substage": "Peak",
+   "methods": [
+    "beast_sovereign",
+    "gravity_tiger",
+    "beast_tamer"
+   ],
+   "trait": "proud",
+   "status": [
+    "Beast Ancestor",
+    "Overlord",
+    "Tribulation Transcendent"
+   ],
+   "stats": {
+    "power": 925,
+    "social": 520,
+    "charisma": 810,
+    "ruthlessness": 410,
+    "detachment": 350,
+    "luck": 740,
+    "intelligence": 820,
+    "influence": 890,
+    "proficiency": 920,
+    "river": 680,
+    "steel": 930,
+    "body": 949,
+    "mind": 810,
+    "looks": 710,
+    "karma": 60
+   },
+   "rel": "member",
+   "bond": 35,
+   "public": true,
+   "bio": "Coiled beside the Ancient Beast Stele, Kuang Hu commands seven primordial spirit beasts and shakes the valley whenever he yawns."
+  },
+  {
+   "id": "dws_wei_liang",
+   "name": "Wei Liang (魏亮)",
+   "title": "The Fractured Dragon · Ghost Patriarch",
+   "titles": [
+    "The Fractured Dragon",
+    "Ghost Patriarch",
+    "Dragon Rector",
+    "Taoist Swordsman"
+   ],
+   "gender": "male",
+   "category": "sect",
+   "faction": "Crying Wolf Triad · Dragon Enclave (Hundred Beasts Valley)",
+   "sect": "Hundred Beasts Valley",
+   "sectRank": 5,
+   "age": 88,
+   "lifespan": 720,
+   "realm": 8,
+   "substage": "Late",
+   "methods": [
+    "fleshweaving_primordial",
+    "dragon_tao_sovereign",
+    "erosion_ghost_secret"
+   ],
+   "trait": "secretive",
+   "status": [
+    "Dragon Rector",
+    "Ghost Patriarch",
+    "Memory Fractured"
+   ],
+   "stats": {
+    "power": 878,
+    "social": 200,
+    "charisma": 850,
+    "ruthlessness": 550,
+    "detachment": 640,
+    "luck": 750,
+    "intelligence": 900,
+    "influence": 920,
+    "proficiency": 910,
+    "river": 780,
+    "steel": 880,
+    "body": 700,
+    "mind": 120,
+    "looks": 840,
+    "karma": 40
+   },
+   "rel": "member",
+   "bond": 25,
+   "public": true,
+   "bio": "Cloaked in mist-embroidered silk with golden dragon eyes. Rules the Crying Wolf syndicate and breeds half-dragon hybrids in a pocket valley while anchoring his splintered memories to the Ego Saber of Tranquility."
+  },
+  {
+   "id": "dws_kael_ashthorn",
+   "name": "Kael Ashthorn",
+   "title": "The Timber Reaper · Sylvan Rebel Vanguard",
+   "titles": [
+    "The Timber Reaper",
+    "Spiritbound Warden",
+    "Champion of the Oppressed"
+   ],
+   "gender": "male",
+   "category": "sect",
+   "faction": "Nomadic Forest Resistance (Hundred Beasts Valley)",
+   "sect": "Hundred Beasts Valley",
+   "sectRank": 4,
+   "age": 33,
+   "lifespan": 340,
+   "realm": 5,
+   "substage": "Peak",
+   "methods": [
+    "timberborn_sentinel_art",
+    "beast_tamer"
+   ],
+   "trait": "loyal",
+   "status": [
+    "Timber Reaper",
+    "Rebel Vanguard",
+    "Forest Guardian"
+   ],
+   "stats": {
+    "power": 788,
+    "social": 400,
+    "charisma": 600,
+    "ruthlessness": 100,
+    "detachment": 140,
+    "luck": 200,
+    "intelligence": 690,
+    "influence": 550,
+    "proficiency": 750,
+    "river": 450,
+    "steel": 810,
+    "body": 740,
+    "mind": 590,
+    "looks": 710,
+    "karma": 86
+   },
+   "rel": "member",
+   "bond": 45,
+   "public": true,
+   "bio": "Relentless protector of forest exiles and spirit beasts. Answers oppressive levies with his severing gale-axe and summoned treant guardians."
+  },
+  {
+   "id": "dws_bacchus_wolfhart",
+   "name": "Bacchus Wolfhart",
+   "title": "First Crusader King · Founder of High Moon",
+   "titles": [
+    "First Crusader King",
+    "Founder of High Moon",
+    "Demon-Gate Unsealer"
+   ],
+   "gender": "male",
+   "category": "cult",
+   "faction": "High Moon Cult (Blood Moon Sect)",
+   "sect": "Blood Moon Sect",
+   "sectRank": 6,
+   "age": 340,
+   "lifespan": 1200,
+   "realm": 9,
+   "substage": "Peak",
+   "methods": [
+    "crimson_sovereign_blood",
+    "heavenly_demon",
+    "blood_refining_scripture"
+   ],
+   "trait": "proud",
+   "status": [
+    "Founding Crusader King",
+    "Abyssal Summoner",
+    "Legend"
+   ],
+   "stats": {
+    "power": 915,
+    "social": 320,
+    "charisma": 840,
+    "ruthlessness": 890,
+    "detachment": 580,
+    "luck": 690,
+    "intelligence": 860,
+    "influence": 910,
+    "proficiency": 920,
+    "river": 520,
+    "steel": 940,
+    "body": 890,
+    "mind": 760,
+    "looks": 770,
+    "karma": 15
+   },
+   "rel": "member",
+   "bond": 20,
+   "public": true,
+   "bio": "Founded the High Moon wing of Blood Moon Sect three hundred years ago and briefly unsealed the Demon Gate in pursuit of supreme demonic bloodlines."
+  },
+  {
+   "id": "dws_vailus_wolfhart",
+   "name": "Vailus Wolfhart",
+   "title": "The Last Crusader King · Blood Sovereign",
+   "titles": [
+    "The Last Crusader King",
+    "Blight Weaver",
+    "Crimson Puppet Emperor"
+   ],
+   "gender": "male",
+   "category": "cult",
+   "faction": "High Moon Cult (Blood Moon Sect)",
+   "sect": "Blood Moon Sect",
+   "sectRank": 5,
+   "age": 80,
+   "lifespan": 640,
+   "realm": 7,
+   "substage": "Peak",
+   "methods": [
+    "crimson_sovereign_blood",
+    "blight_weaver_scripture"
+   ],
+   "trait": "stern",
+   "status": [
+    "Crusader King",
+    "Blood Puppet Revival",
+    "Cult Sovereign"
+   ],
+   "stats": {
+    "power": 872,
+    "social": 400,
+    "charisma": 790,
+    "ruthlessness": 850,
+    "detachment": 720,
+    "luck": 750,
+    "intelligence": 840,
+    "influence": 850,
+    "proficiency": 890,
+    "river": 600,
+    "steel": 900,
+    "body": 750,
+    "mind": 550,
+    "looks": 780,
+    "karma": 18
+   },
+   "rel": "member",
+   "bond": 20,
+   "public": true,
+   "bio": "Forged a fanatic cult from corporate servitude and cheated death via blood-puppet consciousness transfer. Leaves the High Moon throne in perpetual intrigue."
+  },
+  {
+   "id": "dws_varnak",
+   "name": "Varnak",
+   "title": "The Corrupted Monarch · Devourer of Realms",
+   "titles": [
+    "The Corrupted Monarch",
+    "Devourer of Realms",
+    "Whisper of Madness"
+   ],
+   "gender": "male",
+   "category": "cult",
+   "faction": "Abyssal Remnant (Blood Moon Sect)",
+   "sect": "Blood Moon Sect",
+   "sectRank": 4,
+   "age": 999,
+   "lifespan": 9999,
+   "realm": 8,
+   "substage": "Peak",
+   "methods": [
+    "devourer_of_realms",
+    "power_of_gluttony",
+    "soul_eater"
+   ],
+   "trait": "greedy",
+   "status": [
+    "Corrupted Monarch",
+    "Ancient Demon",
+    "Eternal Hunger"
+   ],
+   "stats": {
+    "power": 949,
+    "social": 150,
+    "charisma": 850,
+    "ruthlessness": 949,
+    "detachment": 700,
+    "luck": 700,
+    "intelligence": 880,
+    "influence": 850,
+    "proficiency": 949,
+    "river": 400,
+    "steel": 949,
+    "body": 850,
+    "mind": 700,
+    "looks": 600,
+    "karma": 5
+   },
+   "rel": "member",
+   "bond": 10,
+   "public": true,
+   "bio": "Predates written demon chronicles. Spreads silent societal rot through whispers of madness while seeking ever grander souls to appease his Eternal Hunger."
+  },
+  {
+   "id": "cult_lotus_patriarch",
+   "name": "Mo Wuyou",
+   "title": "Undying Lotus Patriarch of Shadow Lotus Cult",
+   "titles": [
+    "Undying Lotus",
+    "Master of Nine Veils"
+   ],
+   "gender": "male",
+   "category": "cult",
+   "faction": "Shadow Lotus Cult",
+   "sect": "Shadow Lotus Cult",
+   "sectRank": 6,
+   "age": 490,
+   "lifespan": 1200,
+   "realm": 9,
+   "substage": "Peak",
+   "methods": [
+    "shadow_walker",
+    "corpse_refiner",
+    "prohibition_land"
+   ],
+   "trait": "secretive",
+   "status": [
+    "Undying Lotus",
+    "Cult Patriarch",
+    "Tribulation Transcendent"
+   ],
+   "stats": {
+    "power": 935,
+    "social": 180,
+    "charisma": 810,
+    "ruthlessness": 920,
+    "detachment": 860,
+    "luck": 720,
+    "intelligence": 910,
+    "influence": 920,
+    "proficiency": 935,
+    "river": 840,
+    "steel": 940,
+    "body": 850,
+    "mind": 920,
+    "looks": 760,
+    "karma": 10
+   },
+   "rel": "member",
+   "bond": 15,
+   "public": true,
+   "bio": "Sits upon the black-jade lotus dais in perpetual twilight. No betrayer of a blood-petal contract has ever lived past the next full moon."
+  },
+  {
+   "id": "dws_alesandro",
+   "name": "Alesandro Vornelis",
+   "title": "The Crimson Reaver · Grandmaster of the Carnal Guard",
+   "titles": [
+    "The Crimson Reaver",
+    "The Shadowbane",
+    "Gourmand's Blade"
+   ],
+   "gender": "male",
+   "category": "cult",
+   "faction": "Devouring Conclave (Shadow Lotus Cult)",
+   "sect": "Shadow Lotus Cult",
+   "sectRank": 5,
+   "age": 37,
+   "lifespan": 540,
+   "realm": 7,
+   "substage": "Peak",
+   "methods": [
+    "shadowfire_dominion",
+    "soulrender_enchantments",
+    "arcane_gearwright_wrath"
+   ],
+   "trait": "hot_tempered",
+   "status": [
+    "Grandmaster",
+    "Carnal Guard",
+    "Conclave Enforcer"
+   ],
+   "stats": {
+    "power": 876,
+    "social": 250,
+    "charisma": 720,
+    "ruthlessness": 810,
+    "detachment": 520,
+    "luck": 550,
+    "intelligence": 840,
+    "influence": 920,
+    "proficiency": 870,
+    "river": 430,
+    "steel": 910,
+    "body": 620,
+    "mind": 320,
+    "looks": 790,
+    "karma": 18
+   },
+   "rel": "member",
+   "bond": 25,
+   "public": true,
+   "bio": "Slum-born prodigy who outgrew the Arcane Tower to become the Devouring Conclave's most feared executioner—wielding black Shadowfire, bound wraiths, and rune-enhanced gauntlets."
+  },
+  {
+   "id": "dws_morgana_voss",
+   "name": "Morgana Isolde Voss",
+   "title": "The Corpse Lord · Sovereign of Eternal Coil",
+   "titles": [
+    "The Corpse Lord",
+    "Bone Weaver",
+    "Grave Sovereign"
+   ],
+   "gender": "female",
+   "category": "cult",
+   "faction": "The Eternal Coil · Corpse Lord's Triad (Shadow Lotus Cult)",
+   "sect": "Shadow Lotus Cult",
+   "sectRank": 5,
+   "age": 27,
+   "lifespan": 520,
+   "realm": 7,
+   "substage": "Late",
+   "methods": [
+    "grave_dominion",
+    "corpse_refiner",
+    "corpse_king"
+   ],
+   "trait": "stern",
+   "status": [
+    "Corpse Lord",
+    "S-Class Bounty",
+    "Vengeance Bound"
+   ],
+   "stats": {
+    "power": 868,
+    "social": 80,
+    "charisma": 620,
+    "ruthlessness": 780,
+    "detachment": 740,
+    "luck": 350,
+    "intelligence": 910,
+    "influence": 890,
+    "proficiency": 940,
+    "river": 450,
+    "steel": 920,
+    "body": 200,
+    "mind": 600,
+    "looks": 840,
+    "karma": 16
+   },
+   "rel": "member",
+   "bond": 20,
+   "public": true,
+   "bio": "Sole survivor of House Voss's erasure twenty years ago. Commands over 200 bound spirit-generals and leads Aldric Thorne and Iselle Venn toward inevitable reckoning with Duke Valerius."
+  },
+  {
+   "id": "dws_aldric_thorne",
+   "name": "Sir Aldric Marcus Thorne",
+   "title": "Oathbound Warden of the Triad",
+   "titles": [
+    "Oathbound Warden",
+    "Steel Cascade",
+    "Unbroken Sentinel"
+   ],
+   "gender": "male",
+   "category": "cult",
+   "faction": "The Corpse Lord's Triad (Shadow Lotus Cult)",
+   "sect": "Shadow Lotus Cult",
+   "sectRank": 4,
+   "age": 39,
+   "lifespan": 420,
+   "realm": 6,
+   "substage": "Peak",
+   "methods": [
+    "oathbound_warden",
+    "sword_king"
+   ],
+   "trait": "loyal",
+   "status": [
+    "Oathbound Knight",
+    "Triad Protector",
+    "Exiled Paladin"
+   ],
+   "stats": {
+    "power": 868,
+    "social": 300,
+    "charisma": 550,
+    "ruthlessness": 300,
+    "detachment": 200,
+    "luck": 250,
+    "intelligence": 720,
+    "influence": 350,
+    "proficiency": 890,
+    "river": 480,
+    "steel": 949,
+    "body": 700,
+    "mind": 400,
+    "looks": 720,
+    "karma": 52
+   },
+   "rel": "member",
+   "bond": 35,
+   "public": true,
+   "bio": "Former Honorbound champion of the Divine Executioner Legion who sacrificed his knightly name to guard Morgana Voss. Feels the weight of every life his blade takes."
+  },
+  {
+   "id": "dws_iselle_venn",
+   "name": "Iselle Isobel Venn",
+   "title": "Weather Sovereign of the Triad",
+   "titles": [
+    "Weather Sovereign",
+    "Terrain Shaper",
+    "Mistress of Green Cataclysm"
+   ],
+   "gender": "female",
+   "category": "cult",
+   "faction": "The Corpse Lord's Triad (Shadow Lotus Cult)",
+   "sect": "Shadow Lotus Cult",
+   "sectRank": 4,
+   "age": 29,
+   "lifespan": 410,
+   "realm": 6,
+   "substage": "Late",
+   "methods": [
+    "weather_sovereign",
+    "cloud_sky"
+   ],
+   "trait": "proud",
+   "status": [
+    "Elemental Sovereign",
+    "Tower Exile",
+    "S-Class Bounty"
+   ],
+   "stats": {
+    "power": 872,
+    "social": 180,
+    "charisma": 520,
+    "ruthlessness": 600,
+    "detachment": 580,
+    "luck": 280,
+    "intelligence": 920,
+    "influence": 450,
+    "proficiency": 930,
+    "river": 400,
+    "steel": 650,
+    "body": 250,
+    "mind": 450,
+    "looks": 780,
+    "karma": 28
+   },
+   "rel": "member",
+   "bond": 20,
+   "public": true,
+   "bio": "Expelled prodigy of the Arcane Tower's Environmental Hall. Summons hurricanes and reshapes entire biomes at Morgana Voss's command."
+  },
+  {
+   "id": "dws_hellena",
+   "name": "Hellena Ulyses",
+   "title": "The Flame That Consumes All",
+   "titles": [
+    "The Flame That Consumes All",
+    "Cinderlord Huntress",
+    "Conclave Chef of Ashes"
+   ],
+   "gender": "female",
+   "category": "cult",
+   "faction": "Devouring Conclave (Shadow Lotus Cult)",
+   "sect": "Shadow Lotus Cult",
+   "sectRank": 4,
+   "age": 34,
+   "lifespan": 440,
+   "realm": 6,
+   "substage": "Late",
+   "methods": [
+    "scorching_void_covenant",
+    "feast_elixir_buffer"
+   ],
+   "trait": "hot_tempered",
+   "status": [
+    "Elite Huntress",
+    "Void Pyromancer",
+    "Pseudo-Immortal"
+   ],
+   "stats": {
+    "power": 788,
+    "social": 50,
+    "charisma": 400,
+    "ruthlessness": 920,
+    "detachment": 640,
+    "luck": 300,
+    "intelligence": 790,
+    "influence": 650,
+    "proficiency": 850,
+    "river": 80,
+    "steel": 890,
+    "body": 710,
+    "mind": 590,
+    "looks": 760,
+    "karma": 14
+   },
+   "rel": "member",
+   "bond": 15,
+   "public": true,
+   "bio": "Fanatical Devouring Conclave huntress and dark culinary alchemist whose Reality Pyre burns flesh and cultivation meridians alike."
+  },
+  {
+   "id": "dws_garrick_vane",
+   "name": "Garrick Vane",
+   "title": "The Hound · Unseen Sentinel",
+   "titles": [
+    "The Hound",
+    "Unseen Sentinel",
+    "Survivor of the Voidreaper"
+   ],
+   "gender": "male",
+   "category": "world",
+   "faction": "Freelance Assassin (Former OLL Soldier)",
+   "age": 46,
+   "lifespan": 160,
+   "realm": 3,
+   "substage": "Peak",
+   "methods": [
+    "unseen_sentinel",
+    "myriad_venom_scripture"
+   ],
+   "trait": "secretive",
+   "status": [
+    "Ghost Mercenary",
+    "Pathological Survivor"
+   ],
+   "stats": {
+    "power": 640,
+    "social": 40,
+    "charisma": 180,
+    "ruthlessness": 450,
+    "detachment": 680,
+    "luck": 949,
+    "intelligence": 710,
+    "influence": 30,
+    "proficiency": 730,
+    "river": 949,
+    "steel": 900,
+    "body": 450,
+    "mind": 250,
+    "looks": 410,
+    "karma": 36
+   },
+   "rel": "rival",
+   "bond": 15,
+   "public": false,
+   "bio": "Technically mediocre by cosmic standards, yet possesses terrifying survival luck and paranoia sharp enough to give even Kaelen Voidreaper pause."
+  }
+ ]
+}

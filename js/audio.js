@@ -41,7 +41,12 @@
     breakthrough: () => { [60, 64, 67, 72, 76].forEach((n, i) => bell(n, i * 0.1, 0.9, 0.09)); },
     achievement: () => { [79, 84, 88].forEach((n, i) => bell(n, i * 0.12, 1.1, 0.07)); },
     promote: () => { [67, 72, 76, 79].forEach((n, i) => bell(n, i * 0.13, 1.0, 0.08)); tone(48, 0, 0.9, 0.05, "triangle"); },
-    death: () => { [64, 60, 55, 48].forEach((n, i) => tone(n, i * 0.3, 1.2, 0.07, "sine")); }
+    death: () => { [64, 60, 55, 48].forEach((n, i) => tone(n, i * 0.3, 1.2, 0.07, "sine")); },
+    hit: () => tone(52, 0, 0.09, 0.07, "sawtooth"),
+    crit: () => { tone(58, 0, 0.12, 0.1, "sawtooth"); tone(82, 0.03, 0.14, 0.06, "triangle"); },
+    block: () => tone(64, 0, 0.08, 0.05, "square"),
+    dodge: () => tone(78, 0, 0.07, 0.04, "sine"),
+    heal: () => bell(74, 0, 0.25, 0.06)
   };
 
   function play(name) {

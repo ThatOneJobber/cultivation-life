@@ -40,6 +40,8 @@ const dungeons = readJson("data/dungeons.json");
 const chronicle = readJson("data/chronicle.json");
 const strategies = readJson("data/strategies.json");
 const quests = readJson("data/quests.json");
+const school = readJson("data/school.json");
+const characters = readJson("data/characters.json");
 const eventFiles = fs.readdirSync(path.join(ROOT, "data/events")).filter(f => f.endsWith(".json")).sort();
 const events = [];
 const eventFileOf = {};
@@ -53,7 +55,7 @@ if (errors.length) done();
 /* Load the real helper modules so validation matches the game exactly. */
 const ctx = vm.createContext({ console });
 vm.runInContext("globalThis.Game = {}", ctx);
-for (const f of ["js/util.js", "js/items.js", "js/conditions.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
+for (const f of ["js/util.js", "js/items.js", "js/stats.js", "js/conditions.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 const cond = ctx.Game.cond;
 const SLOTS = ctx.Game.items.SLOTS;
 const MOD_KEYS = ctx.Game.items.MOD_KEYS;
@@ -96,8 +98,8 @@ for (const p of ["eventChance", "secondEventChance", "seclusion.eventChance", "m
 }
 
 /* ---------- validate items ---------- */
-const EFFECT_NUM = ["health", "intelligence", "luck", "karma", "qi", "gold", "lifespan"];
-const USE_KEYS = ["health", "intelligence", "luck", "karma", "qi", "lifespan", "detox"];
+const EFFECT_NUM = ["health", "hearts", "intelligence", "luck", "karma", "looks", "social", "charisma", "ruthlessness", "detachment", "influence", "proficiency", "river", "steel", "body", "mind", "qi", "gold", "lifespan"];
+const USE_KEYS = ["health", "hearts", "intelligence", "luck", "karma", "looks", "social", "charisma", "ruthlessness", "detachment", "influence", "proficiency", "river", "steel", "body", "mind", "qi", "lifespan", "detox"];
 const itemIds = [];
 
 function checkUnknown(obj, allowed, where) {
@@ -148,7 +150,7 @@ const techniques = [];
 const EVENT_KEYS = ["id", "text", "minAge", "maxAge", "minRealm", "maxRealm", "weight", "once", "if", "with", "mission", "choices"];
 const CHOICE_KEYS = ["label", "if", "outcomes"];
 const OUTCOME_KEYS = ["chance", "scale", "bonus", "if", "text", "effects", "npc"];
-const EFFECT_KEYS = EFFECT_NUM.concat(["merit", "bond", "partner", "child", "trainChild", "losePartner", "items", "forgetPath", "battle", "setFlags", "sect", "leaveSect", "die", "meet", "npc", "next", "audition", "offers", "sectManuals", "cast", "castBond", "tourney", "detox", "learnPath", "status", "cureStatus", "estate", "raid", "raidStep", "learnStrategy"]);
+const EFFECT_KEYS = EFFECT_NUM.concat(["merit", "bond", "partner", "child", "trainChild", "losePartner", "items", "forgetPath", "battle", "setFlags", "sect", "leaveSect", "die", "meet", "meetStatic", "npc", "next", "audition", "offers", "sectManuals", "cast", "castBond", "tourney", "detox", "learnPath", "status", "cureStatus", "estate", "raid", "raidStep", "learnStrategy"]);
 const REL_IDS = people && people.relations ? Object.keys(people.relations) : [];
 const NPC_OPS = ["bond", "talent", "level", "realm", "die", "leave", "rel", "setFlags", "teach", "cultivator", "marry"];
 const SCALE_KEYS = cond.NUM_NAMES;
@@ -230,6 +232,9 @@ function checkEffects(fx, ow) {
       if (m.species !== undefined && !(people.pets || []).some(x => x.id === m.species)) err(ow, "meet.species: unknown pet \"" + m.species + "\"");
       if (m.realm !== undefined && m.realm !== "same" && !Number.isInteger(m.realm)) err(ow, "meet.realm must be \"same\" or a whole number offset");
     }
+  }
+  if (fx.meetStatic !== undefined) {
+    if (typeof fx.meetStatic !== "string" || !characters || !(characters.characters || []).some(c => c.id === fx.meetStatic)) err(ow, "meetStatic: unknown character \"" + fx.meetStatic + "\"");
   }
   if (fx.npc !== undefined) {
     const n = fx.npc;
@@ -451,9 +456,9 @@ else {
     const w = "data/chronicle.json " + t.id;
     if (cids.has(t.id)) err(w, "duplicate id"); cids.add(t.id);
     if (typeof t.text !== "string" || !t.text) err(w, "needs text");
-    if (!["world", "market", "sect", "relations", "life"].includes(t.cat)) err(w, "cat must be world, market, sect, relations or life");
-    (t.text.match(/\{[^}]+\}/g) || []).forEach(m => { const k = m.slice(1, -1); if (!(["ruler", "place", "sect", "othersect", "npc"].includes(k) || (k.startsWith("pool:") && chronicle.pools[k.slice(5)]))) err(w, "unknown placeholder " + m); if (k === "npc" && !(t.when && t.when.rel)) err(w, "{npc} needs when.rel"); });
-    Object.keys(t.when || {}).forEach(k => { if (!["mood", "harvest", "prices", "sect", "rel"].includes(k)) err(w, "unknown when key " + k); });
+    if (!["world", "market", "sect", "relations", "life", "school"].includes(t.cat)) err(w, "cat must be world, market, sect, relations, school or life");
+    (t.text.match(/\{[^}]+\}/g) || []).forEach(m => { const k = m.slice(1, -1); if (!(["ruler", "place", "sect", "othersect", "npc", "peer", "club", "principal", "academy"].includes(k) || (k.startsWith("pool:") && chronicle.pools[k.slice(5)]))) err(w, "unknown placeholder " + m); if (k === "npc" && !(t.when && t.when.rel)) err(w, "{npc} needs when.rel"); });
+    Object.keys(t.when || {}).forEach(k => { if (!["mood", "harvest", "prices", "sect", "rel", "school", "club"].includes(k)) err(w, "unknown when key " + k); });
   });
 }
 
@@ -601,7 +606,7 @@ else {
 /* ---------- validate the karma tree ---------- */
 {
   const w0 = "data/karma.json", BRANCHES = ["trunk", "good", "evil", "neutral"];
-  const START = ["gold", "intelligence", "health", "lifespan", "karma", "heavenly"];
+  const START = ["gold", "intelligence", "luck", "looks", "body", "mind", "health", "lifespan", "karma", "heavenly"];
   if (!karma || !Array.isArray(karma.nodes) || !karma.nodes.length) err(w0, "needs a \"nodes\" array");
   else {
     if (!karma.bands || !(karma.bands.evil < karma.bands.good) || !Number.isFinite(karma.bands.evil)) err(w0, "\"bands\" needs numbers with evil lower than good");
@@ -721,8 +726,23 @@ if (Array.isArray(sects) && Array.isArray(missions)) for (const sc of sects) {
 /* Flags: catch typos like flag:savedStanger. A flag is fine if some effect sets it,
    or it is the automatic "seen_<id>" flag of a one-time event. */
 for (const { flag, where } of flagRefs) {
-  const seenOf = (flag.startsWith("seen_") && seenIds.has(flag.slice(5))) || ["hunted", "married", "declinedOffers"].includes(flag); // these flags are set by the engine
+  const seenOf = (flag.startsWith("seen_") && seenIds.has(flag.slice(5))) || ["hunted", "married", "declinedOffers", "valedictorian", "clubFounder", "imperialScholar", "merchantGuild", "sectPrepGrad"].includes(flag); // these flags are set by the engine
   if (!setFlags.has(flag) && !seenOf) err(where, "flag \"" + flag + "\" is checked but never set by any outcome (typo?)");
+}
+
+if (!school || !Array.isArray(school.clubs) || !Array.isArray(school.tracks) || !Array.isArray(school.lessons)) err("data/school.json", "needs clubs, tracks, and lessons");
+if (!characters || !Array.isArray(characters.categories) || !Array.isArray(characters.characters)) err("data/characters.json", "needs categories and characters arrays");
+else {
+  const chIds = new Set(), pIds = new Set((paths.paths || []).map(x => x.id));
+  characters.characters.forEach((c, idx) => {
+    const cw = "data/characters.json[" + idx + "] (" + (c.id || "?") + ")";
+    if (!c.id || chIds.has(c.id)) err(cw, "unique id required"); chIds.add(c.id);
+    if (!c.name) err(cw, "needs name");
+    if (c.category && !characters.categories.includes(c.category)) err(cw, "unknown category " + c.category);
+    if (c.sect && !sectNames.includes(c.sect)) err(cw, "unknown sect " + c.sect);
+    if (c.realm !== undefined && (c.realm < 0 || c.realm >= realms.length)) err(cw, "realm out of range");
+    (c.methods || []).forEach(m => { if (!pIds.has(m)) err(cw, "unknown manual id " + m); });
+  });
 }
 
 done();
@@ -734,7 +754,7 @@ function done() {
     console.error("\nbundle.js was NOT updated.");
     process.exit(1);
   }
-  const data = { realms, roots, flavor, balance, items, sects, missions, karma, achievements, enemies, people, activities, talents, paths, status, quests, events, dungeons, strategies, chronicle };
+  const data = { realms, roots, flavor, balance, items, sects, missions, karma, achievements, enemies, people, activities, talents, paths, status, quests, events, dungeons, strategies, chronicle, skillfx: skillFx, school, characters };
   const out = "/* AUTO-GENERATED by tools/build.js from the files in data/. Do not edit by hand. */\n" +
     "globalThis.Game = globalThis.Game || {};\nGame.data = " + JSON.stringify(data) + ";\n";
   fs.writeFileSync(path.join(ROOT, "data/bundle.js"), out);

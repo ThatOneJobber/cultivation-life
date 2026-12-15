@@ -29,14 +29,17 @@
   const registerCustom = p => { Object.keys(p.customPaths || {}).forEach(id => { custom[id] = p.customPaths[id]; }); };
   const isMethod = d => d && (d.kind === "method" || d.kind === "common");
   const skill = id => index().skills[id] || null;
-  const ensure = p => { if (!p.customPaths) p.customPaths = {}; if (!Array.isArray(p.paths)) { p.paths = []; if (p.rankV === undefined && !p.tech) p.rankV = 22; } if (!Array.isArray(p.ethos)) p.ethos = []; if (typeof p.pathsEver !== "number") p.pathsEver = p.paths.length; };
+  const ensure = p => { if (!p.customPaths) p.customPaths = {}; if (!Array.isArray(p.paths)) { p.paths = []; if (p.rankV === undefined && !p.tech) p.rankV = 22; } if (!Array.isArray(p.ethos)) p.ethos = []; if (typeof p.pathsEver !== "number") p.pathsEver = p.paths.length; if (!p.gluttony) p.gluttony = { power: 0, intelligence: 0, luck: 0, count: 0 }; if (!Array.isArray(p.tamedBeasts)) p.tamedBeasts = []; if (!p.imperialArmory) p.imperialArmory = { drawn: null }; if (!Array.isArray(p.manualQueue)) p.manualQueue = []; };
   const freshLife = p => { p.rankV = 22; };
   const held = p => { ensure(p); return p.paths; };
   const has = (p, id) => held(p).some(e => e.id === id || e.origin === id);
+  const tierOf = (p, id) => { const e = held(p).find(x => x.id === id || x.origin === id); return e ? e.tier : 0; };
   const count = p => held(p).length;
-  const realCount = p => held(p).length; // every manual counts, a sect's personal manual too
+  const realCount = p => held(p).filter(e => !e.devoured).length; // devoured manuals do not take up the 3-manual cap
   const canTake = p => realCount(p) < cfg().maxPaths && p.pathsEver < cfg().maxPaths;
   const hasMethod = p => count(p) > 0;
+  const isSuppressed = (p, e) => !!(p.prohibitActive && has(p, "prohibition_land") && e && e.id !== "prohibition_land" && e.origin !== "prohibition_land");
+  const isPowerSuppressed = p => !!(p.prohibitActive && has(p, "prohibition_land"));
   const masters = p => held(p).filter(e => e.tier >= cfg().masterRank).length;
   const maxTier = p => held(p).reduce((m, e) => Math.max(m, e.tier), 0);
   const tierName = t => cfg().tierNames[t - 1];
@@ -93,6 +96,31 @@
   }
 
   /* ---------- modifiers and battle skills ---------- */
+  const ARMORY = [
+    { id: "halberd", name: "Imperial Dragon Halberd", rank: 1, mods: { power: 16 }, fx: ["pierce"], desc: "Heavy halberd drawn from spatial storage (+16 power, pierces guard)." },
+    { id: "spear", name: "Sky-Cleaving Spear", rank: 1, mods: { power: 14, luck: 2 }, fx: ["keen"], desc: "Swift imperial spear (+14 power, +2 luck, high crit)." },
+    { id: "aegis", name: "Bronze Mandate Shield", rank: 1, mods: { guard: 0.1 }, fx: ["stoneskin"], desc: "Dynastic bronze shield (+10% guard)." },
+    { id: "scroll", name: "Nine-Seal Spell Scroll", rank: 3, mods: { intelligence: 6, qiMult: 0.06 }, fx: ["silence"], desc: "Spatial spell scroll (+6 intelligence, +6% qi)." },
+    { id: "decree", name: "Sovereign's Decree Blade", rank: 3, mods: { power: 24 }, fx: ["sunder"], desc: "An emperor's broadsword (+24 power, shatters guard)." },
+    { id: "bow", name: "Dynastic Lightning Bow", rank: 5, mods: { power: 30, luck: 3 }, fx: ["flurry"], desc: "Multi-bolt spatial bow (+30 power, +3 luck)." },
+    { id: "splitter", name: "Emperor's Star-Splitter", rank: 7, mods: { power: 42, intelligence: 4 }, fx: ["pierce", "execute"], desc: "Peerless imperial relic (+42 power, +4 intelligence)." }
+  ];
+  const armoryUnlocked = p => { const r = tierOf(p, "imperial_hegemony"); return r ? ARMORY.filter(a => r >= a.rank) : []; };
+  const drawnArmory = p => {
+    if (!has(p, "imperial_hegemony") || isPowerSuppressed(p)) return null;
+    ensure(p);
+    const list = armoryUnlocked(p);
+    if (!list.length) return null;
+    return list.find(a => a.id === p.imperialArmory.drawn) || list[0];
+  };
+  function drawArmory(p, id) {
+    const item = armoryUnlocked(p).find(a => a.id === id);
+    if (!item) return false;
+    ensure(p);
+    p.imperialArmory.drawn = item.id;
+    return true;
+  }
+
   // Every manual deepens through nine ranks; a manual tied to an element is stronger for a matching root.
   function tierMult(p, e, d) {
     let m = cfg().tierMult[e.tier - 1];
@@ -102,11 +130,21 @@
   function mod(p, key) {
     let sum = 0;
     held(p).forEach(e => {
+      if (isSuppressed(p, e)) return;
       const d = def(e.id);
       if (!d) return;
       if (d.mods && d.mods[key]) sum += d.mods[key] * tierMult(p, e, d);
       e.picks.forEach(sid => { const s = skill(sid); if (s && s.mods && s.mods[key]) sum += s.mods[key]; });
     });
+    if (!isPowerSuppressed(p)) {
+      if (has(p, "power_of_gluttony") && p.gluttony && p.gluttony[key]) sum += p.gluttony[key];
+      const arm = drawnArmory(p);
+      if (arm && arm.mods && arm.mods[key]) sum += arm.mods[key];
+      if (has(p, "beast_tamer") && p.tamedBeasts && p.tamedBeasts.length) {
+        if (key === "power") sum += p.tamedBeasts.reduce((s, b) => s + 2 + b.realm * 2, 0);
+        if (key === "luck") sum += Math.min(8, p.tamedBeasts.length);
+      }
+    }
     return sum;
   }
 
@@ -114,6 +152,7 @@
   function battleDefs(p) {
     const out = [];
     held(p).forEach(e => {
+      if (isSuppressed(p, e)) return;
       const d = def(e.id);
       if (isMethod(d) && d.type) out.push({ def: d, scale: tierMult(p, e, d) });
       e.picks.forEach(sid => { const s = skill(sid); if (s && s.type) out.push({ def: { id: s.id, name: s.name, type: s.type, sub: s.sub, fx: s.fx, rank: s.tier, grade: Math.min(6, (d ? d.grade : 2) + Math.floor(s.tier / 5)), mods: s.mods }, scale: cfg().tierMult[e.tier - 1] * 0.7 + 0.3 }); });
@@ -173,7 +212,7 @@
     const to = def(d.evolve.to);
     G.state.addLog("Something stirs in your " + d.name + ". It has evolved: the " + to.name + "!", "good", "Your chosen skills awakened a hidden form of the path.");
     e.id = to.id;
-    p.stats.health = Math.min(100, p.stats.health + 10);
+    p.stats.health = G.stats.clampStat(p, "health", p.stats.health + 10 * G.stats.hpScale(p));
     p.lifespan += 8;
     p.highestPath = Math.max(p.highestPath || 0, to.grade);
     refreshEthos(p);
@@ -193,16 +232,18 @@
   // Chance of surviving the tribulation for a tier.
   function trialChance(p, tier) {
     const c = cfg().trial, V = G.cond.value;
-    return U.clamp(c.base - c.perTier * (tier - 1) + V(p, "intelligence") * c.intelligence + V(p, "luck") * c.luck + V(p, "health") * c.health + G.items.mod(p, "safety"), 0.12, 0.97);
+    const statBonus = Math.min(0.42, V(p, "intelligence") * c.intelligence + V(p, "luck") * c.luck + V(p, "mind") * 0.0006 + V(p, "steel") * 0.0006);
+    return U.clamp(c.base - c.perTier * (tier - 1) + statBonus + V(p, "health") * c.health + G.items.mod(p, "safety"), 0.12, 0.97);
   }
 
   function tribulation(p, e, rank) {
     const tier = trialAt(rank) + 1, d = def(e.id), c = cfg().trial;
     if (U.chance(trialChance(p, tier))) return true;
-    const hp = U.rand(c.failHealth[Math.min(tier - 2, c.failHealth.length - 1)] - 4, c.failHealth[Math.min(tier - 2, c.failHealth.length - 1)] + 6);
+    const baseHp = U.rand(c.failHealth[Math.min(tier - 2, c.failHealth.length - 1)] - 4, c.failHealth[Math.min(tier - 2, c.failHealth.length - 1)] + 6);
+    const hp = Math.max(1, Math.round(baseHp * G.stats.hpScale(p)));
     p.stats.health = p.stats.health - hp;
     e.years = Math.max(0, e.years - c.failYears);
-    G.state.addLog("The " + d.trial.name + " breaks over you. " + d.trial.text + " You fail to pass it.", "bad", "Health -" + hp + ", set back " + c.failYears + " years");
+    G.state.addLog("The " + d.trial.name + " breaks over you. " + d.trial.text + " You fail to pass it.", "bad", "Hearts -" + G.stats.fmt(hp) + ", set back " + c.failYears + " years");
     if (p.stats.health <= 0) p.deathCause = "Killed by the " + d.trial.name;
     else if (U.chance(0.35)) G.status.add(p, tier >= 4 ? "heart_demon" : "qi_deviation");
     return false;
@@ -227,8 +268,11 @@
           if (opts) e.pending.push(next);
         }
       }
-      if (d.karma && p.age % 2 === 0) p.stats.karma = U.clamp(p.stats.karma + d.karma, 0, 100);
+      if (d.karma && p.age % 2 === 0) p.stats.karma = G.stats.clampStat(p, "karma", p.stats.karma + d.karma);
+      if (d.ethos === "ruthless" && p.age % 3 === 0) p.stats.ruthlessness = G.stats.clampStat(p, "ruthlessness", p.stats.ruthlessness + 1.5);
+      else if (d.ethos === "subtle" && p.age % 3 === 0) p.stats.river = G.stats.clampStat(p, "river", p.stats.river + 1.5);
     });
+    if (held(p).length && p.stats) p.stats.proficiency = G.stats.clampStat(p, "proficiency", p.stats.proficiency + 0.6 + (p.meditated ? 0.6 : 0));
   }
 
   /* ---------- hybrids ---------- */
@@ -257,9 +301,9 @@
       refreshEthos(p);
     } else {
       [opt.a, opt.b].forEach(e => { e.years = Math.round(e.years * 0.8); });
-      const hp = U.rand(15, 28);
+      const hp = Math.max(1, Math.round(U.rand(15, 28) * G.stats.hpScale(p)));
       p.stats.health -= hp;
-      G.state.addLog("The two manuals fight inside you and refuse to merge.", "bad", "Health -" + hp + ", lost some practice");
+      G.state.addLog("The two manuals fight inside you and refuse to merge.", "bad", "Hearts -" + G.stats.fmt(hp) + ", lost some practice");
       if (p.stats.health <= 0) p.deathCause = "Torn apart merging two cultivation manuals";
     }
     return true;
@@ -273,7 +317,7 @@
     const d = def(id);
     if (!d || !d.chosen) return true;
     if (!G.cond.testAll(p, d.chosen.if)) return false;
-    return U.random() < d.chosen.chance + G.cond.value(p, "luck") * 0.0025;
+    return U.random() < d.chosen.chance + Math.min(0.35, G.cond.value(p, "luck") * 0.002);
   }
 
   // The common method a sect elder writes for an outer disciple: unique to this character, never counted in your limit.
@@ -314,7 +358,33 @@
     const o = (p.manualOffer || [])[i];
     if (!o || !canTake(p)) return null;
     if (o.custom) return adoptCommon(p, o.custom);
-    return learn(p, o.id) ? def(o.id) : null;
+    const ok = learn(p, o.id);
+    if (ok && o.secret) p.flags.secret = p.age;
+    if (ok && o.born) p.bornArt = true;
+    return ok ? def(o.id) : null;
+  }
+
+  // Queue a manual offer so the player always chooses whether to accept or refuse before taking a permanent slot.
+  function queueOffer(p, id, source, meta) {
+    ensure(p);
+    const d = def(id);
+    if (!d || whyNot(p, id)) return false;
+    if (p.manualQueue.some(o => o.id === id) || (p.manualOffer && p.manualOffer.some(o => o.id === id))) return false;
+    p.manualQueue.push(Object.assign({ id, source: source || "A cultivation manual is offered to you." }, meta || {}));
+    return true;
+  }
+
+  function nextOffer(p) {
+    ensure(p);
+    if (!p.alive || p.pending || p.battle || p.raid || !p.manualQueue.length) return false;
+    while (p.manualQueue.length) {
+      const o = p.manualQueue.shift();
+      if (o.id && whyNot(p, o.id)) continue;
+      p.manualOffer = [o];
+      p.pending = "__manuals__";
+      return true;
+    }
+    return false;
   }
 
   // A cultivator NPC's method: a random learnable one fit for their realm.
@@ -326,5 +396,92 @@
   const price = d => d.price || 0;
   const methods = () => all().filter(d => d.kind === "method");
 
-  G.paths = { canTake, migrate, settle, registerCustom, makeCommon, designCommon, sectOffers, takeOffer, npcMethods, chosenBy, gradeName, typeName, isMethod, hasMethod, masters, realCount, price, methods, tierMult, all, def, skill, ensure, held, has, count, maxTier, tierName, ethosOf, ethos, options, whyNot, learn, randomPath, mod, battleDefs, picksNeeded, pickedAt, pick, autoPick, yearly, trialChance, nextTrial, trialAt, mergeOptions, mergeChance, merge };
+  /* ---------- special manual mechanics ---------- */
+  // Power of Gluttony: devour a slain enemy's manual (even beyond the 3-manual cap) and part of their stats.
+  function devour(p, foeDef, foeRealm) {
+    ensure(p);
+    if (!has(p, "power_of_gluttony") || isPowerSuppressed(p)) return null;
+    const rank = tierOf(p, "power_of_gluttony");
+    const gainPow = Math.max(1, Math.round((1 + foeRealm * 0.8) * (0.8 + rank * 0.1)));
+    const gainInt = foeRealm >= 2 ? 1 : 0;
+    const gainLuck = foeRealm >= 4 ? 1 : 0;
+    p.gluttony.power = Math.min(240, (p.gluttony.power || 0) + gainPow);
+    p.gluttony.intelligence = Math.min(80, (p.gluttony.intelligence || 0) + gainInt);
+    p.gluttony.luck = Math.min(60, (p.gluttony.luck || 0) + gainLuck);
+    p.gluttony.count = (p.gluttony.count || 0) + 1;
+    p.stats.body = G.stats.clampStat(p, "body", (p.stats.body || 40) + 1.5 + foeRealm * 0.6);
+    p.stats.ruthlessness = G.stats.clampStat(p, "ruthlessness", (p.stats.ruthlessness || 25) + 4);
+    let ateManual = null;
+    const methods = (foeDef && foeDef.methods) || [];
+    const cand = methods.filter(id => def(id) && !has(p, id));
+    if (cand.length) {
+      const mid = U.pick(cand);
+      const entry = { id: mid, origin: mid, years: 0, tier: 1, picks: [], pending: [], devoured: true };
+      p.paths.push(entry);
+      settle(p, entry);
+      ateManual = def(mid).name;
+    }
+    const parts = ["Power +" + gainPow];
+    if (gainInt) parts.push("Intelligence +" + gainInt);
+    if (gainLuck) parts.push("Luck +" + gainLuck);
+    if (ateManual) parts.push("Devoured manual: " + ateManual);
+    G.state.addLog("The Power of Gluttony swallows the fallen foe's essence.", "good", parts.join(", "));
+    return { gainPow, gainInt, gainLuck, ateManual };
+  }
+
+  function toggleProhibit(p) {
+    if (!has(p, "prohibition_land")) return false;
+    p.prohibitActive = !p.prohibitActive;
+    G.state.addLog(p.prohibitActive ? "You invoke Prohibition Land: every other cultivation manual falls silent inside your domain." : "You lift Prohibition Land. Your other manuals stir once more.", "event");
+    return true;
+  }
+
+  function prohibitPurge(p) {
+    ensure(p);
+    if (tierOf(p, "prohibition_land") < 9) return false;
+    const hadDevoured = p.paths.some(e => e.devoured);
+    p.paths = p.paths.filter(e => !e.devoured);
+    p.gluttony = { power: 0, intelligence: 0, luck: 0, count: 0 };
+    p.prohibitActive = true;
+    G.state.addLog("Final Stage — Absolute Prohibition! All devoured manuals and stolen stats are wiped away, leaving only raw body and intellect." + (hadDevoured ? "" : " (All foreign manual powers stripped.)"), "event");
+    return true;
+  }
+
+  const maxBeasts = p => (has(p, "beast_tamer") ? 2 + tierOf(p, "beast_tamer") : 0);
+  function canContractBeast(p, foeDef, foeRealm) {
+    ensure(p);
+    if (!has(p, "beast_tamer") || isPowerSuppressed(p)) return { ok: false, reason: "" };
+    if (!foeDef || foeDef.kind === "human") return { ok: false, reason: "" };
+    if (p.tamedBeasts.length >= maxBeasts(p)) return { ok: false, reason: "Your beast contract limit (" + maxBeasts(p) + ") is full." };
+    const myPow = G.items.mod(p, "power") + p.realm * 10;
+    const foePow = (foeDef.power || 0) + foeRealm * 10;
+    if (myPow > foePow) return { ok: true, reason: "It submits to your superior power." };
+    if (G.talents.has(p, "beast_whisperer") || G.talents.has(p, "dragon_blood")) return { ok: true, reason: "Your inborn bloodline and talent intrigue the beast." };
+    if (G.cond.value(p, "luck") >= 65 || tierOf(p, "beast_tamer") >= 4) return { ok: true, reason: "The monster recognizes a true Beast Tamer." };
+    return { ok: false, reason: foeDef.name + " refuses to submit to someone weaker." };
+  }
+  function contractBeast(p, foeDef, foeRealm) {
+    ensure(p);
+    const b = {
+      id: foeDef.id,
+      name: foeDef.name,
+      kind: foeDef.kind,
+      realm: foeRealm,
+      power: foeDef.power || 0,
+      hp: foeDef.hp || 1,
+      dmg: foeDef.dmg || 1,
+      moves: (foeDef.moves || []).slice(0, 2),
+      methods: (foeDef.methods || []).slice(0, 1)
+    };
+    p.tamedBeasts.push(b);
+    G.state.addLog("You bind " + b.name + " (" + G.data.realms[foeRealm].name + ") with Beast Tamer and bring it into the overworld as your soldier!", "good");
+    return b;
+  }
+  function releaseBeast(p, idx) {
+    ensure(p);
+    const removed = p.tamedBeasts.splice(idx, 1)[0];
+    if (removed) G.state.addLog("You release " + removed.name + " from its beast contract.", "dim");
+  }
+
+  G.paths = { canTake, migrate, settle, registerCustom, makeCommon, designCommon, sectOffers, takeOffer, queueOffer, nextOffer, npcMethods, chosenBy, gradeName, typeName, isMethod, hasMethod, masters, realCount, price, methods, tierMult, all, def, skill, ensure, held, has, tierOf, count, maxTier, tierName, ethosOf, ethos, options, whyNot, learn, randomPath, mod, battleDefs, picksNeeded, pickedAt, pick, autoPick, yearly, trialChance, nextTrial, trialAt, mergeOptions, mergeChance, merge, isSuppressed, isPowerSuppressed, devour, toggleProhibit, prohibitPurge, ARMORY, armoryUnlocked, drawnArmory, drawArmory, maxBeasts, canContractBeast, contractBeast, releaseBeast };
 })();

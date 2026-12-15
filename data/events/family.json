@@ -503,5 +503,222 @@
     ]
    }
   ]
+ },
+ {
+  "id": "cheating_temptation",
+  "text": "Late at night over plum wine, {name} leans close enough for you to feel the warmth of their breath and asks whether your marriage truly fills your heart.",
+  "minAge": 18,
+  "weight": 2.5,
+  "with": {
+   "rel": "friend",
+   "if": [
+    "npcAge>=18",
+    "npcBond>=45"
+   ]
+  },
+  "if": [
+   "partner"
+  ],
+  "choices": [
+   {
+    "label": "Give in to the night",
+    "outcomes": [
+     {
+      "text": "The candle goes out. By dawn you slip back to your own courtyard with guilt and stolen warmth.",
+      "effects": {
+       "luck": 2,
+       "karma": -4,
+       "bond": -16,
+       "setFlags": [
+        "cheated"
+       ],
+       "npc": {
+        "bond": 14
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Step back and remember your vows",
+    "outcomes": [
+     {
+      "text": "You set down your cup and leave before anything can happen. Your heart is steadier for it.",
+      "effects": {
+       "karma": 2,
+       "bond": 6,
+       "npc": {
+        "bond": -4
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cheating_caught",
+  "text": "Your partner sets an unfamiliar jade hairpin and a perfumed ribbon on the table between you. Their voice is dangerously quiet: \"Who else?\"",
+  "minAge": 18,
+  "weight": 7,
+  "once": true,
+  "if": [
+   "partner",
+   "flag:cheated"
+  ],
+  "choices": [
+   {
+    "label": "Confess everything and beg forgiveness",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "bond": 0.004
+      },
+      "text": "Tears fall, bitter words fly, and yet they choose not to shatter your home—for now.",
+      "effects": {
+       "bond": -28,
+       "karma": 1
+      }
+     },
+     {
+      "text": "They pack before morning and walk out without looking back.",
+      "effects": {
+       "losePartner": true,
+       "karma": -2,
+       "luck": -3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Lie smoothly and deny it",
+    "outcomes": [
+     {
+      "chance": 0.35,
+      "scale": {
+       "intelligence": 0.004,
+       "luck": 0.003
+      },
+      "text": "You spin an explanation cool enough to pass, though suspicion lingers in their eyes.",
+      "effects": {
+       "bond": -12,
+       "karma": -3
+      }
+     },
+     {
+      "text": "Your lie crumbles under a second question. They throw the ribbon in your face and leave.",
+      "effects": {
+       "losePartner": true,
+       "karma": -5,
+       "luck": -4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Admit you want freedom and end the marriage",
+    "outcomes": [
+     {
+      "text": "You part in cold silence. The courtyard feels twice as large by evening.",
+      "effects": {
+       "losePartner": true,
+       "karma": -3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "partner_unfaithful",
+  "text": "Returning early from the market, you catch your partner whispering intimately at the garden gate with a stranger who hurries away.",
+  "minAge": 20,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "partner",
+   "bond<=48"
+  ],
+  "choices": [
+   {
+    "label": "Confront them and talk it through",
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "text": "Shaken and ashamed, your partner breaks off the secret tie and swears to mend what broke.",
+      "effects": {
+       "bond": 10,
+       "karma": 2
+      }
+     },
+     {
+      "text": "The argument turns ugly. Nothing between you feels the same afterward.",
+      "effects": {
+       "bond": -20
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sever the marriage on the spot",
+    "outcomes": [
+     {
+      "text": "You burn the marriage slip before their eyes and turn back to the solitary dao.",
+      "effects": {
+       "losePartner": true,
+       "qi": {
+        "base": 20,
+        "perRealm": 15
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "double_dao_offer",
+  "text": "A charismatic rogue cultivator corners you in a secluded pavilion and proposes a secret night of dual cultivation to crack your bottleneck—no word to your dao companion.",
+  "minAge": 22,
+  "minRealm": 2,
+  "weight": 2,
+  "if": [
+   "partner:cultivator"
+  ],
+  "choices": [
+   {
+    "label": "Accept the forbidden dual cultivation",
+    "outcomes": [
+     {
+      "text": "Your qi surges recklessly as two foreign paths collide in the dark.",
+      "effects": {
+       "qi": {
+        "base": 70,
+        "perRealm": 55
+       },
+       "karma": -5,
+       "bond": -22,
+       "setFlags": [
+        "cheated"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Refuse and return to your partner",
+    "outcomes": [
+     {
+      "text": "You walk out into the night air. Loyalty settles your dao heart.",
+      "effects": {
+       "karma": 2,
+       "bond": 8,
+       "intelligence": 1
+      }
+     }
+    ]
+   }
+  ]
  }
 ]

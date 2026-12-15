@@ -28,9 +28,10 @@
   "id": "clarity_pill",
   "name": "Clarity Pill",
   "type": "consumable",
-  "desc": "Permanently gain 4 intelligence. Adds pill toxin (8).",
+  "desc": "Permanently gain 8 intelligence and 6 mind endurance. Adds pill toxin (8).",
   "use": {
-   "intelligence": 4
+   "intelligence": 8,
+   "mind": 6
   },
   "tox": 8
  },
@@ -99,10 +100,12 @@
   "name": "Jade Silk Robe",
   "type": "equipment",
   "slot": "armor",
-  "desc": "Reduces damage by 20% and restores 1 extra health a year.",
+  "desc": "Reduces damage by 20%, +8 looks, +6 charisma, +1 regen.",
   "mods": {
    "guard": 0.2,
-   "regen": 1
+   "regen": 1,
+   "looks": 8,
+   "charisma": 6
   }
  },
  {
@@ -110,9 +113,9 @@
   "name": "Lucky Charm",
   "type": "equipment",
   "slot": "talisman",
-  "desc": "+8 luck.",
+  "desc": "+12 luck.",
   "mods": {
-   "luck": 8
+   "luck": 12
   },
   "price": 70
  },
@@ -131,9 +134,10 @@
   "name": "Sage's Jade",
   "type": "equipment",
   "slot": "talisman",
-  "desc": "+8 intelligence and +5% breakthrough chance.",
+  "desc": "+14 intelligence, +10 mind endurance, +5% breakthrough chance.",
   "mods": {
-   "intelligence": 8,
+   "intelligence": 14,
+   "mind": 10,
    "breakBonus": 0.05
   },
   "set": "sage"
@@ -178,10 +182,12 @@
   "name": "Heavenpiercer",
   "type": "equipment",
   "slot": "weapon",
-  "desc": "+60 power and +3 luck. A legend among blades.",
+  "desc": "+60 power, +12 luck, +15 proficiency, +12 influence. A legend among blades.",
   "mods": {
    "power": 60,
-   "luck": 3
+   "luck": 12,
+   "proficiency": 15,
+   "influence": 12
   }
  },
  {
@@ -201,10 +207,11 @@
   "name": "Dragonscale Armor",
   "type": "equipment",
   "slot": "armor",
-  "desc": "Reduces damage by 30% and restores 2 extra health a year.",
+  "desc": "Reduces damage by 30%, +14 body endurance, and +2 regen.",
   "mods": {
    "guard": 0.3,
-   "regen": 2
+   "regen": 2,
+   "body": 14
   },
   "price": 900,
   "minRealm": 3,
@@ -215,11 +222,14 @@
   "name": "Starfall Vestments",
   "type": "equipment",
   "slot": "armor",
-  "desc": "Reduces damage by 40%, restores 3 extra health a year and slows aging of the body.",
+  "desc": "Reduces damage by 40%, +18 looks, +18 charisma, +20 body, +3 regen, slows aging.",
   "mods": {
    "guard": 0.4,
    "regen": 3,
-   "vitality": 0.2
+   "vitality": 0.2,
+   "looks": 18,
+   "charisma": 18,
+   "body": 20
   }
  },
  {
@@ -297,10 +307,12 @@
   "name": "Dao Heart Ring",
   "type": "equipment",
   "slot": "ring",
-  "desc": "+20% qi from meditating and +5% breakthrough chance.",
+  "desc": "+20% qi from meditating, +12 mind, +12 river, +5% breakthrough chance.",
   "mods": {
    "meditation": 0.2,
-   "breakBonus": 0.05
+   "breakBonus": 0.05,
+   "mind": 12,
+   "river": 12
   }
  },
  {

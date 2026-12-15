@@ -132,8 +132,8 @@ Two kinds. Items with a `price` are sold in the market, and the rest can only be
   "desc": "+6 power in fights.", "mods": { "power": 6 }, "price": 80 }
 ```
 
-- **Consumables** can have `use` (effects applied when the player taps Use; same numbers as event effects, limited to health, intelligence, luck, karma, qi and lifespan) or `onBreakthrough` (a bonus chance, used up automatically on a breakthrough attempt). A consumable with neither, like the Antidote, is only used by events through `"item:..."` choices.
-- **Equipment** goes in the `weapon`, `armor`, `talisman` or `ring` slot and gives `mods`: `power` (fight chance), `guard` (fraction of damage ignored, capped at 0.6), `regen` (extra health per year), `qiMult` (extra fraction of qi), `breakBonus` (breakthrough chance), `luck`, `intelligence`.
+- **Consumables** can have `use` (effects applied when the player taps Use; same numbers as event effects, supporting `health`, `hearts`, `intelligence`, `luck`, `karma`, `looks`, `social`, `charisma`, `ruthlessness`, `detachment`, `influence`, `proficiency`, `river`, `steel`, `body`, `mind`, `qi`, `lifespan` and `detox`) or `onBreakthrough` (a bonus chance, used up automatically on a breakthrough attempt). A consumable with neither, like the Antidote, is only used by events through `"item:..."` choices.
+- **Equipment** goes in the `weapon`, `armor`, `helm`, `boots`, `talisman` or `ring` slot and gives `mods`: `power`, `guard` (max 0.6), `regen`, `qiMult`, `breakBonus`, `luck`, `intelligence`, `meditation`, `safety`, `vitality`, `looks`, `body`, `mind`, `charisma`, `social`, `river`, `steel`, `ruthlessness`, `influence`, `proficiency`.
 - `minRealm` (optional) is the realm index needed to buy a market item. Items without a `price` are only found in events, which is how to make rare treasure.
 - Write a clear `desc`. It is what the player reads.
 
@@ -273,7 +273,7 @@ Everything a character cultivates is a manual in `data/paths.json`. Kinds: `meth
 
 ### Skills
 
-`data/skills.json` maps a manual id to its skills: `{ "id": "sword_king_r3a", "name": "...", "tier": 3, "type": "attack", "sub": "blade", "fx": ["keen", "bleed"], "mods": { "power": 2.1 } }`. Every rank needs at least three. `type` decides the core action (attack, defense, vitality, support, cultivation), `sub` tunes it (blade crits, fist stuns, evasion dodges, barrier shields and so on), and `fx` lists riders from `data/skillfx.json`. The numbers of each rider are in `js/battle.js` (the `R` table) and grow with rank and grade. `evolve.needs` lists skill ids that secretly evolve a great manual.
+`data/skills.json` maps a manual id to its skills: `{ "id": "sword_king_r3a", "name": "...", "tier": 3, "type": "attack", "sub": "blade", "fx": ["keen", "bleed"], "mods": { "power": 2.1 } }`. Every rank needs at least three. `type` decides the core action (attack, defense, vitality, support, cultivation), `sub` tunes it (blade crits, fist stuns, evasion dodges, barrier shields and so on), and `fx` lists riders from `data/skillfx.json` (including `summon`, `summon_hero`, `prohibit`, `illusion`, and `armory`). The numbers of each rider are in `js/battle.js` (the `R` table) and grow with rank and grade. `evolve.needs` lists skill ids that secretly evolve a great manual.
 
 `node tools/gen-skills.js` regenerates the whole file; run it only if you want to throw away hand edits. To add a new effect: add it to `data/skillfx.json`, then to the `R` table in `js/battle.js`, then handle its status in `strike`, `afterHit`, `applySupport` or `tick`.
 
@@ -321,3 +321,18 @@ The game currently ships no audio or image files: sounds and music are generated
 - `data/dungeons.json`: each dungeon has `floors` [min, max], `enemy` {kind, maxRealm}, a `boss` list of enemy ids, flavour `text` for fight/trap/treasure/shrine, `gold`, loot `items`, `clear` effects and an optional `status`. Set `"world": true` for a gate world. Start one from any outcome with the effect `"raid": "random" | "gate" | "<dungeon id>"`.
 - `data/strategies.json`: `mods` (dmg, guard, crit, regen, heal, foeDmg, foeEn, flee, dodge), optional `when` (turnMax, turnMin, hpBelow, foeStronger, foeHpBelow) and `learn` requirements. Teach one with the effect `"learnStrategy": "random" | "<id>"`.
 - Equipment sets: give an item `"set": "<id>"` and define the set in `balance.json` under `equipment.sets`.
+
+## Static characters (`data/characters.json`)
+
+Fixed, recurring characters across `sect`, `cult`, `imperial`, `hegemony`, `academy`, `world`, and `event` categories live in `data/characters.json` under `"characters": [...]`:
+- Required: `"id"`, `"name"`.
+- Optional: `"title"`, `"gender"`, `"category"`, `"faction"`, `"sectRank"` (`0..6`), `"age"`, `"lifespan"`, `"realm"` (`0..11`), `"substage"`, `"methods"` (manual IDs from `data/paths.json`), `"talents"`, `"status"`, `"stats"` (numeric DWS overrides), `"trait"`, `"rel"`, `"bond"`, `"public"` (`true` to appear in Notable World Figures before being met), `"immutable"` (`true` by default), `"bio"`.
+- Events can introduce a static character with `"effects": { "meetStatic": "<character_id>" }`, and matching `"sect"` / `"cult"` entries automatically anchor into their faction's sect roster.
+
+## Battle replays (`js/battle.js`, `js/scene.js`, `js/sprites.js`)
+
+- `js/battle.js` remains **strictly DOM-free** and records each finished fight deterministically onto `b.replay` **without calling any random function** (so simulation outputs stay bit-for-bit identical).
+- Log entries store optional `{ report, replay, seen }`. Only the 5 most recent battle entries retain `replay` (`pruneReplays` in `js/state.js`), keeping `localStorage` compact; `normalize()` sets `seen = true` on load so old saves or reloaded games never auto-pop overlays.
+- `replay` shape: `{ v: 1, ctx: { raid, world, sect, kind, id }, me: { name, realm, align, atk, hp, max, en, enMax }, foe: { name, id, kind, realm, methods, boss, atk, atkDelta, hp, max, en, enMax }, beasts: [...], res: "win"|"lose"|"flee", ev: [...] }`.
+- `ev` (capped at `80` frames while preserving `"end"`) uses compact keys: `{ k, t, w, mH, mM, mE, mA, mX, fH, fM, fE, fA, fX, s?, fx?, n?, c?, b?, d?, mS? }` where `k` is one of `atk | dodge | block | heal | shield | dot | status | summon | prohibit | illusion | revive | flee | end` and `mX`/`fX` are `[id, num, isDebuff]` tuples for status icon strips.
+- `js/sprites.js` and `js/scene.js` are UI-only (`document`/`<canvas>`): **never** load them in Node/VM tools (`tools/build.js`, `tools/simulate.js`, `tools/battle-sim.js`).

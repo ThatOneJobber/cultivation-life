@@ -37,7 +37,7 @@
   }
 
   // Plain-language text for a goal condition such as "paths>=2".
-  const NAMES = { paths: "Follow {n} manual(s) or path(s)", friends: "Have {n} friend(s)", mentors: "Have a mentor", pets: "Have a pet", children: "Have {n} child(ren)", gold: "Hold {n} gold", intelligence: "Intelligence {n}", luck: "Luck {n}", karma: "Karma {n}", health: "Health {n}", lifespan: "Lifespan {n}", age: "Reach age {n}", masters: "Master a manual or path", rank: "Reach sect rank {n}", wins: "Win {n} battles" };
+  const NAMES = { paths: "Follow {n} manual(s) or path(s)", friends: "Have {n} friend(s)", mentors: "Have a mentor", pets: "Have a pet", children: "Have {n} child(ren)", gold: "Hold {n} gold", intelligence: "Intelligence {n}", luck: "Luck {n}", karma: "Karma {n}", health: "Health {n}%", hearts: "Hearts {n}", looks: "Looks {n}", social: "Social {n}", charisma: "Charisma {n}", ruthlessness: "Ruthlessness {n}", wealth: "Wealth {n}", influence: "Influence {n}", proficiency: "Proficiency {n}", river: "River {n}", steel: "Steel {n}", body: "Body Endurance {n}", mind: "Mind Endurance {n}", constitution: "Constitution {n}", lifespan: "Lifespan {n}", age: "Reach age {n}", masters: "Master a manual or path", rank: "Reach sect rank {n}", wins: "Win {n} battles" };
   function describe(expr) {
     const e = G.cond.parse(expr);
     if (!e) return expr;

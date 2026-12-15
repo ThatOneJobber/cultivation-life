@@ -93,11 +93,21 @@
   "id": "true_immortal",
   "cat": "Cultivation",
   "name": "True Immortal",
-  "desc": "Reach the highest realm of all.",
+  "desc": "Reach the True Immortal realm.",
   "if": [
    "highest>=10"
   ],
   "reward": 80
+ },
+ {
+  "id": "body_restoration",
+  "cat": "Cultivation",
+  "name": "Youth Reclaimed",
+  "desc": "Ascend to the Body Restoration realm, shedding your years to grow stronger than ever.",
+  "if": [
+   "highest>=11"
+  ],
+  "reward": 120
  },
  {
   "id": "prodigy",
@@ -694,5 +704,35 @@
    "flag:married"
   ],
   "reward": 5
+ },
+ {
+  "id": "valedictorian",
+  "cat": "Deeds",
+  "name": "Top of the Hall",
+  "desc": "Graduate from the academy as Valedictorian (Grade S).",
+  "if": [
+   "flag:valedictorian"
+  ],
+  "reward": 10
+ },
+ {
+  "id": "club_founder",
+  "cat": "Deeds",
+  "name": "Club President",
+  "desc": "Found your own school club.",
+  "if": [
+   "flag:clubFounder"
+  ],
+  "reward": 8
+ },
+ {
+  "id": "imperial_laureate",
+  "cat": "Deeds",
+  "name": "Imperial Scholar",
+  "desc": "Pass the Imperial Examinations at age 18.",
+  "if": [
+   "flag:imperialScholar"
+  ],
+  "reward": 15
  }
 ]

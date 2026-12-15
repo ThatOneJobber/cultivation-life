@@ -31,7 +31,7 @@ const meditateRate = medArg ? parseFloat(medArg.slice(11)) : 1; // share of year
 
 const ctx = vm.createContext({ console, Math });
 vm.runInContext("globalThis.Game = {}", ctx);
-for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/sects.js", "js/family.js", "js/people.js", "js/chronicle.js", "js/activities.js", "js/talents.js", "js/paths.js", "js/status.js", "js/strategies.js", "js/raids.js", "js/quests.js", "js/tournament.js", "js/karma.js", "js/achievements.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"]) {
+for (const f of ["data/bundle.js", "js/util.js", "js/items.js", "js/sects.js", "js/family.js", "js/characters.js", "js/people.js", "js/chronicle.js", "js/activities.js", "js/talents.js", "js/paths.js", "js/status.js", "js/strategies.js", "js/raids.js", "js/quests.js", "js/tournament.js", "js/school.js", "js/karma.js", "js/achievements.js", "js/stats.js", "js/conditions.js", "js/state.js", "js/engine.js", "js/battle.js"]) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 }
 const G = ctx.Game, X = ctx.Game.sects, S = G.state, E = G.engine, C = G.cond, U = G.util, D = G.data, I = G.items;
@@ -71,7 +71,7 @@ function manageItems(p) {
     const score = x => Object.values(x.mods).reduce((s, v) => s + (v < 1 ? v * 100 : v), 0);
     if (cur && score(d) > score(cur)) E.equipItem(d.id);
   }
-  if (p.stats.health < 40 && I.count(p, "healing_pill")) E.useItem("healing_pill");
+  if (G.stats.hpPct(p) < 40 && I.count(p, "healing_pill")) E.useItem("healing_pill");
   if (I.count(p, "qi_pill") && p.qi < 30) E.useItem("qi_pill");
   if (I.count(p, "clarity_pill")) E.useItem("clarity_pill");
   if (I.count(p, "longevity_pill") && p.age > p.lifespan * 0.7) E.useItem("longevity_pill");
@@ -123,7 +123,9 @@ for (let l = 0; l < lives; l++) {
     if (p.battle) { battleStats.n++; G.battle.auto(p); }
     else if (p.pending === G.tournament.PENDING) { offerStats.n++; if (U.chance(0.6)) { offerStats.signed++; E.acceptOffer(U.rand(0, p.offers.length - 1)); } else E.declineOffers(); }
     else if (p.pending === "__manuals__") { if (U.chance(0.8)) E.takeManual(U.rand(0, p.manualOffer.length - 1)); else E.declineManuals(); }
-    else if (p.pending === G.raids.PENDING) { raidStats.n++; const hp = p.stats.health; if (hp < 45 || (p.raid.floor >= 1 && U.chance(0.2))) { E.raidRetreat(); raidStats.out++; } else E.raidPress(); if (!p.raid && p.alive && p.flags.raided === p.age) raidStats.clear++; }
+    else if (p.pending === "__tame__") { if (U.chance(0.7)) E.tameAccept(); else E.tameDecline(); }
+    else if (p.pending === "__illusion__") { E.solveIllusion(U.pick(["root", "karma", "gold"])); }
+    else if (p.pending === G.raids.PENDING) { raidStats.n++; const hp = G.stats.hpPct(p); if (hp < 45 || (p.raid.floor >= 1 && U.chance(0.2))) { E.raidRetreat(); raidStats.out++; } else E.raidPress(); if (!p.raid && p.alive && p.flags.raided === p.age) raidStats.clear++; }
     else if (p.pending) {
       eventCount[p.pending] = (eventCount[p.pending] || 0) + 1;
       const ev = E.eventById(p.pending);
@@ -136,13 +138,13 @@ for (let l = 0; l < lives; l++) {
     } else if (E.isBreakthroughReady(p) && !E.breakthroughIsRisky(p)) { lastAction = "failed breakthrough"; E.breakthrough(); }
     else {
       // a careful-ish player only meditates while healthy, and rests (ages up) before risky breakthroughs
-      if (!p.meditated && p.age >= 3 && p.stats.health > 50 && U.chance(meditateRate)) { lastAction = "meditation"; E.meditate(); }
-      if (S.p.alive && p.sect && missionRate > 0 && p.stats.health > 50 && X.promotion(p) && X.promotion(p).ready) { lastAction = "promotion trial"; E.promotionTrial(); }
-      else if (S.p.alive && actRate > 0 && p.stats.health > 50 && G.activities.budget(p) > 0 && U.chance(actRate)) {
+      if (!p.meditated && p.age >= 3 && G.stats.hpPct(p) > 50 && U.chance(meditateRate)) { lastAction = "meditation"; E.meditate(); }
+      if (S.p.alive && p.sect && missionRate > 0 && G.stats.hpPct(p) > 50 && X.promotion(p) && X.promotion(p).ready) { lastAction = "promotion trial"; E.promotionTrial(); }
+      else if (S.p.alive && actRate > 0 && G.stats.hpPct(p) > 50 && G.activities.budget(p) > 0 && U.chance(actRate)) {
         const ok = G.activities.groups(p).reduce((r, g) => r.concat(g.items.filter(i => i.ok)), []);
         if (ok.length) { const a = ok[U.rand(0, ok.length - 1)].a; lastAction = "activity: " + a.id; E.activity(a.id); } else E.ageUp();
       }
-      else if (S.p.alive && p.sect && missionRate > 0 && p.stats.health > 50 && X.missionsLeft(p) > 0 && U.chance(missionRate)) {
+      else if (S.p.alive && p.sect && missionRate > 0 && G.stats.hpPct(p) > 50 && X.missionsLeft(p) > 0 && U.chance(missionRate)) {
         const b = X.board(p), duty = b.find(m => m.id === X.dutyId(p));
         if (b.length) { const m = duty || b[U.rand(0, b.length - 1)]; lastAction = "mission: " + m.id; missionCount[m.id] = (missionCount[m.id] || 0) + 1; E.doMission(m.id); }
         else E.ageUp();

@@ -67,7 +67,10 @@
        "qi": 250,
        "lifespan": 20,
        "karma": 5,
-       "intelligence": 5,
+       "intelligence": 16,
+       "mind": 16,
+       "river": 12,
+       "proficiency": 12,
        "items": {
         "sage_jade": 1
        },
@@ -80,7 +83,9 @@
        "qi": 150,
        "lifespan": 20,
        "karma": 5,
-       "intelligence": 5,
+       "intelligence": 14,
+       "mind": 14,
+       "river": 10,
        "items": {
         "sage_jade": 1
        },

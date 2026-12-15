@@ -89,8 +89,12 @@
       const s = n.start;
       if (!s) continue;
       if (s.gold) p.gold += s.gold;
-      if (s.intelligence) p.stats.intelligence = U.clamp(p.stats.intelligence + s.intelligence, 0, 100);
-      if (s.health) p.stats.health = U.clamp(p.stats.health + s.health, 0, 100);
+      if (s.intelligence) p.stats.intelligence = G.stats.clampStat(p, "intelligence", p.stats.intelligence + s.intelligence);
+      if (s.luck) p.stats.luck = G.stats.clampStat(p, "luck", p.stats.luck + s.luck);
+      if (s.looks) p.stats.looks = G.stats.clampStat(p, "looks", p.stats.looks + s.looks);
+      if (s.body) p.stats.body = G.stats.clampStat(p, "body", p.stats.body + s.body);
+      if (s.mind) p.stats.mind = G.stats.clampStat(p, "mind", p.stats.mind + s.mind);
+      if (s.health) p.stats.health = G.stats.clampStat(p, "health", p.stats.health + s.health);
       if (s.lifespan) p.lifespan += s.lifespan;
       if (s.karma !== undefined) p.stats.karma = s.karma;
     }

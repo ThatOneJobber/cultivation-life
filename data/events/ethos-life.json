@@ -50,7 +50,9 @@
       "text": "You take what he has with a smile. The street is very quiet.",
       "effects": {
        "gold": 3,
-       "karma": -4
+       "karma": -4,
+       "ruthlessness": 10,
+       "steel": 3
       }
      }
     ],
@@ -65,8 +67,10 @@
       "text": "He turns out to know everyone in town. You gain a very cheap informant.",
       "effects": {
        "gold": -3,
-       "luck": 2,
-       "intelligence": 1
+       "luck": 4,
+       "intelligence": 4,
+       "influence": 6,
+       "social": 4
       }
      }
     ],
@@ -112,7 +116,11 @@
       "text": "The first falls over, and the rest remember something important elsewhere.",
       "effects": {
        "karma": -1,
-       "luck": 1
+       "luck": 3,
+       "steel": 8,
+       "body": 4,
+       "ruthlessness": 5,
+       "influence": 4
       }
      }
     ],

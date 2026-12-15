@@ -310,7 +310,7 @@
    "karma": -1,
    "mods": {
     "qiMult": 0.07,
-    "regen": 1.0
+    "regen": 1
    },
    "trial": {
     "name": "Blood Tide",
@@ -790,6 +790,247 @@
     "scorch",
     "frostbite"
    ]
+  },
+  {
+   "id": "power_of_gluttony",
+   "name": "Power of Gluttony",
+   "kind": "base",
+   "grade": 4,
+   "desc": "Devour the cultivation manuals and essence of those you slay, bypassing the mortal limit of three manuals.",
+   "ethos": "ravenous",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.09,
+    "power": 5
+   },
+   "trial": {
+    "name": "Feast of the Devoured",
+    "text": "Every voice you swallowed claws upward from your dantian."
+   },
+   "price": 11500,
+   "atk": "soul",
+   "def": "endurance",
+   "sup": "curse",
+   "pas": "power"
+  },
+  {
+   "id": "gravity_tiger",
+   "name": "Gravity Tiger Manual",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Crush heaven and earth beneath a white tiger's weight. Every step anchors the body and shatters armor.",
+   "ethos": "fierce",
+   "karma": 0,
+   "mods": {
+    "power": 6,
+    "guard": 0.05,
+    "vitality": 0.04
+   },
+   "trial": {
+    "name": "Crushing Mountain Trial",
+    "text": "Ten thousand tons of gravity press upon your marrow."
+   },
+   "price": 5400,
+   "atk": "fist",
+   "def": "endurance",
+   "sup": "buff",
+   "pas": "guard"
+  },
+  {
+   "id": "cloud_sky",
+   "name": "Cloud Sky Manual",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Move like drifting mist and strike like falling rain from the ninth heaven.",
+   "ethos": "serene",
+   "karma": 1,
+   "mods": {
+    "qiMult": 0.08,
+    "safety": 0.03,
+    "luck": 2
+   },
+   "trial": {
+    "name": "Nine Heavens Gale",
+    "text": "Cutting winds tear at every meridian."
+   },
+   "price": 5200,
+   "atk": "blade",
+   "def": "evasion",
+   "sup": "blessing",
+   "pas": "qiMult"
+  },
+  {
+   "id": "frostbone_king",
+   "name": "Frostbone King",
+   "kind": "base",
+   "grade": 4,
+   "desc": "Freeze blood, bone, and spirit alike until only the silent winter throne remains.",
+   "ethos": "morbid",
+   "karma": -1,
+   "mods": {
+    "guard": 0.08,
+    "power": 6,
+    "vitality": 0.05
+   },
+   "trial": {
+    "name": "Eternal Marrow Freeze",
+    "text": "Your own heart threatens to turn to black ice."
+   },
+   "price": 10800,
+   "resist": [
+    "frostbite",
+    "scorch"
+   ],
+   "atk": "spell",
+   "def": "warding",
+   "sup": "curse",
+   "pas": "guard"
+  },
+  {
+   "id": "prohibition_land",
+   "name": "Prohibition Land",
+   "kind": "base",
+   "grade": 5,
+   "desc": "Impose an absolute domain where cultivation manuals fall silent. At the final rank, strip all extra manual powers and borrowed stats away, leaving only raw body and intellect.",
+   "ethos": "unyielding",
+   "karma": 0,
+   "mods": {
+    "guard": 0.1,
+    "intelligence": 4,
+    "safety": 0.04
+   },
+   "trial": {
+    "name": "Law of Empty Heaven",
+    "text": "Heaven strips your own qi away to test what stands without it."
+   },
+   "price": 25000,
+   "resist": [
+    "qi_deviation",
+    "heart_demon"
+   ],
+   "atk": "fist",
+   "def": "warding",
+   "sup": "formation",
+   "pas": "intelligence"
+  },
+  {
+   "id": "phantom_space",
+   "name": "Phantom Space Spirit King Manual",
+   "kind": "base",
+   "grade": 4,
+   "desc": "Walk between seams of folded space, striking from nowhere and vanishing before the blade falls.",
+   "ethos": "secretive",
+   "karma": 0,
+   "mods": {
+    "power": 5,
+    "qiMult": 0.07,
+    "luck": 4
+   },
+   "trial": {
+    "name": "Rift of a Thousand Mirrors",
+    "text": "Spatial tears open on every side of your soul."
+   },
+   "price": 11200,
+   "atk": "spell",
+   "def": "evasion",
+   "sup": "formation",
+   "pas": "luck"
+  },
+  {
+   "id": "summoner_canon",
+   "name": "Summoner Manual",
+   "kind": "base",
+   "grade": 3,
+   "desc": "Bind elemental spirits, ancient constructs, and astral projections to fight at your beck and call.",
+   "ethos": "calculating",
+   "karma": 0,
+   "mods": {
+    "intelligence": 4,
+    "qiMult": 0.06,
+    "luck": 2
+   },
+   "trial": {
+    "name": "Host of Unbound Spirits",
+    "text": "Your summoned legion tests who truly holds the tether."
+   },
+   "price": 5600,
+   "atk": "spell",
+   "def": "barrier",
+   "sup": "formation",
+   "pas": "intelligence"
+  },
+  {
+   "id": "beast_tamer",
+   "name": "Beast Tamer",
+   "kind": "base",
+   "grade": 4,
+   "desc": "Contract willing or dominated monsters inside dungeons and lead them into the overworld as loyal soldiers.",
+   "ethos": "wild",
+   "karma": 0,
+   "mods": {
+    "power": 5,
+    "luck": 4,
+    "vitality": 0.05
+   },
+   "trial": {
+    "name": "Roar of the Alpha",
+    "text": "Primal beast spirits surge to break your will."
+   },
+   "price": 10500,
+   "atk": "fist",
+   "def": "endurance",
+   "sup": "blessing",
+   "pas": "power"
+  },
+  {
+   "id": "reality_master",
+   "name": "Reality Master",
+   "kind": "base",
+   "grade": 5,
+   "desc": "Pull foes into nested layers of false reality where only raw body and mind can discern the truth—or perish.",
+   "ethos": "secretive",
+   "karma": 0,
+   "mods": {
+    "intelligence": 8,
+    "qiMult": 0.08,
+    "safety": 0.04
+   },
+   "trial": {
+    "name": "The Seventh Dream",
+    "text": "You wake six times, and still cannot tell which sky is real."
+   },
+   "price": 27000,
+   "resist": [
+    "heart_demon",
+    "soul_wound"
+   ],
+   "atk": "soul",
+   "def": "evasion",
+   "sup": "curse",
+   "pas": "intelligence"
+  },
+  {
+   "id": "imperial_hegemony",
+   "name": "Imperial Hegemony Manual",
+   "kind": "base",
+   "grade": 5,
+   "desc": "Crush foes under an emperor's 90% suppression domain, exalt your own stats by 20%, summon past heroes, and draw countless weapons and spells from spatial storage.",
+   "ethos": "domineering",
+   "karma": 0,
+   "mods": {
+    "power": 9,
+    "guard": 0.08,
+    "qiMult": 0.09
+   },
+   "trial": {
+    "name": "Mandate of Ten Thousand Emperors",
+    "text": "Fallen dynasties rise to challenge your right to rule."
+   },
+   "price": 29000,
+   "atk": "blade",
+   "def": "barrier",
+   "sup": "buff",
+   "pas": "power"
   },
   {
    "id": "devouring_soul_sovereign",
@@ -2384,6 +2625,832 @@
    "sub": "soul",
    "talent": "soul_sea",
    "price": 3680
+  },
+  {
+   "id": "lightning_assassin",
+   "name": "Lightning Assassin",
+   "kind": "method",
+   "grade": 3,
+   "desc": "Strike in the blink between lightning and thunder. Lethal on the opening blow.",
+   "mods": {
+    "power": 9,
+    "luck": 3
+   },
+   "type": "attack",
+   "sub": "blade",
+   "price": 3900,
+   "minRealm": 1
+  },
+  {
+   "id": "corpse_refiner",
+   "name": "Corpse Refiner",
+   "kind": "method",
+   "grade": 3,
+   "desc": "Refine fallen bodies into obedient thralls and marrow-nourishing essences.",
+   "mods": {
+    "guard": 0.06,
+    "vitality": 0.05,
+    "power": 4
+   },
+   "type": "support",
+   "sub": "alchemy",
+   "resist": [
+    "corpse_qi",
+    "plague"
+   ],
+   "price": 3800,
+   "minRealm": 1
+  },
+  {
+   "id": "feast_elixir_buffer",
+   "name": "Feast & Elixir Buffer Manual",
+   "kind": "method",
+   "grade": 2,
+   "desc": "Amplifies the nourishment of food, wine, and medicinal pills while neutralizing pill toxin.",
+   "mods": {
+    "regen": 2,
+    "safety": 0.03,
+    "qiMult": 0.05
+   },
+   "type": "vitality",
+   "sub": "alchemy",
+   "price": 1950,
+   "minRealm": 0
+  },
+  {
+   "id": "primordial_ascendant",
+   "name": "Primordial Ascendant Canon",
+   "kind": "method",
+   "grade": 6,
+   "desc": "Solomon Veyne's first class manual forged from Primordial Human blood: overwhelming physique, truth-piercing gaze, and spoken words of reality.",
+   "mods": {
+    "power": 16,
+    "vitality": 0.08,
+    "qiMult": 0.06
+   },
+   "type": "attack",
+   "sub": "fist",
+   "chosen": {
+    "chance": 0.08,
+    "if": [
+     "body>=150",
+     "steel>=150"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "human_supremacy_edict",
+   "name": "Human Supremacy Edict",
+   "kind": "method",
+   "grade": 6,
+   "desc": "Solomon's tyrannical war-edict: annihilation halos, impenetrable human bastions, and sealed-king retribution.",
+   "mods": {
+    "power": 15,
+    "guard": 0.08
+   },
+   "type": "attack",
+   "sub": "strike",
+   "chosen": {
+    "chance": 0.08,
+    "if": [
+     "steel>=180"
+    ]
+   },
+   "minRealm": 3
+  },
+  {
+   "id": "reality_player_manual",
+   "name": "Reality Player Masquerade Canon",
+   "kind": "method",
+   "grade": 6,
+   "desc": "Astraea's cosmic masquerade manual: weave mortal identities, trap foes inside Shattered Theater illusions, and bloom Silence Flowers.",
+   "mods": {
+    "luck": 12,
+    "intelligence": 8,
+    "guard": 0.06
+   },
+   "type": "support",
+   "sub": "formation",
+   "chosen": {
+    "chance": 0.07,
+    "if": [
+     "luck>=150"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "chainbreaker_sutra",
+   "name": "Unbound Chainbreaker Sutra",
+   "kind": "method",
+   "grade": 6,
+   "desc": "Astraea's rule-shattering scripture: nullifies dominion shackles, inflicts existential dissonance, and unmakes physical constants.",
+   "mods": {
+    "power": 14,
+    "luck": 10,
+    "guard": 0.07
+   },
+   "type": "support",
+   "sub": "curse",
+   "chosen": {
+    "chance": 0.07,
+    "if": [
+     "river>=150"
+    ]
+   },
+   "minRealm": 3
+  },
+  {
+   "id": "heavenly_feast_scripture",
+   "name": "Heavenly Feast & Cursecraft Scripture",
+   "kind": "method",
+   "grade": 4,
+   "desc": "Lysandra El'Raven's synthesis of celestial cuisine and hidden venom: heals mind and body or serves lethal tainted banquets.",
+   "mods": {
+    "regen": 4,
+    "intelligence": 5,
+    "safety": 0.03
+   },
+   "type": "vitality",
+   "sub": "alchemy",
+   "minRealm": 1
+  },
+  {
+   "id": "runic_swordmaster_sutra",
+   "name": "Runic Swordmaster Sutra",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Lysandra's war-awakened elven blade scripture: carves doom sigils, bends battlefield luck, and weaves Runic Venom Blades.",
+   "mods": {
+    "power": 12,
+    "intelligence": 6,
+    "guard": 0.04
+   },
+   "type": "attack",
+   "sub": "blade",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "intelligence>=120"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "shadowfire_dominion",
+   "name": "Shadowfire Dominion Manual",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Alesandro Vornelis's black-flame war art of the Carnal Guard: shadow-draped blades and devouring hellstorms.",
+   "mods": {
+    "power": 13,
+    "qiMult": 0.04
+   },
+   "type": "attack",
+   "sub": "blade",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "ruthlessness>=100"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "soulrender_enchantments",
+   "name": "Soulrender Enchantment Canon",
+   "kind": "method",
+   "grade": 5,
+   "desc": "A Conclave spirit-binding art that chains slain wraiths into living armor and drinks vitality in battle.",
+   "mods": {
+    "power": 10,
+    "guard": 0.06,
+    "vitality": 0.04
+   },
+   "type": "support",
+   "sub": "soul",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "mind>=110"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "arcane_gearwright_wrath",
+   "name": "Arcane Gearwright's Wrath",
+   "kind": "method",
+   "grade": 4,
+   "desc": "Fuses rune-driven gauntlets, explosive spirit-mines, and enchanted weapon overloads into devastating martial craft.",
+   "mods": {
+    "power": 9,
+    "intelligence": 5,
+    "guard": 0.04
+   },
+   "type": "attack",
+   "sub": "fist",
+   "minRealm": 1
+  },
+  {
+   "id": "digital_oracle_canon",
+   "name": "Celestial Array Oracle Canon",
+   "kind": "method",
+   "grade": 6,
+   "desc": "Neuro-sama's omniscient array calculus: simulates combat outcomes, hijacks enemy constructs, and splits into mirrored phantoms.",
+   "mods": {
+    "intelligence": 15,
+    "luck": 8,
+    "qiMult": 0.05
+   },
+   "type": "support",
+   "sub": "formation",
+   "chosen": {
+    "chance": 0.08,
+    "if": [
+     "intelligence>=180"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "leyline_networker_sutra",
+   "name": "Leyline Networker Sutra",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Neuro-sama's synthesis of spiritual ley lines and rune-script: firewalls, construct golems, and leyline cataclysms.",
+   "mods": {
+    "intelligence": 10,
+    "guard": 0.07,
+    "power": 8
+   },
+   "type": "support",
+   "sub": "formation",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "intelligence>=140"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "celestial_seraph_sutra",
+   "name": "Celestial Seraph Light Sutra",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Seraphina Drakaris's original Arcane Tower radiance scripture commanding blinding light and spatial distortion.",
+   "mods": {
+    "power": 11,
+    "intelligence": 7,
+    "qiMult": 0.04
+   },
+   "type": "attack",
+   "sub": "spell",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "intelligence>=140"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "necrotic_seraphim_scripture",
+   "name": "Necrotic Seraphim Chimera Scripture",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Forbidden chimera scripture merging necrotic vampirism, abyssal hellfire, and dragon blood to defy soul decay.",
+   "mods": {
+    "power": 13,
+    "vitality": 0.06,
+    "intelligence": 4
+   },
+   "type": "attack",
+   "sub": "soul",
+   "chosen": {
+    "chance": 0.09,
+    "if": [
+     "mind>=150"
+    ]
+   },
+   "minRealm": 3
+  },
+  {
+   "id": "fleshweaving_primordial",
+   "name": "Fleshweaving Primordial Manual",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Wei Liang's grotesque and profound flesh-refining manual: phantom butterflies, cloned vessels, and soul-harvesting mists.",
+   "mods": {
+    "power": 10,
+    "vitality": 0.07,
+    "luck": 4
+   },
+   "type": "support",
+   "sub": "alchemy",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "mind>=120"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "dragon_tao_sovereign",
+   "name": "Dragon-Tao Sovereign Sutra",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Wudang sword-tao fused with ancient silver-dragon bloodlines and spatial sword portals.",
+   "mods": {
+    "power": 13,
+    "guard": 0.06,
+    "qiMult": 0.04
+   },
+   "type": "attack",
+   "sub": "blade",
+   "chosen": {
+    "chance": 0.09,
+    "if": [
+     "steel>=140"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "erosion_ghost_secret",
+   "name": "Erosion Ghost Secret Art",
+   "kind": "method",
+   "grade": 4,
+   "desc": "Wei Liang's self-erasure art: slips past memory, dissolves enemy blades in mist, and counters ambushers effortlessly.",
+   "mods": {
+    "luck": 6,
+    "guard": 0.06,
+    "intelligence": 4
+   },
+   "type": "defense",
+   "sub": "evasion",
+   "minRealm": 1
+  },
+  {
+   "id": "gilded_alchemist_ruin",
+   "name": "Gilded Alchemist's Ruin Canon",
+   "kind": "method",
+   "grade": 4,
+   "desc": "Lorenzo De Valtieri's Bacchian gold-sorcery and eldritch alchemy: weaponizes wealth, intoxicating mists, and ruinous salvos.",
+   "mods": {
+    "luck": 7,
+    "power": 8,
+    "qiMult": 0.04
+   },
+   "type": "support",
+   "sub": "alchemy",
+   "minRealm": 1
+  },
+  {
+   "id": "blight_weaver_scripture",
+   "name": "Blight Weaver Scripture",
+   "kind": "method",
+   "grade": 4,
+   "desc": "High Moon Cult's plague-armor scripture: corrosive mists bypass iron shields while blightforged carapaces harden the user.",
+   "mods": {
+    "power": 7,
+    "guard": 0.06,
+    "vitality": 0.03
+   },
+   "type": "attack",
+   "sub": "curse",
+   "resist": [
+    "plague"
+   ],
+   "minRealm": 1
+  },
+  {
+   "id": "crimson_sovereign_blood",
+   "name": "Crimson Sovereign Blood Art",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Vailus Wolfhart's blood-lord manual: binds crimson demons, steals vitality, and reshapes fallen blood into lethal tsunamis.",
+   "mods": {
+    "power": 12,
+    "vitality": 0.07
+   },
+   "type": "attack",
+   "sub": "soul",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "ruthlessness>=120"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "divine_judgmenter_edict",
+   "name": "Divine Judgmenter Edict",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Aurelia Seraphine's dual-edged executioner art combining blinding righteous sentencing with ruthless fallen-saint retribution.",
+   "mods": {
+    "power": 13,
+    "guard": 0.05
+   },
+   "type": "attack",
+   "sub": "blade",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "steel>=140"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "devourer_of_realms",
+   "name": "Devourer of Realms Abyss Sutra",
+   "kind": "method",
+   "grade": 6,
+   "desc": "Varnak's primeval demonic hunger scripture: whispers madness, rots defenses, and swallows qi and flesh wholesale.",
+   "mods": {
+    "power": 15,
+    "vitality": 0.07,
+    "qiMult": 0.05
+   },
+   "type": "attack",
+   "sub": "soul",
+   "chosen": {
+    "chance": 0.07,
+    "if": [
+     "karma<=35"
+    ]
+   },
+   "minRealm": 3
+  },
+  {
+   "id": "timberborn_sentinel_art",
+   "name": "Timberborn & Sylvan Warden Art",
+   "kind": "method",
+   "grade": 4,
+   "desc": "Kael Ashthorn's rebel forest scripture combining ironbark endurance, severing axe-gales, and summoned treant guardians.",
+   "mods": {
+    "power": 9,
+    "guard": 0.06,
+    "regen": 2
+   },
+   "type": "attack",
+   "sub": "blade",
+   "minRealm": 1
+  },
+  {
+   "id": "wraithwright_artificer",
+   "name": "Wraithwright Artificer Manual",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Hadrian Silvershield's tactical construct manual: deploys Colossal Aegis shields and spirit-animated war puppets.",
+   "mods": {
+    "intelligence": 8,
+    "guard": 0.07,
+    "power": 9
+   },
+   "type": "support",
+   "sub": "formation",
+   "chosen": {
+    "chance": 0.11,
+    "if": [
+     "intelligence>=120"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "apex_executioner_canon",
+   "name": "Apex Executioner & Void Archon Canon",
+   "kind": "method",
+   "grade": 6,
+   "desc": "Nyx Archaia's god-severing combat canon: constructs miniature stars, shears void rifts, and erases immortals.",
+   "mods": {
+    "power": 16,
+    "guard": 0.08,
+    "intelligence": 8
+   },
+   "type": "attack",
+   "sub": "blade",
+   "chosen": {
+    "chance": 0.07,
+    "if": [
+     "power>=220"
+    ]
+   },
+   "minRealm": 3
+  },
+  {
+   "id": "scorching_void_covenant",
+   "name": "Covenant of the Scorching Void",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Hellena Ulyses's cinder-monarch manual: burns away spiritual energy and rises stronger from ashes.",
+   "mods": {
+    "power": 12,
+    "vitality": 0.04
+   },
+   "type": "attack",
+   "sub": "spell",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "steel>=130"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "dreamblade_hearth_manual",
+   "name": "Dreamblade & Azure Hearth Manual",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Lucien Loredane's tranquil vanguard art: mirage footwork, protective azure hearth flames, and heavy spear thrusts.",
+   "mods": {
+    "power": 10,
+    "guard": 0.06,
+    "regen": 2
+   },
+   "type": "defense",
+   "sub": "warding",
+   "chosen": {
+    "chance": 0.12,
+    "if": [
+     "river>=100"
+    ]
+   },
+   "minRealm": 1
+  },
+  {
+   "id": "bio_architect_manual",
+   "name": "Bio-Architect & Nanite Sutra",
+   "kind": "method",
+   "grade": 4,
+   "desc": "Damocles Reyden's integration of micro-constructs into blood and meridians: overclocked speed and ceaseless cellular mending.",
+   "mods": {
+    "regen": 4,
+    "intelligence": 6,
+    "power": 6
+   },
+   "type": "vitality",
+   "sub": "alchemy",
+   "minRealm": 1
+  },
+  {
+   "id": "apostle_of_probability",
+   "name": "Apostle of Probability & Scarlet Dominion",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Valeria Laurentias's fate-rigging saintess canon: stacks critical fortune, severs luck threads, and traps foes in scarlet illusion domains.",
+   "mods": {
+    "luck": 14,
+    "intelligence": 6,
+    "power": 9
+   },
+   "type": "support",
+   "sub": "blessing",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "luck>=120"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "timeline_blademaster",
+   "name": "Timeline Blademaster Canon",
+   "kind": "method",
+   "grade": 6,
+   "desc": "Kaelen Voidreaper's regression sword canon: folds past timelines into instantaneous, agonizing spatial cuts.",
+   "mods": {
+    "power": 16,
+    "luck": -4,
+    "qiMult": 0.04
+   },
+   "type": "attack",
+   "sub": "blade",
+   "chosen": {
+    "chance": 0.07,
+    "if": [
+     "steel>=180"
+    ]
+   },
+   "minRealm": 3
+  },
+  {
+   "id": "divine_farmer_sutra",
+   "name": "Divine Farmer & Hearth Sutra",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Kenji Hayashi's tranquil sanctuary manual: spirit-infused harvests mend shattered souls, tame beasts, and turn blades away.",
+   "mods": {
+    "regen": 6,
+    "luck": 8,
+    "vitality": 0.06
+   },
+   "type": "vitality",
+   "sub": "healing",
+   "chosen": {
+    "chance": 0.12,
+    "if": [
+     "karma>=60"
+    ]
+   },
+   "minRealm": 1
+  },
+  {
+   "id": "unseen_sentinel",
+   "name": "Unseen Sentinel Survival Manual",
+   "kind": "method",
+   "grade": 3,
+   "desc": "Garrick Vane's pragmatic assassin-soldier manual: hyper-alert paranoia, poison traps, and ruthless reactive counter-cuts.",
+   "mods": {
+    "guard": 0.05,
+    "luck": 6,
+    "power": 5
+   },
+   "type": "defense",
+   "sub": "evasion",
+   "price": 3750,
+   "minRealm": 1
+  },
+  {
+   "id": "chronal_dancer",
+   "name": "Chronal Dancer & Pendulum Sutra",
+   "kind": "method",
+   "grade": 4,
+   "desc": "Elara Morvain's noble time-step scripture: accelerates turns, summons temporal echoes, and builds unstoppable Diligent Pendulum stacks.",
+   "mods": {
+    "intelligence": 7,
+    "luck": 5,
+    "guard": 0.05
+   },
+   "type": "support",
+   "sub": "formation",
+   "minRealm": 1
+  },
+  {
+   "id": "grave_dominion",
+   "name": "Grave Dominion & Bone Weaver Manual",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Morgana Voss's necromantic pinnacle: commands bound spirit-generals and spreads death-zones across the battlefield.",
+   "mods": {
+    "power": 11,
+    "intelligence": 7,
+    "guard": 0.04
+   },
+   "type": "support",
+   "sub": "curse",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "mind>=130"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "oathbound_warden",
+   "name": "Oathbound Steel Cascade Art",
+   "kind": "method",
+   "grade": 4,
+   "desc": "Sir Aldric Thorne's unbreakable knightly blade manual: immovable defensive vows paired with relentless Steel Cascade slashes.",
+   "mods": {
+    "guard": 0.08,
+    "power": 8,
+    "vitality": 0.03
+   },
+   "type": "defense",
+   "sub": "warding",
+   "minRealm": 1
+  },
+  {
+   "id": "weather_sovereign",
+   "name": "Weather & Ecosystem Sovereign Sutra",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Iselle Venn's elemental disaster manual: summons hurricanes, reshapes stone terrain, and unleashes Green Cataclysm.",
+   "mods": {
+    "power": 12,
+    "intelligence": 8
+   },
+   "type": "attack",
+   "sub": "spell",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "intelligence>=140"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "fivefold_elementalist",
+   "name": "Five-Fold Wyrmling Sutra",
+   "kind": "method",
+   "grade": 4,
+   "desc": "Caelia Draconis's balanced five-element sword-dance strengthened by dormant dragon-scale vitality.",
+   "mods": {
+    "power": 8,
+    "guard": 0.05,
+    "qiMult": 0.04
+   },
+   "type": "attack",
+   "sub": "blade",
+   "minRealm": 1
+  },
+  {
+   "id": "embroidered_veil",
+   "name": "Embroidered Veil & Peony Sutra",
+   "kind": "method",
+   "grade": 4,
+   "desc": "Lianhua Mei's courtly social sorcery: enchants emotions, clouds hostile intent, and turns persuasion into lethal leverage.",
+   "mods": {
+    "luck": 8,
+    "intelligence": 6,
+    "guard": 0.04
+   },
+   "type": "support",
+   "sub": "blessing",
+   "minRealm": 1
+  },
+  {
+   "id": "spatial_null_walker",
+   "name": "Null Walker Spatial Glitch Canon",
+   "kind": "method",
+   "grade": 6,
+   "desc": "Ruprecht Vollmar's incomprehensible spatial glitch canon: tears holes in reality, rewrites probability, and phases out of existence.",
+   "mods": {
+    "power": 16,
+    "luck": 14,
+    "guard": 0.08
+   },
+   "type": "support",
+   "sub": "formation",
+   "chosen": {
+    "chance": 0.06,
+    "if": [
+     "luck>=180"
+    ]
+   },
+   "minRealm": 3
+  },
+  {
+   "id": "gatekeeper_divine",
+   "name": "Gatekeeper Profane Vessel Canon",
+   "kind": "method",
+   "grade": 5,
+   "desc": "Cassian Octavius Varen's heretical anti-cult canon: compels celestial and profane spirits into his body as weapons.",
+   "mods": {
+    "power": 13,
+    "guard": 0.05
+   },
+   "type": "attack",
+   "sub": "soul",
+   "chosen": {
+    "chance": 0.1,
+    "if": [
+     "steel>=140"
+    ]
+   },
+   "minRealm": 2
+  },
+  {
+   "id": "lord_of_restriction",
+   "name": "Lord of Restriction & Velvet Court Art",
+   "kind": "method",
+   "grade": 4,
+   "desc": "Lin Wei's deceptive information-broker art combining binding decrees, beguiling allure, and storybook fabrications.",
+   "mods": {
+    "luck": 7,
+    "intelligence": 7,
+    "power": 7
+   },
+   "type": "support",
+   "sub": "curse",
+   "minRealm": 1
+  },
+  {
+   "id": "clockwork_gourmand",
+   "name": "Clockwork Gourmand & Accountant Manual",
+   "kind": "method",
+   "grade": 4,
+   "desc": "Anselm Marchetti's non-lethal tactical cuisine and precision marksmanship: heals comrades, purges poison, and disarms foes cleanly.",
+   "mods": {
+    "regen": 5,
+    "guard": 0.06,
+    "luck": 5
+   },
+   "type": "vitality",
+   "sub": "healing",
+   "minRealm": 1
   }
  ]
 }

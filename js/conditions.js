@@ -34,8 +34,10 @@
   const G = (globalThis.Game = globalThis.Game || {});
   const U = G.util;
 
-  const STAT_NAMES = ["health", "intelligence", "luck", "karma"];
-  const NUM_NAMES = STAT_NAMES.concat(["gold", "qi", "power", "age", "realm", "lifespan", "ageRatio", "qiRatio", "rank", "merit", "bond", "children", "partnerAge", "generation", "highest", "lives", "totalKarma", "arts", "masters", "retired", "alive", "wins", "paths", "pathTier", "land", "disciples",
+  const STAT_NAMES = ["health", "intelligence", "luck", "karma", "looks", "social", "charisma", "ruthlessness", "detachment", "influence", "proficiency", "river", "steel", "body", "mind"];
+  const DERIVED_STATS = ["hearts", "maxHearts", "wealth", "constitution", "manual1", "manual2", "manual3", "extraManuals", "powerRating"];
+  const NUM_NAMES = STAT_NAMES.concat(DERIVED_STATS, ["gold", "qi", "power", "age", "realm", "lifespan", "ageRatio", "qiRatio", "rank", "merit", "bond", "children", "partnerAge", "generation", "highest", "lives", "totalKarma", "arts", "masters", "retired", "alive", "wins", "paths", "pathTier", "land", "disciples",
+    "schoolGrade", "schoolPop",
     "friends", "rivals", "pets", "siblings", "mentors", "parentsAlive", "npcs", "npcAge", "npcBond", "npcRealm", "npcLevel", "npcMethods", "npcTalent", "npcRank", "rankGap"]);
   const RE = /^(!?)([A-Za-z]+)(?::([A-Za-z0-9_ ]+?))?\s*(?:(>=|<=|==|!=|>|<)\s*(-?\d+(?:\.\d+)?))?$/;
 
@@ -65,9 +67,12 @@
     return !!a;
   }
 
-  // Numeric value of a named quantity for the current player.
+  // Numeric value of a named quantity for the current player (continuous numeric DWS scale).
   function value(p, name) {
-    if (STAT_NAMES.includes(name)) return U.clamp(p.stats[name] + G.items.mod(p, name), 0, 100);
+    if (STAT_NAMES.includes(name) || DERIVED_STATS.includes(name)) {
+      if (G.stats && G.stats.get) return G.stats.get(p, name);
+      return p.stats[name] || 0;
+    }
     switch (name) {
       case "power": return G.items.mod(p, "power");
       case "gold": case "qi": case "age": case "realm": case "lifespan": return p[name];
@@ -88,6 +93,8 @@
       case "retired": return p.retired ? 1 : 0;
       case "alive": return p.alive ? 1 : 0;
       case "wins": return p.wins || 0;
+      case "schoolGrade": return p.school ? p.school.grade || 0 : 0;
+      case "schoolPop": return p.school ? p.school.popularity || 0 : 0;
       case "friends": case "rivals": case "pets": case "siblings": case "mentors": case "parentsAlive": case "npcs":
       case "npcAge": case "npcBond": case "npcRealm": case "npcLevel": case "npcMethods": case "npcTalent": case "npcRank": case "rankGap": return G.people ? G.people.value(p, name) : 0;
       case "ageRatio": return p.age / p.lifespan;
@@ -115,6 +122,9 @@
       case "path": r = G.paths.has(p, e.arg); break;
       case "ethos": r = G.paths.ethos(p, e.arg); break;
       case "npc": r = G.people ? G.people.test(p, e.arg) : false; break;
+      case "school": r = G.school ? G.school.isActive(p) : false; break;
+      case "schoolClub": r = !!(p.school && p.school.club); break;
+      case "schoolTrack": r = !!(p.school && (e.arg ? p.school.track === e.arg : p.school.track)); break;
       default: r = e.op ? compare(value(p, e.name), e.op, e.num) : !!value(p, e.name);
     }
     return e.neg ? !r : r;
@@ -139,6 +149,8 @@
       case "ethos": return ethosIds.includes(e.arg) ? null : "unknown ethos \"" + e.arg + "\" (see data/paths.json)";
       case "talent": return talentIds.includes(e.arg) ? null : "unknown talent \"" + e.arg + "\" (see data/talents.json)";
       case "npc": return e.arg && !e.op && (NPC_ARGS.includes(e.arg) || npcTraits.includes(e.arg)) ? null : "npc: needs one of " + NPC_ARGS.concat(npcTraits).join(", ") + " (e.g. npc:cultivator)";
+      case "school": case "schoolClub": return !e.arg && !e.op ? null : e.name + " takes no argument";
+      case "schoolTrack": return !e.arg || ["sect", "merchant", "imperial"].includes(e.arg) ? null : "schoolTrack must be sect, merchant, or imperial";
       default:
         if (!NUM_NAMES.includes(e.name)) return "unknown name \"" + e.name + "\" in \"" + expr + "\"";
         if (e.arg) return "\"" + e.name + "\" does not take a :argument";

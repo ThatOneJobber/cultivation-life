@@ -6,9 +6,10 @@
   const D = G.data, S = G.state, U = G.util, C = G.cond, I = G.items, PA = G.paths, X = G.sects, F = G.family;
   const B = D.balance;
 
-  const NUM_KEYS = ["health", "intelligence", "luck", "karma", "qi", "gold", "lifespan", "merit", "bond"];
-  const LABEL = { health: "Health", intelligence: "Intelligence", luck: "Luck", karma: "Karma", qi: "Qi", gold: "Gold", lifespan: "Lifespan", merit: "Merit", bond: "Bond" };
-  const NEG_IS_BAD = ["health", "intelligence", "luck", "karma", "qi", "lifespan", "merit", "bond"];
+  const ST = () => G.stats;
+  const NUM_KEYS = ["health", "hearts", "intelligence", "luck", "karma", "looks", "social", "charisma", "ruthlessness", "detachment", "influence", "proficiency", "river", "steel", "body", "mind", "qi", "gold", "lifespan", "merit", "bond"];
+  const LABEL = { health: "Hearts", hearts: "Hearts", intelligence: "Intelligence", luck: "Luck", karma: "Karma", looks: "Looks", social: "Social", charisma: "Charisma", ruthlessness: "Ruthlessness", detachment: "Detachment", influence: "Influence", proficiency: "Proficiency", river: "River", steel: "Steel", body: "Body Endurance", mind: "Mind Endurance", qi: "Qi", gold: "Gold", lifespan: "Lifespan", merit: "Merit", bond: "Bond" };
+  const NEG_IS_BAD = ["health", "hearts", "intelligence", "luck", "karma", "looks", "social", "charisma", "influence", "proficiency", "river", "steel", "body", "mind", "qi", "lifespan", "merit", "bond"];
 
   const eventById = id => D.events.find(e => e.id === id);
   const lastRealm = () => D.realms.length - 1;
@@ -17,7 +18,7 @@
   /* ---------- derived numbers ---------- */
   function passiveQi(p) {
     if (p.age < 6 || !PA.hasMethod(p)) return 0; // with no method at all, nothing stirs
-    return Math.round((3 + p.realm * 6) * D.roots[p.root].mult * (1 + eff(p, "intelligence") / 250) * (1 + I.mod(p, "qiMult")));
+    return Math.round((3 + p.realm * 6) * D.roots[p.root].mult * (1 + eff(p, "intelligence") / 500 + eff(p, "river") / 900) * (1 + I.mod(p, "qiMult")));
   }
 
   // The owned pill with the best breakthrough bonus, or null.
@@ -38,8 +39,8 @@
 
   function breakChance(p) {
     const b = B.breakthrough;
-    const c = b.base + eff(p, "intelligence") / 300 + eff(p, "luck") / 400 +
-      D.roots[p.root].brk - p.realm * b.raw + I.mod(p, "breakBonus") + pillBonus(p, bestPill(p));
+    const statBoost = Math.min(0.38, eff(p, "intelligence") / 450 + eff(p, "luck") / 550 + eff(p, "river") / 1100);
+    const c = b.base + statBoost + D.roots[p.root].brk - p.realm * b.raw + I.mod(p, "breakBonus") + pillBonus(p, bestPill(p));
     return U.clamp(c, b.floor, breakCap(p));
   }
 
@@ -55,7 +56,7 @@
   const canSeclude = p => p.alive && !p.pending && p.age >= 6 && !isBreakthroughReady(p) && PA.hasMethod(p);
 
   // True when a failed breakthrough could kill the character right now.
-  const breakthroughIsRisky = p => p.stats.health <= failDamageRange(p)[1];
+  const breakthroughIsRisky = p => p.stats.health <= failDamageRange(p)[1] * (ST() ? ST().hpScale(p) : 1);
 
   // Armor: reduces a damage amount (positive number) by the player's guard.
   const guarded = (p, dmg) => { const g = I.mod(p, "guard"); return g ? Math.max(1, Math.round(dmg * (1 - g))) : dmg; };
@@ -79,12 +80,15 @@
     return pool.length ? pickFrom(pool) : null;
   }
 
-  // Starts the event that was waiting behind the last one (if it still makes sense).
+  // Starts the event or manual offer that was waiting behind the last one (if it still makes sense).
   function nextQueued(p) {
-    if (!p.queued || !p.alive || p.pending) return;
-    const ev = eventById(p.queued) && eventById(p.queued).mission ? eventById(p.queued) : eligibleEvents(p).find(e => e.id === p.queued);
-    p.queued = null;
-    if (ev) startEvent(p, ev);
+    if (!p.alive || p.pending) return;
+    if (p.queued) {
+      const ev = eventById(p.queued) && eventById(p.queued).mission ? eventById(p.queued) : eligibleEvents(p).find(e => e.id === p.queued);
+      p.queued = null;
+      if (ev) { startEvent(p, ev); return; }
+    }
+    PA.nextOffer(p);
   }
 
   function startEvent(p, ev) {
@@ -116,9 +120,10 @@
 
   /* ---------- effects ---------- */
   const isStat = k => C.STAT_NAMES.includes(k);
-  const current = (p, k) => (isStat(k) ? p.stats[k] : k === "bond" ? F.bond(p) : p[k]);
+  const current = (p, k) => (k === "hearts" ? p.stats.health : isStat(k) ? p.stats[k] : k === "bond" ? F.bond(p) : p[k]);
   function setValue(p, k, v) {
-    if (isStat(k)) p.stats[k] = U.clamp(v, 0, 100);
+    if (k === "hearts") p.stats.health = ST().clampStat(p, "health", v);
+    else if (isStat(k)) p.stats[k] = ST().clampStat(p, k, v);
     else if (k === "lifespan") p.lifespan = Math.max(1, v);
     else if (k === "bond") { if (p.partner) p.partner.bond = U.clamp(v, 0, 100); }
     else p[k] = Math.max(0, v);
@@ -163,6 +168,7 @@
   function applyEffects(p, fx, text) {
     fx = fx || {};
     if (fx.meet) G.people.meet(p, fx.meet);
+    if (fx.meetStatic && G.characters) G.characters.meet(p, fx.meetStatic);
     if (fx.sectManuals) {
       if (G.paths.canTake(p)) { p.manualOffer = G.paths.sectOffers(p); p.pending = "__manuals__"; }
       else S.addLog("You have no room left for another manual.", "sys");
@@ -177,17 +183,29 @@
     if (fx.partner && !p.partner) { const pt = F.addPartner(p, fx.partner); family.push(pt.name + " is now your " + (pt.cultivator ? "dao companion" : "partner")); }
     if (fx.child) { const c = F.addChild(p); if (c) family.push("child " + c.name + " born (" + D.roots[c.root].name + " root, talent " + c.talent + ")"); }
     if (fx.trainChild) { const c = F.trainChild(p, fx.trainChild); if (c) family.push(c.name + "'s talent " + (fx.trainChild > 0 ? "+" : "") + fx.trainChild); }
+    const DWS_SCALE_KEYS = ["intelligence", "luck", "looks", "social", "charisma", "ruthlessness", "detachment", "influence", "proficiency", "river", "steel", "body", "mind"];
     for (const k of NUM_KEYS) {
       if (fx[k] === undefined || (k === "merit" && !p.sect) || (k === "bond" && !p.partner)) continue;
       let amount = resolveValue(fx[k], p, k);
       if (k === "karma" && amount) amount = G.karma.flow(amount);
       if (k === "merit" && amount > 0 && p.onMission) amount = Math.max(1, Math.round(amount * B.sect.missionMerit));
       if (k === "qi" && amount > 0 && !PA.hasMethod(p)) amount = 0; // no method, nothing to absorb it
-      if (k === "health" && amount < 0) amount = -guarded(p, -amount);
+      if (k === "health" && fx[k] !== "-all" && amount !== 0) amount = Math.sign(amount) * Math.max(1, Math.round(Math.abs(amount) * ST().hpScale(p)));
+      if ((k === "health" || k === "hearts") && amount < 0) amount = -guarded(p, -amount);
+      // Scale legacy small continuous attribute deltas across higher cultivation realms so rewards match 0-949/1000.
+      if (DWS_SCALE_KEYS.includes(k) && p.realm > 0 && amount !== 0 && Math.abs(amount) <= 12) {
+        amount = ST().round1(amount * (1 + p.realm * 0.25));
+      }
       const before = current(p, k);
       setValue(p, k, before + amount);
-      const d = current(p, k) - before;
+      const d = ST().round1(current(p, k) - before);
       if (d) deltas[k] = d;
+    }
+    if (deltas.karma < 0) setValue(p, "ruthlessness", current(p, "ruthlessness") + Math.min(12, Math.abs(deltas.karma) * 0.6));
+    else if (deltas.karma > 0) setValue(p, "river", current(p, "river") + Math.min(6, deltas.karma * 0.25));
+    if (fx.partner || (fx.npc && fx.npc.bond > 0)) {
+      setValue(p, "social", current(p, "social") + 1.5);
+      setValue(p, "charisma", current(p, "charisma") + 1);
     }
     const gained = [];
     if (fx.items) {
@@ -203,8 +221,11 @@
       if (!d) return;
       if (PA.has(p, pid)) return;
       if (!PA.chosenBy(p, pid)) { refused.push(d.name); return; }
-      if (PA.learn(p, pid)) learned.push({ name: d.name + (d.kind === "base" ? " (cultivation manual)" : " (manual)"), worn: true });
-      else refused.push(d.name + " (" + PA.whyNot(p, pid) + ")");
+      const why = PA.whyNot(p, pid);
+      if (why) { refused.push(d.name + " (" + why + ")"); return; }
+      if (PA.queueOffer(p, pid, text || "A cultivation manual is within your grasp. Accept it, or keep your slot free?")) {
+        learned.push({ name: d.name + " (offered)", worn: true });
+      }
     };
     if (fx.learnPath) {
       const lp = fx.learnPath;
@@ -236,6 +257,7 @@
     if (fx.losePartner && p.partner) { family.push(p.partner.name + " is gone"); p.partner = null; p.flags.widowed = p.age; }
     if (fx.npc) G.people.apply(p, fx.npc).forEach(s => family.push(s));
     if (fx.meet && p.withNpc) { const n = G.people.cur(p); if (n) family.push("You meet " + n.name + " (" + G.data.people.relations[n.rel].label.toLowerCase() + ")"); }
+    if (fx.meetStatic && p.withNpc) { const n = G.people.cur(p); if (n) family.push("Encountered " + (n.title ? n.title + " " : "") + n.name); }
     if (fx.next && p.alive && !fx.die) p.queued = Array.isArray(fx.next) ? U.pick(fx.next) : fx.next;
     if (fx.die) p.deathCause = fx.die;
 
@@ -263,10 +285,11 @@
   function dutyPenalty(p, missed) {
     const streak = (p.dutyMiss = (p.dutyMiss || 0) + 1), rank = X.rank(p);
     const lost = Math.min(p.merit || 0, Math.round((B.sect.dutyMerit + B.sect.dutyPerRank * rank) * missed * (1 + 0.5 * (streak - 1))));
-    const hp = Math.min(p.stats.health - 10, Math.min(30, Math.round((2 + rank / 2) * streak * missed)));
+    const sc = ST().hpScale(p);
+    const hp = Math.min(Math.max(0, p.stats.health - Math.round(10 * sc)), Math.min(Math.round(30 * sc), Math.round((2 + rank / 2) * streak * missed * sc)));
     p.merit -= lost;
-    p.stats.health -= Math.max(0, hp);
-    S.addLog("You neglected your compulsory sect duty" + (missed > 1 ? " (" + missed + " tasks)" : "") + (streak > 1 ? ", " + streak + " years running" : "") + ".", "bad", [lost ? "Merit -" + lost : "", hp > 0 ? "Health -" + hp + " (the sect punishes you)" : ""].filter(Boolean).join(", "));
+    p.stats.health = Math.max(0, ST().round1(p.stats.health - Math.max(0, hp)));
+    S.addLog("You neglected your compulsory sect duty" + (missed > 1 ? " (" + missed + " tasks)" : "") + (streak > 1 ? ", " + streak + " years running" : "") + ".", "bad", [lost ? "Merit -" + lost : "", hp > 0 ? "Hearts -" + ST().fmt(hp) + " (the sect punishes you)" : ""].filter(Boolean).join(", "));
     if (streak >= 7) {
       S.addLog("The sect has had enough. You are stripped of your robes and thrown out.", "bad");
       X.leave(p);
@@ -289,7 +312,7 @@
     S.addLog("Your holdings pay out: " + [gold ? gold + " gold" : "", merit ? merit + " merit" : ""].filter(Boolean).join(", ") + ".", "good");
     if (es.disciples && U.chance(0.05 * es.disciples)) {
       const r = U.random();
-      if (r < 0.4) { es.disciples--; p.stats.karma = U.clamp(p.stats.karma + 2, 0, 100); p.gold += 80; S.addLog("One of your disciples breaks through and leaves to make their name. They send you a generous gift.", "good", "Gold +80, Karma +2"); }
+      if (r < 0.4) { es.disciples--; setValue(p, "karma", current(p, "karma") + 2); p.gold += 80; S.addLog("One of your disciples breaks through and leaves to make their name. They send you a generous gift.", "good", "Gold +80, Karma +2"); }
       else if (r < 0.75) { p.merit += 25; S.addLog("A disciple of yours wins the sect's small tournament, and your name is spoken in praise.", "good", "Merit +25"); }
       else { es.disciples--; p.merit = Math.max(0, p.merit - 30); S.addLog("A disciple of yours is caught stealing from the sect and runs. You are held responsible.", "bad", "Merit -30"); }
     }
@@ -303,7 +326,7 @@
     if (p.toxin) p.toxin = Math.max(0, p.toxin - 8);
     const gain = Math.round(passiveQi(p) * (secluded ? B.seclusion.qiBonus : 1));
     p.qi += gain;
-    const stipend = X.stipend(p);
+    const stipend = X.stipend(p) + (G.school ? G.school.yearlyStipend(p) : 0);
     p.gold += stipend;
     p.dutyEvent = null;
     if (dutyUndone) dutyPenalty(p, missed);
@@ -314,17 +337,28 @@
     yearlyQuests(p);
     G.tournament.yearly(p);
     const old = p.age > p.lifespan * B.oldAge.start;
+    const vit = Math.min(0.85, I.mod(p, "vitality") + Math.min(0.35, eff(p, "body") / 2500));
     const change = old
-      ? -Math.round(U.rand(B.oldAge.drainMin, B.oldAge.drainMax) * (1 - I.mod(p, "vitality")))
-      : U.rand(B.regen.min, B.regen.max) + Math.round(p.realm * B.regen.perRealm);
-    p.stats.health = U.clamp(p.stats.health + change + I.mod(p, "regen"), 0, 100);
+      ? -Math.max(1, Math.round(U.rand(B.oldAge.drainMin, B.oldAge.drainMax) * (1 - vit) * ST().hpScale(p)))
+      : Math.round((U.rand(B.regen.min, B.regen.max) + Math.round(p.realm * B.regen.perRealm)) * ST().hpScale(p));
+    setValue(p, "health", p.stats.health + change + Math.round(I.mod(p, "regen") * ST().hpScale(p)));
+    if (p.realm < 3 && !p.bodyRestored && p.age > p.lifespan * 0.7) setValue(p, "looks", current(p, "looks") - 0.5);
     G.paths.yearly(p, secluded);
     G.status.yearly(p);
     G.strategies.yearly(p);
+    if (G.school) G.school.yearly(p);
     G.chronicle.yearly(p);
     if (p.sectGift && p.sect) G.sects.offerGift(p);
     if (G.raids && !p.pending && !p.raid && p.age >= 14 && U.chance(G.data.dungeons.config.gateChance) && G.raids.eligible(p, true).length) G.raids.start(p, "gate");
     estateYearly(p);
+    if (p.realityTrap && p.realityTrap.active) {
+      p.realityTrap.turnsLeft--;
+      S.addLog(p.realityTrap.clueLog, "dim");
+      if (p.realityTrap.turnsLeft <= 0) {
+        p.deathCause = "Died trapped inside an endless layered illusion (" + p.realityTrap.foeName + ")";
+        p.realityTrap = null;
+      }
+    }
     const ev = p.dutyEvent && p.sect ? eventById(p.dutyEvent) : G.tournament.due(p) ? eventById("tourney_start") : U.chance(eventChance !== undefined ? eventChance : secluded ? B.seclusion.eventChance : B.eventChance) ? pickEvent(p) : null;
     return { gain, stipend, event: ev, ups: [] };
   }
@@ -360,8 +394,11 @@
       if (r.event) { ev = r.event; reason = "An event interrupts your seclusion."; break; }
       if (isDead(p)) break;
       if (isBreakthroughReady(p)) { reason = "You sense a breakthrough is near and emerge."; break; }
-      if (p.stats.health < B.seclusion.stopBelowHealth) { reason = "Your body is weak, so you end the seclusion early."; break; }
+      if (ST().hpPct(p) < B.seclusion.stopBelowHealth) { reason = "Your body is weak, so you end the seclusion early."; break; }
     }
+    setValue(p, "river", current(p, "river") + n * 0.35);
+    setValue(p, "detachment", current(p, "detachment") + n * 0.4);
+    setValue(p, "mind", current(p, "mind") + n * 0.25);
     S.addLog("You spend " + n + " year" + (n > 1 ? "s" : "") + " in seclusion." + (reason ? " " + reason : ""), "dim", "Qi +" + total + (pay ? ", Gold +" + pay : ""));
     logLevelUps(ups);
     if (ev) startEvent(p, ev);
@@ -374,14 +411,17 @@
     if (!PA.hasMethod(p)) { S.addLog("You sit and breathe, but without a manual of cultivation nothing stirs.", "dim", "You need a manual or path first"); S.save(); return; }
     p.meditated = true;
     const gain = Math.round((passiveQi(p) * 2 + U.rand(5, 15)) * (1 + I.mod(p, "meditation")));
-    const risk = Math.max(0, B.meditation.riskChance - I.mod(p, "safety"));
+    const risk = Math.max(0, B.meditation.riskChance - I.mod(p, "safety") - eff(p, "mind") * 0.00004);
     if (U.chance(risk)) {
-      const dmg = U.rand(B.meditation.riskDamageMin, B.meditation.riskDamageMax), half = Math.round(gain / 2);
-      p.qi += half; p.stats.health = U.clamp(p.stats.health - dmg, 0, 100);
-      S.addLog("Your qi deviates during meditation!", "bad", "Health -" + dmg + ", Qi +" + half);
+      const dmg = Math.max(1, Math.round(U.rand(B.meditation.riskDamageMin, B.meditation.riskDamageMax) * ST().hpScale(p))), half = Math.round(gain / 2);
+      p.qi += half; setValue(p, "health", p.stats.health - dmg);
+      S.addLog("Your qi deviates during meditation!", "bad", "Hearts -" + ST().fmt(dmg) + ", Qi +" + half);
       if (U.chance(0.25)) G.status.add(p, "qi_deviation");
     } else {
       p.qi += gain;
+      setValue(p, "mind", current(p, "mind") + 0.6);
+      setValue(p, "river", current(p, "river") + 0.4);
+      setValue(p, "proficiency", current(p, "proficiency") + 0.5);
       S.addLog("You meditate deeply and absorb spiritual energy.", "good", "Qi +" + gain);
     }
     checkDeath(); S.save();
@@ -390,7 +430,7 @@
   function choose(i) {
     const p = S.p;
     if (!p.alive || !p.pending) return;
-    if (p.pending === G.battle.PENDING || p.pending === G.tournament.PENDING || p.pending === G.raids.PENDING || p.pending === "__manuals__") return; // a battle or an offer must be settled first
+    if (p.pending === G.battle.PENDING || p.pending === G.tournament.PENDING || p.pending === G.raids.PENDING || p.pending === "__manuals__" || p.pending === "__tame__" || p.pending === "__illusion__") return; // a battle or an offer must be settled first
     const ev = eventById(p.pending);
     if (!ev) { p.pending = null; return; }
     const c = ev.choices[i];
@@ -408,16 +448,32 @@
   /* ---------- battles ---------- */
   // Called by Game.battle when a fight ends. The outcome comes from the event that started it.
   function finishBattle(p, result, b) {
-    const sp = b.spec, foeD = G.battle.foeDefOf(b), name = b.foe.name;
-    if (result === "lose") p.stats.health = sp.lethal ? 0 : Math.min(p.stats.health, B.battle.loseHealth);
-    else p.stats.health = U.clamp(Math.round(b.me.startHealth * (1 - (1 - Math.min(1, b.me.hp / b.me.startHp)) * B.battle.woundShare)), 1, 100); // only part of the battle damage lasts
+    const sp = b.spec, foeD = G.battle.foeDefOf(b), name = b.foe.name, sc = b.me.hpScale || ST().hpScale(p);
+    if (result === "lose") p.stats.health = sp.lethal ? 0 : Math.min(p.stats.health, Math.round(B.battle.loseHealth * sc));
+    else setValue(p, "health", Math.max(1, Math.round(b.me.startHealth * (1 - (1 - Math.min(1, b.me.hp / b.me.startHp)) * B.battle.woundShare))));
     p.pending = null;
-    S.addLog("⚔ Battle with " + name + " (" + b.turn + " round" + (b.turn > 1 ? "s" : "") + "): " + (result === "win" ? "victory" : result === "lose" ? "defeat" : "you got away") + ".", "dim", "", b.log.slice());
+    S.addLog("⚔ Battle with " + name + " (" + b.turn + " round" + (b.turn > 1 ? "s" : "") + "): " + (result === "win" ? "victory" : result === "lose" ? "defeat" : "you got away") + ".", "dim", "", b.log.slice(), b.replay || null);
     if (result === "win") {
       p.wins = (p.wins || 0) + 1;
+      setValue(p, "steel", current(p, "steel") + 2.5);
+      setValue(p, "proficiency", current(p, "proficiency") + 3);
+      setValue(p, "influence", current(p, "influence") + 2 + b.foe.realm * 2);
+      if (sp.lethal || (sp.win && sp.win.effects && sp.win.effects.npc && sp.win.effects.npc.die)) setValue(p, "ruthlessness", current(p, "ruthlessness") + 5);
       if (b.foe.realm > b.me.realm) p.flags.giantslayer = p.age;
       applyEffects(p, sp.win && sp.win.effects, (sp.win && sp.win.text) || "You defeat " + name + ".");
       if (foeD && foeD.loot) applyEffects(p, foeD.loot, "Spoils from " + name + ".");
+      const killed = sp.lethal || (sp.win && sp.win.effects && sp.win.effects.npc && sp.win.effects.npc.die) || (foeD && !foeD.npc && foeD.methods && foeD.methods.length);
+      if (killed && PA.has(p, "power_of_gluttony")) PA.devour(p, foeD, b.foe.realm);
+      if ((!foeD || !foeD.npc || killed) && PA.has(p, "corpse_refiner") && !PA.isPowerSuppressed(p) && (!foeD || foeD.kind !== "construct")) {
+        const cqi = 15 + b.foe.realm * 15;
+        p.qi += cqi;
+        let pillMsg = "Qi +" + cqi;
+        if (U.chance(0.25)) {
+          const pid = b.foe.realm >= 4 ? "marrow_pill" : "healing_pill";
+          if (I.def(pid)) { I.add(p, pid, 1); pillMsg += ", +1 " + I.def(pid).name; }
+        }
+        S.addLog("Corpse Refiner extracts essence from " + name + ".", "good", pillMsg);
+      }
     } else if (result === "lose") {
       p.losses = (p.losses || 0) + 1;
       if (sp.lethal) applyEffects(p, { die: "Slain by " + name }, (sp.lose && sp.lose.text) || name + " strikes you down.");
@@ -458,10 +514,14 @@
     if (a.merit) p.merit -= a.merit;
     if (a.item) I.add(p, a.item, -1);
     p.social = (p.social || 0) + 1;
+    setValue(p, "social", current(p, "social") + 1.2);
+    setValue(p, "charisma", current(p, "charisma") + 0.6);
+    if (["bully", "extort", "threaten", "insult"].includes(a.id)) setValue(p, "ruthlessness", current(p, "ruthlessness") + 2.5);
     const o = resolveOutcome(p, a);
     applyOutcome(p, o);
     checkDeath();
     if (!p.pending) p.withNpc = null;
+    nextQueued(p);
     S.save();
   }
 
@@ -481,6 +541,7 @@
     applyOutcome(p, o);
     checkDeath();
     if (!p.pending) p.withNpc = null;
+    nextQueued(p);
     S.save();
   }
 
@@ -502,6 +563,7 @@
     else { const o = resolveOutcome(p, m); applyOutcome(p, o); }
     checkDeath();
     if (!p.pending) p.onMission = false;
+    nextQueued(p);
     S.save();
   }
 
@@ -521,12 +583,12 @@
       G.tournament.openWindow(p, "promotion");
       applyEffects(p, pr.next.reward && pr.next.reward.effects, "PROMOTED! You are now " + pr.next.name + " of the " + p.sect + ". " + (pr.next.reward ? pr.next.reward.text : ""));
     } else {
-      const dmg = guarded(p, U.rand(bs.failHealthMin, bs.failHealthMax)), lost = Math.round(p.merit * bs.failMeritLoss);
-      p.stats.health = U.clamp(p.stats.health - dmg, 0, 100);
+      const dmg = guarded(p, Math.max(1, Math.round(U.rand(bs.failHealthMin, bs.failHealthMax) * ST().hpScale(p)))), lost = Math.round(p.merit * bs.failMeritLoss);
+      setValue(p, "health", p.stats.health - dmg);
       p.merit -= lost;
-      S.addLog("You fail the trial. The examiners send you back to train.", "bad", "Health -" + dmg + ", Merit -" + lost);
+      S.addLog("You fail the trial. The examiners send you back to train.", "bad", "Hearts -" + ST().fmt(dmg) + ", Merit -" + lost);
     }
-    checkDeath(); S.save();
+    checkDeath(); nextQueued(p); S.save();
   }
 
   function breakthrough() {
@@ -536,29 +598,68 @@
     const chance = breakChance(p);
     if (pill) I.add(p, pill.id, -1);
     if (U.random() < chance) {
+      const oldMax = ST().maxHearts(p);
       p.realm++; p.highest = Math.max(p.highest, p.realm); p.qi = 0;
       const bonus = D.realms[p.realm].life, heal = B.breakthrough.successHeal;
       p.lifespan += bonus;
-      if (heal) p.stats.health = U.clamp(p.stats.health + heal, 0, 100);
-      S.addLog("BREAKTHROUGH! You ascend to " + D.realms[p.realm].name + "!" + (pill ? " (" + pill.name + " aided you)" : ""), "good",
-        "Lifespan +" + bonus + (heal ? ", Health +" + heal : ""));
+      const rScale = 10 + p.realm * 5;
+      setValue(p, "body", current(p, "body") + Math.round(28 + p.realm * 6));
+      setValue(p, "mind", current(p, "mind") + Math.round(28 + p.realm * 6));
+      setValue(p, "intelligence", current(p, "intelligence") + rScale);
+      setValue(p, "luck", current(p, "luck") + Math.round(rScale * 0.7));
+      setValue(p, "looks", current(p, "looks") + Math.round(rScale * 0.75));
+      setValue(p, "charisma", current(p, "charisma") + Math.round(rScale * 0.7));
+      setValue(p, "influence", current(p, "influence") + Math.round(rScale * 0.85));
+      setValue(p, "river", current(p, "river") + Math.round(rScale * 0.55));
+      setValue(p, "steel", current(p, "steel") + Math.round(rScale * 0.6));
+      setValue(p, "proficiency", current(p, "proficiency") + Math.round(rScale * 0.75));
+      const newMax = ST().maxHearts(p);
+      setValue(p, "health", p.stats.health + Math.max(0, newMax - oldMax) * 0.9 + heal * ST().hpScale(p));
+      if (D.realms[p.realm].name === "Body Restoration") {
+        const targetAge = Math.max(18, Math.min(24, Math.round(p.age * 0.25)));
+        const shed = Math.max(0, p.age - targetAge);
+        p.age -= shed;
+        if (shed) {
+          p.children.forEach(c => { c.born -= shed; });
+          Object.keys(p.flags).forEach(k => { if (typeof p.flags[k] === "number") p.flags[k] -= shed; });
+          (p.people || []).forEach(n => { if (typeof n.seen === "number") n.seen -= shed; });
+        }
+        p.bodyRestored = true;
+        setValue(p, "body", current(p, "body") + 150);
+        setValue(p, "mind", current(p, "mind") + 150);
+        setValue(p, "looks", current(p, "looks") + 180);
+        setValue(p, "intelligence", current(p, "intelligence") + 120);
+        setValue(p, "luck", current(p, "luck") + 100);
+        setValue(p, "charisma", current(p, "charisma") + 100);
+        setValue(p, "river", current(p, "river") + 90);
+        setValue(p, "steel", current(p, "steel") + 90);
+        p.toxin = 0;
+        p.status = [];
+        p.stats.health = ST().maxHearts(p);
+        S.addLog("BODY RESTORATION! Your flesh sheds " + shed + " years, returning to youth at age " + p.age + " with transcendent power!", "good",
+          "Age -" + shed + ", Lifespan +" + bonus + ", Hearts " + ST().fmt(p.stats.health) + " (MAX), Body/Mind +150, Looks +180, Intelligence +120, Luck +100, Power +45");
+      } else {
+        S.addLog("BREAKTHROUGH! You ascend to " + D.realms[p.realm].name + "!" + (pill ? " (" + pill.name + " aided you)" : ""), "good",
+          "Lifespan +" + bonus + ", Max Hearts " + ST().fmt(newMax) + " (" + ST().hpBand(newMax).name + ")" + (heal ? ", Health +" + heal : ""));
+      }
     } else {
       const b = B.breakthrough, fr = failDamageRange(p);
-      const dmg = guarded(p, U.rand(fr[0], fr[1]));
+      const dmg = guarded(p, Math.max(1, Math.round(U.rand(fr[0], fr[1]) * ST().hpScale(p))));
       const qiFrac = Math.min(b.failQiLossMax, b.failQiLoss + p.realm * b.failQiLossPerRealm);
       const lost = Math.floor(p.qi * qiFrac);
       const lifeLoss = p.realm >= 2 ? Math.round(U.rand(b.failLifeLoss[0], b.failLifeLoss[1]) * (1 + p.realm * b.failLifePerRealm)) : 0;
-      p.stats.health = U.clamp(p.stats.health - dmg, 0, 100);
+      setValue(p, "health", p.stats.health - dmg);
       p.qi -= lost; p.lifespan -= lifeLoss;
       let extra = "";
       const hd = b.heartDemon;
       if (p.realm >= hd.minRealm && U.random() < hd.chance + (p.realm - hd.minRealm) * hd.perRealm) {
         const w = U.rand(hd.loss[0], hd.loss[1]);
-        p.stats.intelligence = U.clamp(p.stats.intelligence - w, 0, 100);
-        extra = ", Intelligence -" + w + " (a heart demon takes hold)";
+        setValue(p, "intelligence", current(p, "intelligence") - w);
+        setValue(p, "mind", current(p, "mind") - w);
+        extra = ", Intelligence -" + w + ", Mind -" + w + " (a heart demon takes hold)";
       }
       S.addLog("The breakthrough fails! Your meridians shudder." + (pill ? " (" + pill.name + " was wasted)" : ""), "bad",
-        "Health -" + dmg + ", Qi -" + lost + (lifeLoss ? ", Lifespan -" + lifeLoss : "") + extra);
+        "Hearts -" + ST().fmt(dmg) + ", Qi -" + lost + (lifeLoss ? ", Lifespan -" + lifeLoss : "") + extra);
     }
     checkDeath(); S.save();
   }
@@ -567,11 +668,11 @@
   // Pills are poison in quantity: toxin builds with each pill, fades slowly, and too much kills.
   function addToxin(p, n) {
     p.toxin = Math.max(0, (p.toxin || 0) + n);
-    const t = p.toxin;
+    const t = p.toxin, sc = ST().hpScale(p);
     if (t >= 100) {
       if (U.chance(Math.min(1, (t - 90) / 40))) { p.deathCause = "Overdosed on pills"; S.addLog("Your qi convulses. The pills turn on you, and your body cannot clear them.", "bad"); }
-      else { p.stats.health = Math.max(1, p.stats.health - 30); S.addLog("Your vision whites out. You survive the overdose by sheer luck.", "bad", "Health -30"); }
-    } else if (t >= 70) { p.stats.health = Math.max(1, p.stats.health - 10); S.addLog("Your hands shake and black blood wells under your nails. Too many pills.", "bad", "Health -10"); }
+      else { const d = Math.max(1, Math.round(30 * sc)); p.stats.health = Math.max(1, ST().round1(p.stats.health - d)); S.addLog("Your vision whites out. You survive the overdose by sheer luck.", "bad", "Hearts -" + ST().fmt(d)); }
+    } else if (t >= 70) { const d = Math.max(1, Math.round(10 * sc)); p.stats.health = Math.max(1, ST().round1(p.stats.health - d)); setValue(p, "looks", current(p, "looks") - 2); S.addLog("Your hands shake and black blood wells under your nails. Too many pills.", "bad", "Hearts -" + ST().fmt(d) + ", Looks -2"); }
     else if (t >= 45) S.addLog("Your meridians ache and your tongue tastes of metal. Stop taking pills for a while.", "dim");
   }
 
@@ -595,8 +696,20 @@
     const p = S.p, d = I.def(id);
     if (!p.alive || !d || d.type !== "consumable" || !d.use || I.count(p, id) < 1) return;
     I.add(p, id, -1);
-    applyEffects(p, d.use, "You use a " + d.name + ".");
-    if (d.tox) addToxin(p, d.tox);
+    let fx = d.use, tox = d.tox || 0;
+    if (PA.has(p, "feast_elixir_buffer") && !PA.isPowerSuppressed(p)) {
+      fx = {};
+      for (const k of Object.keys(d.use)) {
+        const v = d.use[k];
+        if (typeof v === "number" && v > 0) fx[k] = Math.round(v * 1.35);
+        else if (v && typeof v === "object" && v.base !== undefined) fx[k] = { base: Math.round(v.base * 1.35), perRealm: Math.round((v.perRealm || 0) * 1.35) };
+        else fx[k] = v;
+      }
+      tox = Math.round(tox * 0.6);
+      S.addLog("Feast & Elixir Buffer amplifies the nourishment and purifies the residue.", "good");
+    }
+    applyEffects(p, fx, "You use a " + d.name + ".");
+    if (tox) addToxin(p, tox);
     checkDeath(); S.save();
   }
 
@@ -686,7 +799,7 @@
   function endLife() {
     const p = S.p;
     p.alive = false; p.pending = null;
-    p.karmaGain = Math.round(p.highest * 12 + p.age / 10 + Math.max(0, p.stats.karma - 50) / 4 + (p.retired ? 10 : 0));
+    p.karmaGain = Math.round(p.highest * 12 + p.age / 10 + Math.min(40, Math.max(0, p.stats.karma - 50) / 4) + (p.retired ? 10 : 0));
     S.meta.karma += p.karmaGain;
     S.addLog(p.retired ? "You step away from the world and leave your legacy to the next generation." : "Your life comes to an end: " + p.deathCause + ".", p.retired ? "good" : "bad");
     S.save();
@@ -700,23 +813,64 @@
     strategyToggle: id => { const p = S.p; if (!p.alive || p.pending) return; if (G.strategies.equipped(p).includes(id)) G.strategies.unequip(p, id); else G.strategies.equip(p, id); S.save(); },
     skillToggle: id => { const p = S.p; if (!p.alive) return; G.strategies.toggleSkill(p, id); S.save(); },
     raidPress: () => { const p = S.p; if (p.alive && p.raid && p.pending === G.raids.PENDING) { G.raids.press(p); checkDeath(); if (p.alive && p.raid && !p.pending && !p.battle) p.pending = G.raids.PENDING; S.save(); } },
-    raidRetreat: () => { const p = S.p; if (p.alive && p.raid && p.pending === G.raids.PENDING) { G.raids.retreat(p); S.save(); } },
+    raidRetreat: () => { const p = S.p; if (p.alive && p.raid && p.pending === G.raids.PENDING) { G.raids.retreat(p); nextQueued(p); S.save(); } },
     takeManual: i => {
       const p = S.p;
       if (!p.alive || p.pending !== "__manuals__") return;
       const m = G.paths.takeOffer(p, i);
-      if (m) S.addLog("You take up " + m.name + ".", "good", G.items.modText(m.mods));
-      p.manualOffer = null; p.pending = null; S.save();
+      if (m) S.addLog("You accept and take up " + m.name + ".", "good", G.items.modText(m.mods));
+      p.manualOffer = null; p.pending = null; nextQueued(p); S.save();
     },
     declineManuals: () => {
       const p = S.p;
       if (!p.alive || p.pending !== "__manuals__") return;
-      S.addLog("You leave the elders' offer untouched. A cultivator with no manual is a blank page, and a better one may yet come.", "event");
-      p.manualOffer = null; p.pending = null; S.save();
+      S.addLog("You refuse the manual and keep your slot free for something else.", "event");
+      p.manualOffer = null; p.pending = null; nextQueued(p); S.save();
     },
-    acceptOffer: i => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.accept(p, i); S.save(); } },
-    declineOffers: () => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.decline(p); S.save(); } },
+    acceptOffer: i => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.accept(p, i); nextQueued(p); S.save(); } },
+    declineOffers: () => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.decline(p); nextQueued(p); S.save(); } },
+    tameAccept: () => { const p = S.p; if (p.alive && p.pending === "__tame__") { G.raids.tameAccept(p); checkDeath(); nextQueued(p); S.save(); } },
+    tameDecline: () => { const p = S.p; if (p.alive && p.pending === "__tame__") { G.raids.tameDecline(p); checkDeath(); nextQueued(p); S.save(); } },
+    toggleProhibit: () => { const p = S.p; if (p.alive && !p.pending && PA.toggleProhibit(p)) S.save(); },
+    prohibitPurge: () => { const p = S.p; if (p.alive && !p.pending && PA.prohibitPurge(p)) S.save(); },
+    drawArmory: id => { const p = S.p; if (p.alive && PA.drawArmory(p, id)) { S.addLog("You draw " + PA.drawnArmory(p).name + " from your Imperial spatial storage.", "dim"); S.save(); } },
+    releaseBeast: idx => { const p = S.p; if (p.alive) { PA.releaseBeast(p, idx); S.save(); } },
+    inspectReality: () => { const p = S.p; if (p.alive && !p.pending && p.realityTrap && p.realityTrap.active) { p.pending = "__illusion__"; S.save(); } },
+    solveIllusion: kind => {
+      const p = S.p;
+      if (!p.alive || p.pending !== "__illusion__" || !p.realityTrap) return;
+      const tr = p.realityTrap;
+      p.pending = null;
+      if (kind === tr.clueKind) {
+        p.realityTrap = null;
+        setValue(p, "intelligence", current(p, "intelligence") + 8);
+        setValue(p, "mind", current(p, "mind") + 6);
+        const healAmt = Math.max(1, Math.round(10 * ST().hpScale(p)));
+        setValue(p, "health", p.stats.health + healAmt);
+        S.addLog("You pinpoint the flaw in the false world and shatter " + tr.foeName + "'s layered illusion!", "good", "Intelligence +8, Mind +6, Hearts +" + ST().fmt(healAmt));
+      } else {
+        const dmgAmt = Math.max(1, Math.round(15 * ST().hpScale(p)));
+        setValue(p, "health", p.stats.health - dmgAmt);
+        S.addLog("That was not the flaw—the virtual world tightens around your mind!", "bad", "Hearts -" + ST().fmt(dmgAmt));
+        checkDeath();
+      }
+      nextQueued(p);
+      S.save();
+    },
     negotiate, applyEffects, buyPath, canBuyPath, pickPathSkill, mergePaths, cureStatus,
-    doMission, promotionTrial, canSectAct
+    doMission, promotionTrial, canSectAct,
+    schoolStudy: () => { const p = S.p; if (G.school && G.school.study(p)) { checkDeath(); S.save(); } },
+    schoolSlack: () => { const p = S.p; if (G.school && G.school.slack(p)) { checkDeath(); S.save(); } },
+    schoolSpar: () => { const p = S.p; if (G.school && G.school.spar(p)) { checkDeath(); S.save(); } },
+    schoolGroom: () => { const p = S.p; if (G.school && G.school.groom(p)) { checkDeath(); S.save(); } },
+    schoolBully: () => { const p = S.p; if (G.school && G.school.bullyYard(p)) { checkDeath(); S.save(); } },
+    schoolJoinClub: id => { const p = S.p; if (G.school && G.school.joinClub(p, id)) S.save(); },
+    schoolFoundClub: (nm, fid) => { const p = S.p; if (G.school && G.school.foundClub(p, nm, fid)) S.save(); },
+    schoolClubAct: () => { const p = S.p; if (G.school && G.school.clubActivity(p)) { checkDeath(); S.save(); } },
+    schoolQuiz: (lid, idx) => { const p = S.p; if (G.school && G.school.answerQuiz(p, lid, idx)) S.save(); },
+    schoolTrack: tid => { const p = S.p; if (G.school && G.school.chooseTrack(p, tid)) S.save(); },
+    schoolPeer: (pid, kind) => { const p = S.p; if (G.school && G.school.peerAct(p, pid, kind)) { checkDeath(); S.save(); } },
+    schoolStaff: (sid, kind) => { const p = S.p; if (G.school && G.school.staffAct(p, sid, kind)) { checkDeath(); S.save(); } },
+    schoolTeacher: kind => { const p = S.p; if (G.school && G.school.teacherAct(p, kind)) S.save(); }
   };
 })();

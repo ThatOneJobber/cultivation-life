@@ -57,16 +57,19 @@
     const arts = G.paths.count(p);
     add(p.realm * 0.08 + Math.min(3, arts) * 0.03 + (G.paths ? G.paths.count(p) * 0.1 : 0), "cult", "your cultivation");
     const bg = p.background, rich = { merchant: 0.18, noble: 0.22, sect_family: 0.22, cultivator: 0.15 }[bg] || 0;
-    add(rich + Math.min(0.15, (p.gold || 0) / 3000), "wealth", "your family's wealth and connections");
+    add(rich + Math.min(0.15, (p.gold || 0) / 3000) + Math.min(0.1, C.value(p, "wealth") * 0.0004), "wealth", "your family's wealth and connections");
     add(G.talents.score(p) * 0.08, "talent", "your talent");
     add({ 1: 0.3, 2: 0.18, 3: 0.1, 4: 0.04 }[place] || 0, "power", "your tournament placing");
-    const hi = Math.max(0, C.value(p, "intelligence") - 80) + Math.max(0, C.value(p, "luck") - 80);
-    add(hi * 0.012, "stats", "unusually high stats");
-    add(((p.flags.giantslayer !== undefined ? 0.12 : 0) + Math.min(0.12, (p.wins || 0) * 0.015)), "strategy", "the way you fight");
-    const k = C.value(p, "karma");
+    const hi = Math.min(20, Math.max(0, C.value(p, "intelligence") - 80) + Math.max(0, C.value(p, "luck") - 80)) + Math.min(12, Math.max(0, C.value(p, "looks") - 80) * 0.25 + Math.max(0, C.value(p, "charisma") - 80) * 0.25);
+    add(hi * 0.012, "stats", "unusually high stats and bearing");
+    add(((p.flags.giantslayer !== undefined ? 0.12 : 0) + Math.min(0.12, (p.wins || 0) * 0.015) + Math.min(0.08, C.value(p, "proficiency") * 0.0005)), "strategy", "the way you fight");
+    const k = C.value(p, "karma"), ruth = C.value(p, "ruthlessness");
     const a = G.sects.def(name).alignment;
     if (a === "righteous") add(k >= 55 ? 0.1 : 0, "karma", "your good name");
-    if (a === "demonic") add(k <= 40 ? 0.12 : 0, "ruthless", "your ruthless streak");
+    if (a === "demonic") add(k <= 40 || ruth >= 200 ? 0.12 : 0, "ruthless", "your ruthless streak");
+    if (p.flags && p.flags.sectPrepGrad !== undefined) add(0.12, "cult", "your academy sect-prep honors");
+    if (name === "Golden Ledger Guild" && p.flags && p.flags.merchantGuild !== undefined) add(0.14, "wealth", "your Merchant Union charter");
+    if (p.flags && p.flags.imperialScholar !== undefined) add(0.12, "stats", "your Imperial Examination laurels");
     return { score: s, why };
   }
 
@@ -110,7 +113,7 @@
     if (!p.sect || p.sect !== c.sect) { p.contract = null; return; }
     if (c.until && p.age >= c.until) { p.contract = null; G.state.addLog("Your contract with the " + c.sect + " has run out. You stay by choice now, and may negotiate new terms.", "good"); openWindow(p, "expiry"); return; }
     if (c.dues && p.gold > 0) { const d = Math.max(1, Math.round(p.gold * c.dues)); p.gold -= d; G.state.addLog("The sect collects its dues: " + d + " gold.", "dim"); }
-    if (c.tax) { p.stats.health = Math.max(1, p.stats.health - c.tax); G.state.addLog("The oath tugs at your blood.", "bad", "Health -" + c.tax); }
+    if (c.tax) { const thp = Math.max(1, Math.round(c.tax * G.stats.hpScale(p))); p.stats.health = Math.max(1, p.stats.health - thp); G.state.addLog("The oath tugs at your blood.", "bad", "Hearts -" + G.stats.fmt(thp)); }
   }
 
   /* ---------- renegotiation ---------- */
@@ -119,7 +122,7 @@
 
   function negotiateChance(p) {
     const V = G.cond.value, r = G.sects.rank(p), c = p.contract;
-    let ch = 0.4 + r * 0.06 + G.talents.score(p) * 0.04 + V(p, "intelligence") * 0.002 + V(p, "luck") * 0.001 + (p.stats.karma >= 60 ? 0.05 : 0) - (p.dutyMiss || 0) * 0.15;
+    let ch = 0.4 + r * 0.06 + G.talents.score(p) * 0.04 + Math.min(0.25, V(p, "intelligence") * 0.002 + V(p, "luck") * 0.001 + V(p, "charisma") * 0.0005 + V(p, "influence") * 0.0004) + (p.stats.karma >= 60 ? 0.05 : 0) - (p.dutyMiss || 0) * 0.15;
     if (c && c.tier === "elite") ch += 0.1;
     if (G.sects.def(p.sect).alignment === "demonic") ch -= 0.08;
     return U.clamp(ch, 0.1, 0.9);

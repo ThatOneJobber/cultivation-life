@@ -943,5 +943,42 @@
    "thunder_dragon_roar",
    "tribulation_tempered_body"
   ]
+ },
+ {
+  "id": "illusion_sovereign",
+  "name": "Mirage Sovereign",
+  "kind": "spirit",
+  "realm": 5,
+  "hp": 1.25,
+  "dmg": 1.4,
+  "power": 14,
+  "guard": 0.15,
+  "moves": [
+   {
+    "name": "strikes with dream-mist",
+    "mult": 1.1,
+    "pierce": true
+   },
+   {
+    "name": "Virtual Reality Layer",
+    "kind": "buff",
+    "cost": 6,
+    "buff": {
+     "mult": 1.2,
+     "turns": 2
+    }
+   }
+  ],
+  "loot": {
+   "qi": {
+    "base": 90,
+    "perRealm": 45
+   },
+   "gold": {
+    "base": 80,
+    "perRealm": 35
+   }
+  },
+  "intro": "A figure in shifting silks smiles, and the ground beneath you forgets whether it is stone or mist."
  }
 ]

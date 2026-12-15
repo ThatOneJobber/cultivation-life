@@ -29,6 +29,11 @@
   "haste":     { "roles": ["support"], "label": "Haste", "desc": "A chance to act twice each turn for 3 turns." },
   "charge":    { "roles": ["support", "cultivation"], "label": "Charge", "desc": "Your next attack skill hits much harder." },
   "fortune":   { "roles": ["defense", "vitality", "support", "cultivation"], "label": "Fortune", "desc": "Critical hits become likelier for 3 turns." },
-  "free":      { "roles": ["support", "cultivation"], "label": "Free", "desc": "Your next skill costs no energy." }
+  "free":      { "roles": ["support", "cultivation"], "label": "Free", "desc": "Your next skill costs no energy." },
+  "summon":    { "roles": ["support", "vitality", "cultivation"], "label": "Summon", "desc": "Calls an allied spirit or beast to strike alongside you for 3 turns." },
+  "summon_hero": { "roles": ["attack", "support"], "label": "Past Hero", "desc": "Summons an echo of a legendary past hero to fight beside you for 3 turns." },
+  "prohibit":  { "roles": ["attack", "defense", "support"], "label": "Prohibit", "desc": "Seals the foe's manual powers and strips their active buffs." },
+  "illusion":  { "roles": ["attack", "support"], "label": "Virtual Layer", "desc": "Traps the foe in a layered fantasy world that tests raw body and mind." },
+  "armory":    { "roles": ["attack", "support"], "label": "Spatial Armory", "desc": "Draws stored weapons and spells from spatial storage to strike through defenses." }
  }
 }

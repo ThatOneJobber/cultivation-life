@@ -896,6 +896,60 @@
        }
       }
      ]
+    },
+    {
+     "id": "dual_cultivate",
+     "label": "Intimate dual cultivation",
+     "desc": "Entwine breath, heat, and qi beneath closed curtains.",
+     "if": [
+      "partner:cultivator",
+      "npcBond>=45",
+      "age>=18"
+     ],
+     "outcomes": [
+      {
+       "chance": 0.65,
+       "bonus": [
+        {
+         "if": [
+          "talent:dual_physique"
+         ],
+         "add": 0.25
+        }
+       ],
+       "scale": {
+        "intelligence": 0.002
+       },
+       "text": "Skin meets skin and two currents of qi braid into one. By dawn your meridians hum.",
+       "effects": {
+        "qi": {
+         "base": 24,
+         "perRealm": 22
+        },
+        "health": 4,
+        "karma": 1
+       },
+       "npc": {
+        "bond": [
+         5,
+         10
+        ]
+       }
+      },
+      {
+       "text": "The night is passionate, though your qi tangles awkwardly at the peak.",
+       "effects": {
+        "qi": {
+         "base": 10,
+         "perRealm": 8
+        },
+        "health": -4
+       },
+       "npc": {
+        "bond": 3
+       }
+      }
+     ]
     }
    ]
   },
@@ -1357,6 +1411,152 @@
          -12,
          -5
         ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "flirt_tryst",
+     "label": "Cross the line with {name}",
+     "desc": "Wine, lowered lanterns, and no promises.",
+     "if": [
+      "age>=18",
+      "npcAge>=18",
+      "npcBond>=55"
+     ],
+     "outcomes": [
+      {
+       "if": [
+        "partner"
+       ],
+       "chance": 0.7,
+       "text": "You spend a stolen night in {name}'s quarters, hoping nobody back home hears of it.",
+       "effects": {
+        "luck": 1,
+        "karma": -3,
+        "bond": -18,
+        "setFlags": [
+         "cheated"
+        ]
+       },
+       "npc": {
+        "bond": [
+         8,
+         14
+        ]
+       }
+      },
+      {
+       "if": [
+        "partner"
+       ],
+       "text": "{name} hesitates at the door, reminding you of your vows. The night turns cold.",
+       "effects": {
+        "karma": -1,
+        "bond": -6
+       },
+       "npc": {
+        "bond": -6
+       }
+      },
+      {
+       "chance": 0.75,
+       "text": "Between cups of plum wine, the distance between you vanishes until morning.",
+       "effects": {
+        "luck": 1,
+        "health": 2
+       },
+       "npc": {
+        "bond": [
+         8,
+         15
+        ]
+       }
+      },
+      {
+       "text": "{name} laughs it off lightly, leaving you unsure where you stand.",
+       "npc": {
+        "bond": -2
+       }
+      }
+     ]
+    },
+    {
+     "id": "dual_cultivate_friend",
+     "label": "Secret dual cultivation with {name}",
+     "desc": "Borrow one another's yin and yang qi behind closed doors.",
+     "if": [
+      "age>=18",
+      "npcAge>=18",
+      "npc:cultivator",
+      "npcBond>=60",
+      "paths>=1"
+     ],
+     "outcomes": [
+      {
+       "if": [
+        "partner"
+       ],
+       "chance": 0.7,
+       "bonus": [
+        {
+         "if": [
+          "talent:dual_physique"
+         ],
+         "add": 0.2
+        }
+       ],
+       "text": "You and {name} circulate qi flesh to flesh until dawn. It works—and leaves guilt in your wake.",
+       "effects": {
+        "qi": {
+         "base": 25,
+         "perRealm": 20
+        },
+        "karma": -4,
+        "bond": -20,
+        "setFlags": [
+         "cheated"
+        ]
+       },
+       "npc": {
+        "bond": [
+         6,
+         12
+        ]
+       }
+      },
+      {
+       "chance": 0.7,
+       "bonus": [
+        {
+         "if": [
+          "talent:dual_physique"
+         ],
+         "add": 0.2
+        }
+       ],
+       "text": "Your meridians open to each other in breathless harmony.",
+       "effects": {
+        "qi": {
+         "base": 25,
+         "perRealm": 20
+        },
+        "health": 3
+       },
+       "npc": {
+        "bond": [
+         6,
+         12
+        ]
+       }
+      },
+      {
+       "text": "Your breaths clash halfway through; both of you part flushed and bruised.",
+       "effects": {
+        "health": -8
+       },
+       "npc": {
+        "bond": -4
        }
       }
      ]
@@ -2317,6 +2517,68 @@
          -12,
          -5
         ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "sect_tryst",
+     "label": "Meet {name} after curfew",
+     "desc": "A quiet room behind the outer courtyard, far from the elders.",
+     "if": [
+      "age>=18",
+      "npcAge>=18",
+      "npcBond>=50"
+     ],
+     "outcomes": [
+      {
+       "if": [
+        "partner"
+       ],
+       "chance": 0.65,
+       "text": "You slip past the patrol lanterns to share wine and dual-cultivation breaths with {name}.",
+       "effects": {
+        "qi": {
+         "base": 18,
+         "perRealm": 15
+        },
+        "karma": -3,
+        "bond": -18,
+        "setFlags": [
+         "cheated"
+        ]
+       },
+       "npc": {
+        "bond": [
+         6,
+         12
+        ]
+       }
+      },
+      {
+       "chance": 0.7,
+       "text": "Behind bolted doors, you and {name} forget sect rules until the morning bell.",
+       "effects": {
+        "qi": {
+         "base": 18,
+         "perRealm": 15
+        },
+        "luck": 1
+       },
+       "npc": {
+        "bond": [
+         6,
+         12
+        ]
+       }
+      },
+      {
+       "text": "A watchdog elder's lantern sweeps the courtyard; you barely escape in time.",
+       "effects": {
+        "merit": -15
+       },
+       "npc": {
+        "bond": -2
        }
       }
      ]

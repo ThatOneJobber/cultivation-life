@@ -773,5 +773,451 @@
     ]
    }
   ]
+ },
+ {
+  "id": "find_power_of_gluttony",
+  "text": "In a dried riverbed of bone you find a black iron cauldron with a manual etched into its rim. The characters shift as if hungry.",
+  "minAge": 15,
+  "minRealm": 1,
+  "weight": 0.22,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:power_of_gluttony"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Power of Gluttony)",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": { "luck": 0.002 },
+      "text": "Your dantian yawns wide and swallows the script whole. You have found the Power of Gluttony.",
+      "effects": {
+       "learnPath": "power_of_gluttony",
+       "karma": -2
+      }
+     },
+     {
+      "text": "The cauldron bites back, draining your qi and flesh before falling still.",
+      "effects": {
+       "health": -16,
+       "qi": -30
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bury the cauldron and walk away",
+    "outcomes": [
+     {
+      "text": "Some appetites are better left starved.",
+      "effects": {
+       "karma": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_gravity_tiger",
+  "text": "Deep in a canyon, every pebble around a stone stele lies flattened into dust. A white tiger's claw mark frames a body-tempering manual.",
+  "minAge": 14,
+  "weight": 0.3,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:gravity_tiger"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Gravity Tiger Manual)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "Your knees buckle under the stele's weight before your bones harden to bear it. You have found the Gravity Tiger Manual.",
+      "effects": {
+       "learnPath": "gravity_tiger",
+       "health": -4
+      }
+     },
+     {
+      "text": "The crushing pressure forces you backward, bruised from head to heel.",
+      "effects": {
+       "health": -15
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave the canyon",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_cloud_sky",
+  "text": "A silk scroll drifts down from a cloudless sky and settles onto your sleeve without a sound.",
+  "minAge": 14,
+  "weight": 0.3,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:cloud_sky"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Cloud Sky Manual)",
+    "outcomes": [
+     {
+      "chance": 0.75,
+      "text": "The characters dissolve like morning mist into your mind. You have found the Cloud Sky Manual.",
+      "effects": {
+       "learnPath": "cloud_sky",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "A sudden gust tears the scroll away before you grasp the final lines.",
+      "effects": {
+       "luck": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Let the wind take it",
+    "outcomes": [
+     {
+      "text": "You watch it rise back into the blue.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_frostbone_king",
+  "text": "Beneath a frozen waterfall, a skeleton sits upon an ice throne, clutching a jade slip frosted white.",
+  "minAge": 15,
+  "minRealm": 1,
+  "weight": 0.24,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:frostbone_king"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Frostbone King)",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "text": "Ice creeps up your wrists as you read, then settles obediently into your marrow. You have found Frostbone King.",
+      "effects": {
+       "learnPath": "frostbone_king",
+       "karma": -1
+      }
+     },
+     {
+      "text": "The cold numbs you to the bone and drives you out of the cavern.",
+      "effects": {
+       "health": -14,
+       "status": "frostbite"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave the dead king in peace",
+    "outcomes": [
+     {
+      "text": "You bow once and step back into the sun.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_prohibition_land",
+  "text": "You step into a barren valley where spirit herbs do not grow, lanterns go out, and even your own qi falls eerily mute. At the centre stands a blank stone tablet.",
+  "minAge": 16,
+  "minRealm": 2,
+  "weight": 0.18,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:prohibition_land"
+  ],
+  "choices": [
+   {
+    "label": "Comprehend the blank tablet (Prohibition Land)",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": { "intelligence": 0.002 },
+      "text": "In the silence where every art fails, you hear the law beneath them all. You have found Prohibition Land.",
+      "effects": {
+       "learnPath": "prohibition_land",
+       "intelligence": 2
+      }
+     },
+     {
+      "text": "Your qi recoils inside your own meridians before you stumble out of the valley.",
+      "effects": {
+       "health": -18
+      }
+     }
+    ]
+   },
+   {
+    "label": "Retreat from the dead valley",
+    "outcomes": [
+     {
+      "text": "Your qi returns as soon as you cross the ridge.",
+      "effects": {
+       "luck": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_phantom_space",
+  "text": "Your shadow walks half a step ahead of you into an alley that was not there yesterday. On a table inside sits a folded silver manual.",
+  "minAge": 15,
+  "minRealm": 1,
+  "weight": 0.24,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:phantom_space"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Phantom Space Spirit King Manual)",
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": { "luck": 0.002 },
+      "text": "Space folds cleanly at your fingertips. You have found the Phantom Space Spirit King Manual.",
+      "effects": {
+       "learnPath": "phantom_space",
+       "luck": 1
+      }
+     },
+     {
+      "text": "The alley snaps shut and spits you out onto the street with torn robes.",
+      "effects": {
+       "health": -12
+      }
+     }
+    ]
+   },
+   {
+    "label": "Step back out of the alley",
+    "outcomes": [
+     {
+      "text": "When you blink, the doorway is only blank brick.",
+      "effects": {
+       "intelligence": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_summoner_canon",
+  "text": "At a mountain shrine, clay figurines stand in silent battle formation around a bronze bell and an open manual.",
+  "minAge": 14,
+  "weight": 0.3,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:summoner_canon"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Summoner Manual)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "text": "When you ring the bell, every figurine kneels. You have found the Summoner Manual.",
+      "effects": {
+       "learnPath": "summoner_canon",
+       "intelligence": 1
+      }
+     },
+     {
+      "text": "The figurines turn their clay spears on you until you flee the shrine.",
+      "effects": {
+       "health": -12
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave the shrine undisturbed",
+    "outcomes": [
+     {
+      "text": "You leave it, and wonder for years afterwards.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_beast_tamer",
+  "text": "A wolf pack parts silently around a weathered leather tome tied with beast sinew. An ancient stag watches you from the trees.",
+  "minAge": 14,
+  "minRealm": 1,
+  "weight": 0.28,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:beast_tamer"
+  ],
+  "choices": [
+   {
+    "label": "Take the tome (Beast Tamer)",
+    "outcomes": [
+     {
+      "chance": 0.7,
+      "bonus": [{ "if": ["talent:beast_whisperer"], "add": 0.25 }],
+      "text": "The stag inclines its antlers, and the pack bows. You have found Beast Tamer.",
+      "effects": {
+       "learnPath": "beast_tamer",
+       "luck": 1
+      }
+     },
+     {
+      "text": "The alpha snarls and drives you back down the ridge.",
+      "effects": {
+       "health": -14
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave the beasts to their pact",
+    "outcomes": [
+     {
+      "text": "You step back quietly and earn their peace.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_reality_master",
+  "text": "You wake up holding a book you do not remember buying, written in your own handwriting—yet every time you blink, the title reads differently.",
+  "minAge": 16,
+  "minRealm": 2,
+  "weight": 0.18,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:reality_master"
+  ],
+  "choices": [
+   {
+    "label": "Read through the shifting ink (Reality Master)",
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": { "intelligence": 0.002 },
+      "text": "The room splits into seven mirrors and snaps back into one. You have found Reality Master.",
+      "effects": {
+       "learnPath": "reality_master",
+       "intelligence": 2
+      }
+     },
+     {
+      "text": "You lose three days inside a dream of walking down endless stairs.",
+      "effects": {
+       "health": -14,
+       "intelligence": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Throw the book into the fire",
+    "outcomes": [
+     {
+      "text": "The flames burn blue for a moment, and your mind clears.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_imperial_hegemony",
+  "text": "A collapsed imperial tomb reveals a golden seal and a jade scroll guarded by silent bronze generals.",
+  "minAge": 16,
+  "minRealm": 2,
+  "weight": 0.18,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:imperial_hegemony"
+  ],
+  "choices": [
+   {
+    "label": "Claim the seal and scroll (Imperial Hegemony Manual)",
+    "outcomes": [
+     {
+      "chance": 0.58,
+      "scale": { "power": 0.003, "luck": 0.002 },
+      "text": "The bronze generals strike the floor with their halberds in salute. You have found the Imperial Hegemony Manual.",
+      "effects": {
+       "learnPath": "imperial_hegemony",
+       "gold": 120
+      }
+     },
+     {
+      "text": "The tomb's imperial pressure forces you to your knees and casts you out.",
+      "effects": {
+       "health": -20
+      }
+     }
+    ]
+   },
+   {
+    "label": "Seal the tomb and depart",
+    "outcomes": [
+     {
+      "text": "Let dead emperors keep their thrones.",
+      "effects": {
+       "karma": 2
+      }
+     }
+    ]
+   }
+  ]
  }
 ]

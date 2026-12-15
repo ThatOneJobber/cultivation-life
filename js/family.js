@@ -29,8 +29,9 @@
       const heavenly = D.roots.length - 1;
       pt.root = pt.cultivator ? (U.random() < 0.06 ? heavenly : U.rand(0, heavenly - 1)) : (U.random() < 0.01 ? heavenly : U.rand(0, heavenly - 1));
     }
-    if (pt.intelligence === undefined) pt.intelligence = U.clamp(30 + U.rand(0, 40) + (pt.cultivator ? 8 : 0), 0, 100);
-    if (pt.luck === undefined) pt.luck = U.clamp(30 + U.rand(0, 40), 0, 100);
+    if (pt.intelligence === undefined) pt.intelligence = Math.round(30 + U.rand(0, 40) + (pt.cultivator ? 15 + (p ? p.realm * 12 : 0) : 0));
+    if (pt.luck === undefined) pt.luck = Math.round(30 + U.rand(0, 40) + (p ? p.realm * 6 : 0));
+    if (pt.looksVal === undefined) pt.looksVal = Math.round(30 + U.rand(0, 45) + (pt.cultivator ? 12 + (p ? p.realm * 10 : 0) : 0));
     if (!pt.talents) pt.talents = G.talents && U.chance(pt.cultivator ? 0.6 : 0.3) ? G.talents.roll(null).slice(0, 2) : [];
     if (!pt.look) pt.look = U.pick(LOOKS);
     if (!pt.origin) pt.origin = pt.cultivator ? U.pick(["a wandering cultivator", "a disciple of a small sect", "a fallen noble house", "a hermit's apprentice"]) : U.pick(["a farming village", "a market town", "a merchant house", "a fishing hamlet"]);
@@ -53,8 +54,8 @@
   function addChild(p) {
     if (p.children.length >= F().maxChildren) return null;
     const heavenly = D.roots.length - 1, pt = p.partner ? genes(p.partner, p) : null;
-    const mine = { root: p.root, intelligence: p.stats.intelligence, luck: p.stats.luck, talents: p.talents || [] };
-    const yours = pt || { root: U.rand(0, heavenly - 1), intelligence: U.rand(30, 70), luck: U.rand(30, 70), talents: [] };
+    const mine = { root: p.root, intelligence: p.stats.intelligence, luck: p.stats.luck, looks: p.stats.looks || 45, talents: p.talents || [] };
+    const yours = pt || { root: U.rand(0, heavenly - 1), intelligence: U.rand(30, 70), luck: U.rand(30, 70), looksVal: U.rand(30, 75), talents: [] };
     let root = U.pick([mine.root, yours.root]);
     if (U.chance(0.04 + (mine.root === heavenly || yours.root === heavenly ? 0.08 : 0))) root = heavenly;
     else if (U.chance(0.15)) root = U.rand(0, heavenly - 1);
@@ -62,18 +63,28 @@
     const blend = (a, b) => {
       let v = (a + b) / 2, hi = Math.max(a, b);
       v = v + (hi - v) * 0.6 + U.rand(-8, 14);          // leans toward the stronger parent
-      if (hi >= 80) v += U.rand(4, 12);                 // exaggerated when a parent is exceptional
+      if (hi >= 80) v += U.rand(4, 14);                 // exaggerated when a parent is exceptional
       return v;
     };
-    let intelligence = blend(mine.intelligence, yours.intelligence), luck = blend(mine.luck, yours.luck);
-    let talent = U.rand(20, 55) + Math.round((intelligence - 50) * 0.3) + (root === heavenly ? 20 : 0);
+    let intelligence = blend(mine.intelligence, yours.intelligence), luck = blend(mine.luck, yours.luck), looks = blend(mine.looks, yours.looksVal || 45);
+    let talent = U.rand(20, 55) + Math.round((Math.min(180, intelligence) - 50) * 0.25) + (root === heavenly ? 20 : 0);
     const roll = U.random();
-    if (roll < 0.07) { intelligence += 20; luck += 15; talent += 25; notes.push("a prodigy"); }
-    else if (roll > 0.96) { intelligence -= 12; talent -= 12; notes.push("slow to learn"); }
+    if (roll < 0.07) { intelligence += 25; luck += 18; looks += 22; talent += 25; notes.push("a prodigy"); }
+    else if (roll > 0.96) { intelligence -= 12; looks -= 8; talent -= 12; notes.push("slow to learn"); }
     const tal = [];
     mine.talents.concat(yours.talents).forEach(id => { if (!tal.includes(id) && U.chance(0.45) && tal.length < 3) tal.push(id); });
     if (tal.length) notes.push("born with " + tal.length + " inherited talent" + (tal.length > 1 ? "s" : ""));
-    const child = { name: U.pick(D.flavor.childNames), born: p.age, root, talent: U.clamp(Math.round(talent), 1, 100), bond: 50, gifts: { intelligence: U.clamp(Math.round(intelligence), 5, 100), luck: U.clamp(Math.round(luck), 5, 100) }, talents: tal, note: notes.join(", ") };
+    const cap = G.stats ? G.stats.cap(p) : 949;
+    const child = {
+      name: U.pick(D.flavor.childNames), born: p.age, root,
+      talent: U.clamp(Math.round(talent), 1, 100), bond: 50,
+      gifts: {
+        intelligence: U.clamp(Math.round(intelligence), 5, cap),
+        luck: U.clamp(Math.round(luck), 5, cap),
+        looks: U.clamp(Math.round(looks), 5, cap)
+      },
+      talents: tal, note: notes.join(", ")
+    };
     p.children.push(child);
     return child;
   }
@@ -94,7 +105,7 @@
     if (pt.age >= pt.lifespan) {
       p.partner = null;
       p.flags.widowed = p.age;
-      p.stats.luck = U.clamp(p.stats.luck - (pt.bond >= 60 ? 3 : 1), 0, 100);
+      p.stats.luck = G.stats.clampStat(p, "luck", p.stats.luck - (pt.bond >= 60 ? 3 : 1));
       return pt.name + " has passed away after " + (pt.cultivator ? "a long road together" : "a full life") + ".";
     }
     return null;

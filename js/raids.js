@@ -111,9 +111,21 @@
     const scale = 1 + 0.25 * p.realm;
     if (t === "fight" || t === "boss") {
       const boss = t === "boss";
+      const rawFoe = pickFoe(p, d, boss);
+      const foeDef = typeof rawFoe === "string" ? (G.data.enemies || []).find(e => e.id === rawFoe) : rawFoe;
+      const foeId = foeDef ? foeDef.id : rawFoe;
+      const foeRealm = Math.max(0, Math.min(G.data.realms.length - 1, p.realm + (boss ? c.bossOffset : c.fightRealmOffset)));
+      const tc = G.paths && G.paths.canContractBeast ? G.paths.canContractBeast(p, foeDef, foeRealm) : { ok: false, reason: "" };
+      if (tc.ok) {
+        p.tameOffer = { enemyId: foeId, name: foeDef.name, kind: foeDef.kind, realm: foeRealm, reason: tc.reason, boss };
+        p.pending = "__tame__";
+        G.state.addLog("You encounter " + foeDef.name + " (" + G.data.realms[foeRealm].name + "). " + tc.reason + " You can bind it as your soldier or fight it.", "event");
+        return;
+      }
+      if (tc.reason) G.state.addLog(tc.reason, "dim");
       p.pending = null;
       G.state.addLog((boss ? "The master of this place waits. " : "") + U.pick(txt.fight), "event");
-      G.battle.start(p, { enemy: pickFoe(p, d, boss), relative: true, realm: boss ? c.bossOffset : c.fightRealmOffset, canFlee: !boss,
+      G.battle.start(p, { enemy: foeId, relative: true, realm: boss ? c.bossOffset : c.fightRealmOffset, canFlee: !boss,
         win: { effects: { raidStep: boss ? "boss" : "won" } }, lose: { effects: { raidStep: "fail" } }, flee: { effects: { raidStep: "retreat" } } });
       G.battle.auto(p);
       return;
@@ -122,9 +134,9 @@
       const safe = U.clamp(0.3 + G.cond.value(p, "luck") * 0.004 + G.cond.value(p, "intelligence") * 0.004 + p.realm * 0.03, 0.2, 0.9);
       if (U.chance(safe)) G.state.addLog(U.pick(txt.trap) + " You see it in time.", "dim");
       else {
-        const h = range(c.trapHealth);
+        const h = Math.max(1, Math.round(range(c.trapHealth) * G.stats.hpScale(p)));
         p.stats.health = Math.max(0, p.stats.health - h);
-        G.state.addLog(U.pick(txt.trap) + " It hurts.", "bad", "Health -" + h);
+        G.state.addLog(U.pick(txt.trap) + " It hurts.", "bad", "Hearts -" + G.stats.fmt(h));
         if (d.status && U.chance(0.3)) G.status.add(p, d.status);
       }
     } else if (t === "treasure") {
@@ -132,9 +144,9 @@
       addLoot(p, g, items);
       G.state.addLog(U.pick(txt.treasure) + " (" + g + " gold" + (items.length ? ", " + G.items.def(items[0]).name : "") + ")", "good");
     } else {
-      const h = range(c.shrineHeal), q = Math.round(range(c.shrineQi) * scale);
-      p.stats.health = Math.min(100, p.stats.health + h); r.loot.qi += q;
-      G.state.addLog(U.pick(txt.shrine) + " You rest.", "good", "Health +" + h + ", qi +" + q + " (kept if you leave)");
+      const h = Math.max(1, Math.round(range(c.shrineHeal) * G.stats.hpScale(p))), q = Math.round(range(c.shrineQi) * scale);
+      p.stats.health = G.stats.clampStat(p, "health", p.stats.health + h); r.loot.qi += q;
+      G.state.addLog(U.pick(txt.shrine) + " You rest.", "good", "Hearts +" + G.stats.fmt(h) + ", qi +" + q + " (kept if you leave)");
     }
   }
 
@@ -147,7 +159,31 @@
     else if (what === "retreat") retreat(p);
   }
 
+  function tameAccept(p) {
+    const o = p.tameOffer;
+    if (!o || !p.raid) return false;
+    const foeDef = (G.data.enemies || []).find(e => e.id === o.enemyId);
+    if (foeDef) G.paths.contractBeast(p, foeDef, o.realm);
+    p.raid.loot.qi += 10 * (o.realm + 1);
+    p.tameOffer = null;
+    if (o.boss) complete(p);
+    else p.pending = PENDING;
+    return true;
+  }
+
+  function tameDecline(p) {
+    const o = p.tameOffer;
+    if (!o || !p.raid) return false;
+    const c = cfg(), boss = o.boss, foeId = o.enemyId;
+    p.tameOffer = null;
+    p.pending = null;
+    G.battle.start(p, { enemy: foeId, relative: true, realm: boss ? c.bossOffset : c.fightRealmOffset, canFlee: !boss,
+      win: { effects: { raidStep: boss ? "boss" : "won" } }, lose: { effects: { raidStep: "fail" } }, flee: { effects: { raidStep: "retreat" } } });
+    G.battle.auto(p);
+    return true;
+  }
+
   const current = p => (p.raid ? { d: def(p.raid.id), r: p.raid, next: p.raid.types[p.raid.floor], total: p.raid.types.length, loot: lootText(p.raid) } : null);
 
-  G.raids = { PENDING, all, def, eligible, start, press, retreat, step, current, lootText };
+  G.raids = { PENDING, all, def, eligible, start, press, retreat, step, current, lootText, tameAccept, tameDecline };
 })();

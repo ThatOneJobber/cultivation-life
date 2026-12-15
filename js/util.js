@@ -9,6 +9,7 @@
     chance: x => U.random() < x,
     clamp: (v, a, b) => Math.max(a, Math.min(b, v)),
     pick: arr => arr[U.rand(0, arr.length - 1)],
+    shuffle: arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = U.rand(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; },
     hasOwn: (o, k) => Object.prototype.hasOwnProperty.call(o, k)
   });
 })();

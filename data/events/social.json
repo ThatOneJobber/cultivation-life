@@ -16,7 +16,9 @@
      {
       "text": "The hermit smiles. 'Good. Let us begin.'",
       "effects": {
-       "intelligence": 8,
+       "intelligence": 10,
+       "mind": 8,
+       "river": 6,
        "qi": 40,
        "setFlags": [
         "master"
@@ -56,6 +58,8 @@
       "text": "You make an enemy, and a goal.",
       "effects": {
        "qi": 10,
+       "steel": 5,
+       "ruthlessness": 3,
        "setFlags": [
         "hasRival"
        ]
@@ -69,7 +73,9 @@
      {
       "text": "You let the insult pass.",
       "effects": {
-       "karma": 2
+       "karma": 2,
+       "river": 5,
+       "detachment": 4
       }
      }
     ]
@@ -91,11 +97,16 @@
      {
       "chance": 0.55,
       "scale": {
-       "luck": 0.005
+       "luck": 0.003,
+       "looks": 0.002,
+       "charisma": 0.002
       },
       "text": "They smile. You have found a dao companion!",
       "effects": {
        "luck": 8,
+       "looks": 5,
+       "charisma": 8,
+       "social": 8,
        "health": 5,
        "setFlags": [
         "companion"

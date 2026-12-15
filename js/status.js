@@ -73,7 +73,7 @@
     }
     if (o.kind === "path") { remove(p, id); G.state.addLog("Your cultivation manual burns the " + d.name.toLowerCase() + " out of you.", "good"); return true; }
     p.merit -= o.cost.merit || 0; p.gold -= o.cost.gold || 0;
-    if (o.cost.karma) p.stats.karma = Math.max(0, p.stats.karma - o.cost.karma);
+    if (o.cost.karma) p.stats.karma = G.stats.clampStat(p, "karma", p.stats.karma - o.cost.karma);
     if (U.chance(o.chance)) { remove(p, id); G.state.addLog("The " + cfg().services[o.service].label.toLowerCase() + " cures your " + d.name.toLowerCase() + ".", "good"); return true; }
     G.state.addLog("The treatment fails. The " + d.name.toLowerCase() + " remains.", "bad");
     return false;
@@ -83,11 +83,11 @@
   function yearly(p) {
     ensure(p);
     list(p).slice().forEach(s => {
-      const d = s.d;
-      if (d.yearly.health) p.stats.health = Math.max(0, p.stats.health + d.yearly.health);
+      const d = s.d, hpChange = d.yearly.health ? Math.round(d.yearly.health * G.stats.hpScale(p)) : 0;
+      if (hpChange) p.stats.health = Math.max(0, p.stats.health + hpChange);
       if (d.yearly.lifespan) p.lifespan += d.yearly.lifespan;
-      if (d.yearly.karma) p.stats.karma = U.clamp(p.stats.karma + d.yearly.karma, 0, 100);
-      if (d.yearly.health || d.yearly.lifespan) G.state.addLog("The " + d.name.toLowerCase() + " takes its toll.", "bad", [d.yearly.health ? "Health " + d.yearly.health : "", d.yearly.lifespan ? "Lifespan " + d.yearly.lifespan : ""].filter(Boolean).join(", "));
+      if (d.yearly.karma) p.stats.karma = G.stats.clampStat(p, "karma", p.stats.karma + d.yearly.karma);
+      if (hpChange || d.yearly.lifespan) G.state.addLog("The " + d.name.toLowerCase() + " takes its toll.", "bad", [hpChange ? "Hearts " + hpChange : "", d.yearly.lifespan ? "Lifespan " + d.yearly.lifespan : ""].filter(Boolean).join(", "));
       if (p.stats.health <= 0 && !p.deathCause) p.deathCause = "Died of " + d.name.toLowerCase();
       if (U.chance(d.natural)) { remove(p, d.id); G.state.addLog("The " + d.name.toLowerCase() + " finally fades.", "good"); return; }
       if (d.escalate && p.age - s.since >= d.escalate.after) { remove(p, d.id); G.state.addLog("Left untreated, your " + d.name.toLowerCase() + " has worsened.", "bad"); add(p, d.escalate.to); }

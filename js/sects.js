@@ -52,13 +52,16 @@
   // demonic ones a ruthless one; everyone likes talent, learning and a method of cultivation.
   function audition(p, name) {
     const a = G.data.balance.sect.audition, s = def(name), C = G.cond, why = [];
-    let c = a.base + (G.data.roots[p.root].mult - 1) * a.root + C.value(p, "intelligence") * a.intelligence + C.value(p, "luck") * a.luck;
+    let c = a.base + (G.data.roots[p.root].mult - 1) * a.root + Math.min(0.35, C.value(p, "intelligence") * a.intelligence + C.value(p, "luck") * a.luck + C.value(p, "charisma") * 0.0006 + C.value(p, "looks") * 0.0004);
     const arts = Math.min(3, G.paths.count(p));
     c += arts * a.art + p.realm * a.realm;
     if (!G.paths.hasMethod(p)) { c -= 0.15; why.push("no manual of cultivation"); }
     const k = C.value(p, "karma");
     if (s.alignment === "righteous") { if (k >= 50) c += a.aligned; else { c += a.misaligned; why.push("a stained reputation"); } }
     else if (s.alignment === "demonic") { if (k <= 45) c += a.aligned; else { c += a.misaligned / 2; why.push("a soft heart"); } }
+    if (p.flags && (p.flags.sectPrepGrad !== undefined || (p.school && p.school.track === "sect"))) c += 0.12;
+    if (name === "Golden Ledger Guild" && p.flags && (p.flags.merchantGuild !== undefined || (p.school && p.school.track === "merchant"))) c += 0.14;
+    if (s.alignment === "righteous" && p.flags && p.flags.imperialScholar !== undefined) c += 0.1;
     if (p.flags["rejected_" + name] !== undefined && p.age - p.flags["rejected_" + name] < a.retryYears) { c -= 0.25; why.push("a recent refusal"); }
     return { chance: U.clamp(c, a.min, a.max), why };
   }
@@ -82,7 +85,7 @@
   // Chance of passing the promotion trial.
   function trialChance(p) {
     const t = G.data.balance.sect.trial, C = G.cond;
-    const c = t.base + C.value(p, "intelligence") * t.intelligence + C.value(p, "power") * t.power + C.value(p, "luck") * t.luck;
+    const c = t.base + Math.min(0.4, C.value(p, "intelligence") * t.intelligence + C.value(p, "luck") * t.luck + C.value(p, "steel") * 0.0005 + C.value(p, "proficiency") * 0.0005) + C.value(p, "power") * t.power;
     return U.clamp(c, 0.05, 0.95);
   }
 

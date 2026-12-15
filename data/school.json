@@ -1,0 +1,122 @@
+{
+ "config": {
+  "startAge": 6,
+  "highAge": 13,
+  "trackAge": 16,
+  "gradAge": 18,
+  "actsPerYear": 2
+ },
+ "clubs": [
+  {
+   "id": "game_club",
+   "name": "After-School Mystery & Game Club",
+   "tag": "Slice-of-Life / Chaos",
+   "desc": "Founded on iron-clad club rules: board games, treasure hunts, water-gun ambushes, and outrageous penalty costumes for whoever finishes last.",
+   "mods": { "luck": 2, "river": 3, "social": 3 },
+   "actBonus": { "social": 4, "river": 4, "intelligence": 2 }
+  },
+  {
+   "id": "sparring_club",
+   "name": "Wooden-Sword & Sparring Club",
+   "tag": "Martial Prep",
+   "desc": "Noisy wooden swords in the courtyard after dusk. Sweat, bruises, and fierce friendships forged bout by bout.",
+   "mods": { "body": 3, "steel": 3, "proficiency": 2 },
+   "actBonus": { "body": 4, "steel": 4, "proficiency": 3 }
+  },
+  {
+   "id": "alchemy_tea_club",
+   "name": "Herbal Tea & Pill-Lore Club",
+   "tag": "Craft & Serenity",
+   "desc": "Simmering sweet osmanthus tea over cracked clay stoves while arguing over spirit-herb illustrations and secret snacks.",
+   "mods": { "intelligence": 2, "mind": 3, "looks": 2 },
+   "actBonus": { "mind": 4, "intelligence": 3, "looks": 2 }
+  },
+  {
+   "id": "imperial_debate_club",
+   "name": "Imperial Classics & Debate Society",
+   "tag": "Scholar & Court",
+   "desc": "Sharp tongues, ink-stained sleeves, and mock court petitions testing wit, poise, and statecraft.",
+   "mods": { "intelligence": 3, "charisma": 3, "influence": 2 },
+   "actBonus": { "intelligence": 4, "charisma": 3, "influence": 3 }
+  },
+  {
+   "id": "occult_lore_club",
+   "name": "Midnight Rumors & Sect Lore Club",
+   "tag": "World Secrets",
+   "desc": "Candlelit whispers about hidden demonic cults, ancient tombs, beast tamers, and forbidden cultivation manuals.",
+   "mods": { "mind": 2, "luck": 3, "detachment": 2 },
+   "actBonus": { "luck": 3, "mind": 3, "intelligence": 2 }
+  }
+ ],
+ "tracks": [
+  {
+   "id": "sect",
+   "name": "Sect Recruiting Prep",
+   "minGrade": 35,
+   "minPower": 45,
+   "desc": "Drill sword footwork, beast lore, and sect etiquette to catch recruiters' eyes at the age-18 tournament.",
+   "perks": "Tournament & Sect Audition bonus (+12%), +proficiency, +steel, +body."
+  },
+  {
+   "id": "merchant",
+   "name": "Merchant Union Prep",
+   "minGrade": 55,
+   "minPower": 0,
+   "desc": "Master abacus ledgers, pill appraisal, caravan contracts, and guild diplomacy under Merchant Union elders.",
+   "perks": "Annual guild stipend, +wealth, +social, +charisma, Golden Ledger Guild favor."
+  },
+  {
+   "id": "imperial",
+   "name": "Imperial Examination Prep",
+   "minGrade": 75,
+   "minPower": 0,
+   "desc": "Endure grueling classical essays, law, and strategy exams to enter the Imperial Examination cohort at age 18.",
+   "perks": "Massive Intelligence, Mind & Influence growth; passing grants an Imperial stipend & noble prestige."
+  }
+ ],
+ "lessons": [
+  {
+   "id": "qi_manuals",
+   "title": "Lesson I · Spiritual Roots & Manuals",
+   "body": "Mortals cannot stir qi on their own—every cultivator needs a Cultivation Manual. In a whole lifetime you may only hold three (unless a rare path like Power of Gluttony breaks that limit), so never accept a manual blindly without checking your slots!",
+   "q": "How many cultivation manuals can an ordinary cultivator hold in one lifetime?",
+   "opts": ["Three manuals (accept or refuse every offer)", "Unlimited, like weapons", "Only one until Golden Core"],
+   "ans": 0
+  },
+  {
+   "id": "realms_break",
+   "title": "Lesson II · The Twelve Realms & Toxin",
+   "body": "When Qi fills your dantian, Attempt Breakthrough to ascend from Mortal through Immortal and even Body Restoration (which restores youth). Pills raise breakthrough odds, yet leave Toxin behind—above 70 hurts your body and looks, and 100+ can kill.",
+   "q": "What danger builds up if you swallow too many cultivation pills in a row?",
+   "opts": ["Pill Toxin, hurting Hearts/Looks at 70+ and risking overdose past 100", "Your manual changes element", "Your spiritual root vanishes"],
+   "ans": 0
+  },
+  {
+   "id": "sects_cults",
+   "title": "Lesson III · Sects, Cults & Alignment",
+   "body": "Great Sects judge your Karma and Ruthlessness. Righteous houses (Azure Cloud, Heavenly Sword, Verdant Pill) respect clean Karma (60+). Neutral guilds (Golden Ledger, Hundred Beasts) prize wealth, beasts, or craft. Demonic cults (Blood Moon, Shadow Lotus) welcome cold ruthlessness and wicked Karma (40 or below).",
+   "q": "Which factions actively favor cruel or wicked Karma (40 or below)?",
+   "opts": ["Demonic cults like Blood Moon Sect and Shadow Lotus Cult", "Azure Cloud Sect only", "Nobody cares about Karma"],
+   "ans": 0
+  },
+  {
+   "id": "dws_stats",
+   "title": "Lesson IV · Tiers, Hearts & Constitution",
+   "body": "True strength is measured continuously—not by a 1-100 cap. Standard stats climb from Tier 0 (0-99) up to Tier 5 Worldbreaker (800-949) and Tier 6 Cosmic (950-1000). Constitution T:B:M sums Body and Mind endurance, while Hearts scale across Band 0 to Band 4 Apocalyptic.",
+   "q": "What does Constitution T:B:M represent?",
+   "opts": ["Body endurance (B) plus Mind endurance (M) totaling T (max 2000)", "Three manual slots", "Tax paid to the Emperor"],
+   "ans": 0
+  },
+  {
+   "id": "future_paths",
+   "title": "Lesson V · Crossroads at Age Sixteen",
+   "body": "Not every youth must bleed in a sect arena! At 16, academy students choose a specialization based on Grades and Raw Power: Sect Recruiting Prep (for the Age-18 Tournament), Merchant Union Prep (commerce & guilds), or the prestigious Imperial Examinations (high grades & intellect).",
+   "q": "When can an academy student choose between Sect Prep, Merchant Union Prep, and Imperial Exams?",
+   "opts": ["At age 16, based on their Grades and Power", "At birth before naming", "Only after reaching True Immortal"],
+   "ans": 0
+  }
+ ],
+ "teacherTitles": ["Preceptor", "Instructor", "Senior Tutor", "Dean"],
+ "subjects": ["Classics & Rhetoric", "Swordsmanship & Drill", "Spirit & Pill Lore"],
+ "rivalAcademies": ["Blue River Academy", "Iron Bell Hall", "Vermilion Crane School", "White Reed Seminary"]
+}

@@ -1197,6 +1197,101 @@
    "text": "You practise a fierce expression in a bucket of water for the whole of an afternoon.",
    "minAge": 11,
    "maxAge": 19
+  },
+  {
+   "id": "sch_rumor_dean",
+   "cat": "school",
+   "text": "Word in {academy} says {principal} quietly graded every hall's essays until midnight.",
+   "when": {
+    "school": true
+   }
+  },
+  {
+   "id": "sch_rumor_vp",
+   "cat": "school",
+   "text": "The Vice Principal paced the willow yard all week with a bamboo cane; three truants nearly leaped the wall.",
+   "when": {
+    "school": true
+   }
+  },
+  {
+   "id": "sch_rumor_clerk",
+   "cat": "school",
+   "text": "Students whisper that the Academy Clerk hides extra tea-cakes and scholarship ledgers behind the ink-stone shelf.",
+   "when": {
+    "school": true
+   }
+  },
+  {
+   "id": "sch_rumor_peer_duel",
+   "cat": "school",
+   "text": "Chalk-notes circulate behind the lecture hall about {peer}'s surprise sparring bout behind the willow shed.",
+   "when": {
+    "school": true
+   }
+  },
+  {
+   "id": "sch_rumor_club_buzz",
+   "cat": "school",
+   "text": "Half the lower yard wants to watch what {club} tries after the final bell this term.",
+   "when": {
+    "school": true,
+    "club": true
+   }
+  },
+  {
+   "id": "sch_rumor_exams",
+   "cat": "school",
+   "text": "Upperclassmen murmur that {sect} and Merchant Guild scouts will sit in the autumn gallery.",
+   "minAge": 13,
+   "when": {
+    "school": true
+   }
+  },
+  {
+   "id": "rel_rumor_sweetheart",
+   "cat": "relations",
+   "text": "A ribbon seller near the bridge asks if {npc} still saves the best seats for you at dusk.",
+   "minAge": 14,
+   "when": {
+    "rel": "partner"
+   }
+  },
+  {
+   "id": "rel_rumor_friend",
+   "cat": "relations",
+   "text": "{npc} was spotted haggling over roast chestnuts in {place}, swearing you owe half the bag.",
+   "when": {
+    "rel": "friend"
+   }
+  },
+  {
+   "id": "rel_rumor_mother",
+   "cat": "relations",
+   "text": "Your mother {npc} patched your winter coat twice rather than let the neighbours see a torn hem.",
+   "when": {
+    "rel": "mother"
+   }
+  },
+  {
+   "id": "rel_rumor_father",
+   "cat": "relations",
+   "text": "Your father {npc} argued over tea in {place} about whether city scribes outearn sect apprentices.",
+   "when": {
+    "rel": "father"
+   }
+  },
+  {
+   "id": "world_rumor_bandits",
+   "cat": "world",
+   "text": "Peddlers on the Red Pine Road warn of masked highwaymen taxing lone carts after dusk.",
+   "minAge": 10
+  },
+  {
+   "id": "market_rumor_work",
+   "cat": "market",
+   "text": "Tea-houses and apothecaries in {place} are short-handed; steady apprentices earn warm supper and bronze.",
+   "minAge": 12
   }
  ]
 }

@@ -17,10 +17,63 @@
 
   const PRON = { male: ["he", "him", "his"], female: ["she", "her", "her"], it: ["it", "it", "its"], other: ["they", "them", "their"] };
 
+  function genStats(realm, rel, o) {
+    o = o || {};
+    const r = realm || 0, base = 36 + r * 58;
+    const isMentor = rel === "mentor", isRival = rel === "rival", isMember = rel === "member";
+    const body = Math.round(base + U.rand(4, 38) + (isRival ? 8 : 0));
+    const mind = Math.round(base + U.rand(4, 38) + (isMentor ? 16 : 0));
+    const intelligence = Math.round(base + U.rand(6, 42) + (isMentor ? 18 : 0));
+    const steel = Math.round(base + U.rand(4, 38) + (isRival || isMember ? 8 : 0));
+    const proficiency = Math.round(base + U.rand(4, 40) + (isMentor ? 15 : 0));
+    const power = Math.round((body + steel + proficiency) / 3 + r * 38);
+    return {
+      body, mind, intelligence,
+      charisma: Math.round(32 + r * 30 + U.rand(0, 42)),
+      social: Math.round(30 + r * 25 + U.rand(0, 42)),
+      looks: Math.round(typeof o.looks === "number" ? o.looks : U.rand(28, 92)),
+      luck: Math.round(U.rand(25, 78) + r * 8),
+      steel,
+      river: Math.round(28 + r * 26 + U.rand(0, 40)),
+      proficiency,
+      influence: Math.round(18 + r * 38 + U.rand(0, 35) + (isMember && o.rank ? o.rank * 18 : 0)),
+      ruthlessness: Math.round(rel === "rival" ? U.rand(48, 86) : U.rand(20, 62)),
+      detachment: Math.round(isMentor ? U.rand(40, 82) : U.rand(15, 55)),
+      karma: Math.round(U.rand(30, 75)),
+      power
+    };
+  }
+
+  function statusFor(n, p) {
+    if (!n) return [];
+    if (Array.isArray(n.status) && n.immutable) return n.status.slice();
+    const out = [];
+    if (n.rel === "pet") { out.push("Companion", "Level " + (n.level || 0)); return out; }
+    out.push(n.cultivator ? "Cultivator" : "Mortal");
+    if (n.staticId) out.push("Static");
+    if (n.rel === "member" && p && p.sect) out.push(p.sect);
+    if (n.flags && n.flags.backer) out.push("Sect Backer");
+    if (n.flags && n.flags.crush) out.push("Sweetheart");
+    if (n.rel === "partner") out.push("Dao Partner");
+    if (n.rel === "rival") out.push("Rival");
+    if (n.rel === "mentor") out.push("Mentor");
+    if (n.age >= 60 && !n.cultivator) out.push("Aging");
+    return out;
+  }
+
+  function ensureNpcStats(n, p) {
+    if (!n) return;
+    if (n.cultivator && !n.substage) n.substage = U.pick(["Early", "Middle", "Late", "Peak"]);
+    if (!n.stats || typeof n.stats !== "object") n.stats = genStats(n.realm || 0, n.rel, n);
+    if (!n.faction && n.rel === "member" && p && p.sect) n.faction = p.sect;
+    n.status = statusFor(n, p);
+  }
+
   function ensure(p) {
     if (!Array.isArray(p.people)) p.people = [];
     if (!(p.nextNpc >= 1)) p.nextNpc = 1;
     if (!(p.social >= 0)) p.social = 0;
+    p.people.forEach(n => ensureNpcStats(n, p));
     p.children.forEach(c => { if (typeof c.bond !== "number") c.bond = 50; });
   }
 
@@ -44,14 +97,18 @@
     const npc = {
       id: "n" + p.nextNpc++, rel, gender: g,
       name: o.name || (pet ? U.pick(sp.names) : fullName(g)),
+      title: o.title || "",
       age: o.age !== undefined ? o.age : pet ? U.rand(0, 2) : p.age + U.rand(-4, 6),
       lifespan: pet ? U.rand(sp.lifespan[0], sp.lifespan[1]) : cult ? cultLife(realm) : mortalLife(),
       bond: o.bond !== undefined ? o.bond : pet ? U.rand(30, 45) : rel === "rival" ? U.rand(10, 25) : U.rand(30, 50),
-      cultivator: cult, realm, methods: cult ? (o.methods || randomArts(realm)) : [],
-      trait: U.pick(P().traits), level: 0, flags: {}, seen: p.age
+      cultivator: cult, realm, substage: cult ? (o.substage || U.pick(["Early", "Middle", "Late", "Peak"])) : "",
+      methods: cult ? (o.methods || randomArts(realm)) : [],
+      stats: o.stats ? Object.assign({}, o.stats) : genStats(realm, rel, o),
+      trait: o.trait || U.pick(P().traits), level: 0, flags: {}, seen: p.age
     };
     if (pet) { npc.species = sp.id; npc.level = 0; }
     if (npc.age >= npc.lifespan) npc.lifespan = npc.age + 10;
+    npc.status = statusFor(npc, p);
     p.people.push(npc);
     return npc;
   }
@@ -76,17 +133,15 @@
     bully:  { rel: "rival", bond: [5, 15], realm: 0, label: "the bully" },
     genius: { rel: "rival", bond: [10, 25], realm: 1, label: "the prodigy" },
     friend: { rel: "friend", bond: [40, 55], realm: 0, label: "your friend" },
-    crush:  { rel: "friend", bond: [38, 50], realm: 0, label: "someone you can't stop noticing" }
+    crush:  { rel: "friend", bond: [38, 50], realm: 0, label: "a fellow contender" }
   };
   function makeCast(p) {
     ensure(p);
     const out = {};
     Object.keys(CAST).forEach(role => {
       const c = CAST[role];
-      const gender = role === "crush" ? (p.gender === "female" ? "male" : "female") : undefined;
-      const n = make(p, c.rel, { cultivator: true, realm: c.realm, gender, age: Math.max(16, p.age + U.rand(-1, 2)), bond: U.rand(c.bond[0], c.bond[1]) });
+      const n = make(p, c.rel, { cultivator: true, realm: c.realm, age: Math.max(16, p.age + U.rand(-1, 2)), bond: U.rand(c.bond[0], c.bond[1]) });
       n.flags.cast = role;
-      if (role === "crush") n.flags.crush = true;
       out[role] = n.id;
     });
     p.cast = out;
@@ -127,9 +182,14 @@
     const out = [];
     if (p.partner) {
       const pt = p.partner;
-      out.push({ id: "partner", rel: "partner", name: pt.name, gender: pt.gender || "other", age: pt.age, lifespan: pt.lifespan, bond: pt.bond, cultivator: !!pt.cultivator, realm: pt.cultivator ? p.realm : 0, methods: [], trait: pt.trait, level: 0, flags: pt.flags || {}, virtual: true, pt });
+      const pr = pt.cultivator ? Math.max(1, p.realm) : 0;
+      if (!pt.stats) pt.stats = genStats(pr, "partner", pt);
+      out.push({ id: "partner", rel: "partner", name: pt.name, gender: pt.gender || "other", age: pt.age, lifespan: pt.lifespan, bond: pt.bond, cultivator: !!pt.cultivator, realm: pt.cultivator ? p.realm : 0, substage: pt.cultivator ? "Middle" : "", methods: pt.methods || [], stats: pt.stats, trait: pt.trait, status: pt.cultivator ? ["Dao Partner", "Cultivator"] : ["Partner", "Mortal"], level: 0, flags: pt.flags || {}, virtual: true, pt });
     }
-    p.children.forEach((c, i) => out.push({ id: "child:" + i, rel: "child", name: c.name, gender: c.gender || "other", age: p.age - c.born, lifespan: 80, bond: c.bond, cultivator: false, realm: 0, methods: [], trait: c.trait, level: 0, talent: c.talent, flags: c.flags || {}, virtual: true, child: c }));
+    p.children.forEach((c, i) => {
+      if (!c.stats) c.stats = { body: 35, mind: 35, intelligence: c.gifts ? c.gifts.intelligence : 45, charisma: 45, social: 45, looks: c.gifts && c.gifts.looks !== undefined ? c.gifts.looks : 50, luck: c.gifts ? c.gifts.luck : 45, steel: 35, river: 35, proficiency: 30, influence: 15, ruthlessness: 20, detachment: 20, karma: 55, power: 35 };
+      out.push({ id: "child:" + i, rel: "child", name: c.name, gender: c.gender || "other", age: p.age - c.born, lifespan: 80, bond: c.bond, cultivator: false, realm: 0, substage: "", methods: [], stats: c.stats, trait: c.trait, status: ["Heir", "Child"], level: 0, talent: c.talent, flags: c.flags || {}, virtual: true, child: c });
+    });
     return out;
   }
   const list = p => (p.people || []).concat(virtuals(p));
@@ -219,14 +279,16 @@
       if (n.age >= n.lifespan) {
         const word = n.rel === "pet" ? " has passed away, loyal to the end." : n.cultivator && n.age >= 100 ? " has returned to the dust after a long road." : " has passed away.";
         out.push({ text: n.name + " (your " + P().relations[n.rel].label.toLowerCase() + ")" + word, cls: n.bond >= 50 || n.rel === "pet" ? "bad" : "dim" });
-        if (n.bond >= 60) p.stats.luck = U.clamp(p.stats.luck - 2, 0, 100);
+        if (n.bond >= 60) p.stats.luck = G.stats.clampStat(p, "luck", p.stats.luck - 2);
         return false;
       }
       return true;
     });
     p.people.forEach(n => {
-      if (n.cultivator && n.rel !== "pet" && n.rel !== "member" && n.realm < D.realms.length - 2 && n.realm <= p.realm + 1 && U.chance(cfg().npcGrowth + (n.rel === "rival" ? 0.015 : 0))) {
+      if (!n.immutable && n.cultivator && n.rel !== "pet" && n.rel !== "member" && n.realm < D.realms.length - 2 && n.realm <= p.realm + 1 && U.chance(cfg().npcGrowth + (n.rel === "rival" ? 0.015 : 0))) {
         n.realm++; n.lifespan += D.realms[n.realm].life;
+        n.stats = genStats(n.realm, n.rel, n);
+        n.status = statusFor(n, p);
         if (n.methods.length < 3 && U.chance(0.5)) n.methods = n.methods.concat(randomArts(n.realm).filter(a => !n.methods.includes(a)).slice(0, 1));
         if (n.rel === "rival" || n.rel === "friend" || n.rel === "mentor") out.push({ text: n.name + " (" + P().relations[n.rel].label.toLowerCase() + ") breaks through to " + D.realms[n.realm].name + ".", cls: n.rel === "rival" ? "dim" : "good" });
       }
@@ -246,11 +308,18 @@
     return n;
   }
 
-  // Fills the sect with disciples, from the lowest rank to the master.
+  // Fills the sect with disciples, seeding any static sect/cult members first.
   function sectRoster(p) {
     ensure(p);
     p.people = p.people.filter(n => n.rel !== "member");
-    const per = G.data.balance.sect.roster.perRank, sect = G.sects.current(p);
+    const per = G.data.balance.sect.roster.perRank.slice(), sect = G.sects.current(p);
+    if (G.characters) {
+      G.characters.forSect(p.sect).forEach(sc => {
+        const rk = typeof sc.sectRank === "number" ? U.clamp(sc.sectRank, 0, sect.ranks.length - 1) : 0;
+        const n = G.characters.spawn(p, sc.id, { rel: "member" });
+        if (n) { n.rank = rk; if (per[rk] > 0) per[rk]--; }
+      });
+    }
     sect.ranks.forEach((r, i) => { for (let k = 0; k < (per[i] || 0); k++) newMember(p, i); });
   }
 
@@ -381,6 +450,6 @@
       methods: n.cultivator ? n.methods.slice() : [], moves: [], intro: n.name + " faces you.", id_npc: n.id };
   }
 
-  G.people = { ensure, make, meet, birthFamily, heirFamily, list, get, cur, ofRel, groups, any, members, sectRoster, clearRoster, fill, makeCast, castNpc, castBond, CAST, value, test, npcArgOk, mod, yearly, apply, candidates, bindEvent, actions, budget, fightDef,
+  G.people = { ensure, ensureNpcStats, genStats, statusFor, make, meet, birthFamily, heirFamily, list, get, cur, ofRel, groups, any, members, sectRoster, clearRoster, fill, makeCast, castNpc, castBond, CAST, value, test, npcArgOk, mod, yearly, apply, candidates, bindEvent, actions, budget, fightDef,
     NPC_NUMS, COUNT_NAMES, PRON };
 })();
