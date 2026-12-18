@@ -8,6 +8,7 @@
   "choices": [
    {
     "label": "Face the tribulation head on",
+    "style": ["defiance","risk"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -46,6 +47,7 @@
     "if": [
      "gold>=20"
     ],
+    "style": ["mercy","scholarship","greed"],
     "outcomes": [
      {
       "text": "The formation absorbs most of the lightning, and a little of its power seeps into you.",
@@ -70,6 +72,7 @@
   "choices": [
    {
     "label": "Sit and let the insight unfold",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -100,6 +103,7 @@
    },
    {
     "label": "Write it down at once",
+    "style": ["mercy","scholarship"],
     "outcomes": [
      {
       "text": "Your notes will help you, and others, for years.",
@@ -173,6 +177,7 @@
    },
    {
     "label": "Seal it and leave",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "Some doors are best left shut.",
@@ -199,6 +204,7 @@
     "if": [
      "gold>=300"
     ],
+    "style": ["defiance","greed"],
     "outcomes": [
      {
       "text": "The pearl glows warmly in your palm. The merchant smiles and fades from view.",
@@ -216,6 +222,7 @@
     "if": [
      "gold>=200"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "A single pill, wrapped in a leaf of starlight.",
@@ -230,6 +237,7 @@
    },
    {
     "label": "Haggle for a free sample",
+    "style": ["greed"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -260,6 +268,7 @@
   "choices": [
    {
     "label": "Accept the post for a time",
+    "style": ["obedience","fellowship"],
     "outcomes": [
      {
       "text": "You serve the court for a few years and return, richer in wisdom, lifespan and enemies.",
@@ -274,6 +283,7 @@
    },
    {
     "label": "Decline and stay in the mortal world",
+    "style": ["defiance","restraint"],
     "outcomes": [
      {
       "text": "The envoy shrugs. 'The world will remember you, then.'",
@@ -298,6 +308,7 @@
   "choices": [
    {
     "label": "Stand with the defenders",
+    "style": ["honor","nature","sacrifice"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -329,6 +340,7 @@
    },
    {
     "label": "Leave quietly",
+    "style": ["solitude","nature"],
     "outcomes": [
      {
       "text": "You do not look back. The smoke on the horizon lingers in your mind.",
@@ -349,6 +361,7 @@
   "choices": [
    {
     "label": "Meet him in battle",
+    "style": ["vengeance","honor"],
     "outcomes": [
      {
       "text": "You steady yourself and fight.",
@@ -390,6 +403,7 @@
    },
    {
     "label": "Talk him out of it",
+    "style": ["mercy"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -438,6 +452,7 @@
    },
    {
     "label": "Help the village develop it",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "The village prospers, and you earn a modest finder's share and warm gratitude.",
@@ -489,6 +504,7 @@
    },
    {
     "label": "Seal the rift",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "A small act of care that few would ever notice.",
@@ -537,6 +553,7 @@
    },
    {
     "label": "Study the forge instead",
+    "style": ["scholarship","deceit"],
     "outcomes": [
      {
       "text": "You spend a year at the forge and learn the secrets of forging with spirit fire.",
@@ -580,6 +597,7 @@
    },
    {
     "label": "Take only a single seed and leave",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You plant the seed in your courtyard and a small phoenix feather blooms from it.",
@@ -602,6 +620,7 @@
   "choices": [
    {
     "label": "Draw the lightning into your meridians",
+    "style": ["defiance","risk"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -653,6 +672,7 @@
   "choices": [
    {
     "label": "Draw your weapon and strike first",
+    "style": ["violence","risk"],
     "outcomes": [
      {
       "text": "You shatter the tea cup and lunge.",

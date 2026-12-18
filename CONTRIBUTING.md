@@ -50,10 +50,23 @@ Thank you for helping! The easiest and most valuable contribution is **writing e
 | `text` | What the player reads. |
 | `minAge` / `maxAge` | Age range the event can appear in. |
 | `minRealm` / `maxRealm` | Realm index range (0 = Mortal, 1 = Qi Condensation, ...). See `data/realms.json`. |
-| `weight` | How common it is. Higher is more common (typical: 2 rare, 5 common). |
+| `weight` | Relative selection weight after the yearly event opportunity succeeds and eligibility checks pass. Higher means more likely than other eligible events (typical: 2 rare, 5 common); `0` disables random selection but scripted follow-ups can still call the event. |
+| `pacing` | Optional `{ "hardship": 0..3, "cooldownYears": 0..50 }` metadata. Hardship-tagged events add that many points to the life’s recent-hardship score when shown. Actual losses add more; the score decays each year and temporarily reduces weights of other hardship-tagged events. A cooldown prevents the same event from random selection for that many years after it fires. |
+| `pool` | Optional storylet pool override. By default the event file's pool is assigned from `balance.storylets.filePools`; active pools compete by `poolWeights`, so large files do not win just because they contain more events. |
+| `salience` | Optional integer 0..5 for editorial importance. Eligible condition count and age/realm/relationship bounds add bounded specificity; usually the highest-salience event in the chosen pool wins, with a configurable lower-ranked exploration chance. Existing event `weight` resolves selection within the chosen salience rank. |
 | `once` | `true` means it can happen only once per life. |
 | `if` | List of conditions that must all be true (see below). |
 | `choices` | The buttons the player can press. |
+
+`weight` controls the mix of events, while `eventChance` in `data/balance.json` controls whether a normal age-up offers an event at all (`seclusion.eventChance` controls secluded years). These are separate knobs; the yearly gate is not a per-event mean-time-to-happen promise. Per-event MTTH is intentionally not added: independent event clocks would replace the shared yearly opportunity gate and change the overall event rate. A pacing example:
+
+Events are storylets: their `if`, age/realm bounds and `with` requirements define eligibility. Eligible events are grouped into narrative pools configured in `balance.storylets`. The engine first selects one active pool using its configured pool weight, then favors the most salient/specific event in that pool. The bounded exploration chance keeps lower-salience ambient scenes in rotation. Forced and queued events bypass this ranking. Run `node tools/simulate.js 200 --seed=5 --storylets` to see selected pools, salience ranks and events that were never selected in that sample.
+
+```json
+"pacing": { "hardship": 2, "cooldownYears": 5 }
+```
+
+Hardship is life-local and resets for heirs/rebirths. The default storyteller settings in `data/balance.json` cap the score at 6, decay it by 1 per year, and keep hardship-event weight at least 25% of its base value. Forced/scripted events still fire, while the random second-event draw uses the same cooldown and hardship-adjusted weights as the yearly draw.
 
 ### Choices
 
@@ -243,19 +256,21 @@ The age-18 tournament lives in `data/events/tournament.json` (a chain of events 
 ## Karma tree (`data/karma.json`)
 
 ```json
-{ "id": "e_blood", "branch": "evil", "name": "Blood Tempering", "cost": 90,
+{ "id": "e_blood", "branch": "evil", "tier": 1, "name": "Blood Tempering", "cost": 70,
   "desc": "While wicked: savage strength. Always: you leave yourself open.",
   "requires": ["e_vow"],
   "mods": { "power": 3, "regen": 1 },
   "always": { "guard": -0.1 } }
 ```
 
-- `branch` is `trunk` (always on), `good` (works while the life's karma stat is 60 or more), `evil` (40 or less) or `neutral` (in between). The limits are `bands` at the top of the file.
-- `mods` only work while the branch's band is active. `always` works all the time: use it for the price of the path (negative numbers are fine). Trunk nodes use `always` and `start` only.
+- `tier` is 0 for a vow/root, 1 for the first tier, 2 for the middle tier and 3 for the capstone. `tierTargets` records the measured effect-size goal for each tier.
+- `branch` is `trunk` (always on), `good` (righteous at karma 60+), `evil` (wicked at 40 or less) or `neutral` (karma 41–59). The limits are `bands` at the top of the file. All three vows can be unlocked; the player selects one at birth and it is stored on that life.
+- Branch `mods` work at full strength in-band and quarter strength outside it. `always` is the price while that vow is selected (negative numbers are fine). Trunk nodes use `always` and `start` only.
 - `start` changes each new life: `gold`, `intelligence`, `health`, `lifespan`, `karma` (sets the starting karma stat) and `heavenly` (extra chance of the Heavenly root, 0.04 = 4%).
-- `flow` multiplies karma changes: `{ "gain": 0.5 }` halves good karma gained, `{ "loss": 1.5 }` makes losses 1.5 times bigger.
-- `requires` lists nodes that must be owned first. `excludes` lists nodes that cannot be owned together (that is how each save commits to one vow).
-- Keep the paths balanced: run `node tools/simulate.js 3000 --path=good`, `--path=evil` and `--path=neutral` and compare the "Reached realm 6+" lines. They should be close, with each path stronger in a different way and each paying a different price.
+- `flow` scales karma-stat changes only; it never changes karma paid at death. Out-of-band flow effects are quarter strength. Do not add a karma-income multiplier to trials.
+- `requires` lists nodes that must be owned first. Existing IDs are save data and must not be renamed. Vow nodes should not exclude each other.
+- `trials` are repeatable one-life options available only after every node is owned. Each has `id`, `name`, `desc`, positive `cost`, and `mods`; the UI charges the cost when the player accepts at birth. The schema deliberately has no `flow` or payout field, so a trial cannot raise karma income.
+- Keep tier costs arriving every 2–3 lives through about life 20 and target a median of 30–40 lives to complete all three branches. Use `node tools/simulate.js 300 --karma-tree` for completion timing. For a vow/node cohort use `node tools/simulate.js 300 --grant-node=e_overlord --vow=evil`; repeat short runs with different seeds to approach 1,000 lives per comparison. Compare realm 6+, average age, and early deaths against the node's burden.
 
 ## Cultivation manuals (`data/paths.json`, `data/skills.json`, `data/skillfx.json`)
 
@@ -281,6 +296,10 @@ Everything a character cultivates is a manual in `data/paths.json`. Kinds: `meth
 
 Health regeneration, old-age decline, event frequency, meditation and breakthrough risk are all numbers in `balance.json`. How much qi each realm needs and how many years it adds are in `realms.json`. Change them, then run `node tools/simulate.js` to see the effect. Pass `--set=path=value` to try a number first without editing a file.
 
+## Shared history (`data/chronicle.json`)
+
+`history` configures the world-wide timeline: `sectHomes` connects each faction to a known place, `relations` defines accord/rivalry transitions and their note templates, and `config` bounds yearly event chance, relation cooldown and retained ledger size. Runtime history is stored in `meta.history`, shared across lives; migrations seed it from the old life-local `p.world` and current age. Each ledger record carries a year, participants, site, source, certainty, cause and consequences. `js/chronicle.js` records world-state changes and faction transitions, plus player sect joins and promotions from rank 2 onward. Sect notes in the UI are rendered from these saved records, not generated from unrelated prose. Keep event text factual to its participants and recorded outcome; any future rumor or legend layer should be labeled as such. `node tools/simulate.js 200 --seed=5 --history` prints the retained event mix and faction relation counts.
+
 ## Story chains
 
 A chain is just events linked by flags. Event 1 sets a flag, a later event requires it:
@@ -291,6 +310,8 @@ A chain is just events linked by flags. Event 1 sets a flag, a later event requi
 ```
 
 Give the follow-up a high `weight` and `once: true` so it shows up reasonably soon after it becomes available. The build tool warns you if you check a flag that nothing ever sets (usually a typo).
+
+`node tools/build.js` also reports event conditions it can prove impossible, events with no random, mission, engine or reachable `next` entry point, and flags that are written but never read. These semantic findings are warnings so uncertain runtime conditions do not block a build. Player flags and NPC flags are separate: `npc.setFlags` does not satisfy a player `flag:` condition. Run `node tools/test-event-lint.js` after changing the lint rules. The analysis is conservative and does not model every random or player-dependent condition; a warning is a review prompt, not a direction to delete content.
 
 ## Writing tips
 
@@ -335,6 +356,39 @@ Fixed, recurring characters across `sect`, `cult`, `imperial`, `hegemony`, `acad
 
 - `js/battle.js` remains **strictly DOM-free** and records each finished fight deterministically onto `b.replay` **without calling any random function** (so simulation outputs stay bit-for-bit identical). Battle context (`src`, `id`, `floor`, `floorType`, `raid`, `world`, `sect`, `kind`, `enemyId`) is passed via transient `battleCtx` in `js/engine.js` and cleared after the fight so nothing extra is written to player state.
 - Log entries store optional `{ report, replay, seen }`. Only the 5 most recent battle entries retain `replay` (`pruneReplays` in `js/state.js`), keeping `localStorage` compact; `normalize()` marks existing entries `seen = true` on load so old saves or reloaded games never auto-pop overlays.
+- Replay impact cues are presentation-only: anticipation, hit-stop, and stage shake are derived from existing replay frames in `js/scene.js` and are not added to the serialized replay format or combat simulation. Keep the cues compatible with replay speed controls, `Skip`, and reduced-motion preferences.
 - `replay` shape: `{ v: 1, ctx, me: { name, realm, align, gender, root, bg, restored, age, sect, equip: { w, a, h }, atkSub, atk, hp, max, en, enMax }, foe: { name, id, kind, realm, methods, boss, staticId, npcGender, npcAge, npcSect, npcRel, atk, atkDelta, hp, max, en, enMax }, beasts: [...], mns?: [...], loot?: string, res: "win"|"lose"|"flee"|"draw", ev: [...] }`.
 - `ev` (capped at `80` frames while preserving `"end"`) uses compact keys: `{ k, t, w, mH, mM, mE, mA, mX, fH, fM, fE, fA, fX, mi?, s?, st?, fx?, n?, c?, b?, d?, mS? }` where `mi` indexes `replay.mns` (manual names stored once in the header), `st` is sprite pose (`atk | cast | guard | channel`), `k` is `atk | dodge | block | heal | shield | dot | status | summon | prohibit | illusion | revive | flee | end`, and `mX`/`fX` are `[id, num, isDebuff]` tuples for status icon strips.
 - `js/sprites.js` and `js/scene.js` are UI-only (`document`/`<canvas>`): **never** load them in Node/VM tools (`tools/build.js`, `tools/simulate.js`, `tools/battle-sim.js`).
+
+### Humanoid paper-doll sprites
+
+- `composeHumanoid()` draws back layers (wings, cloak), body/clothing, chest emblems, collar, face/head, facial hair or horns, hair, masks, headgear, then held weapons. Parts share a 32×32 anchor space; offsets in part recipes are pixel offsets from that frame's top-left, and later layers cover earlier ones.
+- Keep material colors on their own token ramps: cloth uses `R` (base), `r` (shadow), `S` (highlight), and `C` (accent); skin, hair, metal, and outline have separate tokens. Outfit palettes may swap the cloth ramp. Weapon and emblem overrides belong in that part's local palette tuple, never in the shared humanoid palette.
+- The battle player's idle breath is presentation-only, yields to pose/anticipation animations, and must remain off under `prefers-reduced-motion`. Keep it scoped to the player actor so enemy and NPC looks stay unchanged.
+
+## Lifestyles and style tags (`data/lifestyles.json`, `js/lifestyles.js`)
+
+A **lifestyle** is an identity a character slowly forms over a life. Fifteen are defined in `data/lifestyles.json` (Delinquent, Demon, Saint, Two-Faced, Hermit, Merchant Prince, Knight-Errant, Loyal Disciple, Battle Maniac, Scholar-Artisan, Beast-Kin, Carefree Drifter, Sovereign, Heaven-Defier, Avenger). It is separate from the karma vow (Righteous / Wicked / Balance): the vow is a chosen karma-tree path, the lifestyle is emergent and per life.
+
+**Style tags.** Choices, manuals (`data/paths.json`), sects, activities and items can carry an optional `style` list of up to 3 tags. The 20 valid tags are listed in `data/lifestyles.json` (`tags`): mercy, cruelty, honor, betrayal, deceit, defiance, obedience, ambition, greed, generosity, solitude, fellowship, violence, restraint, scholarship, nature, indulgence, risk, vengeance, sacrifice.
+
+```json
+{ "label": "Take the bandit's coin and look away", "style": ["greed", "deceit"], "outcomes": [ ... ] }
+```
+
+- **Tag every choice that says something about character**: a karma change, a kill, theft, betrayal or sparing someone, a show of loyalty or defiance. Leave neutral choices untagged. `node tools/build.js` prints a warning (not an error) listing karma/kill/steal/betray/spare choices that have no tag, and the tag coverage.
+- Use the tag that describes the **act**, not the result. Pick the 1-3 that matter most.
+- `node tools/tag-lifestyles.js` proposes tags for existing content. It is a dry run unless you add `--write`, and `--force` ignores tags that already exist, so only use it for a dry run (with `--write` it would overwrite hand-edited tags). Always review its "least certain" list.
+
+**How it works.** Each tagged choice adds *lean* to the lifestyles whose `affinity` map (tag to -2..+2) matches it. Lean decays a little every year (`balance.lifestyle.decay`). A lifestyle is *formed* when its lean passes `thresholds` and leads the runner-up by `leadMargin`: tier 0 Unformed, 1 Leaning, 2 Committed, 3 Devoted. For a choice, *fit* is the sum of tag x affinity for the main lifestyle:
+
+- **Aligned (fit > 0):** better odds and gains (`alignedChance`, `alignedGain`).
+- **Against the grain (fit < 0):** odds multiplied down (never below a floor, so every option stays playable). A failed roll costs a bit of health. A choice with no roll can give a temporary *Heart Knot* status instead.
+- **Defiance:** winning a *rolled* against-the-grain choice, or a fight forced by one, pays a larger reward (`defianceMult` per lifestyle, scaled by tier) and shifts lean toward the tags you used. Choices with no roll never give a defiance reward.
+- **Perks** per tier use existing modifiers (`power`, `steel`, `luck`, ...), battle riders from `data/skillfx.json`, and a few `special` hooks (shop prices, seclusion, sect merit, tamed beasts, breakthrough failure, ...). New lifestyles only need new JSON.
+- **Crisis of Path:** when two leans are close, or a Devoted character keeps defying their lifestyle, the `crisis_of_path` event offers to reaffirm, shift or clear.
+
+**In events.** Conditions: `lifestyle:saint` (the main lifestyle, at tier 1 or higher) and `lifestyleTier>=2`. Effect: `"lifestyle": "reaffirm" | "shift" | "clear"`. `data/events/lifestyle.json` holds an adoption, ascension and trial event for every lifestyle; copy their shape for new ones.
+
+**Balance and tools.** `balance.lifestyle.enabled` switches the mechanics off. `node tools/simulate.js 500 --lifestyle=saint --tier=3` holds every life at one lifestyle from age 16, and `node tools/battle-sim.js --lifestyle=saint --tier=3` compares fights. Saves keep `p.lifestyle`; `normalize()` back-fills it for older saves from manuals, sect, karma and flags (see `G.lifestyles.migrate`).

@@ -36,7 +36,7 @@
 
   const STAT_NAMES = ["health", "intelligence", "luck", "karma", "looks", "social", "charisma", "ruthlessness", "detachment", "influence", "proficiency", "river", "steel", "body", "mind"];
   const DERIVED_STATS = ["hearts", "maxHearts", "wealth", "constitution", "manual1", "manual2", "manual3", "extraManuals", "powerRating"];
-  const NUM_NAMES = STAT_NAMES.concat(DERIVED_STATS, ["gold", "qi", "power", "age", "realm", "lifespan", "ageRatio", "qiRatio", "rank", "merit", "bond", "children", "partnerAge", "generation", "highest", "lives", "totalKarma", "arts", "masters", "retired", "alive", "wins", "paths", "pathTier", "land", "disciples",
+  const NUM_NAMES = STAT_NAMES.concat(DERIVED_STATS, ["gold", "qi", "power", "age", "realm", "lifespan", "ageRatio", "qiRatio", "rank", "merit", "bond", "children", "partnerAge", "generation", "highest", "lives", "totalKarma", "arts", "masters", "retired", "alive", "wins", "paths", "pathTier", "lifestyleTier", "land", "disciples",
     "schoolGrade", "schoolPop",
     "friends", "rivals", "pets", "siblings", "mentors", "parentsAlive", "npcs", "npcAge", "npcBond", "npcRealm", "npcLevel", "npcMethods", "npcTalent", "npcRank", "rankGap"]);
   const RE = /^(!?)([A-Za-z]+)(?::([A-Za-z0-9_ ]+?))?\s*(?:(>=|<=|==|!=|>|<)\s*(-?\d+(?:\.\d+)?))?$/;
@@ -45,8 +45,9 @@
   let npcTraits = [];
   let talentIds = [];
   const setTalents = t => { talentIds = t; };
-  let pathIds = [], ethosIds = [];
+  let pathIds = [], ethosIds = [], lifestyleIds = [];
   const setPaths = (paths, ethos) => { pathIds = paths; ethosIds = ethos; };
+  const setLifestyles = l => { lifestyleIds = l; };
   const setTraits = t => { npcTraits = t; };
 
   function parse(expr) {
@@ -89,6 +90,7 @@
       case "disciples": return (p.estate || {}).disciples || 0;
       case "paths": return G.paths.count(p);
       case "pathTier": return G.paths.maxTier(p);
+      case "lifestyleTier": return G.lifestyles ? G.lifestyles.tier(p) : 0;
       case "masters": return G.paths.masters(p);
       case "retired": return p.retired ? 1 : 0;
       case "alive": return p.alive ? 1 : 0;
@@ -121,6 +123,7 @@
       case "talent": r = G.talents.has(p, e.arg); break;
       case "path": r = G.paths.has(p, e.arg); break;
       case "ethos": r = G.paths.ethos(p, e.arg); break;
+      case "lifestyle": r = G.lifestyles ? G.lifestyles.is(p, e.arg) : false; break;
       case "npc": r = G.people ? G.people.test(p, e.arg) : false; break;
       case "school": r = G.school ? G.school.isActive(p) : false; break;
       case "schoolClub": r = !!(p.school && p.school.club); break;
@@ -147,6 +150,7 @@
       case "item": return itemIds.includes(e.arg) ? null : "unknown item \"" + e.arg + "\" (see data/items.json)";
       case "path": return pathIds.includes(e.arg) ? null : "unknown path \"" + e.arg + "\" (see data/paths.json)";
       case "ethos": return ethosIds.includes(e.arg) ? null : "unknown ethos \"" + e.arg + "\" (see data/paths.json)";
+      case "lifestyle": return e.arg && !e.op && lifestyleIds.includes(e.arg) ? null : "unknown lifestyle \"" + e.arg + "\" (see data/lifestyles.json)";
       case "talent": return talentIds.includes(e.arg) ? null : "unknown talent \"" + e.arg + "\" (see data/talents.json)";
       case "npc": return e.arg && !e.op && (NPC_ARGS.includes(e.arg) || npcTraits.includes(e.arg)) ? null : "npc: needs one of " + NPC_ARGS.concat(npcTraits).join(", ") + " (e.g. npc:cultivator)";
       case "school": case "schoolClub": return !e.arg && !e.op ? null : e.name + " takes no argument";
@@ -164,5 +168,5 @@
     return e && (e.name === "flag" || e.name === "since") ? e.arg : null;
   }
 
-  G.cond = { setPaths, setTalents, setTraits, parse, test, testAll, value, validate, referencedFlag, NUM_NAMES, STAT_NAMES };
+  G.cond = { setPaths, setTalents, setTraits, setLifestyles, parse, test, testAll, value, validate, referencedFlag, NUM_NAMES, STAT_NAMES };
 })();

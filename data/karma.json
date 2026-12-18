@@ -1,284 +1,338 @@
 {
- "bands": {
-  "good": 60,
-  "evil": 40
- },
- "respecKeep": 0.25,
- "nodes": [
-  {
-   "id": "t_savings",
-   "branch": "trunk",
-   "name": "Past-Life Savings",
-   "desc": "Coins you hid in a hollow tree three lifetimes ago.",
-   "cost": 40,
-   "start": {
-    "gold": 40
-   }
+  "bands": {
+    "good": 60,
+    "evil": 40
   },
-  {
-   "id": "t_gifted",
-   "branch": "trunk",
-   "name": "Born Gifted",
-   "desc": "A mind that remembers how to learn.",
-   "cost": 60,
-   "start": {
-    "intelligence": 6
-   }
+  "respecKeep": 0.1,
+  "tierTargets": {
+    "0": "Vow: at least +2 percentage points in its signature outcome, with a visible always-on cost.",
+    "1": "First tier: at least +3 years average age or +1.5 percentage points realm 6+, with a comparable counter-cost.",
+    "2": "Middle tier: at least +5 years average age or +2.5 percentage points realm 6+, with a comparable counter-cost.",
+    "3": "Capstone: at least +8 years average age or +4 percentage points realm 6+ in-band at 1,000 lives; downside must worsen a counter-metric by a comparable amount."
   },
-  {
-   "id": "t_hardy",
-   "branch": "trunk",
-   "name": "Hardy Soul",
-   "desc": "A body tempered by lives of hardship.",
-   "cost": 60,
-   "start": {
-    "health": 8,
-    "lifespan": 6
-   }
-  },
-  {
-   "id": "t_affinity",
-   "branch": "trunk",
-   "name": "Heavenly Affinity",
-   "desc": "Your soul calls to the Heavenly root.",
-   "cost": 150,
-   "requires": [
-    "t_gifted"
-   ],
-   "start": {
-    "heavenly": 0.04
-   }
-  },
-  {
-   "id": "g_vow",
-   "branch": "good",
-   "name": "Righteous Vow",
-   "desc": "You vow to protect the weak. You start each life as a good soul (karma 65). While your karma is 60 or higher you are blessed, but restraint dulls your edge.",
-   "cost": 50,
-   "excludes": [
-    "e_vow",
-    "n_vow"
-   ],
-   "mods": {
-    "luck": 3,
-    "guard": 0.05
-   },
-   "always": {
-    "power": -2
-   },
-   "start": {
-    "karma": 65
-   }
-  },
-  {
-   "id": "g_mercy",
-   "branch": "good",
-   "name": "Mercy",
-   "desc": "While good: the world heals you. Always: you refuse cruel shortcuts, so cultivating is slower.",
-   "cost": 90,
-   "requires": [
-    "g_vow"
-   ],
-   "mods": {
-    "regen": 1,
-    "vitality": 0.1
-   },
-   "always": {
-    "qiMult": -0.03
-   }
-  },
-  {
-   "id": "g_grace",
-   "branch": "good",
-   "name": "Heavenly Grace",
-   "desc": "While good: the heavens smile on your breakthroughs. But the righteous are watched: karma you lose is lost 1.5 times over.",
-   "cost": 160,
-   "requires": [
-    "g_mercy"
-   ],
-   "mods": {
-    "breakBonus": 0.06,
-    "luck": 2
-   },
-   "flow": {
-    "loss": 1.5
-   }
-  },
-  {
-   "id": "g_saint",
-   "branch": "good",
-   "name": "Living Saint",
-   "desc": "While good: a radiant, resilient body and mind. Always: you have forsworn killing blows.",
-   "cost": 300,
-   "requires": [
-    "g_grace"
-   ],
-   "mods": {
-    "guard": 0.1,
-    "regen": 2,
-    "intelligence": 4,
-    "vitality": 0.15
-   },
-   "always": {
-    "power": -4
-   }
-  },
-  {
-   "id": "e_vow",
-   "branch": "evil",
-   "name": "Demonic Vow",
-   "desc": "You vow to take what you want. You start each life as a wicked soul (karma 35). While your karma is 40 or lower you gain terrible power, but fate turns on you.",
-   "cost": 50,
-   "excludes": [
-    "g_vow",
-    "n_vow"
-   ],
-   "mods": {
-    "power": 4,
-    "qiMult": 0.03
-   },
-   "always": {
-    "luck": -4
-   },
-   "start": {
-    "karma": 35
-   }
-  },
-  {
-   "id": "e_blood",
-   "branch": "evil",
-   "name": "Blood Tempering",
-   "desc": "While wicked: savage strength and a body that feeds on slaughter. Always: you leave yourself open.",
-   "cost": 90,
-   "requires": [
-    "e_vow"
-   ],
-   "mods": {
-    "power": 3,
-    "regen": 1
-   },
-   "always": {
-    "guard": -0.1
-   }
-  },
-  {
-   "id": "e_dominion",
-   "branch": "evil",
-   "name": "Dominion",
-   "desc": "While wicked: you draw qi from fear. Always: redemption is hard, so good karma you gain is halved.",
-   "cost": 160,
-   "requires": [
-    "e_blood"
-   ],
-   "mods": {
-    "qiMult": 0.05,
-    "breakBonus": 0.02
-   },
-   "flow": {
-    "gain": 0.5
-   }
-  },
-  {
-   "id": "e_overlord",
-   "branch": "evil",
-   "name": "Overlord",
-   "desc": "While wicked: overwhelming power. Always: the heavens hate you, and your body wastes.",
-   "cost": 300,
-   "requires": [
-    "e_dominion"
-   ],
-   "mods": {
-    "power": 8,
-    "qiMult": 0.06,
-    "breakBonus": 0.02
-   },
-   "always": {
-    "luck": -6,
-    "vitality": -0.2,
-    "regen": -1
-   }
-  },
-  {
-   "id": "n_vow",
-   "branch": "neutral",
-   "name": "Vow of Balance",
-   "desc": "You vow to walk the middle path. You start each life at karma 50, and swings in your karma are softened. While your karma stays between 41 and 59 you think clearly, but a detached heart fights without fire.",
-   "cost": 50,
-   "excludes": [
-    "g_vow",
-    "e_vow"
-   ],
-   "mods": {
-    "intelligence": 2,
-    "meditation": 0.02
-   },
-   "always": {
-    "power": -2
-   },
-   "start": {
-    "karma": 50
-   },
-   "flow": {
-    "gain": 0.6,
-    "loss": 0.6
-   }
-  },
-  {
-   "id": "n_harmony",
-   "branch": "neutral",
-   "name": "Harmony",
-   "desc": "While balanced: ease of body and mind. Always: you hold back your qi.",
-   "cost": 90,
-   "requires": [
-    "n_vow"
-   ],
-   "mods": {
-    "safety": 0.03,
-    "regen": 1,
-    "luck": 1
-   },
-   "always": {
-    "qiMult": -0.02
-   }
-  },
-  {
-   "id": "n_dao",
-   "branch": "neutral",
-   "name": "Middle Dao",
-   "desc": "While balanced: deep meditation and sharper breakthroughs. Always: you rely on stillness over defense.",
-   "cost": 160,
-   "requires": [
-    "n_harmony"
-   ],
-   "mods": {
-    "meditation": 0.04,
-    "breakBonus": 0.015,
-    "intelligence": 2
-   },
-   "always": {
-    "guard": -0.05
-   }
-  },
-  {
-   "id": "n_sage",
-   "branch": "neutral",
-   "name": "Sage of Equilibrium",
-   "desc": "While balanced: perfect clarity and a long, quiet life. Always: no blazing strength, and fortune is aloof.",
-   "cost": 300,
-   "requires": [
-    "n_dao"
-   ],
-   "mods": {
-    "meditation": 0.06,
-    "breakBonus": 0.02,
-    "safety": 0.04,
-    "vitality": 0.15,
-    "intelligence": 4
-   },
-   "always": {
-    "power": -5,
-    "luck": -3
-   }
-  }
- ]
+  "trials": [
+    {
+      "id": "trial_blood_moon",
+      "name": "Blood Moon Trial",
+      "desc": "Power rises, but every wound bites deeper.",
+      "cost": 45,
+      "mods": {
+        "power": 10,
+        "guard": -0.08
+      }
+    },
+    {
+      "id": "trial_thin_veil",
+      "name": "Thin Veil Trial",
+      "desc": "Qi comes quickly, but breakthroughs grow perilous.",
+      "cost": 45,
+      "mods": {
+        "qiMult": 0.12,
+        "breakBonus": -0.06
+      }
+    },
+    {
+      "id": "trial_still_mountain",
+      "name": "Still Mountain Trial",
+      "desc": "The body endures, but cultivation slows.",
+      "cost": 45,
+      "mods": {
+        "vitality": 0.2,
+        "qiMult": -0.08
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "t_savings",
+      "branch": "trunk",
+      "tier": 0,
+      "name": "Past-Life Savings",
+      "desc": "Begin each life with 40 more gold, but your qi gathers more slowly.",
+      "cost": 30,
+      "start": {
+        "gold": 40
+      },
+      "always": {
+        "qiMult": -0.03
+      }
+    },
+    {
+      "id": "t_gifted",
+      "branch": "trunk",
+      "tier": 0,
+      "name": "Born Gifted",
+      "desc": "Begin with a sharper mind, at the cost of some combat force.",
+      "cost": 50,
+      "start": {
+        "intelligence": 8
+      },
+      "always": {
+        "power": -2
+      }
+    },
+    {
+      "id": "t_hardy",
+      "branch": "trunk",
+      "tier": 0,
+      "name": "Hardy Soul",
+      "desc": "Begin healthier and live longer, but fortune favors you less.",
+      "cost": 70,
+      "start": {
+        "health": 12,
+        "lifespan": 8
+      },
+      "always": {
+        "luck": -3
+      }
+    },
+    {
+      "id": "t_affinity",
+      "branch": "trunk",
+      "tier": 0,
+      "name": "Heavenly Affinity",
+      "desc": "A greater chance of a Heavenly root, but breakthroughs become harder.",
+      "cost": 100,
+      "requires": [
+        "t_gifted"
+      ],
+      "start": {
+        "heavenly": 0.04
+      },
+      "always": {
+        "breakBonus": -0.03
+      }
+    },
+    {
+      "id": "g_vow",
+      "branch": "good",
+      "tier": 0,
+      "name": "Righteous Vow",
+      "desc": "Choose this vow at birth to begin at karma 65. While righteous: +4 luck and 8% less damage. Always while this vow is chosen: -2 power.",
+      "cost": 50,
+      "mods": {
+        "luck": 4,
+        "guard": 0.08
+      },
+      "always": {
+        "power": -2
+      },
+      "start": {
+        "karma": 65
+      }
+    },
+    {
+      "id": "g_mercy",
+      "branch": "good",
+      "tier": 1,
+      "name": "Mercy",
+      "desc": "While righteous: +2 health each year and 12% slower old-age decline. Always while this vow is chosen: -4% qi.",
+      "cost": 20,
+      "requires": [
+        "g_vow"
+      ],
+      "mods": {
+        "regen": 2,
+        "vitality": 0.12
+      },
+      "always": {
+        "qiMult": -0.04
+      }
+    },
+    {
+      "id": "g_grace",
+      "branch": "good",
+      "tier": 2,
+      "name": "Heavenly Grace",
+      "desc": "While righteous: +10 percentage points to breakthroughs and +4 luck. Karma losses are 1.5 times larger while this vow is chosen.",
+      "cost": 100,
+      "requires": [
+        "g_mercy"
+      ],
+      "mods": {
+        "breakBonus": 0.1,
+        "luck": 4
+      },
+      "flow": {
+        "loss": 1.5
+      }
+    },
+    {
+      "id": "g_saint",
+      "branch": "good",
+      "tier": 3,
+      "name": "Living Saint",
+      "desc": "While righteous: great resilience and clarity. Always while this vow is chosen: -6 power.",
+      "cost": 400,
+      "requires": [
+        "g_grace"
+      ],
+      "mods": {
+        "guard": 0.18,
+        "regen": 3,
+        "intelligence": 6,
+        "vitality": 0.2
+      },
+      "always": {
+        "power": -6
+      }
+    },
+    {
+      "id": "e_vow",
+      "branch": "evil",
+      "tier": 0,
+      "name": "Demonic Vow",
+      "desc": "Choose this vow at birth to begin at karma 35. While wicked: +6 power and 5% more qi. Always while this vow is chosen: take 4% more damage.",
+      "cost": 50,
+      "mods": {
+        "power": 6,
+        "qiMult": 0.05
+      },
+      "always": {
+        "guard": -0.04
+      },
+      "start": {
+        "karma": 35
+      }
+    },
+    {
+      "id": "e_blood",
+      "branch": "evil",
+      "tier": 1,
+      "name": "Blood Tempering",
+      "desc": "While wicked: +5 power and +2 health each year. Always while this vow is chosen: take 6% more damage.",
+      "cost": 20,
+      "requires": [
+        "e_vow"
+      ],
+      "mods": {
+        "power": 5,
+        "regen": 2
+      },
+      "always": {
+        "guard": -0.06
+      }
+    },
+    {
+      "id": "e_dominion",
+      "branch": "evil",
+      "tier": 2,
+      "name": "Dominion",
+      "desc": "While wicked: +10% qi and +5 percentage points to breakthroughs. Always while this vow is chosen: old-age decline is 8% faster.",
+      "cost": 100,
+      "requires": [
+        "e_blood"
+      ],
+      "mods": {
+        "qiMult": 0.1,
+        "breakBonus": 0.05
+      },
+      "always": {
+        "vitality": -0.08
+      }
+    },
+    {
+      "id": "e_overlord",
+      "branch": "evil",
+      "tier": 3,
+      "name": "Overlord",
+      "desc": "While wicked: overwhelming power, qi and breakthroughs. Always while this vow is chosen: take 12% more damage, lose 3 luck and recover 0.5 less health each year.",
+      "cost": 400,
+      "requires": [
+        "e_dominion"
+      ],
+      "mods": {
+        "power": 12,
+        "qiMult": 0.12,
+        "breakBonus": 0.06
+      },
+      "always": {
+        "guard": -0.12,
+        "luck": -3,
+        "regen": -0.5
+      }
+    },
+    {
+      "id": "n_vow",
+      "branch": "neutral",
+      "tier": 0,
+      "name": "Vow of Balance",
+      "desc": "Choose this vow at birth to begin at karma 50. While balanced: +4 intelligence and 4% more qi from meditation. Karma losses are softened while this vow is chosen; always: -2 power.",
+      "cost": 50,
+      "mods": {
+        "intelligence": 4,
+        "meditation": 0.04
+      },
+      "always": {
+        "power": -2
+      },
+      "start": {
+        "karma": 50
+      },
+      "flow": {
+        "gain": 1,
+        "loss": 0.75
+      }
+    },
+    {
+      "id": "n_harmony",
+      "branch": "neutral",
+      "tier": 1,
+      "name": "Harmony",
+      "desc": "While balanced: +6% safety, +2 health each year and +2 luck. Always while this vow is chosen: -4% qi.",
+      "cost": 20,
+      "requires": [
+        "n_vow"
+      ],
+      "mods": {
+        "safety": 0.06,
+        "regen": 2,
+        "luck": 2
+      },
+      "always": {
+        "qiMult": -0.04
+      }
+    },
+    {
+      "id": "n_dao",
+      "branch": "neutral",
+      "tier": 2,
+      "name": "Middle Dao",
+      "desc": "While balanced: +8% qi from meditation, +4 percentage points to breakthroughs and +4 intelligence. Always while this vow is chosen: take 8% more damage.",
+      "cost": 100,
+      "requires": [
+        "n_harmony"
+      ],
+      "mods": {
+        "meditation": 0.08,
+        "breakBonus": 0.04,
+        "intelligence": 4
+      },
+      "always": {
+        "guard": -0.08
+      }
+    },
+    {
+      "id": "n_sage",
+      "branch": "neutral",
+      "tier": 3,
+      "name": "Sage of Equilibrium",
+      "desc": "While balanced: powerful meditation, breakthroughs, safety and longevity. Always while this vow is chosen: -6 power and -4 luck.",
+      "cost": 400,
+      "requires": [
+        "n_dao"
+      ],
+      "mods": {
+        "meditation": 0.12,
+        "breakBonus": 0.06,
+        "safety": 0.06,
+        "vitality": 0.2,
+        "intelligence": 8
+      },
+      "always": {
+        "power": -6,
+        "luck": -4
+      }
+    }
+  ]
 }

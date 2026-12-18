@@ -7,6 +7,7 @@
   "choices": [
    {
     "label": "Seclude yourself for a month",
+    "style": ["solitude"],
     "outcomes": [
      {
       "chance": 0.12,
@@ -55,6 +56,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["scholarship","greed"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -105,6 +107,7 @@
   "choices": [
    {
     "label": "Endure it head on",
+    "style": ["defiance","risk"],
     "outcomes": [
      {
       "chance": 0.35,
@@ -131,6 +134,7 @@
    },
    {
     "label": "Shelter underground",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "You lose the chance but survive.",
@@ -157,6 +161,7 @@
     "if": [
      "gold>=40"
     ],
+    "style": ["greed","generosity"],
     "outcomes": [
      {
       "text": "The tonic restores some vigor.",
@@ -170,6 +175,7 @@
    },
    {
     "label": "Cultivate harder",
+    "style": ["defiance"],
     "outcomes": [
      {
       "text": "You push your limits.",

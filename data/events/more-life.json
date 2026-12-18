@@ -27,6 +27,7 @@
    },
    {
     "label": "Knock politely",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "The neighbour hands it back with a sweet bun.",
@@ -123,6 +124,7 @@
   "choices": [
    {
     "label": "Take one",
+    "style": ["deceit","indulgence"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -143,6 +145,7 @@
    },
    {
     "label": "Ask for one",
+    "style": ["restraint","sacrifice"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -171,6 +174,7 @@
   "choices": [
    {
     "label": "Sit with it all night",
+    "style": ["mercy","restraint"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -189,6 +193,7 @@
    },
    {
     "label": "Fetch the herb-seller",
+    "style": ["nature","restraint"],
     "outcomes": [
      {
       "text": "The old woman knows exactly what to do. It costs a few coins.",
@@ -210,6 +215,7 @@
   "choices": [
    {
     "label": "Lead the weaker side",
+    "style": ["ambition"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -229,6 +235,7 @@
    },
    {
     "label": "Switch sides",
+    "style": ["betrayal","deceit"],
     "outcomes": [
      {
       "text": "It is dishonourable, but you win.",
@@ -262,6 +269,7 @@
    },
    {
     "label": "Lie down and watch",
+    "style": ["deceit"],
     "outcomes": [
      {
       "text": "The light moves like breathing. Something quiet settles in you.",
@@ -282,6 +290,7 @@
   "choices": [
    {
     "label": "Cross it",
+    "style": ["defiance","risk"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -312,6 +321,19 @@
       }
      }
     ]
+   },
+   {
+    "label": "Obey the village elder watching from the gate and step back",
+    "style": ["obedience","restraint"],
+    "outcomes": [
+     {
+      "text": "The old man nods approvingly at your good sense.",
+      "effects": {
+       "karma": 1,
+       "river": 2
+      }
+     }
+    ]
    }
   ]
  },
@@ -339,6 +361,7 @@
    },
    {
     "label": "Hand it to the stallholder",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "\"Honest child,\" says the stallholder, and gives you a rice cake.",
@@ -360,6 +383,7 @@
   "choices": [
    {
     "label": "Study hard",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -424,6 +448,7 @@
    },
    {
     "label": "Stay with your family",
+    "style": ["obedience","fellowship"],
     "outcomes": [
      {
       "text": "The farm needs you more.",
@@ -550,6 +575,7 @@
     "if": [
      "gold>=10"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -577,6 +603,7 @@
   "choices": [
    {
     "label": "Take the job",
+    "style": ["betrayal","greed"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -604,6 +631,7 @@
    },
    {
     "label": "Turn him down",
+    "style": ["obedience","honor"],
     "outcomes": [
      {
       "text": "He shrugs, and finds someone else.",
@@ -627,6 +655,7 @@
     "if": [
      "gold>=5"
     ],
+    "style": ["greed","generosity"],
     "outcomes": [
      {
       "chance": 0.25,
@@ -669,6 +698,7 @@
   "choices": [
    {
     "label": "Work through the night",
+    "style": ["sacrifice","mercy"],
     "outcomes": [
      {
       "text": "The village is saved, and so are you, mostly.",
@@ -682,6 +712,7 @@
    },
    {
     "label": "Sneak off with the supplies",
+    "style": ["betrayal","greed"],
     "outcomes": [
      {
       "text": "You sell the grain, and a lot of people hate you.",
@@ -706,6 +737,7 @@
   "choices": [
    {
     "label": "Write back",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "A warm exchange. Your friend is doing well, and sends a small gift.",
@@ -741,6 +773,7 @@
   "choices": [
    {
     "label": "Pay it",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "Highway robbery, but you make it across.",
@@ -752,6 +785,7 @@
    },
    {
     "label": "Haggle",
+    "style": ["greed"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -774,6 +808,7 @@
    },
    {
     "label": "Swim across",
+    "style": ["defiance","risk"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -802,6 +837,7 @@
   "choices": [
    {
     "label": "Investigate with a lantern",
+    "style": ["fellowship","scholarship"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -844,6 +880,7 @@
   "choices": [
    {
     "label": "Listen kindly",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "It is a confession of friendship, and perhaps more. You part warmly.",
@@ -856,6 +893,7 @@
    },
    {
     "label": "Brush them off",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "They walk away quickly, red-faced.",
@@ -876,6 +914,7 @@
   "choices": [
    {
     "label": "Join them",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -899,11 +938,25 @@
    },
    {
     "label": "Refuse",
+    "style": ["defiance","honor"],
     "outcomes": [
      {
       "text": "They shrug. A few tease you, then forget.",
       "effects": {
        "karma": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Report their camp to the garrison after sharing their wine",
+    "style": ["betrayal","obedience","deceit"],
+    "outcomes": [
+     {
+      "text": "Soldiers sweep in at dawn while you collect the informer bounty.",
+      "effects": {
+       "gold": 22,
+       "karma": -3
       }
      }
     ]
@@ -945,6 +998,7 @@
    },
    {
     "label": "Ask neighbours for help",
+    "style": ["mercy"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -976,6 +1030,7 @@
     "if": [
      "gold>=20"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -1017,6 +1072,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["deceit","greed"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -1037,6 +1093,7 @@
    },
    {
     "label": "Argue your case honestly",
+    "style": ["honor"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -1058,12 +1115,39 @@
    },
    {
     "label": "Settle with the neighbour over wine",
+    "style": ["sacrifice","indulgence","restraint"],
     "outcomes": [
      {
       "text": "A long night and a better understanding.",
       "effects": {
        "karma": 1,
        "health": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Defy the magistrate's decree and throw his summons in the canal",
+    "style": ["defiance"],
+    "outcomes": [
+     {
+      "text": "The bailiffs dare not touch a stubborn cultivator over petty silver.",
+      "effects": {
+       "steel": 4,
+       "karma": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bow to the yamen verdict and pay the assessed fine quietly",
+    "style": ["obedience","restraint"],
+    "outcomes": [
+     {
+      "text": "The clerk stamps your name clean.",
+      "effects": {
+       "gold": -12,
+       "karma": 2
       }
      }
     ]
@@ -1082,6 +1166,7 @@
     "if": [
      "gold>=40"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "A solid roof, and a warm winter.",
@@ -1135,6 +1220,7 @@
    },
    {
     "label": "Slip out quietly",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "You enjoy the cake from the safety of the garden."
@@ -1164,6 +1250,7 @@
    },
    {
     "label": "Ask him to teach you to fight",
+    "style": ["violence","risk"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -1189,6 +1276,7 @@
   "choices": [
    {
     "label": "Help rebuild it",
+    "style": ["sacrifice","mercy"],
     "outcomes": [
      {
       "text": "A week's hard work, and a bridge that will last.",
@@ -1222,6 +1310,7 @@
   "choices": [
    {
     "label": "Fight them with smoke and drums",
+    "style": ["sacrifice","violence","restraint"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -1268,6 +1357,7 @@
   "choices": [
    {
     "label": "Hunt wolves",
+    "style": ["nature","risk"],
     "outcomes": [
      {
       "text": "You fight the pack.",
@@ -1300,6 +1390,7 @@
    },
    {
     "label": "Trap them",
+    "style": ["nature"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -1333,6 +1424,7 @@
     "if": [
      "gold>=10"
     ],
+    "style": ["greed","generosity"],
     "outcomes": [
      {
       "chance": 0.2,
@@ -1379,6 +1471,7 @@
   "choices": [
    {
     "label": "Take them on",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "They are an eager learner. The house is livelier for it.",
@@ -1392,6 +1485,7 @@
    },
    {
     "label": "Send them to someone else",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "They go, a little hurt.",
@@ -1415,6 +1509,7 @@
     "if": [
      "gold>=60"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -1457,6 +1552,7 @@
   "choices": [
    {
     "label": "Steady your breathing",
+    "style": ["restraint"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -1519,6 +1615,7 @@
    },
    {
     "label": "Sell it",
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "A good price from a cautious dealer.",
@@ -1565,6 +1662,7 @@
    },
    {
     "label": "Sell the book",
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "The shopkeeper pays well.",
@@ -1592,6 +1690,7 @@
   "choices": [
    {
     "label": "Work the formation out",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -1716,6 +1815,7 @@
   "choices": [
    {
     "label": "Stand firm",
+    "style": ["nature","honor"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -1738,6 +1838,7 @@
    },
    {
     "label": "Hide in a cave",
+    "style": ["nature"],
     "outcomes": [
      {
       "text": "A coward lives longer.",
@@ -1761,6 +1862,7 @@
   "choices": [
    {
     "label": "Befriend them",
+    "style": ["restraint"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -1777,6 +1879,7 @@
    },
    {
     "label": "Feel the sting and train harder",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "Envy is a good teacher, for a while.",
@@ -1845,6 +1948,7 @@
   "choices": [
    {
     "label": "Dance",
+    "style": ["nature"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -1865,6 +1969,7 @@
    },
    {
     "label": "Decline politely",
+    "style": ["nature","restraint"],
     "outcomes": [
      {
       "text": "The fox sniffs, and vanishes."
@@ -1886,6 +1991,7 @@
   "choices": [
    {
     "label": "Accept",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "Steel flashes in the moonlight.",
@@ -1968,6 +2074,7 @@
    },
    {
     "label": "Bury him",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You pile stones and say a few words. Something kind blooms inside you.",
@@ -1993,6 +2100,7 @@
   "choices": [
    {
     "label": "Trap the thief",
+    "style": ["vengeance","honor"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -2026,6 +2134,20 @@
         "base": -4,
         "perRealm": -5
        }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Hunt down the thief's master to make an example of them both",
+    "style": ["vengeance","violence"],
+    "outcomes": [
+     {
+      "text": "No cutpurse circles your inn again.",
+      "effects": {
+       "steel": 4,
+       "gold": 15,
+       "karma": -1
       }
      }
     ]
@@ -2070,6 +2192,7 @@
    },
    {
     "label": "Bow",
+    "style": ["obedience"],
     "outcomes": [
      {
       "text": "The dragon closes its eyes. You wake at peace.",
@@ -2110,6 +2233,7 @@
    },
    {
     "label": "Stay below and sell tea",
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "Pilgrims are thirsty.",
@@ -2136,6 +2260,7 @@
   "choices": [
    {
     "label": "Shield the alchemist",
+    "style": ["sacrifice","indulgence","mercy"],
     "outcomes": [
      {
       "text": "You take the blast. The alchemist is grateful, and generous.",
@@ -2151,6 +2276,7 @@
    },
    {
     "label": "Dive behind a rock",
+    "style": ["cruelty","indulgence"],
     "outcomes": [
      {
       "text": "You are fine. The alchemist is not, and he is angry.",
@@ -2259,6 +2385,7 @@
   "choices": [
    {
     "label": "Speak with it",
+    "style": ["honor","cruelty"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -2356,6 +2483,7 @@
   "choices": [
    {
     "label": "Mediate",
+    "style": ["generosity"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -2377,6 +2505,7 @@
    },
    {
     "label": "Take it yourself",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "In the confusion, you pluck it and run.",
@@ -2402,6 +2531,7 @@
   "choices": [
    {
     "label": "Answer truthfully",
+    "style": ["obedience","honor"],
     "outcomes": [
      {
       "text": "The envoy nods. Something in heaven's ledger shifts.",
@@ -2415,6 +2545,7 @@
    },
    {
     "label": "Answer cleverly",
+    "style": ["deceit","betrayal"],
     "outcomes": [
      {
       "text": "The envoy smiles thinly. Cleverness is noted, too.",
@@ -2438,6 +2569,7 @@
   "choices": [
    {
     "label": "Sneak past",
+    "style": ["nature","deceit"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -2463,6 +2595,7 @@
    },
    {
     "label": "Wake it",
+    "style": ["nature","cruelty"],
     "outcomes": [
      {
       "text": "The roar shakes the heavens.",
@@ -2513,6 +2646,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "You stock pills, supplies, and resolve.",
@@ -2549,6 +2683,7 @@
   "choices": [
    {
     "label": "Teach them freely",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "They leave transformed, and tell the whole region.",
@@ -2561,6 +2696,7 @@
    },
    {
     "label": "Charge a fee",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "A lot of gold changes hands.",
@@ -2576,6 +2712,7 @@
    },
    {
     "label": "Turn them away",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "They leave in disappointed silence.",
@@ -2597,6 +2734,7 @@
   "choices": [
    {
     "label": "Study it",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -2619,6 +2757,7 @@
    },
    {
     "label": "Seal it",
+    "style": ["mercy"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -2693,6 +2832,7 @@
   "choices": [
    {
     "label": "Tell it truthfully",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "The truth is more frightening than the legend, and they love it.",
@@ -2757,6 +2897,7 @@
   "choices": [
    {
     "label": "Write the memoir",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "A year of writing, and a clear mind at the end.",
@@ -2789,6 +2930,7 @@
   "choices": [
    {
     "label": "Go home",
+    "style": ["sacrifice","mercy"],
     "outcomes": [
      {
       "text": "The village is smaller than you remember, and kinder.",
@@ -2819,6 +2961,7 @@
   "choices": [
    {
     "label": "Write to those who remain",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "A few letters come back. They matter more than you thought.",
@@ -2831,6 +2974,7 @@
    },
    {
     "label": "Keep to yourself",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "The quiet is heavy.",
@@ -2851,6 +2995,7 @@
   "choices": [
    {
     "label": "Accept the honour",
+    "style": ["generosity","honor"],
     "outcomes": [
      {
       "text": "A bright day, a good meal, and a small gift.",
@@ -2867,6 +3012,7 @@
    },
    {
     "label": "Decline modestly",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "They honour you anyway.",
@@ -2891,6 +3037,7 @@
   "choices": [
    {
     "label": "Sneak away together until dusk",
+    "style": ["deceit"],
     "outcomes": [
      {
       "text": "Stolen kisses, blossom petals in your hair, and a promise to meet again.",
@@ -2933,6 +3080,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["indulgence","greed","cruelty"],
     "outcomes": [
      {
       "if": [
@@ -2973,6 +3121,7 @@
    },
    {
     "label": "Drink only a cup at the rail and leave",
+    "style": ["indulgence","restraint"],
     "outcomes": [
      {
       "text": "You admire the lanterns over the water and depart with a clear head.",
@@ -2992,6 +3141,7 @@
   "choices": [
    {
     "label": "Stay and share the quiet warmth",
+    "style": ["generosity","indulgence"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -3028,6 +3178,7 @@
    },
    {
     "label": "Slip away quietly",
+    "style": ["solitude","indulgence","restraint"],
     "outcomes": [
      {
       "text": "Discretion keeps your bones unbroken.",
@@ -3051,6 +3202,7 @@
   "choices": [
    {
     "label": "Partake in the predatory rite",
+    "style": ["cruelty","indulgence"],
     "outcomes": [
      {
       "text": "Stolen vitality floods your meridians with dark, intoxicating heat.",
@@ -3070,6 +3222,7 @@
    },
    {
     "label": "Smash the altar and fight the elder",
+    "style": ["obedience","violence","honor"],
     "outcomes": [
      {
       "text": "You overturn the bronze brazier and draw your weapon.",
@@ -3109,6 +3262,7 @@
   "choices": [
    {
     "label": "Clamp your meridians and resist the incense",
+    "style": ["indulgence","restraint","defiance"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -3135,6 +3289,7 @@
    },
    {
     "label": "Let go and follow the heat",
+    "style": ["indulgence","betrayal"],
     "outcomes": [
      {
       "if": [

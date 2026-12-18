@@ -10,6 +10,7 @@
     "if": [
      "gold>=15"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "You find a rare pill at a bargain.",
@@ -24,6 +25,7 @@
    },
    {
     "label": "Show off cultivation tricks for coins",
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "The crowd cheers and tosses you coins.",
@@ -36,6 +38,7 @@
    },
    {
     "label": "Simply enjoy the festivities",
+    "style": ["indulgence","fellowship"],
     "outcomes": [
      {
       "text": "A joyful night.",
@@ -59,6 +62,7 @@
   "choices": [
    {
     "label": "Enter the cave",
+    "style": ["risk","ambition"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -121,6 +125,7 @@
    },
    {
     "label": "Sell it at the market",
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "A herbalist pays well.",
@@ -144,6 +149,7 @@
   "choices": [
    {
     "label": "Attempt the trial",
+    "style": ["scholarship","risk"],
     "outcomes": [
      {
       "chance": 0.2,
@@ -170,6 +176,7 @@
    },
    {
     "label": "Leave it undisturbed",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "You leave the ancient relics in peace.",
@@ -195,6 +202,7 @@
   "choices": [
    {
     "label": "Join the righteous Azure Cloud Sect",
+    "style": ["mercy","scholarship"],
     "outcomes": [
      {
       "text": "You are accepted as an outer disciple.",
@@ -209,6 +217,7 @@
    },
    {
     "label": "Join the shadowy Blood Moon Sect",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "The Blood Moon Sect teaches fast but ruthless manuals.",
@@ -222,6 +231,7 @@
    },
    {
     "label": "Join the scholarly Verdant Pill Pavilion",
+    "style": ["indulgence","scholarship"],
     "outcomes": [
      {
       "text": "The alchemists take you in as a herb gatherer and hand you a heavy book.",

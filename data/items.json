@@ -171,6 +171,7 @@
   "id": "void_splitter",
   "name": "Void Splitter",
   "type": "equipment",
+  "style": ["cruelty"],
   "slot": "weapon",
   "desc": "+40 power. Its edge cuts the air itself.",
   "mods": {
@@ -457,6 +458,7 @@
   "id": "spirit_wine",
   "name": "Spirit Wine",
   "type": "consumable",
+  "style": ["indulgence"],
   "desc": "A mouthful of fire. Gives qi.",
   "use": {
    "qi": {
@@ -471,6 +473,7 @@
   "id": "beast_core",
   "name": "Beast Core",
   "type": "consumable",
+  "style": ["nature"],
   "desc": "A beast's crystallised qi. A lot of qi, a lot of toxin.",
   "use": {
    "qi": {
@@ -485,6 +488,7 @@
   "id": "bone_marrow_elixir",
   "name": "Bone Marrow Elixir",
   "type": "consumable",
+  "style": ["cruelty"],
   "desc": "Restores 90 health. Heavy on the body.",
   "use": {
    "health": 90
@@ -574,6 +578,7 @@
   "id": "twin_jade_daggers",
   "name": "Twin Jade Daggers",
   "type": "equipment",
+  "style": ["deceit"],
   "slot": "weapon",
   "desc": "Fast, cold, hard to see.",
   "mods": {
@@ -586,6 +591,7 @@
   "id": "wolf_fang_spear",
   "name": "Wolf-fang Spear",
   "type": "equipment",
+  "style": ["nature"],
   "slot": "weapon",
   "desc": "A spear tipped with a spirit wolf's fang.",
   "mods": {
@@ -634,6 +640,7 @@
   "id": "spirit_gourd",
   "name": "Spirit Gourd",
   "type": "equipment",
+  "style": ["indulgence"],
   "slot": "talisman",
   "desc": "A gourd that keeps itself full of weak spirit wine.",
   "mods": {

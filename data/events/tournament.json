@@ -9,6 +9,7 @@
   "choices": [
    {
     "label": "Enter the tournament",
+    "style": ["ambition"],
     "outcomes": [
      {
       "text": "You give your name to the registrar. The bracket will be drawn as the day goes on, and nobody can say how many rounds it will take. Behind you, the line fills with the sort of people who always seem to be in it.",
@@ -49,6 +50,7 @@
   "choices": [
    {
     "label": "Sit with {friend} and eat a proper meal",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "You eat, laugh, and sleep better than you expected. {friend} says that whoever you meet tomorrow had better be ready.",
@@ -64,6 +66,7 @@
    },
    {
     "label": "Go and talk to {crush}",
+    "style": ["fellowship","cruelty"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -92,6 +95,7 @@
    },
    {
     "label": "Face {bully} down",
+    "style": ["vengeance","defiance","fellowship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -121,6 +125,7 @@
    },
    {
     "label": "Drink with {rich} and listen",
+    "style": ["indulgence","fellowship"],
     "outcomes": [
      {
       "text": "{rich} lets slip which of the judges can be flattered, and which bouts are rumoured fixed. It is half true, and half useful.",
@@ -191,6 +196,7 @@
   "choices": [
    {
     "label": "Take it, and save it for the ring",
+    "style": ["vengeance","restraint"],
     "outcomes": [
      {
       "text": "You let the hand fall away. The stand notices who stayed calm.",
@@ -226,6 +232,7 @@
    },
    {
     "label": "Shove back first",
+    "style": ["vengeance","defiance","violence"],
     "outcomes": [
      {
       "text": "A shove, a shout, and an official pulling you apart. You are both sent to the ring at once.",
@@ -258,12 +265,26 @@
    },
    {
     "label": "Walk away from the ring",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You tell the referee you are withdrawing. {bully} is awarded the bout and the stand jeers all of you equally.",
       "effects": {
        "karma": -1,
        "tourney": "lose"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Remember every bruise and target his bad knee ruthlessly in the bout",
+    "style": ["vengeance","violence"],
+    "outcomes": [
+     {
+      "text": "You fight with cold precision and leave him limping off the stage.",
+      "effects": {
+       "steel": 5,
+       "karma": -2
       }
      }
     ]
@@ -280,6 +301,7 @@
   "choices": [
    {
     "label": "Fight in earnest",
+    "style": ["violence","ambition","risk"],
     "outcomes": [
      {
       "text": "You bow to each other. It is the kindest thing about the next minute.",
@@ -314,6 +336,7 @@
    },
    {
     "label": "Concede and let {friend} through",
+    "style": ["fellowship","restraint"],
     "outcomes": [
      {
       "text": "You raise your hand before the gong. The stand hisses. {friend} is furious, then quiet, then thankful, and the three feelings arrive in that order.",
@@ -329,6 +352,7 @@
    },
    {
     "label": "Use a dirty trick",
+    "style": ["betrayal","deceit"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -355,6 +379,19 @@
         "friend": -18
        },
        "tourney": "lose"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Agree to throw the match together, then pin {friend} at the bell",
+    "style": ["betrayal","deceit"],
+    "outcomes": [
+     {
+      "text": "{friend} stares up from the boards in disbelief as the judge raises your hand.",
+      "effects": {
+       "karma": -5,
+       "influence": 4
       }
      }
     ]
@@ -405,6 +442,7 @@
    },
    {
     "label": "\"Take it. I owe you\"",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "You step off the platform. {friend} stares after you, and then accepts it, because refusing would be a worse insult.",
@@ -430,6 +468,7 @@
   "choices": [
    {
     "label": "Fight honestly",
+    "style": ["violence","ambition","risk"],
     "outcomes": [
      {
       "text": "You fight as though no one were watching, which is a lie.",
@@ -464,6 +503,7 @@
    },
    {
     "label": "Hold back and let {crush} win",
+    "style": ["cruelty","restraint","fellowship"],
     "outcomes": [
      {
       "text": "You go through the motions, and everyone sees what you did. {crush} sees it first, and is not as pleased as you had hoped.",
@@ -478,6 +518,7 @@
    },
    {
     "label": "Make a joke to throw {crush} off",
+    "style": ["deceit","fellowship","risk"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -579,6 +620,7 @@
   "choices": [
    {
     "label": "Take the purse and promise to lose",
+    "style": ["betrayal","greed","deceit"],
     "outcomes": [
      {
       "text": "You take it. The coins are warm from {rich.his} hand. You walk out and fall over on the first strike, and your conscience is not as quiet as your purse.",
@@ -598,6 +640,7 @@
    },
    {
     "label": "Refuse politely, and fight",
+    "style": ["restraint","violence","fellowship"],
     "outcomes": [
      {
       "text": "{rich} shrugs. \"A pity. I did think you were clever.\" It is not quite a threat.",
@@ -636,6 +679,7 @@
    },
    {
     "label": "Refuse, and say what you think of it",
+    "style": ["defiance","honor"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -872,6 +916,7 @@
   "choices": [
    {
     "label": "Stand your ground",
+    "style": ["defiance","honor","risk"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -898,6 +943,7 @@
    },
    {
     "label": "Slip away through the crowd",
+    "style": ["solitude","fellowship"],
     "outcomes": [
      {
       "text": "You lose them among the food stalls. {crush} presses a roll of clean bandage into your hand, \"in case,\" and is gone before you can answer.",
@@ -912,6 +958,7 @@
    },
    {
     "label": "Make it clear who you are",
+    "style": ["cruelty","fellowship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -936,6 +983,19 @@
       }
      }
     ]
+   },
+   {
+    "label": "Throw a fake purse toward a bystander so the gang mugs them instead",
+    "style": ["betrayal","deceit"],
+    "outcomes": [
+     {
+      "text": "You slip through the alley while shouting erupts behind you.",
+      "effects": {
+       "karma": -4,
+       "ruthlessness": 4
+      }
+     }
+    ]
    }
   ]
  },
@@ -949,6 +1009,7 @@
   "choices": [
    {
     "label": "Share the meal",
+    "style": ["generosity","fellowship"],
     "outcomes": [
      {
       "text": "The bread is hot and cheap and the best thing you have eaten all year. You feel your strength return.",
@@ -964,6 +1025,7 @@
    },
    {
     "label": "Hurry on, no time",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "You decline, and {friend} nods as if that were exactly what {friend.he} expected.",
@@ -988,6 +1050,7 @@
   "choices": [
    {
     "label": "Let {crush} tend it",
+    "style": ["cruelty","fellowship"],
     "outcomes": [
      {
       "text": "{crush}'s hands are quick and careful. Neither of you says much, and the silence is warmer than speaking would have been.",
@@ -1003,6 +1066,7 @@
    },
    {
     "label": "Wave it off",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "You tell {crush} you are fine. It is not true, and {crush.he} knows it.",
@@ -1027,6 +1091,7 @@
   "choices": [
    {
     "label": "Fight clean, regardless",
+    "style": ["violence","restraint","ambition"],
     "outcomes": [
      {
       "text": "It is simply how you want to win. A judge nods, once, in your direction.",
@@ -1040,6 +1105,7 @@
    },
    {
     "label": "Fight dirty if it comes to it",
+    "style": ["deceit","ambition","violence"],
     "outcomes": [
      {
       "text": "You note every blind spot in the judges' seating. It might help, and it might not.",
@@ -1087,6 +1153,7 @@
    },
    {
     "label": "Study the wet stone",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "text": "You test your footing on the edge of the platform and watch where the others slip.",
@@ -1134,6 +1201,7 @@
    },
    {
     "label": "Give him a few coins",
+    "style": ["generosity","greed"],
     "outcomes": [
      {
       "text": "He weighs them and looks pleased. \"The back foot,\" he says, \"and breathe out as you step.\" It helps.",
@@ -1158,6 +1226,7 @@
   "choices": [
    {
     "label": "Bet on yourself",
+    "style": ["greed"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -1186,6 +1255,19 @@
       "text": "You keep your coins in your sleeve and your mind on the platform.",
       "effects": {
        "tourney": "draw"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bet heavily against your own sectmate and tip the opponent off",
+    "style": ["betrayal","greed","deceit"],
+    "outcomes": [
+     {
+      "text": "The upset pays triple coin—and leaves your sectmate bruised.",
+      "effects": {
+       "gold": 45,
+       "karma": -5
       }
      }
     ]
@@ -1235,6 +1317,7 @@
   "choices": [
    {
     "label": "Rest quietly",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "You sit in the shade with your eyes closed, and it helps more than you expected.",
@@ -1259,6 +1342,7 @@
    },
    {
     "label": "Find {crush} in the crowd",
+    "style": ["cruelty","fellowship"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -1307,6 +1391,7 @@
   "choices": [
    {
     "label": "Hear the offers",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "The recruiters step down from the stand and gather round.",

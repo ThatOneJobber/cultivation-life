@@ -1,6 +1,7 @@
 [
  {
   "id": "old_friend_dies",
+  "pacing": { "hardship": 2, "cooldownYears": 8 },
   "text": "A letter arrives: an old friend from your younger days has passed away.",
   "minAge": 50,
   "weight": 4,
@@ -10,6 +11,7 @@
   "choices": [
    {
     "label": "Attend the funeral",
+    "style": ["honor","sacrifice"],
     "outcomes": [
      {
       "text": "You stand at the grave and say the words you never said in life.",
@@ -22,6 +24,7 @@
    },
    {
     "label": "Send flowers and stay home",
+    "style": ["solitude","scholarship"],
     "outcomes": [
      {
       "text": "You pour a cup of wine to the empty chair.",
@@ -46,6 +49,7 @@
   "choices": [
    {
     "label": "Make peace with your past",
+    "style": ["solitude","mercy"],
     "outcomes": [
      {
       "text": "A long breath, and a long-held weight falls from you.",
@@ -93,6 +97,7 @@
  },
  {
   "id": "deathbed_visions",
+  "pacing": { "hardship": 1, "cooldownYears": 6 },
   "text": "In the deep of night you see the faces of those you have lost, calm, patient, waiting.",
   "minAge": 70,
   "weight": 4,
@@ -103,6 +108,7 @@
   "choices": [
    {
     "label": "Embrace the vision",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "A warmth fills you. Whatever comes will come in its own time.",
@@ -150,6 +156,7 @@
   "choices": [
    {
     "label": "Memorize every movement",
+    "style": ["ambition"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -188,6 +195,7 @@
   "choices": [
    {
     "label": "Open it",
+    "style": ["restraint"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -238,6 +246,7 @@
     "if": [
      "gold>=40"
     ],
+    "style": ["generosity","greed"],
     "outcomes": [
      {
       "text": "They hug you tightly and set off with a heavy pack.",
@@ -262,6 +271,7 @@
    },
    {
     "label": "Ask them to stay",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "They stay, and the house is warm, but something unspoken remains.",
@@ -286,6 +296,7 @@
   "choices": [
    {
     "label": "Cultivate together",
+    "style": ["fellowship","indulgence"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -312,6 +323,7 @@
    },
    {
     "label": "Cultivate alone",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "They nod, but their smile is thin.",
@@ -342,6 +354,7 @@
     "if": [
      "gold>=25"
     ],
+    "style": ["generosity","greed","fellowship"],
     "outcomes": [
      {
       "text": "Their eyes shine. The evening is warm.",
@@ -354,6 +367,7 @@
    },
    {
     "label": "Cook dinner yourself",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -385,6 +399,7 @@
  },
  {
   "id": "child_bullied_sect",
+  "pacing": { "hardship": 1, "cooldownYears": 5 },
   "text": "Your child comes home with a bruised face. Disciples of a rival sect have been picking on them.",
   "minAge": 30,
   "weight": 3,
@@ -395,6 +410,7 @@
   "choices": [
    {
     "label": "Teach the bullies a lesson",
+    "style": ["vengeance","risk"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -418,6 +434,7 @@
    },
    {
     "label": "Teach your child to defend themselves",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "Weeks of practice turn a victim into a fighter.",

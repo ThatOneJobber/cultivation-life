@@ -44,8 +44,13 @@
   const EQ = () => G.data.balance.equipment;
   const refineLevel = (p, id) => (p.refine && p.refine[id]) || 0;
   const refineMult = (p, id) => 1 + EQ().refine.bonus * refineLevel(p, id);
-  const refineCost = (p, id) => Math.round(EQ().refine.costBase * Math.pow(refineLevel(p, id) + 1, EQ().refine.costPow) * (1 + (def(id).price || 0) / 600));
-  const refineChance = (p, id) => Math.max(0.2, 1 - EQ().refine.failBase - EQ().refine.failPerLevel * refineLevel(p, id));
+  const refineCost = (p, id) => Math.round(EQ().refine.costBase * Game.util.pow(refineLevel(p, id) + 1, EQ().refine.costPow) * (1 + (def(id).price || 0) / 600));
+  const buyPrice = (p, d) => { const pr = d && d.price; return pr > 0 && G.lifestyles ? G.lifestyles.buyPrice(p, pr) : pr; };
+  const sellPrice = (p, d) => {
+    const base = Math.floor(((d && d.price) || 20) * EQ().refine.sellShare * (1 + 0.5 * refineLevel(p, d.id)));
+    return G.lifestyles ? G.lifestyles.sellPrice(p, base) : base;
+  };
+  const refineChance = (p, id) => Math.max(0.2, Math.min(0.98, 1 - EQ().refine.failBase - EQ().refine.failPerLevel * refineLevel(p, id) + (G.lifestyles ? G.lifestyles.refineBonus(p) : 0)));
 
   // Set bonuses from worn pieces: { sets: [{ id, name, n, total, bonus }], mods }
   function setBonus(p) {
@@ -73,7 +78,7 @@
 
   // Total bonus for a key from worn equipment, equipped techniques AND sect rank.
   function mod(p, key) {
-    let sum = (G.sects ? G.sects.mod(p, key) : 0) + (G.family ? G.family.mod(p, key) : 0) + (G.people ? G.people.mod(p, key) : 0) + (G.talents ? G.talents.mod(p, key) : 0) + (G.paths ? G.paths.mod(p, key) : 0) + (G.status ? G.status.mod(p, key) : 0) + (G.school ? G.school.mod(p, key) : 0) + (G.karma ? G.karma.mod(p, key) : 0);
+    let sum = (G.sects ? G.sects.mod(p, key) : 0) + (G.family ? G.family.mod(p, key) : 0) + (G.people ? G.people.mod(p, key) : 0) + (G.talents ? G.talents.mod(p, key) : 0) + (G.paths ? G.paths.mod(p, key) : 0) + (G.status ? G.status.mod(p, key) : 0) + (G.school ? G.school.mod(p, key) : 0) + (G.karma ? G.karma.mod(p, key) : 0) + (G.lifestyles ? G.lifestyles.mod(p, key) : 0);
     for (const id of equippedIds(p)) {
       const d = def(id);
       if (d && d.mods && d.mods[key]) sum += d.mods[key] * refineMult(p, id);
@@ -141,5 +146,5 @@
   };
   const modText = (mods, scale) => Object.keys(mods).map(k => { const v = mods[k] * (scale || 1); return v < 0 ? NEG[k](-v) : FMT[k](v); }).join(", ");
 
-  G.items = { refineLevel, refineMult, refineCost, refineChance, setBonus, rating, bestFor, SLOTS, MOD_KEYS, def, count, total, add, mod, modText, equippedIds, all: () => G.data.items || [] };
+  G.items = { refineLevel, refineMult, refineCost, refineChance, buyPrice, sellPrice, setBonus, rating, bestFor, SLOTS, MOD_KEYS, def, count, total, add, mod, modText, equippedIds, all: () => G.data.items || [] };
 })();

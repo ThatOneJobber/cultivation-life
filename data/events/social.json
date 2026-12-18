@@ -12,6 +12,7 @@
   "choices": [
    {
     "label": "Kneel and accept him as master",
+    "style": ["obedience","scholarship","ambition"],
     "outcomes": [
      {
       "text": "The hermit smiles. 'Good. Let us begin.'",
@@ -53,6 +54,7 @@
   "choices": [
    {
     "label": "Vow to surpass him one day",
+    "style": ["vengeance","ambition"],
     "outcomes": [
      {
       "text": "You make an enemy, and a goal.",
@@ -69,6 +71,7 @@
    },
    {
     "label": "Ignore him",
+    "style": ["solitude","mercy"],
     "outcomes": [
      {
       "text": "You let the insult pass.",
@@ -123,6 +126,7 @@
    },
    {
     "label": "Remain good friends",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "A friendship that endures.",
@@ -147,6 +151,7 @@
   "choices": [
    {
     "label": "Report him to the elders",
+    "style": ["obedience"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -168,6 +173,7 @@
    },
    {
     "label": "Retaliate in secret",
+    "style": ["vengeance"],
     "outcomes": [
      {
       "text": "You raid his stash. Justice, or revenge?",

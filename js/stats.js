@@ -148,7 +148,7 @@
     const es = p.estate || {};
     const raw = (p.gold || 0) + invVal + (es.land || 0) * 600 + (es.disciples || 0) * 350 + (p.sect ? (p.sectRank || 0) * 180 : 0);
     if (raw <= 0) return 0;
-    return clampStat(p, "influence", 115 * Math.log10(1 + raw / 8));
+    return clampStat(p, "influence", 115 * Game.util.log10(1 + raw / 8));
   }
 
   function constitution(p) {

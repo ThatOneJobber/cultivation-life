@@ -10,6 +10,7 @@
     "if": [
      "gold>=40"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "The peddler swears it brought him luck, and now it is yours.",
@@ -27,6 +28,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "A fair deal. You tuck the pills away.",
@@ -41,6 +43,7 @@
    },
    {
     "label": "Haggle for a free sample",
+    "style": ["greed"],
     "outcomes": [
      {
       "chance": 0.35,
@@ -71,6 +74,7 @@
   "choices": [
    {
     "label": "Open the coffin",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "chance": 0.35,
@@ -95,6 +99,7 @@
    },
    {
     "label": "Pay respects and leave",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "You bow to the dead and move on.",
@@ -170,6 +175,7 @@
     "if": [
      "gold>=120"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "He wraps it carefully. 'Do not waste it.'",
@@ -187,6 +193,7 @@
     "if": [
      "gold>=60"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "A faint chill and then a sharp mind.",
@@ -224,6 +231,7 @@
     "if": [
      "gold>=50"
     ],
+    "style": ["mercy","greed"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -247,6 +255,7 @@
    },
    {
     "label": "Pray without an offering",
+    "style": ["restraint","generosity"],
     "outcomes": [
      {
       "text": "A quiet moment of peace.",

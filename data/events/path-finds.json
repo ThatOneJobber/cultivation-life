@@ -14,6 +14,7 @@
   "choices": [
    {
     "label": "Study it (Soul Devouring Canon)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -34,6 +35,7 @@
    },
    {
     "label": "Leave it alone",
+    "style": ["solitude","restraint"],
     "outcomes": [
      {
       "text": "You leave it, and wonder for years afterwards.",
@@ -60,6 +62,7 @@
   "choices": [
    {
     "label": "Study it (Wild Titan Body Art)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -106,6 +109,7 @@
   "choices": [
    {
     "label": "Study it (Crimson Hunger Scripture)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -126,6 +130,7 @@
    },
    {
     "label": "Leave it alone",
+    "style": ["solitude","restraint"],
     "outcomes": [
      {
       "text": "You leave it, and wonder for years afterwards.",
@@ -151,6 +156,7 @@
   "choices": [
    {
     "label": "Study it (Nine Graves Corpse Art)",
+    "style": ["scholarship","cruelty"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -171,6 +177,7 @@
    },
    {
     "label": "Leave it alone",
+    "style": ["solitude","restraint"],
     "outcomes": [
      {
       "text": "You leave it, and wonder for years afterwards.",
@@ -197,6 +204,7 @@
   "choices": [
    {
     "label": "Study it (Heavenly Sword Canon)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -243,6 +251,7 @@
   "choices": [
    {
     "label": "Study it (Ten Thousand Poisons Manual)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -263,6 +272,7 @@
    },
    {
     "label": "Leave it alone",
+    "style": ["solitude","restraint"],
     "outcomes": [
      {
       "text": "You leave it, and wonder for years afterwards.",
@@ -288,6 +298,7 @@
   "choices": [
    {
     "label": "Study it (Spirit Sword Heart Scripture)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -308,6 +319,7 @@
    },
    {
     "label": "Leave it alone",
+    "style": ["solitude","restraint"],
     "outcomes": [
      {
       "text": "You leave it, and wonder for years afterwards.",
@@ -334,6 +346,7 @@
   "choices": [
    {
     "label": "Study it (Hundred Beasts Pact)",
+    "style": ["scholarship","nature"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -354,6 +367,7 @@
    },
    {
     "label": "Leave it alone",
+    "style": ["nature"],
     "outcomes": [
      {
       "text": "You leave it, and wonder for years afterwards.",
@@ -380,6 +394,7 @@
   "choices": [
    {
     "label": "Study it (Nine Heavens Thunder Dao)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -426,6 +441,7 @@
   "choices": [
    {
     "label": "Study it (Heaven-Locking Formation Canon)",
+    "style": ["scholarship","defiance"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -446,6 +462,7 @@
    },
    {
     "label": "Leave it alone",
+    "style": ["solitude","restraint"],
     "outcomes": [
      {
       "text": "You leave it, and wonder for years afterwards.",
@@ -472,6 +489,7 @@
   "choices": [
    {
     "label": "Study it (Nine Cauldron Dan Dao)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -517,6 +535,7 @@
   "choices": [
    {
     "label": "Study it (Nightwalker Hidden Art)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -537,6 +556,7 @@
    },
    {
     "label": "Leave it alone",
+    "style": ["solitude","restraint"],
     "outcomes": [
      {
       "text": "You leave it, and wonder for years afterwards.",
@@ -562,6 +582,7 @@
   "choices": [
    {
     "label": "Study it (Heavenly Demon Qi Scripture)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -582,6 +603,7 @@
    },
    {
     "label": "Leave it alone",
+    "style": ["solitude","restraint"],
     "outcomes": [
      {
       "text": "You leave it, and wonder for years afterwards.",
@@ -607,6 +629,7 @@
   "choices": [
    {
     "label": "Study it (Diamond Zen Heart Sutra)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -652,6 +675,7 @@
   "choices": [
    {
     "label": "Study it (Thousand Strings Puppet Art)",
+    "style": ["scholarship","nature"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -672,6 +696,7 @@
    },
    {
     "label": "Leave it alone",
+    "style": ["solitude","restraint","nature"],
     "outcomes": [
      {
       "text": "You leave it, and wonder for years afterwards.",
@@ -697,6 +722,7 @@
   "choices": [
    {
     "label": "Study it (Fate Thread Weaving Art)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -743,6 +769,7 @@
   "choices": [
    {
     "label": "Study it (Dragon Blood Awakening Scripture)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -788,6 +815,7 @@
   "choices": [
    {
     "label": "Study it (Power of Gluttony)",
+    "style": ["scholarship","cruelty"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -809,6 +837,7 @@
    },
    {
     "label": "Bury the cauldron and walk away",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "Some appetites are better left starved.",
@@ -833,6 +862,7 @@
   "choices": [
    {
     "label": "Study it (Gravity Tiger Manual)",
+    "style": ["scholarship","nature"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -852,6 +882,7 @@
    },
    {
     "label": "Leave the canyon",
+    "style": ["restraint","nature"],
     "outcomes": [
      {
       "text": "You leave it, and wonder for years afterwards.",
@@ -876,6 +907,7 @@
   "choices": [
    {
     "label": "Study it (Cloud Sky Manual)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.75,
@@ -920,6 +952,7 @@
   "choices": [
    {
     "label": "Study it (Frostbone King)",
+    "style": ["scholarship","cruelty"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -940,6 +973,7 @@
    },
    {
     "label": "Leave the dead king in peace",
+    "style": ["obedience"],
     "outcomes": [
      {
       "text": "You bow once and step back into the sun.",
@@ -965,6 +999,7 @@
   "choices": [
    {
     "label": "Comprehend the blank tablet (Prohibition Land)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -1010,6 +1045,7 @@
   "choices": [
    {
     "label": "Study it (Phantom Space Spirit King Manual)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -1054,6 +1090,7 @@
   "choices": [
    {
     "label": "Study it (Summoner Manual)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -1098,6 +1135,7 @@
   "choices": [
    {
     "label": "Take the tome (Beast Tamer)",
+    "style": ["nature","ambition"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -1118,6 +1156,7 @@
    },
    {
     "label": "Leave the beasts to their pact",
+    "style": ["nature"],
     "outcomes": [
      {
       "text": "You step back quietly and earn their peace.",
@@ -1143,6 +1182,7 @@
   "choices": [
    {
     "label": "Read through the shifting ink (Reality Master)",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -1164,6 +1204,7 @@
    },
    {
     "label": "Throw the book into the fire",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "The flames burn blue for a moment, and your mind clears.",
@@ -1189,6 +1230,7 @@
   "choices": [
    {
     "label": "Claim the seal and scroll (Imperial Hegemony Manual)",
+    "style": ["scholarship","ambition","greed"],
     "outcomes": [
      {
       "chance": 0.58,
@@ -1209,11 +1251,234 @@
    },
    {
     "label": "Seal the tomb and depart",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "Let dead emperors keep their thrones.",
       "effects": {
        "karma": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_body_snatcher",
+  "text": "In a mortuary that smells of lamp oil and old herbs, a dying cultist presses a skin-bound scroll into your hands. 'Wear someone better,' he whispers, and then he is gone. The pages seem to follow your eyes.",
+  "minAge": 18,
+  "minRealm": 2,
+  "weight": 0.12,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:body_snatcher"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Borrowed Skin Scripture)",
+    "style": [
+     "cruelty",
+     "ambition"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "luck": 0.002
+      },
+      "text": "The words crawl under your own skin and make a place for themselves. You have found the Borrowed Skin Scripture.",
+      "effects": {
+       "learnPath": "body_snatcher",
+       "karma": -1
+      }
+     },
+     {
+      "text": "The scroll tries to wear you instead. Your mind blanks for a long moment, and your soul feels thinner.",
+      "effects": {
+       "health": -14,
+       "mind": -3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Burn it with the cultist's body",
+    "style": [
+     "honor",
+     "mercy"
+    ],
+    "outcomes": [
+     {
+      "text": "Some borrowed things should be left in the ashes. You feel cleaner for it.",
+      "effects": {
+       "karma": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_millennium_life",
+  "text": "At the bottom of a dry well you find a clay egg the size of a fist, warm to the touch, wrapped in a manual written on thin bark. The heading reads: 'Millennium Life'.",
+  "minAge": 16,
+  "minRealm": 2,
+  "weight": 0.1,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:millennium_life"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Millennium Life Scripture)",
+    "style": [
+     "defiance",
+     "risk"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": {
+       "luck": 0.002
+      },
+      "text": "The egg hums in step with your heartbeat. You have found the Millennium Life Scripture.",
+      "effects": {
+       "learnPath": "millennium_life",
+       "karma": 0
+      }
+     },
+     {
+      "text": "The egg cracks and a hot mist burns your lungs. The manual goes grey in your hands.",
+      "effects": {
+       "health": -12,
+       "qi": -25
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave the egg where it lies",
+    "style": [
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "text": "You lower it back into the dark. Whatever sleeps in there can sleep on.",
+      "effects": {
+       "karma": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_parasite_host",
+  "text": "A dying beggar's manual tells of a way to live in another's body like a silent guest. The last page is stained with something that was once alive.",
+  "minAge": 15,
+  "minRealm": 1,
+  "weight": 0.12,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:parasite_host"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Symbiotic Parasite Canon)",
+    "style": [
+     "deceit",
+     "greed"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": {
+       "luck": 0.002
+      },
+      "text": "Something slides into your dantian like a second shadow, and you understand it. You have found the Symbiotic Parasite Canon.",
+      "effects": {
+       "learnPath": "parasite_host",
+       "karma": -1
+      }
+     },
+     {
+      "text": "The manual wriggles. A cold parasite spirit bites your meridians and flees.",
+      "effects": {
+       "health": -12,
+       "qi": -20
+      }
+     }
+    ]
+   },
+   {
+    "label": "Give it a proper burial",
+    "style": [
+     "mercy"
+    ],
+    "outcomes": [
+     {
+      "text": "You bury the book with the beggar. Nobody should inherit that.",
+      "effects": {
+       "karma": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "find_regressor",
+  "text": "A fortune-teller grips your wrist and says: 'You will die. I have watched you die a hundred times.' She hands you a tarnished hourglass and a thin manual, and refuses payment.",
+  "minAge": 20,
+  "minRealm": 3,
+  "weight": 0.08,
+  "once": true,
+  "if": [
+   "paths<3",
+   "!path:regressor"
+  ],
+  "choices": [
+   {
+    "label": "Study it (Clock-Turning Regression Canon)",
+    "style": [
+     "defiance",
+     "ambition"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "luck": 0.002
+      },
+      "text": "The sand in the hourglass flows upward for a moment, and your memory tilts. You have found the Clock-Turning Regression Canon.",
+      "effects": {
+       "learnPath": "regressor",
+       "karma": 0
+      }
+     },
+     {
+      "text": "Time stutters. You lose a handful of seconds and a handful of years of vigor.",
+      "effects": {
+       "health": -18,
+       "lifespan": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Hand the hourglass back",
+    "style": [
+     "restraint",
+     "honor"
+    ],
+    "outcomes": [
+     {
+      "text": "You will take your one life as it comes. The fortune-teller shrugs and smiles.",
+      "effects": {
+       "karma": 1
       }
      }
     ]

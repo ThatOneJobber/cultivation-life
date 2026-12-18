@@ -18,6 +18,7 @@
    },
    {
     "label": "Take the long river road",
+    "style": ["nature","restraint"],
     "outcomes": [
      {
       "text": "The river road is gentle, and slow. The pilgrims sing at night.",
@@ -33,12 +34,27 @@
     "if": [
      "gold>=15"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "The scout returns: bandits on the mountain. You take the river.",
       "effects": {
        "gold": -15,
        "next": "mi_pilgrims_2"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Demand protection coin from the monks along the way",
+    "style": ["defiance","greed","betrayal"],
+    "outcomes": [
+     {
+      "text": "The monks pay bitterly, and your sect name sours along the road.",
+      "effects": {
+       "gold": 15,
+       "merit": -8,
+       "karma": -3
       }
      }
     ]
@@ -52,6 +68,7 @@
   "choices": [
    {
     "label": "Fight them",
+    "style": ["violence","honor","risk"],
     "outcomes": [
      {
       "text": "You draw your blade.",
@@ -99,6 +116,7 @@
    },
    {
     "label": "Bargain with the leader",
+    "style": ["honor"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -150,6 +168,20 @@
       }
      }
     ]
+   },
+   {
+    "label": "Slip their leader a bribe of sect route notes",
+    "style": ["betrayal","deceit"],
+    "outcomes": [
+     {
+      "text": "The bandits wave your cart through. Nobody back at the sect sees your ledger.",
+      "effects": {
+       "merit": -10,
+       "gold": 20,
+       "karma": -4
+      }
+     }
+    ]
    }
   ]
  },
@@ -160,6 +192,7 @@
   "choices": [
    {
     "label": "Accept the abbot's gift",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "A purse of coin and a blessing, and the sect's gratitude.",
@@ -179,6 +212,7 @@
    },
    {
     "label": "Refuse, and ask only for a blessing",
+    "style": ["restraint","scholarship"],
     "outcomes": [
      {
       "chance": 0.35,
@@ -241,6 +275,7 @@
    },
    {
     "label": "Sneak in at night",
+    "style": ["deceit"],
     "outcomes": [
      {
       "chance": 0.45,
@@ -270,6 +305,7 @@
   "choices": [
    {
     "label": "Bluff your way out",
+    "style": ["deceit","betrayal"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -296,6 +332,7 @@
    },
    {
     "label": "Strike first",
+    "style": ["violence","cruelty","risk"],
     "outcomes": [
      {
       "text": "You silence the disciple before they can shout.",
@@ -349,6 +386,7 @@
   "choices": [
    {
     "label": "Deliver the papers to the elders",
+    "style": ["obedience","deceit"],
     "outcomes": [
      {
       "text": "The elders study them for days. \"Excellent work.\"",
@@ -375,6 +413,7 @@
   "choices": [
    {
     "label": "Fight your way out",
+    "style": ["violence","cruelty","risk"],
     "outcomes": [
      {
       "text": "The guards close in.",
@@ -496,6 +535,7 @@
   "choices": [
    {
     "label": "Study the sigils",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -548,6 +588,7 @@
   "choices": [
    {
     "label": "Fight the guardian",
+    "style": ["violence","honor","risk"],
     "outcomes": [
      {
       "text": "It lumbers toward you.",
@@ -624,6 +665,7 @@
   "choices": [
    {
     "label": "Help the healers",
+    "style": ["sacrifice","mercy"],
     "outcomes": [
      {
       "text": "You boil water and bind wounds for days.",
@@ -637,6 +679,7 @@
    },
    {
     "label": "Seal the roads",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "Sick travellers beg at the barricades. You hold the line.",
@@ -656,6 +699,7 @@
   "choices": [
    {
     "label": "Let him through",
+    "style": ["mercy","sacrifice"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -683,6 +727,7 @@
    },
    {
     "label": "Stop him",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "It is cruel, and it works. The village is spared.",
@@ -701,6 +746,7 @@
     "if": [
      "item:healing_pill"
     ],
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "The pill breaks the fever. The man weeps. The village is saved.",
@@ -726,6 +772,7 @@
   "choices": [
    {
     "label": "Answer with a toast of your own",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -751,12 +798,50 @@
    },
    {
     "label": "Ignore the insult",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "You smile, and say nothing. It is harder than it looks.",
       "effects": {
        "karma": 1,
        "next": "mi_envoy_2"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Demand a formal apology on the sect hall floor",
+    "style": ["vengeance","defiance"],
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "steel": 0.004
+      },
+      "text": "Your cold stare forces the envoy to swallow his words.",
+      "effects": {
+       "steel": 4,
+       "merit": 8
+      }
+     },
+     {
+      "text": "The banquet freezes; the elders chide your pride afterwards.",
+      "effects": {
+       "merit": -6,
+       "steel": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bow to protocol and serve the envoy first",
+    "style": ["obedience","restraint"],
+    "outcomes": [
+     {
+      "text": "The elders nod at your discipline.",
+      "effects": {
+       "merit": 8,
+       "river": 2
       }
      }
     ]
@@ -815,6 +900,7 @@
    },
    {
     "label": "Decline politely",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "\"Honour is better served by peace.\" A few nods. The rival is furious.",
@@ -824,6 +910,20 @@
         "perRealm": 8
        },
        "karma": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Secretly pass a copy of your sect seal to the envoy",
+    "style": ["betrayal","greed","deceit"],
+    "outcomes": [
+     {
+      "text": "A heavy pouch changes hands behind the screen.",
+      "effects": {
+       "gold": 45,
+       "karma": -5,
+       "merit": -12
       }
      }
     ]
@@ -879,6 +979,20 @@
       }
      }
     ]
+   },
+   {
+    "label": "Take the renegade's hush-silver and falsify your trail log",
+    "style": ["betrayal","greed"],
+    "outcomes": [
+     {
+      "text": "You pocket the coins and report the trail ran cold.",
+      "effects": {
+       "gold": 35,
+       "karma": -4,
+       "merit": -6
+      }
+     }
+    ]
    }
   ]
  },
@@ -889,6 +1003,7 @@
   "choices": [
    {
     "label": "Fight him",
+    "style": ["violence","cruelty","risk"],
     "outcomes": [
      {
       "text": "He raises his hands, and strikes first.",
@@ -933,6 +1048,7 @@
    },
    {
     "label": "Let him go, and say you never found him",
+    "style": ["betrayal","mercy","deceit"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -961,6 +1077,7 @@
    },
    {
     "label": "Persuade him to return",
+    "style": ["obedience","mercy"],
     "outcomes": [
      {
       "chance": 0.35,
@@ -1019,6 +1136,7 @@
   "choices": [
    {
     "label": "Meditate at the cave mouth",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "The elder's qi fills the cave. You absorb some of it.",
@@ -1042,6 +1160,19 @@
       }
      }
     ]
+   },
+   {
+    "label": "Slip through the elder's side-pack while they are deep in trance",
+    "style": ["betrayal","greed","deceit"],
+    "outcomes": [
+     {
+      "text": "You palm two loose pills and smooth the cloth back before dawn.",
+      "effects": {
+       "gold": 25,
+       "karma": -4
+      }
+     }
+    ]
    }
   ]
  },
@@ -1052,6 +1183,7 @@
   "choices": [
    {
     "label": "Stop the intruder",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "You step into the intruder's way.",
@@ -1096,6 +1228,7 @@
    },
    {
     "label": "Raise the alarm",
+    "style": ["obedience"],
     "outcomes": [
      {
       "text": "Guards arrive and the intruder escapes.",
@@ -1117,6 +1250,7 @@
   "choices": [
    {
     "label": "Offer food",
+    "style": ["nature","mercy"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -1168,6 +1302,7 @@
    },
    {
     "label": "Fight it",
+    "style": ["nature","violence","cruelty"],
     "outcomes": [
      {
       "text": "It lunges first.",
@@ -1246,6 +1381,7 @@
    },
    {
     "label": "Approach the Verdant Pill Pavilion's table",
+    "style": ["indulgence"],
     "outcomes": [
      {
       "text": "They check your hands, your breath, your patience.",
@@ -1321,6 +1457,7 @@
     "if": [
      "intelligence>=40"
     ],
+    "style": ["indulgence"],
     "outcomes": [
      {
       "text": "An alchemist's apprentice offers a stipend and a herb garden.",
@@ -1358,6 +1495,7 @@
   "choices": [
    {
     "label": "Sit the Azure Cloud Sect's exam",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "text": "Hours of writing and hours of drills, then the elder's stone.",
@@ -1372,6 +1510,7 @@
    },
    {
     "label": "Sit the Verdant Pill Pavilion's exam",
+    "style": ["scholarship","indulgence"],
     "outcomes": [
      {
       "text": "Herbs to identify, pills to name, a tincture to taste.",
@@ -1386,6 +1525,7 @@
    },
    {
     "label": "Sit the Blood Moon Sect's trial by blood",
+    "style": ["risk"],
     "outcomes": [
      {
       "text": "The trial is simple: do not die.",
@@ -1439,6 +1579,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["generosity","greed"],
     "outcomes": [
      {
       "text": "A coin purse changes hands. The recruiter takes another look.",
@@ -1484,6 +1625,7 @@
   "choices": [
    {
     "label": "Accept {name}'s patronage",
+    "style": ["obedience","fellowship"],
     "outcomes": [
      {
       "text": "From then on, {name} speaks your name in the right rooms. A backer is worth a hundred merit.",
@@ -1505,6 +1647,7 @@
    },
    {
     "label": "Decline, to stand on your own",
+    "style": ["defiance","restraint"],
     "outcomes": [
      {
       "text": "{name} nods, with some respect. \"As you wish.\"",
@@ -1513,6 +1656,22 @@
       },
       "npc": {
        "bond": 6
+      }
+     }
+    ]
+   },
+   {
+    "label": "Swear loyal service as {name}'s personal bannerman",
+    "style": ["obedience","fellowship"],
+    "outcomes": [
+     {
+      "text": "{name} clasps your wrist. Orders will come, and backing with them.",
+      "effects": {
+       "merit": 12,
+       "gold": 15
+      },
+      "npc": {
+       "bond": 12
       }
      }
     ]
@@ -1536,6 +1695,7 @@
   "choices": [
    {
     "label": "Apologise and promise to do better",
+    "style": ["honor","obedience","fellowship"],
     "outcomes": [
      {
       "text": "{name} snorts, but eases off. \"See that you do.\"",
@@ -1550,6 +1710,7 @@
    },
    {
     "label": "Argue back",
+    "style": ["defiance","cruelty"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -1608,6 +1769,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["generosity","greed","fellowship"],
     "outcomes": [
      {
       "text": "{name} pockets the gift. \"Hmm. Perhaps I was hasty.\"",
@@ -1639,6 +1801,7 @@
   "choices": [
    {
     "label": "Spend an afternoon teaching",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "{name} learns quickly, and tells the others how kind you were.",
@@ -1660,6 +1823,7 @@
    },
    {
     "label": "Turn {him} away",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "{name} slinks off, deflated.",
@@ -1674,6 +1838,7 @@
    },
    {
     "label": "Charge a fee (20 gold)",
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "{name} pays, resentfully. The lesson is quick and shallow.",
@@ -1707,6 +1872,7 @@
   "choices": [
    {
     "label": "Accept the challenge",
+    "style": ["defiance","ambition"],
     "outcomes": [
      {
       "text": "You both know it is not so mock.",
@@ -1777,6 +1943,7 @@
     "if": [
      "gold>=50"
     ],
+    "style": ["generosity","greed","fellowship"],
     "outcomes": [
      {
       "text": "{name} accepts the gift, and lets it go.",
@@ -1785,6 +1952,30 @@
       },
       "npc": {
        "bond": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Use the match to pay back an older slight and aim for the ribs",
+    "style": ["vengeance","violence"],
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "power": 0.004
+      },
+      "text": "Your strike lands viciously hard; your opponent remembers your name.",
+      "effects": {
+       "steel": 5,
+       "karma": -2,
+       "merit": 5
+      }
+     },
+     {
+      "text": "You overreach in spite and eat a palm to the shoulder.",
+      "effects": {
+       "health": -6
       }
      }
     ]
@@ -1809,6 +2000,7 @@
   "choices": [
    {
     "label": "Return the sentiment",
+    "style": ["fellowship","restraint"],
     "outcomes": [
      {
       "text": "A real friendship begins that evening.",
@@ -1833,6 +2025,19 @@
       }
      }
     ]
+   },
+   {
+    "label": "Memorize their weaknesses in case they ever become a rival",
+    "style": ["betrayal","deceit"],
+    "outcomes": [
+     {
+      "text": "You smile warmly over tea and take mental notes.",
+      "effects": {
+       "intelligence": 2,
+       "ruthlessness": 3
+      }
+     }
+    ]
    }
   ]
  },
@@ -1854,6 +2059,7 @@
   "choices": [
    {
     "label": "Go with humility",
+    "style": ["obedience","fellowship"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -1893,6 +2099,7 @@
    },
    {
     "label": "Go with a request for a manual",
+    "style": ["fellowship","scholarship"],
     "outcomes": [
      {
       "chance": 0.25,
@@ -1936,6 +2143,7 @@
   "choices": [
    {
     "label": "Listen to the elders",
+    "style": ["obedience"],
     "outcomes": [
      {
       "text": "The elder unrolls each scroll in turn.",

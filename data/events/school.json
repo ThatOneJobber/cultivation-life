@@ -12,6 +12,7 @@
   "choices": [
    {
     "label": "Take careful notes on sects, cults, and manuals",
+    "style": ["obedience","scholarship"],
     "outcomes": [
      {
       "text": "You copy down the three-manual rule and the names of Righteous, Neutral, and Demonic houses. Your classmates whisper about flying swords while you memorize the basics.",
@@ -55,6 +56,7 @@
   "choices": [
    {
     "label": "Ask sharp questions about Power Tiers and Constitution",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "text": "The guest nods approvingly. 'Never think 100 is the ceiling, kid. Beyond mortals sit Worldbreakers and Cosmic monsters—train both Body and Mind.'",
@@ -68,6 +70,7 @@
    },
    {
     "label": "Ask how common youths enter Imperial Exams or Merchant Unions",
+    "style": ["scholarship","greed"],
     "outcomes": [
      {
       "text": "'Grades and coin,' the guest chuckles. 'At sixteen your dean lets top scorers pick the Imperial or Merchant track instead of bleeding for a sect.'",
@@ -75,6 +78,20 @@
        "charisma": 4,
        "influence": 4,
        "intelligence": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Stand up and call the curriculum cowards' ink for weaklings",
+    "style": ["defiance","ambition"],
+    "outcomes": [
+     {
+      "text": "Half the room gasps; the instructor smacks the lectern in fury, yet the boldest youths stare at you.",
+      "effects": {
+       "influence": 5,
+       "steel": 4,
+       "karma": -1
       }
      }
     ]
@@ -93,6 +110,7 @@
   "choices": [
    {
     "label": "Trust your study and write cleanly",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -118,6 +136,7 @@
    },
    {
     "label": "Glance subtly at a top scholar's answer sheet",
+    "style": ["deceit","greed"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -141,6 +160,33 @@
       }
      }
     ]
+   },
+   {
+    "label": "Plant your ink-blotted draft in a classmate's sleeve to spoil their paper",
+    "style": ["betrayal","deceit","vengeance"],
+    "outcomes": [
+     {
+      "text": "They take the zero while your rank creeps higher.",
+      "effects": {
+       "influence": 3,
+       "karma": -4,
+       "ruthlessness": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sit straight and follow the proctor's exact rubric",
+    "style": ["obedience","scholarship"],
+    "outcomes": [
+     {
+      "text": "Your neat formatting pleases the strict examiner.",
+      "effects": {
+       "intelligence": 3,
+       "karma": 1
+      }
+     }
+    ]
    }
   ]
  },
@@ -159,6 +205,7 @@
   "choices": [
    {
     "label": "Split the buns and trade rumors about teachers",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "You laugh until the warning bell rings twice. {name} promises to save you a seat at the next festival.",
@@ -175,6 +222,7 @@
    },
    {
     "label": "Challenge {him} to race across the rooftop tiles instead",
+    "style": ["ambition","fellowship"],
     "outcomes": [
      {
       "text": "You dash over mossy shingles while Preceptor shakes a bamboo rod below. Both of you feel unstoppable.",
@@ -203,6 +251,7 @@
   "choices": [
    {
     "label": "Step in front and fight the bullies",
+    "style": ["defiance","honor","violence"],
     "outcomes": [
      {
       "text": "You plant your boots in the mud and glare up at them.",
@@ -241,6 +290,7 @@
    },
    {
     "label": "Talk them down with silver tongue and cool nerve",
+    "style": ["greed","mercy"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -266,6 +316,7 @@
    },
    {
     "label": "Ignore it—weakness is their own lesson",
+    "style": ["cruelty","solitude"],
     "outcomes": [
      {
       "text": "You walk past without turning your head. Nobody catches your eye all afternoon.",
@@ -291,6 +342,7 @@
   "choices": [
    {
     "label": "Corner him, pocket the silver, and warn him to stay quiet",
+    "style": ["cruelty","greed"],
     "outcomes": [
      {
       "chance": 0.72,
@@ -325,6 +377,7 @@
    },
    {
     "label": "Force him to do your calligraphy homework instead",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You lounge under the eaves chewing melon seeds while he copies out three chapters in tears.",
@@ -341,6 +394,7 @@
    },
    {
     "label": "Hand the purse back with an easy smile",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "His relief turns into grateful chatter; by noon half his family's stall snacks wind up on your desk.",
@@ -348,6 +402,20 @@
        "karma": 4,
        "social": 5,
        "charisma": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Remember who shoved you last term and make them carry your satchel",
+    "style": ["vengeance","defiance"],
+    "outcomes": [
+     {
+      "text": "Old scores settle cleanly in the courtyard shadow.",
+      "effects": {
+       "steel": 4,
+       "influence": 3,
+       "karma": -2
       }
      }
     ]
@@ -367,6 +435,7 @@
   "choices": [
    {
     "label": "Crush their leader in front of everyone",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You crack your knuckles and step forward.",
@@ -402,6 +471,7 @@
    },
    {
     "label": "Form an alliance and extort the outer classes together",
+    "style": ["betrayal","greed"],
     "outcomes": [
      {
       "text": "Instead of bleeding each other, you divide the lunch-silver routes like tiny underworld bosses.",
@@ -430,6 +500,7 @@
   "choices": [
    {
     "label": "Spring your wildest bluff to take first place",
+    "style": ["deceit","fellowship"],
     "outcomes": [
      {
       "chance": 0.58,
@@ -458,6 +529,7 @@
    },
    {
     "label": "Team up secretly with the quiet clubmate to rig the deck",
+    "style": ["scholarship","fellowship"],
     "outcomes": [
      {
       "text": "Glances pass across the table, subtle knocks under the wood—together you sweep the board and share hidden honey cakes afterward.",
@@ -484,6 +556,7 @@
   "choices": [
    {
     "label": "Lead the glorious ambush from the rafters",
+    "style": ["ambition","violence","fellowship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -511,6 +584,7 @@
    },
    {
     "label": "Challenge their captain cleanly under club rules",
+    "style": ["obedience","fellowship"],
     "outcomes": [
      {
       "text": "Your wooden practice blade blurs under afternoon sun, earning grudging respect from the upperclassmen.",
@@ -563,6 +637,7 @@
    },
    {
     "label": "Give an exhibition duel on the central stage",
+    "style": ["violence"],
     "outcomes": [
      {
       "text": "Sparks fly off wooden weapons beneath crimson banners. Sect scouts in the crowd nod quietly at your footwork.",
@@ -628,6 +703,7 @@
    },
    {
     "label": "Represent the academy in the Classics & Strategy Debate",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.62,
@@ -669,6 +745,7 @@
   "choices": [
    {
     "label": "Go to the bell tower at sunset",
+    "style": ["ambition","fellowship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -703,6 +780,7 @@
    },
    {
     "label": "Leave a teasing poem behind and focus on your path",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "Your witty reply circulates around the girls' and boys' dorms by next morning, making you an instant enigma.",
@@ -728,6 +806,7 @@
   "choices": [
    {
     "label": "Own up honestly and smooth things over with grace",
+    "style": ["mercy"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -753,6 +832,7 @@
    },
    {
     "label": "Turn it into a duel-by-games rule right then and there",
+    "style": ["violence"],
     "outcomes": [
      {
       "text": "By evening both rivals are screaming over dice rolls instead of romance—a true slice-of-life miracle.",
@@ -780,6 +860,7 @@
   "choices": [
    {
     "label": "Ask for the hidden cultivation slip",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -806,6 +887,7 @@
    },
    {
     "label": "Take the classical commentaries and recommendation seal",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "text": "The teacher stamps a glowing letter of recommendation for your 16-year track and future exams.",
@@ -832,6 +914,7 @@
   "choices": [
    {
     "label": "Crack the ink cipher first and sprint across the yard",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -859,6 +942,7 @@
    },
    {
     "label": "Split clues with a clubmate and hunt as a pair",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "Tag-teaming between rooftops and shrubs, you uncover the grand tin and split warm honey-chestnuts at sunset.",
@@ -885,6 +969,7 @@
   "choices": [
    {
     "label": "Slip fiery spirit-pepper into your rival's ladle when nobody looks",
+    "style": ["betrayal","deceit","vengeance"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -938,6 +1023,7 @@
   "choices": [
    {
     "label": "Deliver an impassioned defense with ledgers and poise",
+    "style": ["greed","fellowship","scholarship"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -961,6 +1047,33 @@
       }
      }
     ]
+   },
+   {
+    "label": "Leak a rival club's fake receipts to ensure yours gets funded",
+    "style": ["betrayal","deceit"],
+    "outcomes": [
+     {
+      "text": "The council cuts their silver and hands the surplus to your club.",
+      "effects": {
+       "gold": 18,
+       "social": 4,
+       "karma": -3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bow to the Dean's cuts without complaint and follow school rules",
+    "style": ["obedience","restraint"],
+    "outcomes": [
+     {
+      "text": "The faculty remembers your quiet discipline come exam time.",
+      "effects": {
+       "karma": 2,
+       "intelligence": 2
+      }
+     }
+    ]
    }
   ]
  },
@@ -977,6 +1090,7 @@
   "choices": [
    {
     "label": "Lead the midnight ghost-story & lantern walk",
+    "style": ["ambition","fellowship"],
     "outcomes": [
      {
       "text": "Half the club clings to each other's sleeves when an owl hoots above the pines, before breaking into laughter around the fire.",
@@ -1017,6 +1131,7 @@
   "choices": [
    {
     "label": "Run the anchor leg at breakneck speed",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "chance": 0.62,
@@ -1057,6 +1172,7 @@
   "choices": [
    {
     "label": "Pry it open with the whole club watching",
+    "style": ["fellowship","scholarship","greed"],
     "outcomes": [
      {
       "chance": 0.55,

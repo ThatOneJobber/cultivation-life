@@ -31,12 +31,15 @@
   }
 
   // `heir` (optional): { child, legacy } continues a bloodline. See Game.family.
-  S.newLife = function (heir, custom) {
+  S.newLife = function (heir, custom, vow, trial) {
     if (heir) custom = null;
     const meta = S.meta;
     meta.lives++;
     const heavenlyIdx = D.roots.length - 1;
     const heavenlyChance = 0.05 + Math.min(0.15, meta.karma / 1000) + G.karma.heavenlyBonus(meta);
+    const karmaCfg = D.balance.karma;
+    const chosenVow = G.karma.branchOf(vow) && G.karma.owned(meta, G.karma.vowId(vow)) ? vow : G.karma.defaultVow(meta);
+    const chosenTrial = trial && G.karma.trialDef(trial) && G.karma.treeComplete(meta) ? trial : null;
     let root = U.random() < heavenlyChance ? heavenlyIdx : U.rand(0, heavenlyIdx - 1);
     if (heir) root = heir.child.root;
     if (custom && custom.root !== null && custom.root !== undefined) root = custom.root;
@@ -47,13 +50,13 @@
       name: heir ? heir.child.name : (custom && custom.name) || U.pick(D.flavor.names),
       gender: custom && custom.gender ? custom.gender : (U.chance(0.5) ? "male" : "female"),
       age: heir ? Math.max(0, heir.legacy.age - heir.child.born) : 0,
-      lifespan: Math.max(60 + U.rand(0, 20) + Math.min(20, Math.floor(meta.karma / 20)), heir ? Math.max(0, heir.legacy.age - heir.child.born) + 30 + U.rand(0, 20) : 0),
+      lifespan: Math.max(60 + U.rand(0, 20) + Math.min(karmaCfg.lifespanCap, Math.floor(meta.karma / karmaCfg.lifespanPerKarma)), heir ? Math.max(0, heir.legacy.age - heir.child.born) + 30 + U.rand(0, 20) : 0),
       realm: 0, highest: 0, qi: 0, root,
       stats: {
         _dwsScaled: true,
         health: 90,
         intelligence: gifts ? gifts.intelligence : r1(30 + U.random() * 40),
-        luck: gifts ? r1(gifts.luck + Math.min(10, Math.floor(meta.karma / 30))) : r1(30 + U.random() * 40 + Math.min(20, Math.floor(meta.karma / 15))),
+        luck: gifts ? r1(gifts.luck + Math.min(karmaCfg.luckCap, Math.floor(meta.karma / karmaCfg.luckPerKarma))) : r1(30 + U.random() * 40 + Math.min(karmaCfg.luckCap, Math.floor(meta.karma / karmaCfg.luckPerKarma))),
         karma: 50,
         looks: gifts && gifts.looks !== undefined ? gifts.looks : r1(28 + U.random() * 46),
         social: r1(30 + U.random() * 40),
@@ -69,7 +72,7 @@
       },
       gold: 10, inv: {}, equip: {}, sect: null, sectRank: 0, merit: 0, board: null, partner: null, children: [], generation: heir ? heir.legacy.generation + 1 : 1, flags: {}, log: [],
       meditated: false, pending: null, alive: true,
-      deathCause: null, retired: false, eventCount: 0
+      deathCause: null, retired: false, eventCount: 0, eventPacing: { hardship: 0, lastFired: {} }, vow: chosenVow, trial: chosenTrial
     });
     p.talents = custom && custom.talent ? [custom.talent] : G.talents.roll(heir);
     if (custom) {
@@ -79,6 +82,8 @@
     }
     p.paths = []; p.rankV = 22; p.pathsEver = 0; p.ethos = []; p.status = []; p.refine = {}; p.strats = {}; p.stratEquip = []; p.skillOff = []; p.raid = null; p.customPaths = {}; p.estate = { land: 0, disciples: 0 };
     p.gluttony = { power: 0, intelligence: 0, luck: 0, count: 0 }; p.prohibitActive = false; p.tamedBeasts = []; p.tameOffer = null; p.realityTrap = null; p.imperialArmory = { drawn: null }; p.manualQueue = []; p.bodyRestored = false; p.school = null; p.staticNpcs = {};
+    if (G.lifestyles) G.lifestyles.ensure(p);
+    if (G.soulArts) G.soulArts.ensure(p);
     G.karma.applyStart(p);
     if (ST) {
       p.stats.health = r1(ST.maxHearts(p) * (0.8 + U.random() * 0.15));
@@ -89,6 +94,7 @@
     else G.people.birthFamily(p, born && born.bg.id === "cultivator", born && born.art);
     if (G.characters) G.characters.ensure(p);
     G.people.ensure(p);
+    if (G.lifestyles) G.lifestyles.migrate(p);
     if (G.chronicle) G.chronicle.ensure(p);
     const r = D.roots[root].name;
     S.addLog((heir ? p.name + ", aged " + p.age + ", takes up the bloodline." : "Born to " + (born ? born.bg.name : "a line of heirs") + ", " + p.name + " opens their eyes.") + " Spiritual root: " + r + (root === heavenlyIdx ? " (a legendary talent!)" : "") + ".", "sys");
@@ -181,14 +187,22 @@
       if (!raw) return false;
       const d = JSON.parse(raw);
       if (!isValidSave(d)) return false;
-      normalize(d.p);
-      S.p = d.p; S.meta = G.achievements.fixMeta(G.karma.fixMeta(d.meta));
+      const m = G.achievements.fixMeta(G.karma.fixMeta(d.meta));
+      normalize(d.p, m);
+      S.p = d.p; S.meta = m;
       return true;
     } catch (e) { return false; }
   };
 
   // Brings saves from older versions up to date (and drops items that no longer exist).
-  function normalize(p) {
+  function normalize(p, saveMeta) {
+    if (!p.eventPacing || typeof p.eventPacing !== "object" || Array.isArray(p.eventPacing)) p.eventPacing = { hardship: 0, lastFired: {} };
+    if (!Number.isFinite(p.eventPacing.hardship)) p.eventPacing.hardship = 0;
+    p.eventPacing.hardship = U.clamp(p.eventPacing.hardship, 0, D.balance.eventPacing.maxHardship);
+    if (!p.eventPacing.lastFired || typeof p.eventPacing.lastFired !== "object" || Array.isArray(p.eventPacing.lastFired)) p.eventPacing.lastFired = {};
+    Object.keys(p.eventPacing.lastFired).forEach(id => {
+      if (!D.events.some(e => e.id === id) || !Number.isFinite(p.eventPacing.lastFired[id])) delete p.eventPacing.lastFired[id];
+    });
     if (!p.inv) {
       p.inv = {};
       if (p.pills) p.inv.breakthrough_pill = p.pills; // v0.2 saves had a plain pill counter
@@ -227,6 +241,7 @@
     if (!p.estate) p.estate = { land: 0, disciples: 0 };
     G.paths.registerCustom(p);
     if (p.contract === undefined) p.contract = null;
+    G.karma.migrateLife(p, saveMeta || S.meta);
     if (p.pending === "__offers__" && !(p.offers && p.offers.length)) p.pending = null;
     if (p.pending === "__manuals__" && !(p.manualOffer && p.manualOffer.length)) p.pending = null;
     if (p.pending === "__tame__" && !p.tameOffer) p.pending = null;
@@ -235,12 +250,18 @@
     if (p.tameOffer === undefined) p.tameOffer = null;
     if (!Array.isArray(p.manualQueue)) p.manualQueue = [];
     if (p.bodyRestored === undefined) p.bodyRestored = false;
+    if (G.soulArts) {
+      G.soulArts.ensure(p);
+      if (p.pending === "__snatch__" && !p.snatchOffer) p.pending = null;
+      if (p.pending === "__hosted__" && !p.soul.host) p.pending = null;
+    }
     if (G.school) G.school.ensure(p);
-    if (G.chronicle) G.chronicle.ensure(p);
+    if (G.chronicle) G.chronicle.ensure(p, saveMeta || S.meta);
     if (G.characters) G.characters.ensure(p);
     G.stats.ensure(p);
     if (G.characters) G.characters.ensure(p);
     G.people.ensure(p);
+    if (G.lifestyles) G.lifestyles.migrate(p);
     if (p.sect && !p.people.some(n => n.rel === "member")) G.people.sectRoster(p);
     if (Array.isArray(p.log)) {
       p.log.forEach(e => { if (e && e.replay) e.seen = true; });
@@ -261,8 +282,9 @@
     let d;
     try { d = JSON.parse(text); } catch (e) { return "That file is not valid JSON."; }
     if (!isValidSave(d)) return "That file does not look like a Cultivation Life save.";
-    normalize(d.p);
-    S.p = d.p; S.meta = G.achievements.fixMeta(G.karma.fixMeta(d.meta));
+    const m = G.achievements.fixMeta(G.karma.fixMeta(d.meta));
+    normalize(d.p, m);
+    S.p = d.p; S.meta = m;
     S.save();
     return null;
   };

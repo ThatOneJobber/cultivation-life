@@ -29,6 +29,7 @@
    },
    {
     "label": "Sell charms at a stall",
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "The crowd buys a few trinkets. Easy money.",
@@ -57,6 +58,7 @@
     "if": [
      "gold>=25"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "A good price for a good pill.",
@@ -74,6 +76,7 @@
     "if": [
      "gold>=35"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "The pill's scent alone makes your qi stir.",
@@ -119,6 +122,7 @@
   "choices": [
    {
     "label": "Share your meal and your roof",
+    "style": ["generosity"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -141,6 +145,7 @@
    },
    {
     "label": "Turn him away",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "You close the door. Somewhere, a debt is noted.",
@@ -154,12 +159,14 @@
  },
  {
   "id": "flood_river",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "The river bursts its banks and a village downstream is swept into chaos.",
   "minAge": 16,
   "weight": 3,
   "choices": [
    {
     "label": "Wade in and rescue people",
+    "style": ["mercy","sacrifice"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -188,6 +195,7 @@
     "if": [
      "gold>=20"
     ],
+    "style": ["greed","restraint"],
     "outcomes": [
      {
       "text": "A modest kindness.",
@@ -247,6 +255,7 @@
    },
    {
     "label": "Walk away",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "Discipline is its own jackpot.",
@@ -320,6 +329,7 @@
   "choices": [
    {
     "label": "Take them in as your own",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "The child clings to your sleeve. From that day, the house is a little louder and a lot warmer.",
@@ -336,6 +346,7 @@
    },
    {
     "label": "Find them a place at a temple",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "You leave a donation and a promise to visit.",
@@ -348,6 +359,7 @@
    },
    {
     "label": "Walk on",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You walk on, and the weight of it follows you.",
@@ -374,6 +386,7 @@
     "if": [
      "gold>=120"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "Three weeks later, the saber is ready, cold and beautiful.",
@@ -391,6 +404,7 @@
     "if": [
      "gold>=140"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "The blacksmith hammers out a shirt of iron-boar hide plates.",
@@ -427,6 +441,7 @@
     "if": [
      "gold>=10"
     ],
+    "style": ["scholarship","generosity","greed"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -451,6 +466,7 @@
    },
    {
     "label": "Sneak in at night",
+    "style": ["deceit","scholarship"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -478,6 +494,7 @@
  },
  {
   "id": "bandit_king",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "A bandit king rules the mountain pass, and travelers pay tolls or lose their carts.",
   "minAge": 16,
   "minRealm": 1,
@@ -485,6 +502,7 @@
   "choices": [
    {
     "label": "Challenge the bandit king",
+    "style": ["defiance","ambition","honor"],
     "outcomes": [
      {
       "text": "You steady yourself and fight.",
@@ -518,6 +536,7 @@
     "if": [
      "gold>=10"
     ],
+    "style": ["obedience","restraint"],
     "outcomes": [
      {
       "text": "A small cost for a safe road.",
@@ -537,6 +556,20 @@
       }
      }
     ]
+   },
+   {
+    "label": "Offer to guide the bandits around the village watch for half the take",
+    "style": ["betrayal","greed"],
+    "outcomes": [
+     {
+      "text": "Coins clink in the dark while warning bells ring too late.",
+      "effects": {
+       "gold": 50,
+       "karma": -7,
+       "ruthlessness": 6
+      }
+     }
+    ]
    }
   ]
  },
@@ -549,6 +582,7 @@
   "choices": [
    {
     "label": "Keep it warm and wait",
+    "style": ["restraint","nature"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -574,6 +608,7 @@
    },
    {
     "label": "Sell it at the market",
+    "style": ["greed","nature"],
     "outcomes": [
      {
       "text": "A collector pays handsomely.",
@@ -590,6 +625,7 @@
  },
  {
   "id": "plague_village",
+  "pacing": { "hardship": 3, "cooldownYears": 7 },
   "text": "A fever spreads through a mountain village, and the healers have run out of medicine.",
   "minAge": 18,
   "weight": 3,
@@ -599,6 +635,7 @@
     "if": [
      "item:healing_pill"
     ],
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "The pills turn the tide. Elders weep and press blessings upon you.",
@@ -617,6 +654,7 @@
     "if": [
      "item:antidote"
     ],
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "The antidote cures the worst cases.",
@@ -631,6 +669,7 @@
    },
    {
     "label": "Nurse the sick yourself",
+    "style": ["mercy","sacrifice"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -653,6 +692,7 @@
    },
    {
     "label": "Leave before you catch it",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "You hurry away.",
@@ -678,6 +718,7 @@
     "if": [
      "gold>=90"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "A simple ring, but it quiets your thoughts.",
@@ -692,6 +733,7 @@
    },
    {
     "label": "Ask him to teach you instead",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "You learn patience, mostly.",
@@ -712,6 +754,7 @@
   "choices": [
    {
     "label": "Meditate to the rhythm of the rain",
+    "style": ["solitude"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -738,6 +781,7 @@
  },
  {
   "id": "thief_in_night",
+  "pacing": { "hardship": 1, "cooldownYears": 4 },
   "text": "You wake to find a thief rifling through your belongings.",
   "minAge": 10,
   "weight": 3,
@@ -747,6 +791,7 @@
   "choices": [
    {
     "label": "Seize him",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "You steady yourself and fight.",
@@ -778,6 +823,7 @@
    },
    {
     "label": "Let him go",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "He bows and flees. Your purse is lighter.",
@@ -787,11 +833,36 @@
       }
      }
     ]
+   },
+   {
+    "label": "Track him back to his fence and burn the whole den out",
+    "style": ["vengeance","violence"],
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "power": 0.004
+      },
+      "text": "You recover stolen silver from three houses and make your name feared.",
+      "effects": {
+       "gold": 35,
+       "steel": 5,
+       "karma": -1
+      }
+     },
+     {
+      "text": "It turns into a knife brawl in the dark.",
+      "effects": {
+       "health": -10
+      }
+     }
+    ]
    }
   ]
  },
  {
   "id": "duel_challenge",
+  "pacing": { "hardship": 1, "cooldownYears": 4 },
   "text": "A young hotshot publicly challenges you to a duel, hoping to make a name for himself.",
   "minAge": 16,
   "minRealm": 2,
@@ -838,6 +909,7 @@
    },
    {
     "label": "Decline politely",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "The crowd boos. You do not mind.",
@@ -846,11 +918,25 @@
       }
      }
     ]
+   },
+   {
+    "label": "Accept openly, then poison his cup at the tavern beforehand",
+    "style": ["betrayal","deceit"],
+    "outcomes": [
+     {
+      "text": "He sways on the first exchange; nobody knows why.",
+      "effects": {
+       "gold": 25,
+       "karma": -5
+      }
+     }
+    ]
    }
   ]
  },
  {
   "id": "landslide",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "The ground shudders and half a hillside slides toward the road you are walking on.",
   "minAge": 8,
   "weight": 2,

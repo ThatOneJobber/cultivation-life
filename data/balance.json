@@ -1,5 +1,24 @@
 {
  "eventChance": 0.9,
+ "eventPacing": {
+  "hardshipDecayPerYear": 1,
+  "maxHardship": 6,
+  "weightPenaltyPerPoint": 0.12,
+  "minimumWeightFactor": 0.25
+ },
+ "storylets": {
+  "poolWeights": {"life":1,"cultivation":1,"danger":1,"relationships":1,"sect":1,"school":0.8,"identity":0.8,"world":1},
+  "filePools": {
+   "childhood":"life","general-life":"life","yearly-life":"life","more-life":"life","midlife":"life","lateyears":"life","mortal":"life","recovery":"life",
+   "cultivation":"cultivation","highrealm":"cultivation","manuals":"cultivation","methods":"cultivation","path-finds":"cultivation","talent-life":"cultivation",
+   "danger":"danger","environments":"danger","perils":"danger","raids":"danger",
+   "family":"relationships","people":"relationships","social":"relationships","story-master":"relationships","story-rival":"relationships","story-stranger":"relationships",
+   "duty":"sect","sect-life":"sect","sect":"sect","sect2":"sect","tournament":"sect",
+   "school":"school","misc-16":"school","ethos-life":"identity","lifestyle":"identity",
+   "items":"world","opportunities":"world","treasures":"world"
+  },
+  "conditionSalience":1,"boundSalience":1,"onceSalience":2,"maxSalience":5,"lowerSalienceChance":0.2
+ },
  "regen": {
   "min": 2,
   "max": 5,
@@ -193,6 +212,216 @@
      "breakBonus": 0.03
     }
    }
+  }
+ },
+ "lifestyle": {
+  "enabled": true,
+  "decay": 0.965,
+  "thresholds": [0, 5.8, 11.5, 18.0],
+  "leadMargin": 1.4,
+  "stepBase": 1.25,
+  "stepMax": 3.5,
+  "alignedChance": [0, 0.04, 0.08, 0.12],
+  "alignedGain": [1, 1.06, 1.12, 1.18],
+  "opposedKeepBase": 0.91,
+  "opposedKeepPerTier": 0.045,
+  "opposedKeepMin": 0.44,
+  "failBacklashBase": 0.02,
+  "failBacklashExcess": 0.04,
+  "failBacklashHealth": 1,
+  "softCostHealth": 1,
+  "softCostDissonance": [0, 0.08, 0.16, 0.24],
+  "itemYearMax": 1.0,
+  "defianceShift": 1.6,
+  "crisisGap": 3,
+  "crisisDefianceCount": 3
+ },
+ "karma": {
+  "lifespanPerKarma": 60,
+  "lifespanCap": 20,
+  "luckPerKarma": 50,
+  "luckCap": 20,
+  "payout": {
+   "realm": 12,
+   "ageDivisor": 10,
+   "alignmentDivisor": 4,
+   "alignmentCap": 40,
+   "retireBonus": 10
+  }
+ },
+ "soulArts": {
+  "enabled": 1,
+  "snatch": {
+   "baseChance": 0.42,
+   "perRank": 0.05,
+   "mindDiv": 400,
+   "realmGapPenalty": 0.12,
+   "min": 0.08,
+   "max": 0.93,
+   "qiKeepBase": 0.5,
+   "qiKeepPerRank": 0.05,
+   "bondPenalty": 18,
+   "cooldownYears": 3,
+   "bodyPerRealm": 8,
+   "failHealthPct": 0.35,
+   "realmRankSteps": 3,
+   "goldPerRealm": [
+    20,
+    60
+   ],
+   "lifeBase": [
+    35,
+    55
+   ],
+   "lifePerRealm": 25
+  },
+  "eggs": {
+   "max": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5
+   ],
+   "incubate": 2,
+   "rankSafe": 0.003,
+   "goldPerEgg": 40,
+   "qi": 30,
+   "healthPct": 0.08,
+   "rebirthRealm": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4
+   ],
+   "keepStats": 0.85,
+   "sites": [
+    {
+     "id": "hearth",
+     "name": "Under the floorboards",
+     "desc": "Free, but any thief or damp season can find it.",
+     "safe": 0.9,
+     "gold": 0
+    },
+    {
+     "id": "cave",
+     "name": "A hidden cave",
+     "desc": "Out of sight and out of the rain.",
+     "safe": 0.945,
+     "gold": 60
+    },
+    {
+     "id": "vault",
+     "name": "A sect treasury vault",
+     "desc": "Guarded by sect formations. You must be in a sect.",
+     "safe": 0.97,
+     "gold": 150,
+     "needSect": 1
+    },
+    {
+     "id": "vein",
+     "name": "A spirit-vein nest",
+     "desc": "Warm, quiet and rich in qi. Needs Foundation realm.",
+     "safe": 0.985,
+     "gold": 450,
+     "minRealm": 3
+    },
+    {
+     "id": "array",
+     "name": "A sealed array",
+     "desc": "Layered seals that few could break. Needs rank 5 and Core realm.",
+     "safe": 0.993,
+     "gold": 1200,
+     "minRealm": 4,
+     "minRank": 5
+    }
+   ]
+  },
+  "host": {
+   "enterBase": 0.62,
+   "enterPerRank": 0.04,
+   "realmGapPenalty": 0.14,
+   "minYears": 3,
+   "vigorLossBase": 6,
+   "vigorLossPerRealm": 1,
+   "essenceBase": 4,
+   "essencePerRealm": 5,
+   "essenceRankBonus": 0.1,
+   "qiBase": 12,
+   "qiPerRealm": 20,
+   "qiPerRank": 8,
+   "needBase": 40,
+   "needPerRealm": 20,
+   "needPerRank": 3,
+   "lootChance": 0.14,
+   "lootPerRealm": 0.02,
+   "maxBorrowed": 3,
+   "rebuildBase": 0.2,
+   "rebuildFull": 0.75,
+   "rebuildPerRank": 0.03,
+   "forcedPenalty": 0.2,
+   "failHealthPct": 0.1,
+   "failBodyLoss": 0.1,
+   "successBody": 6,
+   "successMind": 8,
+   "karmaPerYear": 1,
+   "lines": [
+    "Your host haggles at the market, unaware of the passenger behind their eyes.",
+    "You watch through your host's eyes as they quarrel with a relative, then make up.",
+    "Your host trains at dawn. You feel every strike without being able to guide a single one.",
+    "Your host drinks too much at a festival. You count the hours until they sleep.",
+    "Your host lies awake at night, uneasy, as if they can hear you thinking.",
+    "A fever passes through the household. You take what you can from your host's fading strength.",
+    "Your host spends the year in a dull routine of work and small talk.",
+    "Your host quietly buries someone they loved. You can only watch.",
+    "Your host argues with a stranger over a debt. It almost comes to blows.",
+    "Your host stares at the night sky for a long time. Their thoughts drift through yours."
+   ],
+   "ageShare": 0.5
+  },
+  "regress": {
+   "years": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    12,
+    18,
+    25,
+    35
+   ],
+   "spacing": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "uses": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3
+   ]
   }
  }
 }

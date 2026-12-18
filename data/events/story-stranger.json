@@ -11,6 +11,7 @@
     "if": [
      "gold>=10"
     ],
+    "style": ["mercy","greed"],
     "outcomes": [
      {
       "text": "He thanks you weakly and disappears into the night.",
@@ -26,6 +27,7 @@
    },
    {
     "label": "Walk past",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "It's none of your business.",
@@ -49,6 +51,7 @@
   "choices": [
    {
     "label": "Accept his gift of spirit treasures",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "He grants you a treasure trove, including a robe woven with spirit silk.",
@@ -69,6 +72,7 @@
    },
    {
     "label": "Ask him to teach you",
+    "style": ["mercy","scholarship","ambition"],
     "outcomes": [
      {
       "text": "He guides your understanding and shares his star charts.",

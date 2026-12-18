@@ -11,6 +11,7 @@
   "choices": [
    {
     "label": "Brave the Misty Swamp",
+    "style": ["mercy"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -33,11 +34,38 @@
    },
    {
     "label": "Say you're too busy",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "Master says nothing, but his eyes dim.",
       "effects": {
        "karma": -6
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bow to your master's command and swear to bring back the herb or die trying",
+    "style": ["obedience","fellowship"],
+    "outcomes": [
+     {
+      "text": "Your master's eyes soften. \"Good disciple.\"",
+      "effects": {
+       "merit": 15,
+       "mind": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Question why he sends you instead of going himself",
+    "style": ["defiance"],
+    "outcomes": [
+     {
+      "text": "He frowns at your sharp tongue, yet explains the hidden peril.",
+      "effects": {
+       "intelligence": 3,
+       "steel": 3
       }
      }
     ]
@@ -57,6 +85,7 @@
   "choices": [
    {
     "label": "Receive his legacy",
+    "style": ["scholarship","mercy"],
     "outcomes": [
      {
       "if": [

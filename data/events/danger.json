@@ -4,9 +4,11 @@
   "text": "A ferocious spirit beast blocks your path.",
   "minAge": 10,
   "weight": 5,
+  "pacing": { "hardship": 1, "cooldownYears": 4 },
   "choices": [
    {
     "label": "Fight it",
+    "style": ["nature","violence"],
     "outcomes": [
      {
       "text": "You steady yourself and fight.",
@@ -41,6 +43,7 @@
    },
    {
     "label": "Flee",
+    "style": ["nature"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -62,6 +65,7 @@
   "minAge": 14,
   "minRealm": 1,
   "weight": 7,
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "if": [
    "flag:hasRival",
    "!flag:rivalDone"
@@ -69,6 +73,7 @@
   "choices": [
    {
     "label": "Fight them",
+    "style": ["violence"],
     "outcomes": [
      {
       "text": "You steady yourself and fight.",
@@ -96,6 +101,7 @@
    },
    {
     "label": "Trust your luck and slip away",
+    "style": ["solitude"],
     "outcomes": [
      {
       "chance": 0,
@@ -111,6 +117,30 @@
       }
      }
     ]
+   },
+   {
+    "label": "Recognize the leader from an old road toll and hunt him down personally",
+    "style": ["vengeance","violence"],
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "power": 0.004
+      },
+      "text": "Old debt paid in cold iron.",
+      "effects": {
+       "gold": 25,
+       "steel": 5,
+       "karma": -1
+      }
+     },
+     {
+      "text": "Recklessness costs you a deep gash before they scatter.",
+      "effects": {
+       "health": -12
+      }
+     }
+    ]
    }
   ]
  },
@@ -120,6 +150,7 @@
   "minAge": 12,
   "minRealm": 1,
   "weight": 3,
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "if": [
    "qi>30"
   ],
@@ -166,12 +197,14 @@
   "text": "You fall violently ill after a banquet. Someone has poisoned your cup!",
   "minAge": 12,
   "weight": 2,
+  "pacing": { "hardship": 3, "cooldownYears": 6 },
   "choices": [
    {
     "label": "Buy an antidote (20 gold)",
     "if": [
      "gold>=20"
     ],
+    "style": ["greed","generosity"],
     "outcomes": [
      {
       "text": "The antidote saves you.",
@@ -187,6 +220,7 @@
     "if": [
      "item:antidote"
     ],
+    "style": ["indulgence"],
     "outcomes": [
      {
       "text": "You swallow your antidote just in time.",
@@ -216,6 +250,7 @@
    },
    {
     "label": "Endure it",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "chance": 0.8,
@@ -243,9 +278,11 @@
   "minAge": 12,
   "maxRealm": 2,
   "weight": 4,
+  "pacing": { "hardship": 1, "cooldownYears": 4 },
   "choices": [
    {
     "label": "Pay them",
+    "style": ["obedience","restraint"],
     "outcomes": [
      {
       "text": "You hand over some coins.",
@@ -257,6 +294,7 @@
    },
    {
     "label": "Fight",
+    "style": ["violence","honor"],
     "outcomes": [
      {
       "text": "You steady yourself and fight.",
@@ -282,6 +320,31 @@
          "text": "You get away, though not unscathed."
         }
        }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Defy their blades and dare the leader to step forward alone",
+    "style": ["defiance","honor"],
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "steel": 0.004,
+       "power": 0.003
+      },
+      "text": "Your glare rattles their nerve and the gang backs off the road.",
+      "effects": {
+       "steel": 5,
+       "influence": 3
+      }
+     },
+     {
+      "text": "They charge anyway and take their toll in blood and coin.",
+      "effects": {
+       "health": -10,
+       "gold": -15
       }
      }
     ]

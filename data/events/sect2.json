@@ -12,6 +12,7 @@
   "choices": [
    {
     "label": "Take them as your student",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "Teaching sharpens your own understanding. Your student's progress brings you merit.",
@@ -28,6 +29,7 @@
    },
    {
     "label": "Test their resolve first",
+    "style": ["mercy","defiance"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -56,6 +58,20 @@
       "effects": {}
      }
     ]
+   },
+   {
+    "label": "Steal their clan heirloom manual and dismiss them",
+    "style": ["betrayal","greed"],
+    "outcomes": [
+     {
+      "text": "They leave empty-handed and weeping while you hide the jade slip.",
+      "effects": {
+       "intelligence": 4,
+       "karma": -5,
+       "ruthlessness": 5
+      }
+     }
+    ]
    }
   ]
  },
@@ -72,6 +88,7 @@
   "choices": [
    {
     "label": "Claim a place",
+    "style": ["ambition"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -108,6 +125,7 @@
    },
    {
     "label": "Give your place to a junior disciple",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "The junior is overjoyed, and your generosity is noted.",
@@ -117,6 +135,33 @@
         "perRealm": 8
        },
        "karma": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave your sectmates behind inside to trap the best vein alone",
+    "style": ["betrayal","greed"],
+    "outcomes": [
+     {
+      "text": "You seal the side passage behind you and strip the chamber.",
+      "effects": {
+       "qi": 120,
+       "gold": 45,
+       "karma": -6
+      }
+     }
+    ]
+   },
+   {
+    "label": "Escort the senior elder's designated heir as ordered",
+    "style": ["obedience","fellowship"],
+    "outcomes": [
+     {
+      "text": "Your loyalty earns warm praise back in the main hall.",
+      "effects": {
+       "merit": 30,
+       "karma": 2
       }
      }
     ]
@@ -135,6 +180,7 @@
   "choices": [
    {
     "label": "Report it to the elders",
+    "style": ["obedience"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -161,6 +207,7 @@
    },
    {
     "label": "Demand a cut",
+    "style": ["betrayal","greed","deceit"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -184,6 +231,7 @@
    },
    {
     "label": "Look away",
+    "style": ["betrayal","obedience"],
     "outcomes": [
      {
       "text": "It is not your business. Probably.",
@@ -206,6 +254,7 @@
   "choices": [
    {
     "label": "Sit the exam",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -238,10 +287,38 @@
    },
    {
     "label": "Skip it",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "text": "Another year, another exam.",
       "effects": {}
+     }
+    ]
+   },
+   {
+    "label": "Swap a rival examinee's crucible herbs before the bell",
+    "style": ["betrayal","vengeance","deceit"],
+    "outcomes": [
+     {
+      "text": "Their furnace smokes black while your cauldron hums steady.",
+      "effects": {
+       "merit": 15,
+       "karma": -4,
+       "ruthlessness": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Follow the hall master's classic cauldron order cleanly",
+    "style": ["obedience","scholarship"],
+    "outcomes": [
+     {
+      "text": "Textbook precision wins the examiners' nod.",
+      "effects": {
+       "proficiency": 4,
+       "merit": 18
+      }
      }
     ]
    }
@@ -260,6 +337,7 @@
   "choices": [
    {
     "label": "Pay your respects",
+    "style": ["obedience","honor"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -286,6 +364,7 @@
    },
    {
     "label": "Search the hall for relics",
+    "style": ["betrayal","defiance","greed"],
     "outcomes": [
      {
       "chance": 0.3,

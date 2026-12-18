@@ -15,6 +15,7 @@
   {
    "id": "practice_woods",
    "group": "Wilderness",
+   "style": ["solitude","restraint","nature"],
    "label": "Practise in the woods",
    "desc": "Train alone among the trees. Beasts may notice.",
    "if": [
@@ -80,6 +81,7 @@
   {
    "id": "hunt",
    "group": "Wilderness",
+   "style": ["violence","nature","risk"],
    "label": "Go hunting",
    "desc": "Meat and pelts, if you are lucky.",
    "outcomes": [
@@ -180,6 +182,7 @@
   {
    "id": "tame_beast",
    "group": "Wilderness",
+   "style": ["nature","mercy","solitude"],
    "label": "Try to tame a wild beast",
    "desc": "Face a wild beast. If you win, it may follow you.",
    "if": [
@@ -319,6 +322,7 @@
   {
    "id": "explore_ruins",
    "group": "Wilderness",
+   "style": ["risk","scholarship","greed"],
    "label": "Explore old ruins",
    "desc": "Collapsed halls hide treasure, and guardians.",
    "if": [
@@ -394,6 +398,7 @@
   {
    "id": "waterfall",
    "group": "Wilderness",
+   "style": ["scholarship","restraint"],
    "label": "Meditate under a waterfall",
    "desc": "Cold, loud and clarifying.",
    "if": [
@@ -447,6 +452,7 @@
   {
    "id": "odd_jobs",
    "group": "Town",
+   "style": ["restraint","obedience"],
    "label": "Work odd jobs",
    "desc": "Honest work for honest coin.",
    "outcomes": [
@@ -465,6 +471,7 @@
   {
    "id": "gamble",
    "group": "Town",
+   "style": ["indulgence","greed","risk"],
    "label": "Gamble (20 gold)",
    "desc": "The dice are friendly, sometimes.",
    "gold": 20,
@@ -535,6 +542,7 @@
   {
    "id": "street_fight",
    "group": "Town",
+   "style": ["violence","risk"],
    "label": "Join a street fight ring",
    "desc": "Bare knuckles for coin.",
    "outcomes": [
@@ -575,6 +583,7 @@
   {
    "id": "tavern_gossip",
    "group": "Town",
+   "style": ["indulgence","fellowship"],
    "label": "Hear gossip at the tavern",
    "desc": "Drink, listen, talk.",
    "outcomes": [
@@ -609,6 +618,7 @@
   {
    "id": "library",
    "group": "Town",
+   "style": ["scholarship","restraint"],
    "label": "Study at a library (30 gold)",
    "desc": "Scholars keep old books.",
    "gold": 30,
@@ -644,6 +654,7 @@
   },
   {
    "id": "charity",
+   "style": ["generosity","mercy"],
    "group": "Town",
    "label": "Give alms to the poor (20 gold)",
    "desc": "Karma is a long game.",
@@ -661,6 +672,7 @@
   {
    "id": "herbalist",
    "group": "Shops",
+   "style": ["scholarship","nature"],
    "label": "Visit the herbalist (30 gold)",
    "desc": "A shelf of pills and tinctures.",
    "gold": 30,
@@ -696,6 +708,7 @@
   {
    "id": "blacksmith",
    "group": "Shops",
+   "style": ["violence","ambition"],
    "label": "Visit the blacksmith (120 gold)",
    "desc": "A sword, a vest, or something unusual.",
    "gold": 120,
@@ -731,6 +744,7 @@
   {
    "id": "black_market",
    "group": "Shops",
+   "style": ["deceit","greed"],
    "label": "Visit the black market (150 gold)",
    "desc": "Anything for a price. Not always the right thing.",
    "gold": 150,
@@ -879,6 +893,7 @@
   {
    "id": "steal",
    "group": "Dark deeds",
+   "style": ["deceit","greed","risk"],
    "label": "Steal from a merchant",
    "desc": "Fast hands, light conscience.",
    "outcomes": [
@@ -909,6 +924,7 @@
   {
    "id": "rob_traveller",
    "group": "Dark deeds",
+   "style": ["cruelty","violence"],
    "label": "Rob a traveller on the road",
    "desc": "Dangerous, and cruel.",
    "outcomes": [
@@ -958,6 +974,7 @@
   {
    "id": "kill_stranger",
    "group": "Dark deeds",
+   "style": ["cruelty","violence"],
    "label": "Kill a stranger",
    "desc": "There is no turning back from this.",
    "if": [
@@ -1025,7 +1042,9 @@
   },
   {
    "id": "fling",
+   "style": ["indulgence","risk"],
    "group": "Dark deeds",
+   "style": ["indulgence","risk"],
    "label": "Seek a fling",
    "desc": "Brief, irresponsible, and probably not worth it.",
    "if": [
@@ -1062,6 +1081,7 @@
   },
   {
    "id": "secret_affair",
+   "style": ["betrayal","indulgence"],
    "group": "Dark deeds",
    "label": "Slip away for a secret affair",
    "desc": "Betray your vows for a stolen night of excitement.",
@@ -1100,6 +1120,7 @@
   },
   {
    "id": "poison_well",
+   "style": ["cruelty","deceit"],
    "group": "Dark deeds",
    "label": "Poison a rival's well",
    "desc": "Cruel, cowardly and effective.",
@@ -1127,6 +1148,7 @@
   {
    "id": "refine_blood",
    "group": "Talent",
+   "style": ["scholarship","restraint"],
    "label": "Refine your blood essence",
    "desc": "Draw on your Blood Affinity. It leaves you drained, but potent.",
    "if": [
@@ -1156,6 +1178,7 @@
   {
    "id": "beast_rapport",
    "group": "Talent",
+   "style": ["nature"],
    "label": "Spend time with the wild beasts",
    "desc": "Your Beast Whisperer talent opens doors.",
    "if": [
@@ -1265,6 +1288,7 @@
   {
    "id": "study_formation",
    "group": "Talent",
+   "style": ["scholarship","restraint"],
    "label": "Study a local formation",
    "desc": "Your Formation Mind sees patterns others miss.",
    "if": [
@@ -1296,6 +1320,7 @@
   {
    "id": "collect_venom",
    "group": "Talent",
+   "style": ["violence","risk"],
    "label": "Collect venom from snakes",
    "desc": "Your Ten Thousand Poison Body shrugs off the bites.",
    "if": [
@@ -1326,6 +1351,7 @@
   },
   {
    "id": "stand_thunder",
+   "style": ["defiance","risk"],
    "group": "Talent",
    "label": "Stand in a thunderstorm",
    "desc": "Thunder Affinity loves a good storm.",
@@ -1359,6 +1385,7 @@
   {
    "id": "temper_stone",
    "group": "Talent",
+   "style": ["violence","risk"],
    "label": "Temper your body against stone",
    "desc": "Vajra Body thrives on punishment.",
    "if": [
@@ -1421,6 +1448,7 @@
   {
    "id": "read_veins",
    "group": "Talent",
+   "style": ["scholarship","restraint"],
    "label": "Read the veins of the land",
    "desc": "Spirit Eyes see where the qi runs.",
    "if": [
@@ -1455,6 +1483,7 @@
   {
    "id": "quick_study",
    "group": "Talent",
+   "style": ["scholarship","restraint"],
    "label": "Quickly study a manual (30 gold)",
    "desc": "Quick Comprehension makes short work of dull books.",
    "if": [
@@ -1516,6 +1545,7 @@
   {
    "id": "harmonize",
    "group": "Talent",
+   "style": ["scholarship","restraint"],
    "label": "Meditate in harmony",
    "desc": "Dual Cultivation Physique responds to a partner's qi.",
    "if": [
@@ -1549,7 +1579,9 @@
   },
   {
    "id": "sun_bask",
+   "style": ["indulgence","nature"],
    "group": "Talent",
+   "style": ["indulgence","nature"],
    "label": "Bask in the sun at noon",
    "desc": "Pure Yang Body drinks in the heat.",
    "if": [
@@ -1727,6 +1759,7 @@
   },
   {
    "id": "charity_work",
+   "style": ["generosity","mercy"],
    "group": "Town",
    "label": "Give alms at the temple",
    "desc": "A little given with no thought of return.",
@@ -1823,6 +1856,7 @@
   {
    "id": "cultivator_banquet",
    "group": "Love",
+   "style": ["indulgence","fellowship"],
    "label": "Attend a cultivators' banquet",
    "desc": "Spirit wine, speeches, and a lot of sizing up.",
    "if": [
@@ -1977,7 +2011,9 @@
   },
   {
    "id": "couples_cultivation",
+   "style": ["fellowship","indulgence"],
    "group": "Love",
+   "style": ["fellowship","indulgence"],
    "label": "Cultivate together with your partner",
    "desc": "Two cultivators, one meditation mat.",
    "if": [
@@ -2013,6 +2049,7 @@
   {
    "id": "velvet_pavilion",
    "group": "Love",
+   "style": ["indulgence","fellowship"],
    "label": "Visit the Velvet Cloud Pavilion (25 gold)",
    "desc": "Silk curtains, warm wine, and discreet companionship for adults.",
    "if": [
@@ -2176,6 +2213,7 @@
   {
    "id": "sect_library",
    "group": "Sect",
+   "style": ["scholarship","restraint","obedience"],
    "label": "Read in the sect library",
    "desc": "Common shelves, free to all disciples.",
    "if": [
@@ -2210,6 +2248,7 @@
   },
   {
    "id": "sect_errands",
+   "style": ["obedience"],
    "group": "Sect",
    "label": "Run errands for seniors",
    "desc": "Someone has to carry the pots.",
@@ -2276,6 +2315,7 @@
   {
    "id": "pill_allowance",
    "group": "Sect",
+   "style": ["obedience","fellowship"],
    "label": "Draw your pill allowance (30 merit)",
    "desc": "The sect alchemists supply inner disciples.",
    "if": [
@@ -2297,6 +2337,7 @@
   },
   {
    "id": "instruct_juniors",
+   "style": ["generosity","fellowship"],
    "group": "Sect",
    "label": "Instruct junior disciples",
    "desc": "Someone should teach them to stand properly.",
@@ -2353,7 +2394,9 @@
   },
   {
    "id": "buy_land",
+   "style": ["greed","ambition"],
    "group": "Sect",
+   "style": ["greed","ambition"],
    "label": "Acquire sect land (120 merit)",
    "desc": "Fields, orchards and a small spring, held in your name by the sect.",
    "if": [
@@ -2409,6 +2452,7 @@
   {
    "id": "audit_treasury",
    "group": "Sect",
+   "style": ["obedience","fellowship"],
    "label": "Oversee the sect treasury",
    "desc": "Ledgers, receipts, and an overwhelming smell of old paper.",
    "if": [
@@ -2448,7 +2492,9 @@
   },
   {
    "id": "skim_treasury",
+   "style": ["betrayal","greed","deceit"],
    "group": "Sect",
+   "style": ["betrayal","greed","deceit"],
    "label": "Skim a little from the treasury",
    "desc": "Nobody counts the small coins. Probably.",
    "if": [
@@ -2481,6 +2527,7 @@
   {
    "id": "elders_council",
    "group": "Sect",
+   "style": ["obedience","fellowship"],
    "label": "Sit in the elders' council",
    "desc": "Hours of arguments, mostly about doors.",
    "if": [
@@ -2510,6 +2557,7 @@
   {
    "id": "training_drive",
    "group": "Sect",
+   "style": ["obedience","violence","risk"],
    "label": "Lead a sect-wide training drive",
    "desc": "A morning-to-night gathering of disciples, led by you.",
    "if": [
@@ -2568,6 +2616,7 @@
   },
   {
    "id": "delve_dungeon",
+   "style": ["risk","ambition"],
    "group": "Wilderness",
    "label": "Delve a dungeon",
    "desc": "Pick a ruin or lair fit for your realm and go in, floor by floor. Retreat any time with your loot; fall, and it is gone.",
@@ -2588,6 +2637,7 @@
   {
    "id": "study_war_texts",
    "group": "Town",
+   "style": ["scholarship","restraint"],
    "label": "Study war texts (60 gold)",
    "desc": "Buy copies of the old masters, Eastern and Western, and read them closely.",
    "if": [
@@ -2616,6 +2666,7 @@
   {
    "id": "temper_constitution",
    "group": "Wilderness",
+   "style": ["violence","risk"],
    "label": "Temper body and mind",
    "desc": "Stand under freezing falls and hold focus until bones and will harden together.",
    "if": [
@@ -2647,7 +2698,9 @@
   },
   {
    "id": "groom_presence",
+   "style": ["indulgence","fellowship"],
    "group": "Town",
+   "style": ["indulgence","fellowship"],
    "label": "Refine bearing and appearance (15 gold)",
    "desc": "Bathe in herbal steam, press clean robes, and study the poise of noble courts.",
    "if": [

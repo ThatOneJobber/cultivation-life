@@ -1,0 +1,501 @@
+{
+  "tags": [
+    "mercy",
+    "cruelty",
+    "honor",
+    "betrayal",
+    "deceit",
+    "defiance",
+    "obedience",
+    "ambition",
+    "greed",
+    "generosity",
+    "solitude",
+    "fellowship",
+    "violence",
+    "restraint",
+    "scholarship",
+    "nature",
+    "indulgence",
+    "risk",
+    "vengeance",
+    "sacrifice"
+  ],
+  "tiers": [
+    "Unformed",
+    "Leaning",
+    "Committed",
+    "Devoted"
+  ],
+  "lifestyles": [
+    {
+      "id": "delinquent",
+      "name": "Delinquent",
+      "icon": "⛓",
+      "tagline": "Unruly, stubborn, and dangerously loyal to a personal code.",
+      "opposed": ["two_faced", "loyal_disciple"],
+      "affinity": {
+        "defiance": 2,
+        "violence": 2,
+        "risk": 2,
+        "honor": 1,
+        "ambition": 1,
+        "obedience": -2,
+        "betrayal": -2,
+        "restraint": -1
+      },
+      "defianceMult": 1.55,
+      "perks": {
+        "1": { "mods": { "power": 5, "steel": 6 }, "special": { "higherFoePower": 0.08 } },
+        "2": { "mods": { "power": 11, "steel": 14 }, "riders": ["desperate"], "special": { "higherFoePower": 0.14 } },
+        "3": { "mods": { "power": 18, "steel": 24, "body": 14 }, "riders": ["desperate", "keen"], "special": { "higherFoePower": 0.22 } }
+      },
+      "penalties": {
+        "summary": "Chafes under orders, bootlicking, and broken oaths (-sect audition luck, harsher duty penalties).",
+        "auditionFlat": -0.05,
+        "dutyPenaltyMult": 1.25
+      },
+      "recruiter": { "righteous": -0.06, "demonic": 0.04, "Heavenly Sword Pavilion": 0.08 },
+      "chronicle": [
+        "Tea-houses along {place} trade stories of your sharp fists and refusal to bow.",
+        "Young bravos either steer clear of you or try to make their name at your expense."
+      ]
+    },
+    {
+      "id": "demon",
+      "name": "Demon",
+      "icon": "🩸",
+      "tagline": "Merciless predation; others are fuel for your ascent.",
+      "opposed": ["saint", "knight_errant", "scholar_artisan"],
+      "affinity": {
+        "cruelty": 2,
+        "violence": 2,
+        "ambition": 2,
+        "betrayal": 1,
+        "greed": 1,
+        "mercy": -2,
+        "generosity": -2,
+        "restraint": -1
+      },
+      "defianceMult": 1.5,
+      "perks": {
+        "1": { "mods": { "power": 6, "ruthlessness": 12 } },
+        "2": { "mods": { "power": 14, "ruthlessness": 26 }, "riders": ["drain"] },
+        "3": { "mods": { "power": 24, "ruthlessness": 45, "qiMult": 0.08 }, "riders": ["drain", "lifesteal"] }
+      },
+      "penalties": {
+        "summary": "Righteous sects shun you; mercy and charity inflict steep dissonance.",
+        "auditionFlat": 0
+      },
+      "recruiter": { "righteous": -0.22, "demonic": 0.16, "Blood Moon Sect": 0.12 },
+      "chronicle": [
+        "Whispered rumors say corpses vanish wherever your shadow crosses {place}.",
+        "Blood-path wanderers speak your name with a mixture of dread and reverence."
+      ]
+    },
+    {
+      "id": "saint",
+      "name": "Saint",
+      "icon": "✿",
+      "tagline": "Compassionate restraint that shields the weak and stills inner storms.",
+      "opposed": ["demon", "battle_maniac", "avenger"],
+      "affinity": {
+        "mercy": 2,
+        "generosity": 2,
+        "sacrifice": 2,
+        "cruelty": -2,
+        "betrayal": -2,
+        "greed": -1
+      },
+      "defianceMult": 1.35,
+      "perks": {
+        "1": { "mods": { "guard": 0.04, "safety": 0.03, "river": 8 } },
+        "2": { "mods": { "guard": 0.08, "regen": 2, "safety": 0.05, "river": 16 }, "riders": ["cleanse"] },
+        "3": { "mods": { "guard": 0.12, "regen": 4, "safety": 0.08, "vitality": 0.12, "river": 26 }, "riders": ["cleanse", "regen"] }
+      },
+      "penalties": {
+        "summary": "Demonic cults despise your aura; cruelty or plunder fractures your heart.",
+        "auditionFlat": 0
+      },
+      "recruiter": { "righteous": 0.16, "demonic": -0.24, "Verdant Pill Pavilion": 0.1 },
+      "chronicle": [
+        "Shrines in {place} light incense in quiet thanks for your selfless deeds.",
+        "Disciples speak of a serene presence that calms quarrels with a single look."
+      ]
+    },
+    {
+      "id": "two_faced",
+      "name": "Two-Faced",
+      "icon": "🎭",
+      "tagline": "Smiling mask above, dagger below; every loyalty has a price.",
+      "opposed": ["delinquent", "knight_errant", "beast_kin"],
+      "affinity": {
+        "deceit": 2,
+        "betrayal": 2,
+        "greed": 2,
+        "obedience": 1,
+        "honor": -2,
+        "defiance": -2,
+        "generosity": -1
+      },
+      "defianceMult": 1.4,
+      "perks": {
+        "1": { "mods": { "social": 8, "luck": 4 }, "special": { "auditionFlat": 0.05 } },
+        "2": { "mods": { "social": 16, "luck": 9, "influence": 10 }, "riders": ["opener"], "special": { "auditionFlat": 0.09 } },
+        "3": { "mods": { "social": 26, "luck": 15, "influence": 20 }, "riders": ["opener", "mark"], "special": { "auditionFlat": 0.14 } }
+      },
+      "penalties": {
+        "summary": "Direct, foolish honor weakens your edge; risks sudden exposure among peers.",
+        "exposureRisk": 0.06
+      },
+      "recruiter": { "righteous": 0.05, "demonic": 0.06, "Shadow Lotus Cult": 0.12, "Golden Ledger Guild": 0.08 },
+      "chronicle": [
+        "Elders praise your dutiful smile, unaware which rival's ledger you quietly altered.",
+        "Every faction in {place} considers you an ally—though none can prove why."
+      ]
+    },
+    {
+      "id": "hermit",
+      "name": "Hermit",
+      "icon": "🏔",
+      "tagline": "Solitary Dao seeker listening to wind, stone, and stillness.",
+      "opposed": ["sovereign", "merchant_prince", "heaven_defier"],
+      "affinity": {
+        "solitude": 2,
+        "nature": 2,
+        "restraint": 1,
+        "scholarship": 1,
+        "ambition": -1,
+        "indulgence": -1,
+        "greed": -1,
+        "fellowship": -1
+      },
+      "defianceMult": 1.4,
+      "perks": {
+        "1": { "mods": { "meditation": 0.08, "mind": 8 }, "special": { "seclusionMult": 0.12 } },
+        "2": { "mods": { "meditation": 0.16, "river": 16, "mind": 14 }, "riders": ["free"], "special": { "seclusionMult": 0.25 } },
+        "3": { "mods": { "meditation": 0.25, "river": 28, "mind": 18, "qiMult": 0.08 }, "riders": ["free", "regen"], "special": { "seclusionMult": 0.4 } }
+      },
+      "penalties": {
+        "summary": "Poor at courtly politics and sect auditions (-audition odds, strained in crowds).",
+        "auditionFlat": -0.08
+      },
+      "recruiter": { "righteous": 0.02, "neutral": -0.04, "demonic": -0.08 },
+      "chronicle": [
+        "Woodcutters claim you have not spoken a worldly word in months, only watched mist drift.",
+        "An unnamed hermit's meditation mat sits undisturbed atop the crags above {place}."
+      ]
+    },
+    {
+      "id": "merchant_prince",
+      "name": "Merchant Prince",
+      "icon": "⚖",
+      "tagline": "Gold is solidified qi; every favor and market stall bows to leverage.",
+      "opposed": ["hermit", "avenger"],
+      "affinity": {
+        "greed": 2,
+        "fellowship": 2,
+        "deceit": 1,
+        "indulgence": 1,
+        "solitude": -2,
+        "sacrifice": -1
+      },
+      "defianceMult": 1.4,
+      "perks": {
+        "1": { "mods": { "luck": 5, "charisma": 8 }, "special": { "shopDiscount": 0.08, "sellMult": 0.1 } },
+        "2": { "mods": { "luck": 10, "charisma": 16, "power": 6 }, "riders": ["fortune"], "special": { "shopDiscount": 0.15, "sellMult": 0.2, "goldToPower": 0.008 } },
+        "3": { "mods": { "luck": 16, "charisma": 26, "influence": 18 }, "riders": ["fortune", "rally"], "special": { "shopDiscount": 0.22, "sellMult": 0.3, "goldToPower": 0.015 } }
+      },
+      "penalties": {
+        "summary": "Unsuited to ascetic deprivation or throwing gold away for empty pride.",
+        "auditionFlat": 0
+      },
+      "recruiter": { "Golden Ledger Guild": 0.22, "Verdant Pill Pavilion": 0.08, "Heavenly Sword Pavilion": -0.06 },
+      "chronicle": [
+        "Caravan captains in {place} adjust coin weights whenever your seal appears on a bill.",
+        "Rumor holds your private vault glitters brighter than a minor sect's treasury."
+      ]
+    },
+    {
+      "id": "knight_errant",
+      "name": "Knight-Errant",
+      "icon": "🗡",
+      "tagline": "Swift blade for the helpless, fierce scorn for tyrants and turncoats.",
+      "opposed": ["two_faced", "demon"],
+      "affinity": {
+        "honor": 2,
+        "mercy": 2,
+        "defiance": 1,
+        "sacrifice": 1,
+        "betrayal": -2,
+        "cruelty": -2,
+        "deceit": -1
+      },
+      "defianceMult": 1.45,
+      "perks": {
+        "1": { "mods": { "power": 5, "steel": 8 }, "special": { "bullyPower": 0.1 } },
+        "2": { "mods": { "power": 11, "steel": 16, "charisma": 8 }, "riders": ["riposte"], "special": { "bullyPower": 0.18 } },
+        "3": { "mods": { "power": 18, "steel": 26, "charisma": 16 }, "riders": ["riposte", "keen"], "special": { "bullyPower": 0.28 } }
+      },
+      "penalties": {
+        "summary": "Cannot stomach deceit, poison, or abandoning allies without deep guilt.",
+        "auditionFlat": 0
+      },
+      "recruiter": { "Heavenly Sword Pavilion": 0.16, "Azure Cloud Sect": 0.12, "Shadow Lotus Cult": -0.18 },
+      "chronicle": [
+        "Bandit lookouts along {place} trade descriptions of a wandering blade who spares the honest.",
+        "Ballads of a chivalrous cultivator travel faster than stagecoaches across the borderlands."
+      ]
+    },
+    {
+      "id": "loyal_disciple",
+      "name": "Loyal Disciple",
+      "icon": "🏯",
+      "tagline": "Steadfast pillar of rules, elders, and sect orthodoxy.",
+      "opposed": ["heaven_defier", "delinquent", "carefree_drifter"],
+      "affinity": {
+        "obedience": 2,
+        "honor": 2,
+        "restraint": 1,
+        "fellowship": 1,
+        "defiance": -2,
+        "betrayal": -2,
+        "indulgence": -1
+      },
+      "defianceMult": 1.35,
+      "perks": {
+        "1": { "mods": { "guard": 0.04, "breakBonus": 0.02 }, "special": { "meritMult": 0.12 } },
+        "2": { "mods": { "guard": 0.08, "breakBonus": 0.04, "proficiency": 12 }, "riders": ["stoneskin"], "special": { "meritMult": 0.24 } },
+        "3": { "mods": { "guard": 0.12, "breakBonus": 0.06, "proficiency": 24, "qiMult": 0.06 }, "riders": ["stoneskin", "rally"], "special": { "meritMult": 0.38 } }
+      },
+      "penalties": {
+        "summary": "Rebellion against seniors or neglecting duties hits twice as hard.",
+        "dutyPenaltyMult": 1.35
+      },
+      "recruiter": { "righteous": 0.14, "Azure Cloud Sect": 0.12, "Heavenly Sword Pavilion": 0.1, "demonic": -0.05 },
+      "chronicle": [
+        "Senior stewards cite your discipline as the standard younger outer disciples should copy.",
+        "Whether rain falls or elders bark, your post at dawn is never vacant."
+      ]
+    },
+    {
+      "id": "battle_maniac",
+      "name": "Battle Maniac",
+      "icon": "⚔",
+      "tagline": "Every pulse of qi belongs to the clash of steel and living peril.",
+      "opposed": ["scholar_artisan", "saint"],
+      "affinity": {
+        "violence": 2,
+        "risk": 2,
+        "ambition": 2,
+        "defiance": 2,
+        "restraint": -2,
+        "mercy": -1,
+        "solitude": -1
+      },
+      "defianceMult": 1.6,
+      "perks": {
+        "1": { "mods": { "power": 7, "proficiency": 10 }, "special": { "combatLootMult": 0.1 } },
+        "2": { "mods": { "power": 15, "proficiency": 22, "body": 10 }, "riders": ["flurry"], "special": { "combatLootMult": 0.2 } },
+        "3": { "mods": { "power": 25, "proficiency": 38, "body": 22 }, "riders": ["flurry", "charge"], "special": { "combatLootMult": 0.35 } }
+      },
+      "penalties": {
+        "summary": "Timid retreats and meek compromises dull your edge and sour your qi.",
+        "auditionFlat": 0
+      },
+      "recruiter": { "Heavenly Sword Pavilion": 0.14, "Blood Moon Sect": 0.14, "Verdant Pill Pavilion": -0.08 },
+      "chronicle": [
+        "Sparring rings near {place} still bear cracks from your relentless challenges.",
+        "Fighters check twice whether you are in town before entering an open wager."
+      ]
+    },
+    {
+      "id": "scholar_artisan",
+      "name": "Scholar-Artisan",
+      "icon": "📜",
+      "tagline": "Laws decoded by brush, furnace, and patient formation study.",
+      "opposed": ["battle_maniac", "demon"],
+      "affinity": {
+        "scholarship": 2,
+        "restraint": 2,
+        "nature": 1,
+        "solitude": 1,
+        "violence": -2,
+        "risk": -1,
+        "cruelty": -1
+      },
+      "defianceMult": 1.35,
+      "perks": {
+        "1": { "mods": { "intelligence": 8, "meditation": 0.06 }, "special": { "refineBonus": 0.08, "masteryMult": 0.1 } },
+        "2": { "mods": { "intelligence": 12, "meditation": 0.08, "mind": 10 }, "riders": ["absorb"], "special": { "refineBonus": 0.12, "masteryMult": 0.15 } },
+        "3": { "mods": { "intelligence": 18, "meditation": 0.12, "mind": 16, "breakBonus": 0.03 }, "riders": ["absorb", "cleanse"], "special": { "refineBonus": 0.18, "masteryMult": 0.22 } }
+      },
+      "penalties": {
+        "summary": "Brawl-first recklessness rattles your concentration and alchemy hands.",
+        "auditionFlat": 0
+      },
+      "recruiter": { "Verdant Pill Pavilion": 0.2, "Azure Cloud Sect": 0.1, "Blood Moon Sect": -0.1 },
+      "chronicle": [
+        "Copyists pay silver just to glance at your annotated manual margins in {place}.",
+        "Herb stalls save rare specimens aside whenever your scholar sleeves brush the counter."
+      ]
+    },
+    {
+      "id": "beast_kin",
+      "name": "Beast-Kin",
+      "icon": "🐺",
+      "tagline": "Shared breath with mountain wolves, ancient birds, and wild spirits.",
+      "opposed": ["sovereign", "two_faced"],
+      "affinity": {
+        "nature": 2,
+        "fellowship": 2,
+        "mercy": 1,
+        "solitude": 1,
+        "cruelty": -2,
+        "deceit": -1,
+        "greed": -1
+      },
+      "defianceMult": 1.4,
+      "perks": {
+        "1": { "mods": { "vitality": 0.08, "regen": 1 }, "special": { "beastPower": 0.12, "tameBonus": 0.1 } },
+        "2": { "mods": { "vitality": 0.16, "regen": 3, "body": 12 }, "riders": ["summon"], "special": { "beastPower": 0.24, "tameBonus": 0.2 } },
+        "3": { "mods": { "vitality": 0.25, "regen": 5, "body": 24, "guard": 0.06 }, "riders": ["summon", "regen"], "special": { "beastPower": 0.4, "tameBonus": 0.32 } }
+      },
+      "penalties": {
+        "summary": "Treacherous schemes or slaughtering helpless beasts alienates your spiritual bonds.",
+        "auditionFlat": 0
+      },
+      "recruiter": { "Hundred Beasts Valley": 0.25, "Blood Moon Sect": -0.08 },
+      "chronicle": [
+        "Wild foxes sit politely at the edge of {place} whenever you pass through the pines.",
+        "Rangers report fewer pack attacks on camps that carry your scent-talisman."
+      ]
+    },
+    {
+      "id": "carefree_drifter",
+      "name": "Carefree Drifter",
+      "icon": "🍶",
+      "tagline": "Wine gourd at the hip, laughing at quotas, titles, and fate's leash.",
+      "opposed": ["sovereign", "loyal_disciple"],
+      "affinity": {
+        "indulgence": 2,
+        "risk": 2,
+        "solitude": 1,
+        "generosity": 1,
+        "obedience": -2,
+        "ambition": -2
+      },
+      "defianceMult": 1.5,
+      "perks": {
+        "1": { "mods": { "luck": 6, "safety": 0.03 } },
+        "2": { "mods": { "luck": 14, "safety": 0.06, "charisma": 10 }, "riders": ["haste"], "special": { "toxReduce": 0.2 } },
+        "3": { "mods": { "luck": 24, "safety": 0.09, "charisma": 18, "meditation": 0.1 }, "riders": ["haste", "free"], "special": { "toxReduce": 0.35 } }
+      },
+      "penalties": {
+        "summary": "Strict duties and grasping ladders stifle you (harsher sect neglect penalties).",
+        "auditionFlat": -0.04,
+        "dutyPenaltyMult": 1.3
+      },
+      "recruiter": { "neutral": 0.04, "Azure Cloud Sect": -0.05 },
+      "chronicle": [
+        "Tavern keepers chalk your tab with a laugh, knowing you always repay in rare herbs.",
+        "No elder can pin down where you slept last season, yet fortune still bends your way."
+      ]
+    },
+    {
+      "id": "sovereign",
+      "name": "Sovereign",
+      "icon": "👑",
+      "tagline": "Born to rule banners, followers, courts, and conquered spires.",
+      "opposed": ["hermit", "carefree_drifter", "beast_kin"],
+      "affinity": {
+        "ambition": 2,
+        "greed": 2,
+        "obedience": 1,
+        "violence": 1,
+        "honor": 1,
+        "solitude": -2,
+        "mercy": -1
+      },
+      "defianceMult": 1.45,
+      "perks": {
+        "1": { "mods": { "influence": 12, "charisma": 10 }, "special": { "estateYieldMult": 0.15 } },
+        "2": { "mods": { "influence": 26, "charisma": 20, "power": 8 }, "riders": ["rally"], "special": { "estateYieldMult": 0.3 } },
+        "3": { "mods": { "influence": 42, "charisma": 34, "power": 16 }, "riders": ["rally", "armory"], "special": { "estateYieldMult": 0.5 } }
+      },
+      "penalties": {
+        "summary": "Shrinking into obscurity or begging forgiveness undermines your mandate.",
+        "auditionFlat": 0.06
+      },
+      "recruiter": { "Blood Moon Sect": 0.08, "Golden Ledger Guild": 0.08, "Azure Cloud Sect": 0.06 },
+      "chronicle": [
+        "Lesser clans along {place} bow low whenever your entourage rides through.",
+        "Court clerks quietly record your growing circle of retainers and holdings."
+      ]
+    },
+    {
+      "id": "heaven_defier",
+      "name": "Heaven-Defier",
+      "icon": "⚡",
+      "tagline": "If the heavens bar the road, shatter the gate and bleed to step through.",
+      "opposed": ["loyal_disciple", "hermit"],
+      "affinity": {
+        "defiance": 2,
+        "risk": 2,
+        "ambition": 2,
+        "sacrifice": 1,
+        "vengeance": 1,
+        "obedience": -2,
+        "restraint": -1
+      },
+      "defianceMult": 2.0,
+      "perks": {
+        "1": { "mods": { "breakBonus": 0.03, "steel": 8 }, "special": { "breakFailReduce": 0.15 } },
+        "2": { "mods": { "breakBonus": 0.06, "steel": 18, "power": 10 }, "riders": ["execute"], "special": { "breakFailReduce": 0.25 } },
+        "3": { "mods": { "breakBonus": 0.1, "steel": 30, "power": 18 }, "riders": ["execute", "keen"], "special": { "breakFailReduce": 0.35 } }
+      },
+      "penalties": {
+        "summary": "Heaviest tribulation pressure when bowing meekly; rewards only earned through risk.",
+        "auditionFlat": -0.06,
+        "dutyPenaltyMult": 1.35
+      },
+      "recruiter": { "Heavenly Sword Pavilion": 0.08, "Azure Cloud Sect": -0.08, "Blood Moon Sect": 0.08 },
+      "chronicle": [
+        "Storm clouds linger strangely above your eaves, as though heaven awaits an excuse.",
+        "Old cultivators mutter that you cultivate not by permission, but by theft."
+      ]
+    },
+    {
+      "id": "avenger",
+      "name": "Avenger",
+      "icon": "🔥",
+      "tagline": "Every slight etched in bone; blood debts collected with interest.",
+      "opposed": ["saint", "merchant_prince"],
+      "affinity": {
+        "vengeance": 2,
+        "violence": 2,
+        "defiance": 2,
+        "honor": 1,
+        "risk": 1,
+        "mercy": -2,
+        "betrayal": -1,
+        "restraint": -1
+      },
+      "defianceMult": 1.5,
+      "perks": {
+        "1": { "mods": { "power": 5, "steel": 8 }, "special": { "rivalPower": 0.12 } },
+        "2": { "mods": { "power": 12, "steel": 18 }, "riders": ["bleed"], "special": { "rivalPower": 0.22 } },
+        "3": { "mods": { "power": 20, "steel": 30, "ruthlessness": 22 }, "riders": ["bleed", "mark"], "special": { "rivalPower": 0.35 } }
+      },
+      "penalties": {
+        "summary": "Forgiving an enemy or letting an insult pass twists your meridians into a knot.",
+        "auditionFlat": 0
+      },
+      "recruiter": { "Blood Moon Sect": 0.1, "Heavenly Sword Pavilion": 0.06, "Verdant Pill Pavilion": -0.06 },
+      "chronicle": [
+        "Names crossed off a worn list at {place} keep old enemies locking their gates at dusk.",
+        "Witnesses say your gaze turns ice-cold the moment someone mentions past grudges."
+      ]
+    }
+  ]
+}

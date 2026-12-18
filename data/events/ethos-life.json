@@ -7,6 +7,7 @@
   "choices": [
    {
     "label": "Give a coin",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "He bows three times and tells you your future is bright. He is probably lying.",
@@ -19,6 +20,7 @@
    },
    {
     "label": "Walk past",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You pass, and the bowl stays out behind you.",
@@ -41,7 +43,8 @@
     ],
     "if": [
      "ethos:compassionate"
-    ]
+    ],
+    "style": ["generosity"]
    },
    {
     "label": "Take his bowl",
@@ -58,7 +61,8 @@
     ],
     "if": [
      "ethos:predatory"
-    ]
+    ],
+    "style": ["cruelty"]
    },
    {
     "label": "Pay him to run an errand",
@@ -76,7 +80,8 @@
     ],
     "if": [
      "ethos:calculating"
-    ]
+    ],
+    "style": ["generosity","scholarship"]
    }
   ]
  },
@@ -88,6 +93,7 @@
   "choices": [
    {
     "label": "Pay the toll",
+    "style": ["obedience","restraint"],
     "outcomes": [
      {
       "text": "You pay, and they let you pass with a yawn.",
@@ -99,6 +105,7 @@
    },
    {
     "label": "Argue it down",
+    "style": ["defiance"],
     "outcomes": [
      {
       "text": "After a lot of talking you pay ten and a bad mood.",
@@ -126,7 +133,8 @@
     ],
     "if": [
      "ethos:fierce"
-    ]
+    ],
+    "style": ["cruelty"]
    },
    {
     "label": "Crush the whole lot",
@@ -141,7 +149,8 @@
     ],
     "if": [
      "ethos:domineering"
-    ]
+    ],
+    "style": ["defiance","violence"]
    },
    {
     "label": "Put them to sleep with a pinch of powder",
@@ -156,7 +165,8 @@
     ],
     "if": [
      "ethos:cunning"
-    ]
+    ],
+    "style": ["cruelty"]
    },
    {
     "label": "Slip past unseen",
@@ -170,7 +180,8 @@
     ],
     "if": [
      "ethos:secretive"
-    ]
+    ],
+    "style": ["defiance","deceit"]
    }
   ]
  },
@@ -182,6 +193,7 @@
   "choices": [
    {
     "label": "Help him",
+    "style": ["fellowship","mercy"],
     "outcomes": [
      {
       "text": "You carry him to the next village. He dies before dawn, and the pouch stays with you.",
@@ -194,6 +206,7 @@
    },
    {
     "label": "Take the pouch and leave",
+    "style": ["greed","cruelty"],
     "outcomes": [
      {
       "text": "You walk on. Behind you he curses once, and then does not.",
@@ -220,7 +233,8 @@
     ],
     "if": [
      "ethos:ravenous"
-    ]
+    ],
+    "style": ["cruelty"]
    },
    {
     "label": "Drink his blood",
@@ -236,7 +250,8 @@
     ],
     "if": [
      "ethos:predatory"
-    ]
+    ],
+    "style": ["indulgence","cruelty"]
    },
    {
     "label": "Pray over him",
@@ -254,7 +269,8 @@
     ],
     "if": [
      "ethos:compassionate"
-    ]
+    ],
+    "style": ["mercy"]
    },
    {
     "label": "Raise him after he dies",
@@ -269,7 +285,8 @@
     ],
     "if": [
      "ethos:morbid"
-    ]
+    ],
+    "style": ["cruelty"]
    }
   ]
  },
@@ -281,6 +298,7 @@
   "choices": [
    {
     "label": "Decline politely",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "The crowd boos softly. You pay for a round of tea to calm them.",
@@ -293,6 +311,7 @@
    },
    {
     "label": "Accept",
+    "style": ["risk"],
     "outcomes": [
      {
       "text": "You fight. It is not very long.",
@@ -326,7 +345,8 @@
     ],
     "if": [
      "ethos:resolute"
-    ]
+    ],
+    "style": ["mercy"]
    },
    {
     "label": "Make an example of him",
@@ -341,7 +361,8 @@
     ],
     "if": [
      "ethos:domineering"
-    ]
+    ],
+    "style": ["vengeance","cruelty"]
    },
    {
     "label": "Convince him you're not worth it",
@@ -356,6 +377,21 @@
     ],
     "if": [
      "ethos:cunning"
+    ],
+    "style": ["cruelty"]
+   },
+   {
+    "label": "Agree to a fair bout, then strike before the bow finishes",
+    "style": ["betrayal","deceit","violence"],
+    "outcomes": [
+     {
+      "text": "You drop him flat while the crowd boos.",
+      "effects": {
+       "gold": 15,
+       "karma": -5,
+       "steel": 3
+      }
+     }
     ]
    }
   ]
@@ -368,6 +404,7 @@
   "choices": [
    {
     "label": "Take her to the nearest village",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You walk four hours. The mother is waiting at the gate.",
@@ -380,6 +417,7 @@
    },
    {
     "label": "Ignore her",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You tell yourself someone else will come along.",
@@ -403,7 +441,8 @@
     ],
     "if": [
      "ethos:compassionate"
-    ]
+    ],
+    "style": ["mercy"]
    },
    {
     "label": "Make her sing to pass the time",
@@ -418,7 +457,8 @@
     ],
     "if": [
      "ethos:serene"
-    ]
+    ],
+    "style": ["mercy"]
    },
    {
     "label": "Feed her to the thing in the woods",
@@ -436,7 +476,8 @@
     ],
     "if": [
      "ethos:ravenous"
-    ]
+    ],
+    "style": ["generosity","nature","cruelty"]
    }
   ]
  },
@@ -448,6 +489,7 @@
   "choices": [
    {
     "label": "Raise the alarm",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "The village is saved, and you are thanked in cold porridge.",
@@ -459,6 +501,7 @@
    },
    {
     "label": "Stay out of it",
+    "style": ["solitude","restraint"],
     "outcomes": [
      {
       "text": "You drink from the stream instead.",
@@ -481,7 +524,8 @@
     ],
     "if": [
      "ethos:cunning"
-    ]
+    ],
+    "style": ["cruelty","mercy"]
    },
    {
     "label": "Tell it from the taste",
@@ -496,7 +540,8 @@
     ],
     "if": [
      "ethos:patient"
-    ]
+    ],
+    "style": ["mercy"]
    }
   ]
  },
@@ -531,7 +576,8 @@
     ],
     "if": [
      "ethos:serene"
-    ]
+    ],
+    "style": ["restraint"]
    },
    {
     "label": "Answer with a fist",
@@ -546,7 +592,8 @@
     ],
     "if": [
      "ethos:fierce"
-    ]
+    ],
+    "style": ["vengeance","defiance","violence"]
    },
    {
     "label": "Say nothing, but remember",
@@ -560,7 +607,8 @@
     ],
     "if": [
      "ethos:secretive"
-    ]
+    ],
+    "style": ["vengeance","restraint"]
    },
    {
     "label": "Laugh and let it go",
@@ -574,7 +622,8 @@
     ],
     "if": [
      "ethos:fatalistic"
-    ]
+    ],
+    "style": ["restraint"]
    },
    {
     "label": "Cut him down to size",
@@ -589,6 +638,33 @@
     ],
     "if": [
      "ethos:resolute"
+    ],
+    "style": ["vengeance","violence","defiance"]
+   },
+   {
+    "label": "Slip his clan seal into a wanted bandit's saddlebag later that night",
+    "style": ["vengeance","betrayal","deceit"],
+    "outcomes": [
+     {
+      "text": "Three days later, city bailiffs knock on his gate.",
+      "effects": {
+       "karma": -4,
+       "ruthlessness": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Lower your head and defer to his senior sect rank",
+    "style": ["obedience","restraint"],
+    "outcomes": [
+     {
+      "text": "He scoffs and moves on, leaving your pride bruised but your schedule clear.",
+      "effects": {
+       "river": 4,
+       "karma": 1
+      }
+     }
     ]
    }
   ]
@@ -612,6 +688,7 @@
    },
    {
     "label": "Point it out",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "He argues, then gives in and pays you fairly.",
@@ -635,7 +712,8 @@
     ],
     "if": [
      "ethos:cunning"
-    ]
+    ],
+    "style": ["vengeance","deceit"]
    },
    {
     "label": "Cow him with your gaze",
@@ -650,7 +728,8 @@
     ],
     "if": [
      "ethos:domineering"
-    ]
+    ],
+    "style": ["vengeance","defiance"]
    },
    {
     "label": "Pay him double, and leave a lesson",
@@ -666,6 +745,21 @@
     ],
     "if": [
      "ethos:compassionate"
+    ],
+    "style": ["generosity"]
+   },
+   {
+    "label": "Smash his crooked brass scale in front of the whole street",
+    "style": ["vengeance","defiance"],
+    "outcomes": [
+     {
+      "text": "Bystanders cheer while the merchant scrambles for cover.",
+      "effects": {
+       "steel": 4,
+       "influence": 4,
+       "karma": 1
+      }
+     }
     ]
    }
   ]
@@ -678,6 +772,7 @@
   "choices": [
    {
     "label": "Help rebuild",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You spend three days with a hammer and make four friends.",
@@ -690,6 +785,7 @@
    },
    {
     "label": "Wait it out",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "You sit up till dawn, and nothing happens to you.",
@@ -716,7 +812,8 @@
     ],
     "if": [
      "ethos:unyielding"
-    ]
+    ],
+    "style": ["risk"]
    },
    {
     "label": "Read the storm",
@@ -730,7 +827,8 @@
     ],
     "if": [
      "ethos:scholarly"
-    ]
+    ],
+    "style": ["scholarship","risk"]
    },
    {
     "label": "Bind a lightning rod",
@@ -746,7 +844,8 @@
     ],
     "if": [
      "ethos:patient"
-    ]
+    ],
+    "style": ["risk","mercy"]
    }
   ]
  },
@@ -809,7 +908,8 @@
     ],
     "if": [
      "ethos:cunning"
-    ]
+    ],
+    "style": ["cruelty","greed"]
    },
    {
     "label": "Pray for the dead",
@@ -824,7 +924,8 @@
     ],
     "if": [
      "ethos:compassionate"
-    ]
+    ],
+    "style": ["mercy"]
    }
   ]
  },
@@ -836,6 +937,7 @@
   "choices": [
    {
     "label": "Back away",
+    "style": ["nature"],
     "outcomes": [
      {
       "text": "You edge away and the wolf lets you go.",
@@ -847,6 +949,7 @@
    },
    {
     "label": "Throw it your meat",
+    "style": ["nature","restraint"],
     "outcomes": [
      {
       "text": "It snatches and bolts. You go hungry.",
@@ -869,7 +972,8 @@
     ],
     "if": [
      "ethos:wild"
-    ]
+    ],
+    "style": ["nature","mercy"]
    },
    {
     "label": "Break its neck",
@@ -884,7 +988,8 @@
     ],
     "if": [
      "ethos:fierce"
-    ]
+    ],
+    "style": ["nature","cruelty"]
    },
    {
     "label": "Take its measure",
@@ -898,7 +1003,8 @@
     ],
     "if": [
      "ethos:predatory"
-    ]
+    ],
+    "style": ["nature"]
    }
   ]
  },
@@ -910,6 +1016,7 @@
   "choices": [
    {
     "label": "Refuse",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "You leave the inn.",
@@ -948,7 +1055,8 @@
     ],
     "if": [
      "ethos:domineering"
-    ]
+    ],
+    "style": ["betrayal","greed"]
    },
    {
     "label": "Walk him out into the dark",
@@ -963,7 +1071,8 @@
     ],
     "if": [
      "ethos:resolute"
-    ]
+    ],
+    "style": ["cruelty"]
    },
    {
     "label": "Trade him information",
@@ -978,7 +1087,8 @@
     ],
     "if": [
      "ethos:secretive"
-    ]
+    ],
+    "style": ["betrayal","deceit"]
    },
    {
     "label": "Pray at the shrine instead",
@@ -993,7 +1103,8 @@
     ],
     "if": [
      "ethos:compassionate"
-    ]
+    ],
+    "style": ["mercy"]
    }
   ]
  },
@@ -1052,7 +1163,8 @@
     ],
     "if": [
      "ethos:scholarly"
-    ]
+    ],
+    "style": ["scholarship"]
    },
    {
     "label": "Feed them",
@@ -1067,7 +1179,8 @@
     ],
     "if": [
      "ethos:compassionate"
-    ]
+    ],
+    "style": ["generosity"]
    }
   ]
  }

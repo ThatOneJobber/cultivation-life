@@ -7,7 +7,11 @@
   const B = D.balance;
 
   const ST = () => G.stats;
+  const LS = () => G.lifestyles;
+  const SA = () => G.soulArts;
   let battleCtx = null;
+  let activeBattleStyle = null;
+  let lastStoryletPick = null, storyletSerial = 0;
   const NUM_KEYS = ["health", "hearts", "intelligence", "luck", "karma", "looks", "social", "charisma", "ruthlessness", "detachment", "influence", "proficiency", "river", "steel", "body", "mind", "qi", "gold", "lifespan", "merit", "bond"];
   const LABEL = { health: "Hearts", hearts: "Hearts", intelligence: "Intelligence", luck: "Luck", karma: "Karma", looks: "Looks", social: "Social", charisma: "Charisma", ruthlessness: "Ruthlessness", detachment: "Detachment", influence: "Influence", proficiency: "Proficiency", river: "River", steel: "Steel", body: "Body Endurance", mind: "Mind Endurance", qi: "Qi", gold: "Gold", lifespan: "Lifespan", merit: "Merit", bond: "Bond" };
   const NEG_IS_BAD = ["health", "hearts", "intelligence", "luck", "karma", "looks", "social", "charisma", "influence", "proficiency", "river", "steel", "body", "mind", "qi", "lifespan", "merit", "bond"];
@@ -68,22 +72,67 @@
       p.age >= (e.minAge ?? 0) && p.age <= (e.maxAge ?? 999) &&
       p.realm >= (e.minRealm ?? 0) && p.realm <= (e.maxRealm ?? 99) &&
       !(e.once && U.hasOwn(p.flags, "seen_" + e.id)) &&
+      !(e.id === "crisis_of_path" && (!LS() || !LS().crisisReady(p))) &&
       C.testAll(p, e.if) && (!e.with || G.people.candidates(p, e.with).length > 0));
   }
 
-  function pickFrom(pool) {
-    let r = U.random() * pool.reduce((s, e) => s + (e.weight || 1), 0);
-    for (const e of pool) { r -= e.weight || 1; if (r <= 0) return e; }
+  function pickFrom(pool, getWeight) {
+    const weightOf = getWeight || (e => e.weight === undefined ? 1 : e.weight);
+    const total = pool.reduce((s, e) => s + weightOf(e), 0);
+    if (!(total > 0)) return null;
+    let r = U.random() * total;
+    for (const e of pool) { r -= weightOf(e); if (r < 0) return e; }
     return pool[pool.length - 1];
   }
+  function eventWeight(p, e) {
+    const base = e.weight === undefined ? 1 : e.weight;
+    if (!(base > 0)) return 0;
+    const pacing = e.pacing || {}, severity = pacing.hardship || 0;
+    if (!severity || !p.eventPacing) return base;
+    const cfg = B.eventPacing;
+    const factor = Math.max(cfg.minimumWeightFactor, 1 - p.eventPacing.hardship * severity * cfg.weightPenaltyPerPoint);
+    return base * factor;
+  }
+  function pickFromEligible(p, excludeId) {
+    const candidates = eligibleEvents(p).filter(e => {
+      if (e.id === excludeId || !(eventWeight(p, e) > 0)) return false;
+      const years = e.pacing && e.pacing.cooldownYears || 0;
+      const last = p.eventPacing && p.eventPacing.lastFired[e.id];
+      // last > age means time was rewound or the body swapped (soul arts): the old record no longer applies
+      return !years || last === undefined || last > p.age || p.age - last >= years;
+    });
+    if (!candidates.length) return null;
+    const cfg = B.storylets || {}, pools = {};
+    for (const e of candidates) (pools[e.pool || "life"] = pools[e.pool || "life"] || []).push(e);
+    const active = Object.keys(pools).map(id => ({ id, events: pools[id], weight: cfg.poolWeights && Object.prototype.hasOwnProperty.call(cfg.poolWeights, id) ? cfg.poolWeights[id] : 1 })).filter(x => x.weight > 0);
+    if (!active.length) return null;
+    const chosenPool = pickFrom(active, x => x.weight), events = chosenPool.events;
+    const scored = events.map(e => {
+      const condCount = Array.isArray(e.if) ? e.if.length : e.if ? 1 : 0;
+      const bounds = (e.minAge !== undefined || e.maxAge !== undefined ? 1 : 0) + (e.minRealm !== undefined || e.maxRealm !== undefined ? 1 : 0) + (e.with ? 1 : 0);
+      return { e, score: Math.max(0, Math.min(cfg.maxSalience || 5, (e.salience || 0) + condCount * (cfg.conditionSalience || 1) + bounds * (cfg.boundSalience || 1) + (e.once ? (cfg.onceSalience || 0) : 0))) };
+    });
+    const max = Math.max(...scored.map(x => x.score));
+    const exploration = U.chance(cfg.lowerSalienceChance === undefined ? 0.2 : cfg.lowerSalienceChance);
+    const ranked = exploration ? scored : scored.filter(x => x.score === max);
+    const selected = pickFrom(ranked, x => eventWeight(p, x.e));
+    lastStoryletPick = { serial: ++storyletSerial, pool: chosenPool.id, event: selected.e.id, salience: selected.score, activePools: active.length, candidates: candidates.map(e => e.id) };
+    return selected.e;
+  }
+  function storyletStats() { return lastStoryletPick && Object.assign({}, lastStoryletPick); }
   function pickEvent(p) {
-    const pool = eligibleEvents(p);
-    return pool.length ? pickFrom(pool) : null;
+    return pickFromEligible(p, null);
+  }
+  function addHardship(p, points) {
+    if (!(points > 0)) return;
+    p.eventPacing = p.eventPacing || { hardship: 0, lastFired: {} };
+    p.eventPacing.hardship = Math.min(B.eventPacing.maxHardship, (p.eventPacing.hardship || 0) + points);
   }
 
   // Starts the event or manual offer that was waiting behind the last one (if it still makes sense).
   function nextQueued(p) {
     if (!p.alive || p.pending) return;
+    if (SA() && SA().nextPrompt(p)) return;
     if (p.queued) {
       const ev = eventById(p.queued) && eventById(p.queued).mission ? eventById(p.queued) : eligibleEvents(p).find(e => e.id === p.queued);
       p.queued = null;
@@ -95,29 +144,41 @@
   function startEvent(p, ev) {
     p.pending = ev.id;
     p.eventCount++;
+    p.eventPacing = p.eventPacing || { hardship: 0, lastFired: {} };
+    const cooldownYears = ev.pacing && ev.pacing.cooldownYears || 0;
+    if (cooldownYears) p.eventPacing.lastFired[ev.id] = p.age;
+    else delete p.eventPacing.lastFired[ev.id];
+    if (ev.pacing && ev.pacing.hardship) addHardship(p, ev.pacing.hardship);
     if (ev.once) p.flags["seen_" + ev.id] = p.age;
     p.withNpc = null;
     if (ev.with) G.people.bindEvent(p, ev);
     S.addLog(G.people.fill(p, ev.text), "event");
   }
 
-  // Probability of one outcome: base chance + stat scaling + conditional bonuses.
-  function outcomeChance(o, p) {
+  // Probability of one outcome: base chance + stat scaling + conditional bonuses + lifestyle alignment.
+  function outcomeChance(o, p, fitInfo) {
     if (o.chance === undefined) return 1;
     let c = o.chance;
     if (o.scale) for (const k in o.scale) c += C.value(p, k) * o.scale[k];
     if (o.bonus) for (const b of o.bonus) if (C.testAll(p, b.if)) c += b.add;
-    return U.clamp(c, 0.01, 0.99);
+    c = U.clamp(c, 0.01, 0.99);
+    return fitInfo && LS() ? LS().adjustChance(p, c, fitInfo) : c;
   }
 
   // Outcomes are tried in order; the first one whose "if" holds and whose roll succeeds wins.
-  function resolveOutcome(p, choice) {
+  function resolveOutcomeMeta(p, choice, fitInfo) {
+    let sawRoll = false;
     for (const o of choice.outcomes) {
       if (!C.testAll(p, o.if)) continue;
-      if (o.chance === undefined || U.random() < outcomeChance(o, p)) return o;
+      const hasRoll = o.chance !== undefined;
+      if (hasRoll) sawRoll = true;
+      if (!hasRoll || U.random() < outcomeChance(o, p, fitInfo)) {
+        return { o, hadRoll: sawRoll || !!(o.effects && o.effects.battle), passed: hasRoll };
+      }
     }
-    return { text: "Nothing much happens." };
+    return { o: { text: "Nothing much happens." }, hadRoll: sawRoll, passed: false };
   }
+  const resolveOutcome = (p, choice, fitInfo) => resolveOutcomeMeta(p, choice, fitInfo).o;
 
   /* ---------- effects ---------- */
   const isStat = k => C.STAT_NAMES.includes(k);
@@ -164,9 +225,9 @@
   }
 
   // An outcome's "npc" changes ride along with its effects.
-  const applyOutcome = (p, o) => applyEffects(p, o.npc ? Object.assign({}, o.effects, { npc: o.npc }) : o.effects, o.text);
+  const applyOutcome = (p, o, gainMult) => applyEffects(p, o.npc ? Object.assign({}, o.effects, { npc: o.npc }) : o.effects, o.text, gainMult);
 
-  function applyEffects(p, fx, text) {
+  function applyEffects(p, fx, text, gainMult) {
     fx = fx || {};
     if (fx.meet) G.people.meet(p, fx.meet);
     if (fx.meetStatic && G.characters) G.characters.meet(p, fx.meetStatic);
@@ -190,12 +251,17 @@
       let amount = resolveValue(fx[k], p, k);
       if (k === "karma" && amount) amount = G.karma.flow(amount);
       if (k === "merit" && amount > 0 && p.onMission) amount = Math.max(1, Math.round(amount * B.sect.missionMerit));
+      if (k === "merit" && amount > 0 && LS()) amount = Math.max(1, Math.round(amount * LS().meritMult(p)));
       if (k === "qi" && amount > 0 && !PA.hasMethod(p)) amount = 0; // no method, nothing to absorb it
       if (k === "health" && fx[k] !== "-all" && amount !== 0) amount = Math.sign(amount) * Math.max(1, Math.round(Math.abs(amount) * ST().hpScale(p)));
       if ((k === "health" || k === "hearts") && amount < 0) amount = -guarded(p, -amount);
       // Scale legacy small continuous attribute deltas across higher cultivation realms so rewards match 0-949/1000.
       if (DWS_SCALE_KEYS.includes(k) && p.realm > 0 && amount !== 0 && Math.abs(amount) <= 12) {
         amount = ST().round1(amount * (1 + p.realm * 0.25));
+      }
+      if (gainMult && gainMult !== 1 && amount > 0 && k !== "health" && k !== "hearts" && k !== "lifespan") {
+        amount = ST().round1(amount * gainMult);
+        if (k === "qi" || k === "gold" || k === "merit") amount = Math.round(amount);
       }
       const before = current(p, k);
       setValue(p, k, before + amount);
@@ -249,6 +315,7 @@
     if (fx.offers) G.tournament.makeOffers(p, fx.offers);
     if (fx.estate) { p.estate = p.estate || { land: 0, disciples: 0 }; p.estate.land = Math.max(0, p.estate.land + (fx.estate.land || 0)); p.estate.disciples = Math.max(0, p.estate.disciples + (fx.estate.disciples || 0)); }
     if (fx.learnStrategy) G.strategies.learn(p, fx.learnStrategy);
+    if (fx.lifestyle && LS()) LS().applyCrisis(p, fx.lifestyle);
     if (fx.raid && p.alive && !fx.die) G.raids.start(p, fx.raid);
     if (fx.raidStep) G.raids.step(p, fx.raidStep);
     if (fx.status) G.status.add(p, fx.status);
@@ -261,6 +328,17 @@
     if (fx.meetStatic && p.withNpc) { const n = G.people.cur(p); if (n) family.push("Encountered " + (n.title ? n.title + " " : "") + n.name); }
     if (fx.next && p.alive && !fx.die) p.queued = Array.isArray(fx.next) ? U.pick(fx.next) : fx.next;
     if (fx.die) p.deathCause = fx.die;
+
+    // Count consequences that actually happened, so a harmless resolution of
+    // a risky event does not cool down the storyteller as strongly as a loss.
+    let hardship = fx.die ? 3 : 0;
+    const healthLoss = Math.max(0, -(deltas.health || 0)) + Math.max(0, -(deltas.hearts || 0));
+    hardship += Math.min(2.5, healthLoss / 18);
+    if (fx.losePartner || fx.npc && fx.npc.die) hardship += 2;
+    if (fx.status) hardship += 0.75;
+    if (forgot.length) hardship += 1;
+    if (["gold", "qi", "lifespan", "karma", "merit"].some(k => deltas[k] < 0)) hardship += 0.5;
+    addHardship(p, hardship);
 
     const keys = Object.keys(deltas);
     const bad = !!fx.die || forgot.length > 0 || NEG_IS_BAD.some(k => deltas[k] < 0);
@@ -285,9 +363,10 @@
   // watchdog, public humiliation, demotion and finally expulsion.
   function dutyPenalty(p, missed) {
     const streak = (p.dutyMiss = (p.dutyMiss || 0) + 1), rank = X.rank(p);
-    const lost = Math.min(p.merit || 0, Math.round((B.sect.dutyMerit + B.sect.dutyPerRank * rank) * missed * (1 + 0.5 * (streak - 1))));
+    const dMult = LS() ? LS().dutyPenaltyMult(p) : 1;
+    const lost = Math.min(p.merit || 0, Math.round((B.sect.dutyMerit + B.sect.dutyPerRank * rank) * missed * (1 + 0.5 * (streak - 1)) * dMult));
     const sc = ST().hpScale(p);
-    const hp = Math.min(Math.max(0, p.stats.health - Math.round(10 * sc)), Math.min(Math.round(30 * sc), Math.round((2 + rank / 2) * streak * missed * sc)));
+    const hp = Math.min(Math.max(0, p.stats.health - Math.round(10 * sc)), Math.min(Math.round(30 * sc), Math.round((2 + rank / 2) * streak * missed * sc * dMult)));
     p.merit -= lost;
     p.stats.health = Math.max(0, ST().round1(p.stats.health - Math.max(0, hp)));
     S.addLog("You neglected your compulsory sect duty" + (missed > 1 ? " (" + missed + " tasks)" : "") + (streak > 1 ? ", " + streak + " years running" : "") + ".", "bad", [lost ? "Merit -" + lost : "", hp > 0 ? "Hearts -" + ST().fmt(hp) + " (the sect punishes you)" : ""].filter(Boolean).join(", "));
@@ -308,7 +387,8 @@
   function estateYearly(p) {
     const es = p.estate;
     if (!p.sect || !es || !(es.land || es.disciples)) return;
-    const gold = es.land * 14, merit = es.land * 2 + es.disciples * 4;
+    const em = LS() ? LS().estateYieldMult(p) : 1;
+    const gold = Math.round(es.land * 14 * em), merit = Math.round((es.land * 2 + es.disciples * 4) * em);
     p.gold += gold; p.merit += merit;
     S.addLog("Your holdings pay out: " + [gold ? gold + " gold" : "", merit ? merit + " merit" : ""].filter(Boolean).join(", ") + ".", "good");
     if (es.disciples && U.chance(0.05 * es.disciples)) {
@@ -321,8 +401,10 @@
   }
 
   function advanceYear(p, secluded, eventChance) {
+    if (SA()) SA().preYear(p);
     const missed = p.sect ? X.dutiesUndone(p) : 0, dutyUndone = missed > 0;
     p.age++;
+    if (p.eventPacing) p.eventPacing.hardship = Math.max(0, p.eventPacing.hardship - B.eventPacing.hardshipDecayPerYear);
     p.meditated = false; p.duty = false; p.social = 0; p.acts = 0; p.affairs = 0;
     if (p.toxin) p.toxin = Math.max(0, p.toxin - 8);
     const gain = Math.round(passiveQi(p) * (secluded ? B.seclusion.qiBonus : 1));
@@ -347,11 +429,13 @@
     G.paths.yearly(p, secluded);
     G.status.yearly(p);
     G.strategies.yearly(p);
+    if (LS()) LS().yearlyDecay(p);
     if (G.school) G.school.yearly(p);
     G.chronicle.yearly(p);
     if (p.sectGift && p.sect) G.sects.offerGift(p);
     if (G.raids && !p.pending && !p.raid && p.age >= 14 && U.chance(G.data.dungeons.config.gateChance) && G.raids.eligible(p, true).length) G.raids.start(p, "gate");
     estateYearly(p);
+    if (SA()) SA().yearly(p);
     if (p.realityTrap && p.realityTrap.active) {
       p.realityTrap.turnsLeft--;
       S.addLog(p.realityTrap.clueLog, "dim");
@@ -376,7 +460,7 @@
     if (r.event) {
       startEvent(p, r.event);
       // Some years, a second thing happens right after the first.
-      if (U.chance(B.secondEventChance)) { const pool = eligibleEvents(p).filter(e => e.id !== r.event.id); if (pool.length) p.queued = pickFrom(pool).id; }
+      if (U.chance(B.secondEventChance)) { const second = pickFromEligible(p, r.event.id); if (second) p.queued = second.id; }
     }
     else S.addLog(U.pick(D.flavor.quiet), "dim", [r.gain ? "Qi +" + r.gain : "", r.stipend ? "Gold +" + r.stipend + " (sect stipend)" : ""].filter(Boolean).join(", "));
     checkDeath(); S.save();
@@ -391,7 +475,10 @@
     let total = 0, pay = 0, n = 0, reason = "", ev = null, ups = [];
     for (let i = 0; i < years; i++) {
       const r = advanceYear(p, true);
-      total += r.gain; pay += r.stipend; n++; ups = ups.concat(r.ups);
+      const sm = LS() ? LS().seclusionMult(p) : 1;
+      const sg = Math.round(r.gain * sm);
+      if (sg > r.gain) p.qi += (sg - r.gain);
+      total += sg; pay += r.stipend; n++; ups = ups.concat(r.ups);
       if (r.event) { ev = r.event; reason = "An event interrupts your seclusion."; break; }
       if (isDead(p)) break;
       if (isBreakthroughReady(p)) { reason = "You sense a breakthrough is near and emerge."; break; }
@@ -436,11 +523,21 @@
     if (!ev) { p.pending = null; return; }
     const c = ev.choices[i];
     if (!c || !C.testAll(p, c.if)) return;
-    const o = resolveOutcome(p, c);
+    const ls = LS(), cachedFit = ls ? ls.eventFits(p, ev)[i] : null;
+    const meta = resolveOutcomeMeta(p, c, cachedFit);
+    const o = meta.o;
+    const tags = c.style || (ls && ls.enabled() ? ls.inferFromOutcome(o) : null);
+    const fitInfo = (c.style && cachedFit) ? cachedFit : (ls && tags ? ls.fit(p, tags) : null);
     battleCtx = { src: p.onMission ? "mission" : "event", id: ev.id, npcId: p.withNpc || null };
+    activeBattleStyle = (o.effects && o.effects.battle && ls && ls.enabled()) ? { fit: fitInfo, tags } : null;
     p.pending = null;
-    applyOutcome(p, o);
+    let gainMult = 1;
+    if (!activeBattleStyle && ls && ls.enabled() && tags) {
+      gainMult = ls.afterChoice(p, fitInfo, tags, { hadRoll: meta.hadRoll, passed: meta.passed }).gainMult;
+    }
+    applyOutcome(p, o, gainMult);
     battleCtx = null;
+    if (!p.battle) activeBattleStyle = null;
     checkDeath();
     if (!p.pending) p.withNpc = null;
     nextQueued(p);
@@ -457,17 +554,25 @@
     p.pending = null;
     S.addLog("⚔ Battle with " + name + " (" + b.turn + " round" + (b.turn > 1 ? "s" : "") + "): " + (result === "win" ? "victory" : result === "lose" ? "defeat" : "you got away") + ".", "dim", "", b.log.slice(), b.replay || null);
     const postStart = p.log.length;
+    const bStyle = activeBattleStyle; activeBattleStyle = null;
+    let winGainMult = 1;
+    if (bStyle && LS() && LS().enabled() && result !== "flee") {
+      winGainMult = LS().afterChoice(p, bStyle.fit, bStyle.tags, { hadRoll: true, passed: result === "win" }).gainMult;
+    }
     if (result === "win") {
       p.wins = (p.wins || 0) + 1;
+      const cLoot = LS() && LS().enabled() ? (1 + LS().special(p, "combatLootMult")) : 1;
+      winGainMult = Math.round(winGainMult * cLoot * 100) / 100;
       setValue(p, "steel", current(p, "steel") + 2.5);
       setValue(p, "proficiency", current(p, "proficiency") + 3);
       setValue(p, "influence", current(p, "influence") + 2 + b.foe.realm * 2);
       if (sp.lethal || (sp.win && sp.win.effects && sp.win.effects.npc && sp.win.effects.npc.die)) setValue(p, "ruthlessness", current(p, "ruthlessness") + 5);
       if (b.foe.realm > b.me.realm) p.flags.giantslayer = p.age;
-      applyEffects(p, sp.win && sp.win.effects, (sp.win && sp.win.text) || "You defeat " + name + ".");
-      if (foeD && foeD.loot) applyEffects(p, foeD.loot, "Spoils from " + name + ".");
+      applyEffects(p, sp.win && sp.win.effects, (sp.win && sp.win.text) || "You defeat " + name + ".", winGainMult);
+      if (foeD && foeD.loot) applyEffects(p, foeD.loot, "Spoils from " + name + ".", winGainMult);
       const killed = sp.lethal || (sp.win && sp.win.effects && sp.win.effects.npc && sp.win.effects.npc.die) || (foeD && !foeD.npc && foeD.methods && foeD.methods.length);
       if (killed && PA.has(p, "power_of_gluttony")) PA.devour(p, foeD, b.foe.realm);
+      if (SA() && !(sp.lethal || (sp.win && sp.win.effects && sp.win.effects.npc && sp.win.effects.npc.die))) SA().offerSnatch(p, foeD, b.foe.realm, name, battleCtx && battleCtx.npcId ? G.people.get(p, battleCtx.npcId) : null);
       if ((!foeD || !foeD.npc || killed) && PA.has(p, "corpse_refiner") && !PA.isPowerSuppressed(p) && (!foeD || foeD.kind !== "construct")) {
         const cqi = 15 + b.foe.realm * 15;
         p.qi += cqi;
@@ -531,10 +636,18 @@
     setValue(p, "social", current(p, "social") + 1.2);
     setValue(p, "charisma", current(p, "charisma") + 0.6);
     if (["bully", "extort", "threaten", "insult"].includes(a.id)) setValue(p, "ruthlessness", current(p, "ruthlessness") + 2.5);
-    const o = resolveOutcome(p, a);
+    const ls = LS(), fitInfo = ls ? ls.fit(p, a.style || null) : null;
+    const meta = resolveOutcomeMeta(p, a, fitInfo);
+    const o = meta.o;
+    const tags = a.style || (ls && ls.enabled() ? ls.inferFromOutcome(o) : null);
+    const fitEff = (a.style && fitInfo) ? fitInfo : (ls && tags ? ls.fit(p, tags) : null);
     battleCtx = { src: "social", id: actionId, npcId: id };
-    applyOutcome(p, o);
+    activeBattleStyle = (o.effects && o.effects.battle && ls && ls.enabled()) ? { fit: fitEff, tags } : null;
+    let gainMult = 1;
+    if (!activeBattleStyle && ls && ls.enabled() && tags) gainMult = ls.afterChoice(p, fitEff, tags, { hadRoll: meta.hadRoll, passed: meta.passed }).gainMult;
+    applyOutcome(p, o, gainMult);
     battleCtx = null;
+    if (!p.battle) activeBattleStyle = null;
     checkDeath();
     if (!p.pending) p.withNpc = null;
     nextQueued(p);
@@ -553,10 +666,18 @@
     if (a.item) I.add(p, a.item, -1);
     if (a.group === "Sect") p.affairs = (p.affairs || 0) + 1; else p.acts = (p.acts || 0) + 1;
     S.addLog("You decide to: " + a.label.replace(/ \(\d+ gold\)$/, "").toLowerCase() + ".", "dim");
-    const o = resolveOutcome(p, a);
+    const ls = LS(), fitInfo = ls ? ls.fit(p, a.style || null) : null;
+    const meta = resolveOutcomeMeta(p, a, fitInfo);
+    const o = meta.o;
+    const tags = a.style || (ls && ls.enabled() ? ls.inferFromOutcome(o) : null);
+    const fitEff = (a.style && fitInfo) ? fitInfo : (ls && tags ? ls.fit(p, tags) : null);
     battleCtx = { src: "activity", id: id, group: a.group || "" };
-    applyOutcome(p, o);
+    activeBattleStyle = (o.effects && o.effects.battle && ls && ls.enabled()) ? { fit: fitEff, tags } : null;
+    let gainMult = 1;
+    if (!activeBattleStyle && ls && ls.enabled() && tags) gainMult = ls.afterChoice(p, fitEff, tags, { hadRoll: meta.hadRoll, passed: meta.passed }).gainMult;
+    applyOutcome(p, o, gainMult);
     battleCtx = null;
+    if (!p.battle) activeBattleStyle = null;
     checkDeath();
     if (!p.pending) p.withNpc = null;
     nextQueued(p);
@@ -598,6 +719,7 @@
     S.addLog("You sit the trial for " + pr.next.name + ".", "dim", r.stipend ? "Gold +" + r.stipend + " (stipend)" : "");
     if (U.random() < chance) {
       p.sectRank++;
+      if (G.chronicle) G.chronicle.recordMilestone("promotion", p, pr.next.name);
       G.tournament.openWindow(p, "promotion");
       applyEffects(p, pr.next.reward && pr.next.reward.effects, "PROMOTED! You are now " + pr.next.name + " of the " + p.sect + ". " + (pr.next.reward ? pr.next.reward.text : ""));
     } else {
@@ -661,11 +783,11 @@
           "Lifespan +" + bonus + ", Max Hearts " + ST().fmt(newMax) + " (" + ST().hpBand(newMax).name + ")" + (heal ? ", Health +" + heal : ""));
       }
     } else {
-      const b = B.breakthrough, fr = failDamageRange(p);
-      const dmg = guarded(p, Math.max(1, Math.round(U.rand(fr[0], fr[1]) * ST().hpScale(p))));
+      const b = B.breakthrough, fr = failDamageRange(p), bf = LS() ? LS().breakFailMult(p) : 1;
+      const dmg = guarded(p, Math.max(1, Math.round(U.rand(fr[0], fr[1]) * ST().hpScale(p) * bf)));
       const qiFrac = Math.min(b.failQiLossMax, b.failQiLoss + p.realm * b.failQiLossPerRealm);
-      const lost = Math.floor(p.qi * qiFrac);
-      const lifeLoss = p.realm >= 2 ? Math.round(U.rand(b.failLifeLoss[0], b.failLifeLoss[1]) * (1 + p.realm * b.failLifePerRealm)) : 0;
+      const lost = Math.floor(p.qi * qiFrac * bf);
+      const lifeLoss = p.realm >= 2 ? Math.round(U.rand(b.failLifeLoss[0], b.failLifeLoss[1]) * (1 + p.realm * b.failLifePerRealm) * bf) : 0;
       setValue(p, "health", p.stats.health - dmg);
       p.qi -= lost; p.lifespan -= lifeLoss;
       let extra = "";
@@ -696,13 +818,15 @@
 
   /* ---------- cultivation paths ---------- */
   // Great paths are sold by grade; common methods are cheap manuals. Nobody sells either to a bare mortal.
-  const canBuyPath = (p, id) => { const d = G.paths.def(id); return !!d && p.alive && !p.pending && (d.kind === "base" ? d.grade <= G.data.paths.config.shopMaxGrade : d.kind === "method") && d.price > 0 && p.gold >= d.price && (p.realm >= 1 || G.paths.count(p) > 0) && p.realm >= (d.minRealm || 0) && !G.paths.whyNot(p, id); };
+  const canBuyPath = (p, id) => { const d = G.paths.def(id), pr = d && d.price > 0 ? (LS() ? LS().buyPrice(p, d.price) : d.price) : 0; return !!d && p.alive && !p.pending && (d.kind === "base" ? d.grade <= G.data.paths.config.shopMaxGrade : d.kind === "method") && pr > 0 && p.gold >= pr && (p.realm >= 1 || G.paths.count(p) > 0) && p.realm >= (d.minRealm || 0) && !G.paths.whyNot(p, id); };
   function buyPath(id) {
     const p = S.p, d = G.paths.def(id);
     if (!canBuyPath(p, id)) return;
-    p.gold -= d.price;
+    const pr = LS() ? LS().buyPrice(p, d.price) : d.price;
+    p.gold -= pr;
     G.paths.learn(p, id);
-    S.addLog("You buy the " + d.name + " for " + d.price + " gold. It is yours for life.", "good", d.desc);
+    if (d.style && LS()) LS().record(p, d.style, 0.8, "manual");
+    S.addLog("You buy the " + d.name + " for " + pr + " gold. It is yours for life.", "good", d.desc);
     S.save();
   }
   function cureStatus(id, i) { const p = S.p; if (p.alive && !p.pending && G.status.cure(p, id, i)) { checkDeath(); S.save(); } else S.save(); }
@@ -727,6 +851,8 @@
       S.addLog("Feast & Elixir Buffer amplifies the nourishment and purifies the residue.", "good");
     }
     applyEffects(p, fx, "You use a " + d.name + ".");
+    if (d.style && LS()) LS().recordItem(p, d, "item", 0.45);
+    if (tox && LS()) tox = Math.max(1, Math.round(tox * LS().toxMult(p)));
     if (tox) addToxin(p, tox);
     checkDeath(); S.save();
   }
@@ -735,6 +861,7 @@
     const p = S.p, d = I.def(id);
     if (!p.alive || !d || d.type !== "equipment" || I.count(p, id) < 1) return;
     p.equip[d.slot] = id;
+    if (d.style && LS()) LS().recordItem(p, d, "equip", 0.45);
     S.addLog("You equip the " + d.name + ".", "dim", d.desc);
     S.save();
   }
@@ -763,7 +890,7 @@
     const p = S.p, d = I.def(id);
     if (!p.alive || p.pending || !d || d.type !== "equipment" || I.count(p, id) < 1) return;
     if (I.count(p, id) === 1 && p.equip[d.slot] === id) return;
-    const g = Math.floor((d.price || 20) * B.equipment.refine.sellShare * (1 + 0.5 * I.refineLevel(p, id)));
+    const g = I.sellPrice(p, d);
     I.add(p, id, -1); p.gold += g;
     if (!I.count(p, id) && p.refine) delete p.refine[id];
     S.addLog("You sell the " + d.name + " for " + g + " gold.", "dim");
@@ -778,14 +905,19 @@
     S.save();
   }
 
-  const canBuy = (p, d) => !!d && p.alive && !p.pending && d.price > 0 && p.gold >= d.price && p.realm >= (d.minRealm || 0) && !(d.type === "equipment" && I.count(p, d.id) > 0);
+  const canBuy = (p, d) => {
+    const pr = d && d.price > 0 ? I.buyPrice(p, d) : 0;
+    return !!d && p.alive && !p.pending && pr > 0 && p.gold >= pr && p.realm >= (d.minRealm || 0) && !(d.type === "equipment" && I.count(p, d.id) > 0);
+  };
 
   function buyItem(id) {
     const p = S.p, d = I.def(id);
     if (!canBuy(p, d)) return;
-    p.gold -= d.price;
+    const pr = I.buyPrice(p, d);
+    p.gold -= pr;
     I.add(p, id, 1);
-    S.addLog("You buy a " + d.name + " at the market.", "dim", "Gold -" + d.price);
+    if (d.style && LS()) LS().recordItem(p, d, "market", 0.35);
+    S.addLog("You buy a " + d.name + " at the market.", "dim", "Gold -" + pr);
     S.save();
   }
 
@@ -802,13 +934,16 @@
     const p = S.p;
     if (!p.alive) return;
     const cause = deathCause(p);
-    if (cause) { p.deathCause = cause; endLife(); }
+    if (cause) {
+      if (SA() && SA().intercept(p)) return;
+      p.deathCause = cause; endLife();
+    }
   }
 
   // Step down on your own terms and pass the bloodline on. Needs at least one child.
   function retire() {
     const p = S.p;
-    if (!p.alive || p.pending || !p.children.length) return;
+    if (!p.alive || p.pending || !p.children.length || p.age < 30) return;
     p.retired = true;
     p.deathCause = "Retired from the world and passed on the legacy";
     endLife();
@@ -817,14 +952,14 @@
   function endLife() {
     const p = S.p;
     p.alive = false; p.pending = null;
-    p.karmaGain = Math.round(p.highest * 12 + p.age / 10 + Math.min(40, Math.max(0, p.stats.karma - 50) / 4) + (p.retired ? 10 : 0));
+    p.karmaGain = G.karma.payout(p.highest, p.age, p.stats.karma, p.retired);
     S.meta.karma += p.karmaGain;
     S.addLog(p.retired ? "You step away from the world and leave your legacy to the next generation." : "Your life comes to an end: " + p.deathCause + ".", p.retired ? "good" : "bad");
     S.save();
   }
 
   G.engine = {
-    finishBattle, battleAct, battleAuto, passiveQi, breakChance, breakCap, canMeditate, failDamageRange, bestPill, isBreakthroughReady, breakthroughIsRisky, canSeclude, eventById, eligibleEvents,
+    finishBattle, battleAct, battleAuto, passiveQi, breakChance, breakCap, canMeditate, failDamageRange, bestPill, isBreakthroughReady, breakthroughIsRisky, canSeclude, eventById, eligibleEvents, storyletStats,
     ageUp, seclude, meditate, choose, social, activity, breakthrough, checkDeath, retire,
     useItem, equipItem, unequipSlot, buyItem, canBuy,
     refineItem, sellItem, equipBest,
@@ -849,6 +984,13 @@
     declineOffers: () => { const p = S.p; if (p.alive && p.pending === G.tournament.PENDING) { G.tournament.decline(p); nextQueued(p); S.save(); } },
     tameAccept: () => { const p = S.p; if (p.alive && p.pending === "__tame__") { G.raids.tameAccept(p); checkDeath(); nextQueued(p); S.save(); } },
     tameDecline: () => { const p = S.p; if (p.alive && p.pending === "__tame__") { G.raids.tameDecline(p); checkDeath(); nextQueued(p); S.save(); } },
+    snatchAccept: () => { const p = S.p; if (p.alive && SA() && SA().acceptSnatch(p)) { checkDeath(); nextQueued(p); S.save(); } },
+    snatchDecline: () => { const p = S.p; if (p.alive && SA() && SA().declineSnatch(p)) { nextQueued(p); S.save(); } },
+    eggCreate: site => { const p = S.p; if (p.alive && SA() && SA().createEgg(p, site)) { checkDeath(); S.save(); } },
+    eggMove: (idx, site) => { const p = S.p; if (p.alive && SA() && SA().moveEgg(p, idx, site)) S.save(); },
+    hostEnter: id => { const p = S.p; if (p.alive && SA() && SA().enterHost(p, id)) { checkDeath(); S.save(); } },
+    hostSpectate: () => { const p = S.p; if (p.alive && SA() && SA().hostYear(p)) { if (!p.pending) nextQueued(p); checkDeath(); S.save(); } },
+    hostDrop: () => { const p = S.p; if (p.alive && SA() && SA().hosted(p) && SA().rebuild(p, false)) { checkDeath(); nextQueued(p); S.save(); } },
     toggleProhibit: () => { const p = S.p; if (p.alive && !p.pending && PA.toggleProhibit(p)) S.save(); },
     prohibitPurge: () => { const p = S.p; if (p.alive && !p.pending && PA.prohibitPurge(p)) S.save(); },
     drawArmory: id => { const p = S.p; if (p.alive && PA.drawArmory(p, id)) { S.addLog("You draw " + PA.drawnArmory(p).name + " from your Imperial spatial storage.", "dim"); S.save(); } },

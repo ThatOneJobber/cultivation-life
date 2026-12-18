@@ -129,6 +129,27 @@
    "is certain a cultivator lives under the hill"
   ]
  },
+ "history": {
+  "config": {"annualEventChance":0.16,"relationCooldown":8,"ledgerLimit":80,"sectNotes":4,"minRankRecord":2},
+  "sectHomes": {
+   "Azure Cloud Sect":"Willowmere",
+   "Blood Moon Sect":"Redmill",
+   "Heavenly Sword Pavilion":"Stonebridge",
+   "Shadow Lotus Cult":"the lantern district",
+   "Verdant Pill Pavilion":"Cold Spring village",
+   "Golden Ledger Guild":"the river town",
+   "Hundred Beasts Valley":"Willowmere"
+  },
+  "relations":[
+   {"id":"accord","status":"accord","weight":1,"cause":"envoys concluded a guarded negotiation","consequence":"the two sects now recognize a mutual road compact","text":"Envoys of {left} and {right} sign a guarded compact at {site}. Their caravans may cross each other's roads under seal."},
+   {"id":"rivalry","status":"rivalry","weight":1,"cause":"a dispute over a mountain pass","consequence":"the two sects now treat one another as rivals","text":"A dispute over a mountain pass draws {left} and {right} into open rivalry. Travellers near {site} report both banners on the road."}
+  ],
+  "worldChangeText":"In {place}, the year's record notes: {changes}. These changes are entered beneath the reign of {ruler}.",
+  "milestones": {
+   "join":"In year {year}, {actor} of the {generation}th generation entered the {sect} at {site}.",
+   "promotion":"In year {year}, {actor} of the {generation}th generation rose to {rank} in the {sect} at {site}."
+  }
+ },
  "templates": [
   {
    "id": "w_omen",

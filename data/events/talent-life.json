@@ -11,6 +11,7 @@
   "choices": [
    {
     "label": "Indulge it with a hunt",
+    "style": ["indulgence"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -34,6 +35,7 @@
    },
    {
     "label": "Suppress it",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "Discipline holds. The hunger recedes.",
@@ -58,6 +60,7 @@
   "choices": [
    {
     "label": "Feed them",
+    "style": ["generosity","nature"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -85,6 +88,7 @@
    },
    {
     "label": "Drive them off",
+    "style": ["cruelty","nature"],
     "outcomes": [
      {
       "text": "They scatter, and you feel a little ashamed.",
@@ -209,6 +213,7 @@
   "choices": [
    {
     "label": "Drink it anyway",
+    "style": ["indulgence","restraint"],
     "outcomes": [
      {
       "chance": 0.9,
@@ -228,6 +233,7 @@
    },
    {
     "label": "Switch cups",
+    "style": ["vengeance","deceit"],
     "outcomes": [
      {
       "text": "The rival sips, and turns green.",
@@ -358,6 +364,7 @@
    },
    {
     "label": "Leave it",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "Some things should stay buried.",
@@ -427,6 +434,7 @@
    },
    {
     "label": "Pay it forward",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "You give some away. Heaven notices.",
@@ -497,6 +505,7 @@
   "choices": [
    {
     "label": "Let the fire spread",
+    "style": ["indulgence"],
     "outcomes": [
      {
       "chance": 0.7,

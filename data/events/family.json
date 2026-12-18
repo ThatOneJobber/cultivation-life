@@ -11,6 +11,7 @@
   "choices": [
    {
     "label": "Strike up a conversation",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -36,6 +37,7 @@
     "if": [
      "gold>=15"
     ],
+    "style": ["generosity","greed","fellowship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -82,6 +84,7 @@
   "choices": [
    {
     "label": "Accept the pairing",
+    "style": ["generosity","fellowship"],
     "outcomes": [
      {
       "text": "You exchange vows beneath a sky of drifting clouds. Your qi flows more easily with another to share the load.",
@@ -120,6 +123,7 @@
     "if": [
      "gold>=10"
     ],
+    "style": ["greed","fellowship","generosity"],
     "outcomes": [
      {
       "text": "You release the lantern together and watch it climb into the dark.",
@@ -133,6 +137,7 @@
    },
    {
     "label": "Stay in and cultivate",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "Your partner goes alone. The silence at home is loud.",
@@ -150,6 +155,7 @@
  },
  {
   "id": "partner_argument",
+  "pacing": { "hardship": 1, "cooldownYears": 4 },
   "text": "A long-simmering quarrel with your partner finally boils over.",
   "minAge": 20,
   "weight": 3,
@@ -159,6 +165,7 @@
   "choices": [
    {
     "label": "Apologize first",
+    "style": ["generosity","obedience","fellowship"],
     "outcomes": [
      {
       "text": "The words cost you pride, and give you peace.",
@@ -171,6 +178,7 @@
    },
    {
     "label": "Hold your ground",
+    "style": ["defiance"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -194,6 +202,7 @@
  },
  {
   "id": "partner_illness",
+  "pacing": { "hardship": 3, "cooldownYears": 8 },
   "text": "Your partner falls gravely ill and the healers shake their heads.",
   "minAge": 30,
   "weight": 3,
@@ -207,6 +216,7 @@
     "if": [
      "item:healing_pill"
     ],
+    "style": ["fellowship","restraint"],
     "outcomes": [
      {
       "text": "The pill works. Color returns to their face and they hold your hand.",
@@ -225,6 +235,7 @@
     "if": [
      "item:antidote"
     ],
+    "style": ["fellowship"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -249,6 +260,7 @@
    },
    {
     "label": "Nurse them yourself for a year",
+    "style": ["cruelty","fellowship"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -290,6 +302,7 @@
     "if": [
      "gold>=15"
     ],
+    "style": ["greed","fellowship","mercy"],
     "outcomes": [
      {
       "text": "A healthy child is born, with bright eyes and a loud voice.",
@@ -307,6 +320,7 @@
    },
    {
     "label": "Welcome them with what you have",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "A child is born in a modest home, and is loved just the same.",
@@ -335,6 +349,7 @@
   "choices": [
    {
     "label": "Teach them yourself, every day",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "Years of patience pay off. Your child begins to feel the qi in the world around them.",
@@ -351,6 +366,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "A skilled tutor sharpens your child's talent.",
@@ -390,6 +406,7 @@
     "if": [
      "gold>=20"
     ],
+    "style": ["generosity","greed"],
     "outcomes": [
      {
       "text": "The matter is settled. Your child learns that actions have prices.",
@@ -402,6 +419,7 @@
    },
    {
     "label": "Stand up for your child",
+    "style": ["honor"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -438,6 +456,7 @@
   "choices": [
    {
     "label": "Share the secrets of your cultivation",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "You spend long evenings explaining everything you have learned. Your child listens carefully and takes notes.",
@@ -453,6 +472,7 @@
     "if": [
      "gold>=50"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "You set aside a purse for them. Wealth is also a legacy.",
@@ -488,6 +508,7 @@
   "choices": [
    {
     "label": "Savor the evening",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "You sleep that night with a full heart, and your qi settles.",
@@ -522,6 +543,7 @@
   "choices": [
    {
     "label": "Give in to the night",
+    "style": ["betrayal","indulgence"],
     "outcomes": [
      {
       "text": "The candle goes out. By dawn you slip back to your own courtyard with guilt and stolen warmth.",
@@ -541,6 +563,7 @@
    },
    {
     "label": "Step back and remember your vows",
+    "style": ["honor","fellowship"],
     "outcomes": [
      {
       "text": "You set down your cup and leave before anything can happen. Your heart is steadier for it.",
@@ -558,6 +581,7 @@
  },
  {
   "id": "cheating_caught",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "Your partner sets an unfamiliar jade hairpin and a perfumed ribbon on the table between you. Their voice is dangerously quiet: \"Who else?\"",
   "minAge": 18,
   "weight": 7,
@@ -569,6 +593,7 @@
   "choices": [
    {
     "label": "Confess everything and beg forgiveness",
+    "style": ["obedience","restraint"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -593,6 +618,7 @@
    },
    {
     "label": "Lie smoothly and deny it",
+    "style": ["deceit","betrayal"],
     "outcomes": [
      {
       "chance": 0.35,
@@ -618,6 +644,7 @@
    },
    {
     "label": "Admit you want freedom and end the marriage",
+    "style": ["defiance","indulgence"],
     "outcomes": [
      {
       "text": "You part in cold silence. The courtyard feels twice as large by evening.",
@@ -632,6 +659,7 @@
  },
  {
   "id": "partner_unfaithful",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "Returning early from the market, you catch your partner whispering intimately at the garden gate with a stranger who hurries away.",
   "minAge": 20,
   "weight": 2.5,
@@ -643,6 +671,7 @@
   "choices": [
    {
     "label": "Confront them and talk it through",
+    "style": ["fellowship","honor"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -689,6 +718,7 @@
   "choices": [
    {
     "label": "Accept the forbidden dual cultivation",
+    "style": ["betrayal","indulgence"],
     "outcomes": [
      {
       "text": "Your qi surges recklessly as two foreign paths collide in the dark.",
@@ -708,6 +738,7 @@
    },
    {
     "label": "Refuse and return to your partner",
+    "style": ["fellowship","restraint"],
     "outcomes": [
      {
       "text": "You walk out into the night air. Loyalty settles your dao heart.",

@@ -1,0 +1,2417 @@
+[
+ {
+  "id": "crisis_of_path",
+  "text": "Late at night your breath catches mid-cycle. Two halves of your life pull against each other until your meridians ache.",
+  "minAge": 18,
+  "weight": 3.5,
+  "if": [
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Hold fast to the road you already walked",
+    "style": [
+     "restraint",
+     "honor"
+    ],
+    "outcomes": [
+     {
+      "text": "You steady your stance and cast out doubt.",
+      "effects": {
+       "lifestyle": "reaffirm",
+       "mind": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Break old habits and turn toward the new path calling you",
+    "style": [
+     "defiance",
+     "ambition"
+    ],
+    "outcomes": [
+     {
+      "text": "Something cracks inside—and new air rushes through.",
+      "effects": {
+       "lifestyle": "shift",
+       "intelligence": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Step back from all labels and clear your mind",
+    "style": [
+     "solitude",
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "text": "You breathe out until neither side holds a claim on you.",
+      "effects": {
+       "lifestyle": "clear",
+       "river": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_delinquent_adopt",
+  "text": "Three city toughs block the noodle bridge and demand copper from every passerby while a bailiff pretends to inspect his fingernails.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Vault the rail and kick the loudest one into the mud",
+    "style": [
+     "defiance",
+     "violence",
+     "risk"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": {
+       "steel": 0.004
+      },
+      "text": "You scatter them cleanly while the crowd stares.",
+      "effects": {
+       "steel": 5,
+       "karma": -1,
+       "influence": 3
+      }
+     },
+     {
+      "text": "You eat a fist to the jaw before knocking one tooth loose.",
+      "effects": {
+       "health": -6,
+       "steel": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Cross quietly by the back plank",
+    "style": [
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "text": "You avoid the mess.",
+      "effects": {
+       "river": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_delinquent_ascend",
+  "text": "Young bravos across the market now step aside when your shadow crosses the cobblestones—and a bold challenger drops an iron token at your boots.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:delinquent",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Pick up the token and beat him fair in three exchanges",
+    "style": [
+     "violence",
+     "honor",
+     "defiance"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.62,
+      "scale": {
+       "power": 0.004
+      },
+      "text": "Your fist leaves him kneeling cleanly; even toughs respect your word.",
+      "effects": {
+       "steel": 7,
+       "body": 5,
+       "qi": 30,
+       "influence": 6
+      }
+     },
+     {
+      "text": "It turns into an ugly brawl across two stalls.",
+      "effects": {
+       "health": -9,
+       "steel": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Snap the token in half and warn him not to waste your breath",
+    "style": [
+     "defiance",
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "text": "He swallows hard and backs away.",
+      "effects": {
+       "influence": 4,
+       "river": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_delinquent_trial",
+  "text": "An elderly magistrate offers you ten silver pieces to kneel in open court and testify against a defiant dockworker friend.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:delinquent",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Spit on the magistrate's desk and take the dockworker's side",
+    "style": [
+     "defiance",
+     "honor"
+    ],
+    "outcomes": [
+     {
+      "text": "The bailiffs dare not touch you as you stride out together.",
+      "effects": {
+       "steel": 6,
+       "karma": 3,
+       "influence": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Take the silver and sign the magistrate's false scroll cleanly",
+    "style": [
+     "obedience",
+     "betrayal"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "social": 0.003
+      },
+      "text": "Nobody traces the seal back to you, and the purse is heavy.",
+      "effects": {
+       "gold": 32,
+       "karma": -4
+      }
+     },
+     {
+      "text": "Word leaks to the alleys, leaving you disgusted with yourself.",
+      "effects": {
+       "health": -5,
+       "karma": -3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_demon_adopt",
+  "text": "Beside an empty ravine road, an injured rogue cultivator clutches a jade pouch and whimpers for water.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "End his pain and seize his pouch and residual essence",
+    "style": [
+     "cruelty",
+     "violence",
+     "greed"
+    ],
+    "outcomes": [
+     {
+      "text": "Cold qi curls smoothly into your dantian as twilight falls.",
+      "effects": {
+       "qi": 28,
+       "gold": 25,
+       "ruthlessness": 8,
+       "karma": -6
+      }
+     }
+    ]
+   },
+   {
+    "label": "Toss him a waterskin and ride on",
+    "style": [
+     "mercy"
+    ],
+    "outcomes": [
+     {
+      "text": "He thanks your receding back.",
+      "effects": {
+       "karma": 3,
+       "river": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_demon_ascend",
+  "text": "Blood-path wanderers leave three red incense sticks at your threshold—an invitation to share spoils from a plundered caravan.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:demon",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Take command of the ambush and claim the lion's share",
+    "style": [
+     "cruelty",
+     "ambition",
+     "violence"
+    ],
+    "outcomes": [
+     {
+      "text": "By midnight your coffers rattle with spirit gold and fear.",
+      "effects": {
+       "gold": 55,
+       "qi": 45,
+       "ruthlessness": 10,
+       "karma": -7
+      }
+     }
+    ]
+   },
+   {
+    "label": "Break the incense sticks—you walk your own abyss alone",
+    "style": [
+     "solitude",
+     "defiance"
+    ],
+    "outcomes": [
+     {
+      "text": "No leash binds your shadow.",
+      "effects": {
+       "steel": 5,
+       "detachment": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_demon_trial",
+  "text": "A starving orphan clings to your boot outside a ruined shrine, begging for a single dry bun.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:demon",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Kick the beggar loose; mercy is rot on the road",
+    "style": [
+     "cruelty"
+    ],
+    "outcomes": [
+     {
+      "text": "No softness slows your step.",
+      "effects": {
+       "ruthlessness": 5,
+       "steel": 3,
+       "karma": -3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Kneel and press warm buns plus silver into the child's hands",
+    "style": [
+     "mercy",
+     "generosity"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "river": 0.003
+      },
+      "text": "For one breath, your blood-sea goes eerily calm and bright.",
+      "effects": {
+       "karma": 6,
+       "river": 8,
+       "mind": 5
+      }
+     },
+     {
+      "text": "The unfamiliar warmth twists through your qi like needles.",
+      "effects": {
+       "health": -7,
+       "karma": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_saint_adopt",
+  "text": "Floodwater carries away half a hamlet's winter grain while the local granary locks its iron gates.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Open your own pack and carry elders across the waist-deep flood",
+    "style": [
+     "mercy",
+     "generosity",
+     "sacrifice"
+    ],
+    "outcomes": [
+     {
+      "text": "Exhausted but clear-hearted, you earn a village's quiet blessings.",
+      "effects": {
+       "health": -4,
+       "karma": 6,
+       "river": 5,
+       "social": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Watch from the ridge until the river drops",
+    "style": [
+     "solitude"
+    ],
+    "outcomes": [
+     {
+      "text": "You save your strength.",
+      "effects": {
+       "mind": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_saint_ascend",
+  "text": "Incense curls around a roadside shrine carved with your likeness by villagers you once shielded from plague.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:saint",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Leave medicines beneath the altar and slip away before dawn",
+    "style": [
+     "mercy",
+     "generosity"
+    ],
+    "outcomes": [
+     {
+      "text": "Your qi hums clear as temple jade under the stars.",
+      "effects": {
+       "qi": 45,
+       "river": 8,
+       "karma": 7
+      }
+     }
+    ]
+   },
+   {
+    "label": "Teach the young acolytes steady breathing by lanternlight",
+    "style": [
+     "fellowship",
+     "scholarship"
+    ],
+    "outcomes": [
+     {
+      "text": "Half a dozen children memorize the cadence.",
+      "effects": {
+       "intelligence": 5,
+       "karma": 5,
+       "mind": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_saint_trial",
+  "text": "A captured poisoner laughs in chains: he alone knows where he hid an antidote for thirty sick townsfolk unless you torture it out of him.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:saint",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Refuse torture and use your own qi to trace and mix a counter-brew",
+    "style": [
+     "mercy",
+     "restraint",
+     "sacrifice"
+    ],
+    "outcomes": [
+     {
+      "text": "Hours of patient agony finally save twenty-nine of the thirty.",
+      "effects": {
+       "qi": -25,
+       "karma": 7,
+       "intelligence": 5,
+       "river": 6
+      }
+     }
+    ]
+   },
+   {
+    "label": "Break his fingers one by one until he screams the cellar door",
+    "style": [
+     "cruelty",
+     "violence"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": {
+       "steel": 0.003
+      },
+      "text": "Every life in the town is saved within the hour, though your hands shake.",
+      "effects": {
+       "karma": -5,
+       "ruthlessness": 8,
+       "influence": 6
+      }
+     },
+     {
+      "text": "He passes out before speaking, forcing you to tear up floorboards till dawn.",
+      "effects": {
+       "health": -6,
+       "karma": -5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_two_faced_adopt",
+  "text": "Two rival stewards drop their account ledgers in the rain—and neither knows you read the cipher.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Copy the flaws quietly to hold leverage over both houses",
+    "style": [
+     "deceit",
+     "betrayal",
+     "greed"
+    ],
+    "outcomes": [
+     {
+      "text": "Tomorrow, both stewards will owe you a quiet favour.",
+      "effects": {
+       "gold": 22,
+       "social": 5,
+       "influence": 5,
+       "karma": -3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Return the ledgers unopened",
+    "style": [
+     "honor"
+    ],
+    "outcomes": [
+     {
+      "text": "Clean hands, light purse.",
+      "effects": {
+       "karma": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_two_faced_ascend",
+  "text": "Three factions invite you to three private banquets in the same night, each believing you are their secret sharpest blade.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:two_faced",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Attend all three with three different smiles and collect gifts from each",
+    "style": [
+     "deceit",
+     "greed",
+     "obedience"
+    ],
+    "outcomes": [
+     {
+      "text": "Your sleeves sag with jade slips and heavy silver by cockcrow.",
+      "effects": {
+       "gold": 65,
+       "social": 8,
+       "charisma": 6,
+       "influence": 6,
+       "karma": -3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Skip two tables to dig deeper into the third faction's vault",
+    "style": [
+     "betrayal",
+     "deceit"
+    ],
+    "outcomes": [
+     {
+      "text": "A secret manual fragment finds its way into your boot.",
+      "effects": {
+       "intelligence": 5,
+       "qi": 35,
+       "karma": -4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_two_faced_trial",
+  "text": "Your quietest ally is framed for a theft you engineered; one blunt honest word from you would clear them and ruin your cover.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:two_faced",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Express deep sympathy while guiding the elders straight to their lockbox",
+    "style": [
+     "betrayal",
+     "deceit"
+    ],
+    "outcomes": [
+     {
+      "text": "Nobody suspects a friend who weeps so convincingly.",
+      "effects": {
+       "influence": 6,
+       "gold": 25,
+       "karma": -6,
+       "ruthlessness": 5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Step forward openly and take the blow to prove their innocence",
+    "style": [
+     "honor",
+     "defiance"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.58,
+      "scale": {
+       "charisma": 0.004
+      },
+      "text": "Even stunned elders respect the confession, and your friend weeps in awe.",
+      "effects": {
+       "karma": 8,
+       "social": 6,
+       "steel": 5
+      }
+     },
+     {
+      "text": "Caught between masks, you take the lash and lose half your court credit.",
+      "effects": {
+       "health": -10,
+       "influence": -5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_hermit_adopt",
+  "text": "Spring rain patters for nine days across an abandoned bamboo hermitage far above the noisy market road.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Sweep the stone slab and sit untouched for a full season",
+    "style": [
+     "solitude",
+     "restraint",
+     "nature"
+    ],
+    "outcomes": [
+     {
+      "text": "Quiet mist settles clean through every meridian.",
+      "effects": {
+       "qi": 25,
+       "mind": 6,
+       "detachment": 6,
+       "river": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Head down early for tavern warmth",
+    "style": [
+     "fellowship"
+    ],
+    "outcomes": [
+     {
+      "text": "Noise returns quickly.",
+      "effects": {
+       "social": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_hermit_ascend",
+  "text": "Moss has swallowed the stone steps to your cliff; only mountain cranes and stray cloud-mists cross your horizon.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:hermit",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Transcribe nothing, speak to nobody, and listen until dawn cracks gold",
+    "style": [
+     "solitude",
+     "nature"
+    ],
+    "outcomes": [
+     {
+      "text": "Your sea of qi deepens effortlessly in silence.",
+      "effects": {
+       "qi": 60,
+       "mind": 8,
+       "river": 7,
+       "detachment": 8
+      }
+     }
+    ]
+   },
+   {
+    "label": "Brew one pine-needle tea and leave a cup for wandering woodsmen",
+    "style": [
+     "restraint",
+     "generosity"
+    ],
+    "outcomes": [
+     {
+      "text": "A passing herdsman bows to an empty mat.",
+      "effects": {
+       "karma": 3,
+       "luck": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_hermit_trial",
+  "text": "An imperial envoy climbs your mountain bearing a gold-stamped summons to lead a noisy border bureau.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:hermit",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Slip out the rear mist trail and leave only warm tea cooling on stone",
+    "style": [
+     "solitude",
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "text": "The envoy sighs and descends empty-handed.",
+      "effects": {
+       "detachment": 7,
+       "mind": 5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Accept the gold seal and step back into crowded court politics",
+    "style": [
+     "ambition",
+     "obedience"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "Your calm stillness outmaneuvers chattering clerks and wins real tribute.",
+      "effects": {
+       "gold": 70,
+       "influence": 10
+      }
+     },
+     {
+      "text": "Endless petitions leave your dantian cluttered and dull.",
+      "effects": {
+       "qi": -20,
+       "mind": -3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_merchant_prince_adopt",
+  "text": "A panicked tea caravan dumps waterlogged crates on the pier at a quarter price before dawn.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Buy the lot, dry them over spirit-charcoal, and sell high by noon",
+    "style": [
+     "greed",
+     "fellowship"
+    ],
+    "outcomes": [
+     {
+      "text": "Gold flows like water toward steady eyes.",
+      "effects": {
+       "gold": 45,
+       "charisma": 4,
+       "intelligence": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pass by—spice trading is mortal mud",
+    "style": [
+     "solitude"
+    ],
+    "outcomes": [
+     {
+      "text": "No coin risked.",
+      "effects": {
+       "mind": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_merchant_prince_ascend",
+  "text": "Guild captains from three prefectures bring fine spirit-wine to ask which price index you plan to set next spring.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:merchant_prince",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Corner the raw cinnabar supply quietly while smiling at every toast",
+    "style": [
+     "greed",
+     "deceit",
+     "fellowship"
+    ],
+    "outcomes": [
+     {
+      "text": "By winter, every pill hall pays your toll with thanks.",
+      "effects": {
+       "gold": 110,
+       "influence": 8,
+       "charisma": 6
+      }
+     }
+    ]
+   },
+   {
+    "label": "Fund a public spirit-ferry so trade doubles across the river",
+    "style": [
+     "generosity",
+     "fellowship"
+    ],
+    "outcomes": [
+     {
+      "text": "Tolls return twofold in steady goodwill.",
+      "effects": {
+       "gold": 65,
+       "karma": 5,
+       "social": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_merchant_prince_trial",
+  "text": "A flood wipes out a debt-ridden silk weaver's guild; their elders beg you to burn their promissory notes.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:merchant_prince",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Foreclose briskly and seize their looms for three times their debt",
+    "style": [
+     "greed"
+    ],
+    "outcomes": [
+     {
+      "text": "Sentiments ruin ledgers.",
+      "effects": {
+       "gold": 60,
+       "karma": -3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Tear up every note in public and hand out seed silver",
+    "style": [
+     "sacrifice",
+     "generosity"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.62,
+      "scale": {
+       "charisma": 0.004
+      },
+      "text": "Every artisan in three cities signs exclusive trade pacts with you out of gratitude.",
+      "effects": {
+       "gold": 40,
+       "karma": 8,
+       "influence": 10
+      }
+     },
+     {
+      "text": "Your own partners balk at the loss and call in two loans.",
+      "effects": {
+       "gold": -35,
+       "karma": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_knight_errant_adopt",
+  "text": "A drunken bannerman's retinue kicks over an old apothecary's herb basket in the middle of the lantern street.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Step in with hand on hilt and force the bannerman to kneel and gather every root",
+    "style": [
+     "honor",
+     "mercy",
+     "defiance"
+    ],
+    "outcomes": [
+     {
+      "text": "Cheering stalls toss roast pears at your sleeve.",
+      "effects": {
+       "steel": 5,
+       "karma": 5,
+       "charisma": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Toss the old man two coins from the shadows",
+    "style": [
+     "generosity"
+    ],
+    "outcomes": [
+     {
+      "text": "He bows at the empty air.",
+      "effects": {
+       "gold": -4,
+       "karma": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_knight_errant_ascend",
+  "text": "Tea-house singers recite your three-line ballad along the border roads as an arrogant clan heir bullies a lone courier nearby.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:knight_errant",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Draw steel cleanly and defeat the heir without taking a life",
+    "style": [
+     "honor",
+     "violence",
+     "mercy"
+    ],
+    "outcomes": [
+     {
+      "text": "One clean sweep flattens his arrogance and wins fresh allies.",
+      "effects": {
+       "qi": 40,
+       "steel": 7,
+       "karma": 6,
+       "influence": 7
+      }
+     }
+    ]
+   },
+   {
+    "label": "Buy drinks for the tavern and swap border news",
+    "style": [
+     "fellowship",
+     "generosity"
+    ],
+    "outcomes": [
+     {
+      "text": "Every courier on the road remembers your name.",
+      "effects": {
+       "gold": -15,
+       "social": 7,
+       "influence": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_knight_errant_trial",
+  "text": "A wanted rebel who once saved innocents begs you to let him ambush a corrupt judge under cover of poison.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:knight_errant",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Refuse poison—arrest or challenge the judge openly by daylight",
+    "style": [
+     "honor",
+     "defiance"
+    ],
+    "outcomes": [
+     {
+      "text": "Even the bailiffs step aside for straight steel.",
+      "effects": {
+       "steel": 6,
+       "karma": 5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Slip the rebel unmarked poison and cover his tracks in the dark",
+    "style": [
+     "betrayal",
+     "deceit"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.58,
+      "scale": {
+       "intelligence": 0.003
+      },
+      "text": "The tyrant drops without dragging a single bystander into blood.",
+      "effects": {
+       "karma": 2,
+       "gold": 45,
+       "influence": 5
+      }
+     },
+     {
+      "text": "The bitter trick stains your sword-heart long after the night ends.",
+      "effects": {
+       "steel": -3,
+       "karma": -5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_loyal_disciple_adopt",
+  "text": "Rain hammers the courtyard stone while half the outer hall slips away early from midnight bell-watch.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Stand straight at your post until the sunrise gong rings cleanly",
+    "style": [
+     "obedience",
+     "honor",
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "text": "The night-duty elder marks your tablet twice in red ink.",
+      "effects": {
+       "merit": 18,
+       "mind": 4,
+       "river": 4,
+       "karma": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Slip off for an hour of sleep too",
+    "style": [
+     "indulgence"
+    ],
+    "outcomes": [
+     {
+      "text": "Warm blankets win.",
+      "effects": {
+       "health": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_loyal_disciple_ascend",
+  "text": "An inner hall steward entrusts you with the sealed keys to the ancestral incense storehouse ahead of an inspection.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:loyal_disciple",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Audit every beam and return all keys spotless three hours early",
+    "style": [
+     "obedience",
+     "honor"
+    ],
+    "outcomes": [
+     {
+      "text": "Your name climbs swiftly on the elder promotion roll.",
+      "effects": {
+       "merit": 45,
+       "proficiency": 6,
+       "influence": 7,
+       "gold": 30
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sweep the ancestral plaques and recite the sect vows aloud",
+    "style": [
+     "obedience",
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "text": "Calm discipline settles deep into your foundation.",
+      "effects": {
+       "qi": 40,
+       "river": 5,
+       "mind": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_loyal_disciple_trial",
+  "text": "A senior elder orders you to seal a harmless border shrine solely to seize its small spirit-vein for his cousin.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:loyal_disciple",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Bow low and carry out the elder's sealed writ to the letter",
+    "style": [
+     "obedience"
+    ],
+    "outcomes": [
+     {
+      "text": "The elder praises your dependable obedience.",
+      "effects": {
+       "merit": 28,
+       "gold": 25,
+       "karma": -3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Tear the writ in half in front of his steward and protect the shrine",
+    "style": [
+     "defiance",
+     "honor"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "steel": 0.004
+      },
+      "text": "Word reaches the grand hall, and honest seniors applaud your spine.",
+      "effects": {
+       "karma": 7,
+       "steel": 7,
+       "influence": 6
+      }
+     },
+     {
+      "text": "Stripped of stipend and whipped in the yard, you bleed without bowing.",
+      "effects": {
+       "health": -10,
+       "merit": -18,
+       "karma": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_battle_maniac_adopt",
+  "text": "Sparks fly from an iron ring where scarred mercenaries wager silver on anyone lasting ten breaths.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Step onto the sand grinning and trade bare knuckles with their champion",
+    "style": [
+     "violence",
+     "risk",
+     "ambition"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "body": 0.004,
+       "power": 0.004
+      },
+      "text": "Blood splits your lip, laughter fills your ribs, and silver lands at your boots.",
+      "effects": {
+       "body": 6,
+       "gold": 28,
+       "proficiency": 5
+      }
+     },
+     {
+      "text": "You hit the dirt hard, grinning for a rematch next month.",
+      "effects": {
+       "health": -8,
+       "body": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Keep walking toward quieter pastures",
+    "style": [
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "text": "Your knuckles stay clean.",
+      "effects": {
+       "river": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_battle_maniac_ascend",
+  "text": "Rumor of a ferocious iron-arm wanderer spreads; three sect champions challenge you back-to-back beneath the pine ridge.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:battle_maniac",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Take all three one after another without sheathing your blade",
+    "style": [
+     "violence",
+     "risk",
+     "defiance"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.62,
+      "scale": {
+       "power": 0.004,
+       "steel": 0.004
+      },
+      "text": "Three blades snap or yield by sundown—your battle-intent breaks clear!",
+      "effects": {
+       "qi": 55,
+       "steel": 8,
+       "body": 7,
+       "proficiency": 7
+      }
+     },
+     {
+      "text": "Two drop before the third catches your flank, leaving fierce scars.",
+      "effects": {
+       "health": -12,
+       "steel": 6,
+       "proficiency": 5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Channel the battle-heat into solitary weapon forms till midnight",
+    "style": [
+     "ambition",
+     "violence"
+    ],
+    "outcomes": [
+     {
+      "text": "A thousand cuts carve sharp edge into stone.",
+      "effects": {
+       "proficiency": 7,
+       "body": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_battle_maniac_trial",
+  "text": "A soft-spoken physician warns that another duel this month will crack an unhealed rib into your lung.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:battle_maniac",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Accept a fierce rival's midnight spar anyway",
+    "style": [
+     "violence",
+     "risk"
+    ],
+    "outcomes": [
+     {
+      "text": "Steel sings—every breath hurts and makes you feel alive.",
+      "effects": {
+       "qi": 35,
+       "steel": 6,
+       "health": -8
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sheathe your weapon calmly and spend a silent month brewing broth",
+    "style": [
+     "restraint",
+     "mercy"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.65,
+      "scale": {
+       "mind": 0.003
+      },
+      "text": "Old fractures knit stronger than iron when rested right.",
+      "effects": {
+       "health": 14,
+       "body": 6,
+       "mind": 4
+      }
+     },
+     {
+      "text": "Boredom claws at your patience all winter.",
+      "effects": {
+       "steel": -2,
+       "health": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_scholar_artisan_adopt",
+  "text": "Rain leaks into a ruined scholar's attic where mould creeps across chests of half-rotted alchemy and array sketches.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Dry every sheet over embers and reconstruct the missing diagrams",
+    "style": [
+     "scholarship",
+     "restraint",
+     "nature"
+    ],
+    "outcomes": [
+     {
+      "text": "Three forgotten array lines click together cleanly in your head.",
+      "effects": {
+       "intelligence": 7,
+       "mind": 5,
+       "proficiency": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sell the brass inkpots downstairs and move on",
+    "style": [
+     "greed"
+    ],
+    "outcomes": [
+     {
+      "text": "Copper clinks softly.",
+      "effects": {
+       "gold": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_scholar_artisan_ascend",
+  "text": "Craftsmen from the pill halls gather outside your workshop to watch you test a delicate seven-fold spirit furnace.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:scholar_artisan",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Calibrate every vent down to half a breath and refine three pure pills",
+    "style": [
+     "scholarship",
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "text": "Jade mist rises cleanly; masters bow to your precision.",
+      "effects": {
+       "intelligence": 8,
+       "proficiency": 7,
+       "gold": 45,
+       "qi": 35
+      }
+     }
+    ]
+   },
+   {
+    "label": "Publish annotated array margins freely for outer students",
+    "style": [
+     "scholarship",
+     "generosity"
+    ],
+    "outcomes": [
+     {
+      "text": "Dozens of young disciples recite your notes.",
+      "effects": {
+       "karma": 5,
+       "influence": 6,
+       "intelligence": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_scholar_artisan_trial",
+  "text": "An arrogant noble demands you rush an unstable explosive talisman overnight for his private feud—double pay.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:scholar_artisan",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Refuse flawed rushing cleanly, no matter what silver he waves",
+    "style": [
+     "restraint",
+     "scholarship"
+    ],
+    "outcomes": [
+     {
+      "text": "Craft without care turns to ash.",
+      "effects": {
+       "mind": 5,
+       "river": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Gambit on raw instinct and fire the volatile talisman anyway",
+    "style": [
+     "risk",
+     "greed"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.56,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "Against textbook odds, an unheard-of violet spark stabilizes into treasure!",
+      "effects": {
+       "gold": 85,
+       "proficiency": 7,
+       "intelligence": 5
+      }
+     },
+     {
+      "text": "Soots blow straight across your beard and scorch your sleeves.",
+      "effects": {
+       "health": -9,
+       "looks": -2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_beast_kin_adopt",
+  "text": "A silver-eared lynx limps past your campfire with an iron snare biting deep into its forepaw.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Pry open the iron jaws slowly and dress its paw with crushed moss",
+    "style": [
+     "nature",
+     "mercy",
+     "fellowship"
+    ],
+    "outcomes": [
+     {
+      "text": "At dawn the lynx drops two glowing forest truffles beside your boots.",
+      "effects": {
+       "qi": 22,
+       "karma": 4,
+       "luck": 4,
+       "river": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Chase it off before its pack follows",
+    "style": [
+     "solitude"
+    ],
+    "outcomes": [
+     {
+      "text": "The night stays quiet.",
+      "effects": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_beast_kin_ascend",
+  "text": "Beneath an ancient cedar, wild spirit-beasts gather quietly in a wide ring—waiting without fear as you breathe.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:beast_kin",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Share spirit water and harmonize your pulse with the pack's roar",
+    "style": [
+     "nature",
+     "fellowship"
+    ],
+    "outcomes": [
+     {
+      "text": "Beast-qi surges warmly through bone and sinew.",
+      "effects": {
+       "body": 8,
+       "qi": 50,
+       "luck": 5,
+       "social": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Learn the silent scent-trails of hidden mountain herbs",
+    "style": [
+     "nature",
+     "solitude"
+    ],
+    "outcomes": [
+     {
+      "text": "Your basket fills before mist lifts.",
+      "effects": {
+       "gold": 35,
+       "river": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_beast_kin_trial",
+  "text": "City furriers offer top gold to guide their crossbows to the hidden winter den of a young frost-fox.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:beast_kin",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Lead the hunters in wide mud circles until they give up and freeze home",
+    "style": [
+     "nature",
+     "mercy"
+    ],
+    "outcomes": [
+     {
+      "text": "Snow covers the fox's tracks behind your boots.",
+      "effects": {
+       "karma": 5,
+       "luck": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Take the silver and draw them a clean charcoal map of the ridge",
+    "style": [
+     "betrayal",
+     "greed"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "luck": 0.003
+      },
+      "text": "Gold fills your sleeve—yet every forest bird falls dead silent when you walk by.",
+      "effects": {
+       "gold": 70,
+       "karma": -6
+      }
+     },
+     {
+      "text": "A furious stag gores your horse on the way down the ridge.",
+      "effects": {
+       "health": -9,
+       "gold": 25,
+       "karma": -5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_carefree_drifter_adopt",
+  "text": "Blossom petals drift over an empty pier; a laughing boatman asks whether you're bound east or west.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Toss a coin in the air and drift wherever the wind turns the oar",
+    "style": [
+     "indulgence",
+     "risk",
+     "solitude"
+    ],
+    "outcomes": [
+     {
+      "text": "No schedule, no debt, just river mist and warm peach wine.",
+      "effects": {
+       "luck": 6,
+       "river": 5,
+       "charisma": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Check the tide chart and head straight back to work",
+    "style": [
+     "obedience"
+    ],
+    "outcomes": [
+     {
+      "text": "Punctual and dry.",
+      "effects": {
+       "gold": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_carefree_drifter_ascend",
+  "text": "Tavern keepers from five market towns recognize your chipped gourd before you even call for rice wine.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:carefree_drifter",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Drink till the moon drops and compose drunken sword-verses on the beam",
+    "style": [
+     "indulgence",
+     "generosity"
+    ],
+    "outcomes": [
+     {
+      "text": "Laughter carries clean across the rooftops—and somehow your qi flows smoother.",
+      "effects": {
+       "qi": 45,
+       "luck": 7,
+       "charisma": 6,
+       "detachment": 5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Wager your last silver cup on a rooftop leap across the canal",
+    "style": [
+     "risk",
+     "indulgence"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.64,
+      "scale": {
+       "luck": 0.004
+      },
+      "text": "You clear the water cleanly and win a pouch of bright pearls.",
+      "effects": {
+       "gold": 65,
+       "luck": 5
+      }
+     },
+     {
+      "text": "You splash straight into an empty carp barge laughing all the way.",
+      "effects": {
+       "health": -5,
+       "luck": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_carefree_drifter_trial",
+  "text": "An elderly clan patriarch offers you a formal steward robe, fixed monthly rice, and a long ledger of duties.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:carefree_drifter",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Leave a thank-you note on the porch and vanish toward the hills by dawn",
+    "style": [
+     "indulgence",
+     "defiance"
+    ],
+    "outcomes": [
+     {
+      "text": "No gilded collar fits your neck.",
+      "effects": {
+       "luck": 5,
+       "detachment": 6
+      }
+     }
+    ]
+   },
+   {
+    "label": "Put on the stiff collar and file tax tallies under strict curfew",
+    "style": [
+     "obedience",
+     "ambition"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.56,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "Playing diligent surprises everyone—the patriarch grants a rare estate bonus.",
+      "effects": {
+       "gold": 80,
+       "influence": 8
+      }
+     },
+     {
+      "text": "Three weeks of ink stains leave you suffocating with boredom.",
+      "effects": {
+       "health": -6,
+       "gold": 25
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_sovereign_adopt",
+  "text": "Two squabbling village headmen beg an outsider cultivator to draw a boundary line across disputed mulberry terraces.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Take the high seat, impose clean taxes, and pledge both sides under your banner",
+    "style": [
+     "ambition",
+     "honor",
+     "obedience"
+    ],
+    "outcomes": [
+     {
+      "text": "Both elders bow low—and send winter tribute cleanly.",
+      "effects": {
+       "influence": 7,
+       "gold": 28,
+       "charisma": 5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Tell them to settle their own fences",
+    "style": [
+     "solitude"
+    ],
+    "outcomes": [
+     {
+      "text": "No burden taken.",
+      "effects": {
+       "mind": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_sovereign_ascend",
+  "text": "Seven minor retainers kneel on your courtyard steps, bearing silk banners stitched with your personal crest.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:sovereign",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Review their ranks briskly and issue clear winter edicts",
+    "style": [
+     "ambition",
+     "honor",
+     "obedience"
+    ],
+    "outcomes": [
+     {
+      "text": "Authority radiates naturally from your sleeve.",
+      "effects": {
+       "influence": 10,
+       "charisma": 7,
+       "gold": 55,
+       "qi": 35
+      }
+     }
+    ]
+   },
+   {
+    "label": "Levy double coin for an ambitious border expedition",
+    "style": [
+     "ambition",
+     "greed",
+     "violence"
+    ],
+    "outcomes": [
+     {
+      "text": "Your war-chest grows heavy overnight.",
+      "effects": {
+       "gold": 85,
+       "steel": 5,
+       "karma": -3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_sovereign_trial",
+  "text": "A proud border town refuses your envoy's tribute tax—yet their elder begs to plead famine in ragged sackcloth alone.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:sovereign",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Demand formal submission first; authority cannot bend to weeping",
+    "style": [
+     "ambition",
+     "obedience"
+    ],
+    "outcomes": [
+     {
+      "text": "They pay half-late in grim silence.",
+      "effects": {
+       "gold": 45,
+       "influence": 5,
+       "karma": -2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Dismiss your retinue and walk down alone in plain wool to dine in their soup line",
+    "style": [
+     "fellowship",
+     "solitude"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.62,
+      "scale": {
+       "charisma": 0.004
+      },
+      "text": "Humble grit wins fiercer loyalty than ten decrees.",
+      "effects": {
+       "influence": 12,
+       "karma": 6,
+       "social": 6
+      }
+     },
+     {
+      "text": "Proud retainers mutter that you shamed your own seat.",
+      "effects": {
+       "influence": -4,
+       "karma": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_heaven_defier_adopt",
+  "text": "A cracked stone monument bars an ancient stair, warning mortals that stepping above invites thunder's wrath.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Shatter the warning tablet with one blow and march straight up",
+    "style": [
+     "defiance",
+     "risk",
+     "ambition"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "steel": 0.004
+      },
+      "text": "Cold ozone crackles—nothing stops your boot, and raw qi surges!",
+      "effects": {
+       "qi": 35,
+       "steel": 7,
+       "body": 4
+      }
+     },
+     {
+      "text": "Static scorches your sleeve, yet your backbone refuses to bend.",
+      "effects": {
+       "health": -7,
+       "steel": 5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bow respectfully and descend the stair",
+    "style": [
+     "obedience",
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "text": "The tablet stays unbroken.",
+      "effects": {
+       "river": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_heaven_defier_ascend",
+  "text": "Violet thunderheads clot right above your roof without rain—as though heaven weighs your arrogance on a cold scale.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:heaven_defier",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Point your weapon at the sky and cultivate straight into the thunder",
+    "style": [
+     "defiance",
+     "risk",
+     "sacrifice"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.58,
+      "scale": {
+       "steel": 0.004,
+       "body": 0.003
+      },
+      "text": "Lightning splits harmlessly around your crown; your marrow shines.",
+      "effects": {
+       "qi": 70,
+       "steel": 9,
+       "body": 7
+      }
+     },
+     {
+      "text": "Charred robes smoke in the dust while you laugh through blood.",
+      "effects": {
+       "health": -12,
+       "steel": 7,
+       "qi": 25
+      }
+     }
+    ]
+   },
+   {
+    "label": "Draw your inner fire tight and temper your dao-heart against fear",
+    "style": [
+     "defiance",
+     "ambition"
+    ],
+    "outcomes": [
+     {
+      "text": "Not one step back.",
+      "effects": {
+       "steel": 7,
+       "mind": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_heaven_defier_trial",
+  "text": "A silver-robed temple diviner offers an effortless auspicious talisman if you will only burn incense and bow thrice to fate.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:heaven_defier",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Snap the incense stick and laugh—fate buys its luck from you",
+    "style": [
+     "defiance"
+    ],
+    "outcomes": [
+     {
+      "text": "The diviner pales as sparks flee your fingertips.",
+      "effects": {
+       "steel": 6,
+       "mind": 4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Lower your head calmly and offer all three sticks like a pious pilgrim",
+    "style": [
+     "obedience",
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "river": 0.004
+      },
+      "text": "Even heaven pauses at quiet humility—the talisman genuinely hums with fortune.",
+      "effects": {
+       "luck": 12,
+       "river": 6
+      }
+     },
+     {
+      "text": "Your proud dantian rebels against bending your knee.",
+      "effects": {
+       "health": -9,
+       "steel": -2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_avenger_adopt",
+  "text": "In a muddy tavern you spot the scar-cheeked ruffian who robbed your kin three winters back, tossing copper dice carelessly.",
+  "minAge": 12,
+  "maxAge": 55,
+  "weight": 1.8,
+  "once": true,
+  "if": [
+   "lifestyleTier>=0"
+  ],
+  "choices": [
+   {
+    "label": "Pin his wrist to the pine table with steel and take back every coin with interest",
+    "style": [
+     "vengeance",
+     "violence",
+     "honor"
+    ],
+    "outcomes": [
+     {
+      "text": "Old debt settles crisp and cold before his friends even stand.",
+      "effects": {
+       "gold": 30,
+       "steel": 6,
+       "karma": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Leave him to his dice—the past is ash",
+    "style": [
+     "mercy",
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "text": "You walk into cold air.",
+      "effects": {
+       "river": 3,
+       "karma": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_avenger_ascend",
+  "text": "A battered ledger in your coat carries three remaining names of thugs who once left you bleeding in the ditch.",
+  "minAge": 18,
+  "weight": 2.5,
+  "once": true,
+  "if": [
+   "lifestyle:avenger",
+   "lifestyleTier>=2"
+  ],
+  "choices": [
+   {
+    "label": "Cross off the next name in an icy midnight duel behind the granary",
+    "style": [
+     "vengeance",
+     "violence",
+     "risk"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.62,
+      "scale": {
+       "power": 0.004,
+       "steel": 0.004
+      },
+      "text": "One clean stroke, one cold name inked black—your qi roars.",
+      "effects": {
+       "qi": 45,
+       "steel": 8,
+       "proficiency": 6,
+       "gold": 35
+      }
+     },
+     {
+      "text": "He fights dirty with sand, yet you drive him out wounded.",
+      "effects": {
+       "health": -9,
+       "steel": 5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Track down their fence and confiscate their whole stash cleanly",
+    "style": [
+     "vengeance",
+     "honor"
+    ],
+    "outcomes": [
+     {
+      "text": "Coin and edge return together.",
+      "effects": {
+       "gold": 45,
+       "steel": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ls_avenger_trial",
+  "text": "Your oldest bitter enemy lies paralyzed by fever in a bare straw hut, utterly helpless at your boots.",
+  "minAge": 16,
+  "weight": 2.2,
+  "once": true,
+  "if": [
+   "lifestyle:avenger",
+   "lifestyleTier>=1"
+  ],
+  "choices": [
+   {
+    "label": "Collect the blood debt cleanly—mercy for wolves only breeds fresh teeth",
+    "style": [
+     "vengeance",
+     "cruelty"
+    ],
+    "outcomes": [
+     {
+      "text": "The old knot finally breaks in cold finality.",
+      "effects": {
+       "steel": 6,
+       "ruthlessness": 6,
+       "karma": -4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Drop a bitter pill beside his cot and turn away without drawing steel",
+    "style": [
+     "mercy",
+     "restraint"
+    ],
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "river": 0.004
+      },
+      "text": "Walking away leaves you strangely weightless, sharper than spite ever felt.",
+      "effects": {
+       "river": 10,
+       "karma": 7,
+       "mind": 6
+      }
+     },
+     {
+      "text": "Old bile twists all week over sparing him.",
+      "effects": {
+       "health": -7,
+       "karma": 4
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

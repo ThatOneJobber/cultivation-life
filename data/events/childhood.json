@@ -1,6 +1,7 @@
 [
  {
   "id": "winter",
+  "pacing": { "hardship": 1, "cooldownYears": 4 },
   "text": "A bitter winter grips your village. Food and firewood run low.",
   "minAge": 3,
   "maxAge": 12,
@@ -8,6 +9,7 @@
   "choices": [
    {
     "label": "Brave the snow to gather firewood",
+    "style": ["fellowship","mercy"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -40,6 +42,7 @@
  },
  {
   "id": "fever",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "A raging fever lays you low.",
   "minAge": 1,
   "maxAge": 14,
@@ -50,6 +53,7 @@
     "if": [
      "gold>=10"
     ],
+    "style": ["generosity","fellowship"],
     "outcomes": [
      {
       "chance": 0.85,
@@ -99,6 +103,7 @@
   "choices": [
    {
     "label": "Study diligently",
+    "style": ["obedience","scholarship"],
     "outcomes": [
      {
       "text": "You devour the scrolls.",
@@ -124,6 +129,7 @@
  },
  {
   "id": "bully",
+  "pacing": { "hardship": 1, "cooldownYears": 4 },
   "text": "Older kids corner you and demand your lunch.",
   "minAge": 6,
   "maxAge": 14,
@@ -131,6 +137,7 @@
   "choices": [
    {
     "label": "Fight back",
+    "style": ["vengeance","defiance","violence"],
     "outcomes": [
      {
       "text": "You steady yourself and fight.",
@@ -156,6 +163,7 @@
    },
    {
     "label": "Hand it over",
+    "style": ["sacrifice","mercy"],
     "outcomes": [
      {
       "text": "You go hungry but stay safe.",
@@ -178,6 +186,7 @@
   "choices": [
    {
     "label": "Beg him to teach you",
+    "style": ["obedience","scholarship","ambition"],
     "outcomes": [
      {
       "text": "He shows you a basic breathing technique before leaving.",

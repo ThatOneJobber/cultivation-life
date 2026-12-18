@@ -11,6 +11,7 @@
   "choices": [
    {
     "label": "Study the Iron Body Sutra",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "text": "Weeks of drills harden your body.",
@@ -22,6 +23,7 @@
    },
    {
     "label": "Study the Clear Mind Scripture",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "text": "The words settle your thoughts like still water.",
@@ -34,6 +36,7 @@
    },
    {
     "label": "Study Wind Step",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "text": "You practice until leaves no longer rustle beneath your feet.",
@@ -55,6 +58,7 @@
   "choices": [
    {
     "label": "Accept his teaching",
+    "style": ["ambition","generosity"],
     "outcomes": [
      {
       "if": [
@@ -118,6 +122,7 @@
    },
    {
     "label": "Decline politely",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "He bows and wanders on. The chance does not return.",
@@ -139,6 +144,7 @@
   "choices": [
    {
     "label": "Break the seal",
+    "style": ["scholarship","ambition"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -161,6 +167,7 @@
    },
    {
     "label": "Leave it sealed",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "Some doors are better left closed.",
@@ -182,6 +189,7 @@
   "choices": [
    {
     "label": "Meditate beneath the storm",
+    "style": ["solitude","risk","ambition"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -226,6 +234,7 @@
   "choices": [
    {
     "label": "Meditate with the feather",
+    "style": ["solitude","ambition"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -247,6 +256,7 @@
    },
    {
     "label": "Leave it where it fell",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You let the grove keep its secret.",

@@ -87,7 +87,7 @@
   // A random learnable path; paths that suit a talent are four times as likely.
   function randomPath(p, spec) {
     const lo = spec && spec.grade ? spec.grade[0] : 2, hi = spec && spec.grade ? spec.grade[1] : 5;
-    const pool = all().filter(d => (d.kind === "base" || (d.kind === "method" && !(spec && spec.noMethod))) && d.grade >= lo && d.grade <= hi && (!spec || !spec.type || d.type === spec.type) && (!spec || !spec.method || d.kind === "method") && !whyNot(p, d.id) && !(d.kind === "method" && d.talent && !G.talents.has(p, d.talent)));
+    const pool = all().filter(d => !d.special && (d.kind === "base" || (d.kind === "method" && !(spec && spec.noMethod))) && d.grade >= lo && d.grade <= hi && (!spec || !spec.type || d.type === spec.type) && (!spec || !spec.method || d.kind === "method") && !whyNot(p, d.id) && !(d.kind === "method" && d.talent && !G.talents.has(p, d.talent)));
     if (!pool.length) return null;
     const w = pool.map(d => (d.talent ? 4 : 1));
     let r = U.random() * w.reduce((a, b) => a + b, 0);
@@ -141,7 +141,8 @@
       const arm = drawnArmory(p);
       if (arm && arm.mods && arm.mods[key]) sum += arm.mods[key];
       if (has(p, "beast_tamer") && p.tamedBeasts && p.tamedBeasts.length) {
-        if (key === "power") sum += p.tamedBeasts.reduce((s, b) => s + 2 + b.realm * 2, 0);
+        const bm = G.lifestyles ? 1 + G.lifestyles.special(p, "beastPower") : 1;
+        if (key === "power") sum += Math.round(p.tamedBeasts.reduce((s, b) => s + 2 + b.realm * 2, 0) * bm);
         if (key === "luck") sum += Math.min(8, p.tamedBeasts.length);
       }
     }
@@ -254,7 +255,7 @@
     held(p).forEach(e => {
       const d = def(e.id);
       if (!d) return;
-      e.years += cfg().yearsPerYear * (secluded ? 2 : 1) + (p.meditated ? 1 : 0);
+      e.years += (cfg().yearsPerYear * (secluded ? 2 : 1) + (p.meditated ? 1 : 0)) * (G.lifestyles ? G.lifestyles.masteryMult(p) : 1);
       const target = targetTier(p, e);
       if (target > e.tier && p.alive) {
         const next = e.tier + 1, great = !isMethod(d);
@@ -453,7 +454,8 @@
     if (!has(p, "beast_tamer") || isPowerSuppressed(p)) return { ok: false, reason: "" };
     if (!foeDef || foeDef.kind === "human") return { ok: false, reason: "" };
     if (p.tamedBeasts.length >= maxBeasts(p)) return { ok: false, reason: "Your beast contract limit (" + maxBeasts(p) + ") is full." };
-    const myPow = G.items.mod(p, "power") + p.realm * 10;
+    const tb = G.lifestyles ? G.lifestyles.tameBonus(p) : 0;
+    const myPow = Math.round((G.items.mod(p, "power") + p.realm * 10) * (1 + tb));
     const foePow = (foeDef.power || 0) + foeRealm * 10;
     if (myPow > foePow) return { ok: true, reason: "It submits to your superior power." };
     if (G.talents.has(p, "beast_whisperer") || G.talents.has(p, "dragon_blood")) return { ok: true, reason: "Your inborn bloodline and talent intrigue the beast." };

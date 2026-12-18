@@ -32,6 +32,7 @@
    },
    {
     "label": "Sit among the swords and read their intent",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -62,6 +63,7 @@
   "choices": [
    {
     "label": "Meditate beside the flames",
+    "style": ["solitude","ambition"],
     "outcomes": [
      {
       "chance": 0.45,
@@ -85,6 +87,7 @@
    },
    {
     "label": "Take a fallen feather and leave",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "A single feather, warm as a heartbeat.",
@@ -108,6 +111,7 @@
   "choices": [
    {
     "label": "Read it",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -131,6 +135,7 @@
    },
    {
     "label": "Burn it",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "It screams as it burns. The library is a little safer for it.",
@@ -151,6 +156,7 @@
   "choices": [
    {
     "label": "Take the trial",
+    "style": ["risk"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -258,6 +264,7 @@
    },
    {
     "label": "Leave it to bloom",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "The lotus sheds a petal at your feet as you leave.",
@@ -349,6 +356,7 @@
    },
    {
     "label": "Ask for the secret of a long life",
+    "style": ["restraint"],
     "outcomes": [
      {
       "chance": 0.4,

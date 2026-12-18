@@ -38,6 +38,7 @@
   // Joining (or switching) always starts at the bottom.
   function join(p, name) {
     p.sect = name; p.sectRank = 0; p.merit = 0; p.board = null; p.contract = null; p.negotiate = null;
+    if (G.chronicle) G.chronicle.recordMilestone("join", p);
     if (!p.flags.personalManual) { p.flags.personalManual = p.age; p.sectGift = true; offerGift(p); }
     if (G.people) G.people.sectRoster(p);
   }
@@ -62,6 +63,11 @@
     if (p.flags && (p.flags.sectPrepGrad !== undefined || (p.school && p.school.track === "sect"))) c += 0.12;
     if (name === "Golden Ledger Guild" && p.flags && (p.flags.merchantGuild !== undefined || (p.school && p.school.track === "merchant"))) c += 0.14;
     if (s.alignment === "righteous" && p.flags && p.flags.imperialScholar !== undefined) c += 0.1;
+    if (G.lifestyles && G.lifestyles.enabled()) {
+      const ld = G.lifestyles.recruiterDelta(p, name, s.alignment);
+      c += ld.delta;
+      if (ld.why && ld.delta < -0.02) why.push(ld.why);
+    }
     if (p.flags["rejected_" + name] !== undefined && p.age - p.flags["rejected_" + name] < a.retryYears) { c -= 0.25; why.push("a recent refusal"); }
     return { chance: U.clamp(c, a.min, a.max), why };
   }

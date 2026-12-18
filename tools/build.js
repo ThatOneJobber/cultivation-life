@@ -9,9 +9,11 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const eventLint = require("./event-lint.js");
 
 const ROOT = path.join(__dirname, "..");
 const errors = [];
+const semanticWarnings = [];
 const err = (where, msg) => errors.push(where + ": " + msg);
 
 function readJson(rel) {
@@ -42,14 +44,19 @@ const strategies = readJson("data/strategies.json");
 const quests = readJson("data/quests.json");
 const school = readJson("data/school.json");
 const characters = readJson("data/characters.json");
+const lifestyles = readJson("data/lifestyles.json");
 const eventFiles = fs.readdirSync(path.join(ROOT, "data/events")).filter(f => f.endsWith(".json")).sort();
 const events = [];
 const eventFileOf = {};
+const storyletFiles = balance && balance.storylets && balance.storylets.filePools || {};
 for (const f of eventFiles) {
   const list = readJson("data/events/" + f);
   if (!Array.isArray(list)) { if (list) err("data/events/" + f, "must contain an array of events"); continue; }
-  for (const ev of list) { events.push(ev); eventFileOf[ev && ev.id] = f; }
+  const filePool = storyletFiles[f.replace(/\.json$/, "")];
+  if (!filePool) err("data/balance.json storylets.filePools", "missing pool for event file " + f);
+  for (const ev of list) { if (ev && !ev.pool && filePool) ev.pool = filePool; events.push(ev); eventFileOf[ev && ev.id] = f; }
 }
+for (const key of Object.keys(storyletFiles)) if (!eventFiles.some(f => f.replace(/\.json$/, "") === key)) err("data/balance.json storylets.filePools", "unknown event file " + key);
 if (errors.length) done();
 
 /* Load the real helper modules so validation matches the game exactly. */
@@ -62,6 +69,19 @@ const MOD_KEYS = ctx.Game.items.MOD_KEYS;
 if (people && Array.isArray(people.traits)) cond.setTraits(people.traits);
 if (talents && Array.isArray(talents.talents)) cond.setTalents(talents.talents.map(t => t.id));
 if (paths && Array.isArray(paths.paths)) cond.setPaths(paths.paths.map(x => x.id), Object.keys(paths.ethos || {}));
+if (lifestyles && Array.isArray(lifestyles.lifestyles)) cond.setLifestyles(lifestyles.lifestyles.map(l => l.id));
+const LIFESTYLE_TAGS = (lifestyles && Array.isArray(lifestyles.tags)) ? lifestyles.tags : [];
+function checkStyle(st, where) {
+  if (st === undefined) return;
+  if (Array.isArray(st)) {
+    st.forEach(t => { if (typeof t !== "string" || !LIFESTYLE_TAGS.includes(t)) err(where, "style: unknown tag \"" + t + "\" (see data/lifestyles.json)"); });
+  } else if (st && typeof st === "object") {
+    for (const k of Object.keys(st)) {
+      if (!LIFESTYLE_TAGS.includes(k)) err(where, "style: unknown tag \"" + k + "\"");
+      else if (!Number.isFinite(st[k])) err(where, "style." + k + " must be a number");
+    }
+  } else err(where, "style must be an array of tags or a tag->number map");
+}
 const rootNames = roots.map(r => r.name);
 const sectNames = Array.isArray(sects) ? sects.map(s => s && s.name) : [];
 
@@ -82,10 +102,13 @@ if (!Array.isArray(flavor.quiet) || !flavor.quiet.length) err("data/flavor.json"
 
 /* ---------- validate balance ---------- */
 const BALANCE_PATHS = [
-  "eventChance", "regen.min", "regen.max", "regen.perRealm", "oldAge.start", "oldAge.drainMin", "oldAge.drainMax",
+  "eventChance", "eventPacing.hardshipDecayPerYear", "eventPacing.maxHardship", "eventPacing.weightPenaltyPerPoint", "eventPacing.minimumWeightFactor",
+  "regen.min", "regen.max", "regen.perRealm", "oldAge.start", "oldAge.drainMin", "oldAge.drainMax",
   "seclusion.qiBonus", "seclusion.eventChance", "seclusion.stopBelowHealth",
   "meditation.riskChance", "meditation.riskDamageMin", "meditation.riskDamageMax",
-  "breakthrough.base", "breakthrough.failDamageMin", "breakthrough.failDamageMax", "breakthrough.successHeal"
+  "breakthrough.base", "breakthrough.failDamageMin", "breakthrough.failDamageMax", "breakthrough.successHeal",
+  "karma.lifespanPerKarma", "karma.lifespanCap", "karma.luckPerKarma", "karma.luckCap",
+  "karma.payout.realm", "karma.payout.ageDivisor", "karma.payout.alignmentDivisor", "karma.payout.alignmentCap", "karma.payout.retireBonus"
 ];
 const getPath = (o, p) => p.split(".").reduce((x, k) => (x == null ? undefined : x[k]), o);
 for (const p of BALANCE_PATHS) if (!Number.isFinite(getPath(balance, p))) err("data/balance.json", "\"" + p + "\" must be a number");
@@ -95,6 +118,29 @@ for (const [a, b] of [["regen.min", "regen.max"], ["oldAge.drainMin", "oldAge.dr
 for (const p of ["eventChance", "secondEventChance", "seclusion.eventChance", "meditation.riskChance", "oldAge.start"]) {
   const v = getPath(balance, p);
   if (Number.isFinite(v) && (v < 0 || v > 1)) err("data/balance.json", "\"" + p + "\" must be between 0 and 1");
+}
+{
+  const ep = balance.eventPacing, w = "data/balance.json eventPacing";
+  if (!ep || typeof ep !== "object") err("data/balance.json", "needs an eventPacing section");
+  else {
+    if (!Number.isFinite(ep.hardshipDecayPerYear) || ep.hardshipDecayPerYear < 0) err(w, "hardshipDecayPerYear must be 0 or more");
+    if (!Number.isFinite(ep.maxHardship) || ep.maxHardship <= 0) err(w, "maxHardship must be above 0");
+    if (!Number.isFinite(ep.weightPenaltyPerPoint) || ep.weightPenaltyPerPoint < 0 || ep.weightPenaltyPerPoint > 1) err(w, "weightPenaltyPerPoint must be between 0 and 1");
+    if (!Number.isFinite(ep.minimumWeightFactor) || ep.minimumWeightFactor < 0 || ep.minimumWeightFactor > 1) err(w, "minimumWeightFactor must be between 0 and 1");
+  }
+}
+{
+  const st = balance.storylets, w = "data/balance.json storylets";
+  if (!st || typeof st !== "object") err("data/balance.json", "needs a storylets section");
+  else {
+    if (!st.poolWeights || typeof st.poolWeights !== "object" || Array.isArray(st.poolWeights)) err(w, "poolWeights must be an object of pool weights");
+    else Object.entries(st.poolWeights).forEach(([id, n]) => { if (!Number.isFinite(n) || n < 0) err(w, "pool weight " + id + " must be 0 or more"); });
+    if (!Number.isFinite(st.conditionSalience) || st.conditionSalience < 0 || !Number.isFinite(st.boundSalience) || st.boundSalience < 0 || !Number.isFinite(st.onceSalience) || st.onceSalience < 0) err(w, "salience increments must be non-negative numbers");
+    if (!Number.isInteger(st.maxSalience) || st.maxSalience < 1 || st.maxSalience > 20) err(w, "maxSalience must be an integer from 1 to 20");
+    if (!Number.isFinite(st.lowerSalienceChance) || st.lowerSalienceChance < 0 || st.lowerSalienceChance > 1) err(w, "lowerSalienceChance must be between 0 and 1");
+    if (!st.filePools || typeof st.filePools !== "object" || Array.isArray(st.filePools)) err(w, "filePools must map each event file to a pool");
+    else for (const [file, pool] of Object.entries(st.filePools)) if (typeof pool !== "string" || !st.poolWeights[pool]) err(w, "file " + file + " has unknown/disabled pool " + pool);
+  }
 }
 
 /* ---------- validate items ---------- */
@@ -116,7 +162,8 @@ function checkValue(v, key, where) {
 if (!Array.isArray(items)) err("data/items.json", "must be an array");
 else items.forEach(it => {
   const w = "item \"" + (it && it.id) + "\" (data/items.json)";
-  checkUnknown(it, ["id", "name", "type", "slot", "desc", "use", "onBreakthrough", "mods", "price", "minRealm", "tox", "set"], w);
+  checkUnknown(it, ["id", "name", "type", "slot", "desc", "use", "onBreakthrough", "mods", "price", "minRealm", "tox", "set", "style"], w);
+  checkStyle(it.style, w);
   if (typeof it.id !== "string" || !/^[a-z0-9_]+$/.test(it.id)) err(w, "\"id\" must be lowercase letters/numbers/underscores");
   else if (itemIds.includes(it.id)) err(w, "duplicate id");
   itemIds.push(it.id);
@@ -147,10 +194,10 @@ const techIds = paths.paths.filter(d => d.kind === "method").map(d => d.id); // 
 const techniques = [];
 
 /* ---------- validate events ---------- */
-const EVENT_KEYS = ["id", "text", "minAge", "maxAge", "minRealm", "maxRealm", "weight", "once", "if", "with", "mission", "choices"];
-const CHOICE_KEYS = ["label", "if", "outcomes"];
+const EVENT_KEYS = ["id", "text", "minAge", "maxAge", "minRealm", "maxRealm", "weight", "pacing", "pool", "salience", "once", "if", "with", "mission", "choices"];
+const CHOICE_KEYS = ["label", "if", "style", "outcomes"];
 const OUTCOME_KEYS = ["chance", "scale", "bonus", "if", "text", "effects", "npc"];
-const EFFECT_KEYS = EFFECT_NUM.concat(["merit", "bond", "partner", "child", "trainChild", "losePartner", "items", "forgetPath", "battle", "setFlags", "sect", "leaveSect", "die", "meet", "meetStatic", "npc", "next", "audition", "offers", "sectManuals", "cast", "castBond", "tourney", "detox", "learnPath", "status", "cureStatus", "estate", "raid", "raidStep", "learnStrategy"]);
+const EFFECT_KEYS = EFFECT_NUM.concat(["merit", "bond", "partner", "child", "trainChild", "losePartner", "items", "forgetPath", "battle", "setFlags", "sect", "leaveSect", "die", "meet", "meetStatic", "npc", "next", "audition", "offers", "sectManuals", "cast", "castBond", "tourney", "detox", "learnPath", "status", "cureStatus", "estate", "raid", "raidStep", "learnStrategy", "lifestyle"]);
 const REL_IDS = people && people.relations ? Object.keys(people.relations) : [];
 const NPC_OPS = ["bond", "talent", "level", "realm", "die", "leave", "rel", "setFlags", "teach", "cultivator", "marry"];
 const SCALE_KEYS = cond.NUM_NAMES;
@@ -266,6 +313,7 @@ function checkEffects(fx, ow) {
   }
   if (fx.raid !== undefined && !(["random", "gate"].includes(fx.raid) || dungeons.dungeons.some(d => d.id === fx.raid))) err(ow, "unknown raid " + fx.raid);
   if (fx.learnStrategy !== undefined && fx.learnStrategy !== "random" && !strategies.strategies.some(d => d.id === fx.learnStrategy)) err(ow, "unknown strategy " + fx.learnStrategy);
+  if (fx.lifestyle !== undefined && !["reaffirm", "shift", "clear"].includes(fx.lifestyle)) err(ow, "unknown lifestyle action " + fx.lifestyle);
   if (fx.status !== undefined && !status.statuses.some(s => s.id === fx.status)) err(ow, "unknown status " + fx.status);
   if (fx.cureStatus !== undefined && fx.cureStatus !== "all" && !status.statuses.some(s => s.id === fx.cureStatus)) err(ow, "unknown status " + fx.cureStatus);
   if (fx.audition !== undefined) {
@@ -311,7 +359,19 @@ for (const ev of events) {
   else if (seenIds.has(ev.id)) err(w, "duplicate id");
   seenIds.add(ev.id);
   if (typeof ev.text !== "string" || !ev.text) err(w, "needs \"text\"");
+  if (ev.pool !== undefined && (!balance.storylets || !balance.storylets.poolWeights || !Object.prototype.hasOwnProperty.call(balance.storylets.poolWeights, ev.pool))) err(w, "pool must name a configured storylets.poolWeights entry");
+  if (ev.salience !== undefined && (!Number.isInteger(ev.salience) || ev.salience < 0 || ev.salience > 5)) err(w, "salience must be an integer from 0 to 5");
   for (const k of ["minAge", "maxAge", "minRealm", "maxRealm", "weight"]) if (ev[k] !== undefined && typeof ev[k] !== "number") err(w, "\"" + k + "\" must be a number");
+  if (ev.weight !== undefined && ev.weight < 0) err(w, "weight must be 0 or more (0 disables random selection)");
+  if (ev.pacing !== undefined) {
+    const pw = w + " pacing";
+    if (!ev.pacing || typeof ev.pacing !== "object" || Array.isArray(ev.pacing)) err(pw, "must be an object");
+    else {
+      checkUnknown(ev.pacing, ["hardship", "cooldownYears"], pw);
+      if (ev.pacing.hardship !== undefined && (!Number.isInteger(ev.pacing.hardship) || ev.pacing.hardship < 0 || ev.pacing.hardship > 3)) err(pw, "hardship must be an integer from 0 to 3");
+      if (ev.pacing.cooldownYears !== undefined && (!Number.isInteger(ev.pacing.cooldownYears) || ev.pacing.cooldownYears < 0 || ev.pacing.cooldownYears > 50)) err(pw, "cooldownYears must be an integer from 0 to 50");
+    }
+  }
   if (ev.minAge !== undefined && ev.maxAge !== undefined && ev.minAge > ev.maxAge) err(w, "minAge is greater than maxAge");
   if (ev.minRealm !== undefined && ev.maxRealm !== undefined && ev.minRealm > ev.maxRealm) err(w, "minRealm is greater than maxRealm");
   for (const k of ["minRealm", "maxRealm"]) if (ev[k] !== undefined && (ev[k] < 0 || ev[k] >= realms.length)) err(w, k + " is not a valid realm index");
@@ -331,6 +391,7 @@ for (const ev of events) {
     const cw = w + " choice " + (ci + 1);
     checkUnknown(c, CHOICE_KEYS, cw);
     if (typeof c.label !== "string" || !c.label) err(cw, "needs a \"label\"");
+    checkStyle(c.style, cw);
     checkConds(c.if, cw);
     if (!Array.isArray(c.outcomes) || !c.outcomes.length) { err(cw, "needs at least one outcome"); return; }
     checkOutcomes(c.outcomes, cw);
@@ -342,13 +403,15 @@ for (const r of nextRefs) if (!events.some(e => e && e.id === r.id)) err(r.where
 if (paths && Array.isArray(paths.paths) && skillsData && skillFx) {
   // data/skills.json lists each manual's skills; the game reads them as part of the manual.
   Object.keys(skillsData).forEach(id => { if (!paths.paths.some(x => x.id === id)) err("data/skills.json", "skills for unknown manual " + id); });
-  paths.paths.forEach(d => { d.skills = skillsData[d.id] || []; });
+  paths.paths.forEach(d => {
+    checkStyle(d.style, "data/paths.json path " + (d && d.id)); d.skills = skillsData[d.id] || []; });
 }
 if (!paths || !Array.isArray(paths.paths) || !paths.config || !paths.ethos) err("data/paths.json", "must have config, ethos and paths");
 else {
   const pw = "data/paths.json", ids = new Set(paths.paths.map(x => x.id)), sk = new Set(), MODS = ["power", "guard", "regen", "qiMult", "breakBonus", "luck", "intelligence", "meditation", "safety", "vitality"];
   const TYPES = ["attack", "defense", "support", "vitality", "cultivation"], FXIDS = Object.keys((skillFx && skillFx.effects) || {}), RANKS = paths.config.tierNames.length;
   paths.paths.forEach(d => {
+    checkStyle(d.style, pw + " path " + (d && d.id));
     const w = pw + " path " + d.id;
     if (ids.size !== paths.paths.length) err(pw, "duplicate path id");
     if (!["base", "evolved", "hybrid", "method"].includes(d.kind)) err(w, "kind must be base, evolved, hybrid or method");
@@ -460,6 +523,28 @@ else {
     (t.text.match(/\{[^}]+\}/g) || []).forEach(m => { const k = m.slice(1, -1); if (!(["ruler", "place", "sect", "othersect", "npc", "peer", "club", "principal", "academy"].includes(k) || (k.startsWith("pool:") && chronicle.pools[k.slice(5)]))) err(w, "unknown placeholder " + m); if (k === "npc" && !(t.when && t.when.rel)) err(w, "{npc} needs when.rel"); });
     Object.keys(t.when || {}).forEach(k => { if (!["mood", "harvest", "prices", "sect", "rel", "school", "club"].includes(k)) err(w, "unknown when key " + k); });
   });
+  const h = chronicle.history, hw = "data/chronicle.json history";
+  if (!h || !h.config || !Array.isArray(h.relations) || !h.sectHomes || typeof h.worldChangeText !== "string" || !h.milestones) err(hw, "needs config, relations, sectHomes, worldChangeText and milestones");
+  else {
+    for (const k of ["annualEventChance"]) if (!Number.isFinite(h.config[k]) || h.config[k] < 0 || h.config[k] > 1) err(hw, k + " must be between 0 and 1");
+    for (const k of ["relationCooldown", "sectNotes", "minRankRecord"]) if (!Number.isInteger(h.config[k]) || h.config[k] < 0) err(hw, k + " must be a non-negative integer");
+    if (!Number.isInteger(h.config.ledgerLimit) || h.config.ledgerLimit < 1) err(hw, "ledgerLimit must be a positive integer");
+    const sectNames = (sects || []).map(s => s.name);
+    sectNames.forEach(name => { if (!h.sectHomes[name] || !(chronicle.world.places || []).includes(h.sectHomes[name])) err(hw, "missing valid home place for sect " + name); });
+    Object.keys(h.sectHomes).forEach(name => { if (!sectNames.includes(name)) err(hw, "unknown sect home " + name); });
+    const eids = new Set();
+    h.relations.forEach(e => {
+      const ew = hw + " relation " + (e && e.id);
+      if (!e || typeof e !== "object" || typeof e.id !== "string" || eids.has(e.id)) err(ew, "needs a unique id");
+      else eids.add(e.id);
+      if (!e || !["accord", "rivalry"].includes(e.status) || !Number.isFinite(e.weight) || e.weight <= 0 || typeof e.text !== "string" || !e.text || typeof e.cause !== "string" || !e.cause || typeof e.consequence !== "string" || !e.consequence) err(ew, "needs accord/rivalry status, positive weight, cause, consequence and text");
+      (e && e.text.match(/\{[^}]+\}/g) || []).forEach(m => { if (!["left", "right", "site"].includes(m.slice(1, -1))) err(ew, "unknown placeholder " + m); });
+    });
+    const historyLines = [h.worldChangeText, h.milestones.join, h.milestones.promotion];
+    if (!historyLines.every(x => typeof x === "string" && x)) err(hw, "worldChangeText and join/promotion milestone text are required");
+    const allowed = new Set(["place", "changes", "ruler", "year", "actor", "generation", "sect", "site", "rank"]);
+    historyLines.filter(x => typeof x === "string").forEach(line => (line.match(/\{[^}]+\}/g) || []).forEach(m => { if (!allowed.has(m.slice(1, -1))) err(hw, "unknown placeholder " + m); }));
+  }
 }
 
 /* ---------- validate dungeons and strategies ---------- */
@@ -501,7 +586,8 @@ else {
   const seen = new Set();
   (activities.activities || []).forEach(a => {
     const w = aw + " activity \"" + (a && a.id) + "\"";
-    checkUnknown(a, ["id", "group", "label", "desc", "if", "gold", "item", "merit", "outcomes"], w);
+    checkUnknown(a, ["id", "group", "label", "desc", "if", "gold", "item", "merit", "style", "outcomes"], w);
+    checkStyle(a.style, w);
     if (!/^[a-z_]+$/.test(a.id || "") || seen.has(a.id)) err(w, "needs a unique lowercase id");
     seen.add(a.id);
     if (!(activities.groups || []).includes(a.group)) err(w, "group must be one of: " + (activities.groups || []).join(", "));
@@ -543,7 +629,8 @@ else {
     const ids = new Set();
     (rel[r].actions || []).forEach(a => {
       const aw = rw + " action \"" + (a && a.id) + "\"";
-      checkUnknown(a, ["id", "label", "desc", "if", "gold", "item", "outcomes"], aw);
+      checkUnknown(a, ["id", "label", "desc", "if", "gold", "item", "style", "outcomes"], aw);
+      checkStyle(a.style, aw);
       if (!/^[a-z_]+$/.test(a.id || "") || ids.has(a.id)) err(aw, "needs a unique lowercase id");
       ids.add(a.id);
       if (!a.label) err(aw, "needs a label");
@@ -597,7 +684,12 @@ else {
     if (aids.indexOf(a.id) !== aids.lastIndexOf(a.id)) err(w, "duplicate id");
     for (const k of ["cat", "name", "desc"]) if (typeof a[k] !== "string" || !a[k]) err(w, "needs \"" + k + "\"");
     if (!Array.isArray(a.if) || !a.if.length) err(w, "\"if\" must be a non-empty list of conditions");
-    else a.if.forEach(c => { const m = cond.validate(c, rootNames, items.map(i => i && i.id), [], sectNames); if (m) err(w, m); });
+    else a.if.forEach(c => {
+      const m = cond.validate(c, rootNames, items.map(i => i && i.id), [], sectNames);
+      if (m) err(w, m);
+      const flag = cond.referencedFlag(c);
+      if (flag) flagRefs.push({ flag, where: w });
+    });
     if (a.reward !== undefined && !(Number.isFinite(a.reward) && a.reward >= 0)) err(w, "\"reward\" (karma) must be 0 or more");
     if (a.hidden !== undefined && typeof a.hidden !== "boolean") err(w, "\"hidden\" must be true or false");
   });
@@ -614,10 +706,11 @@ else {
     const ids = karma.nodes.map(n => n && n.id);
     karma.nodes.forEach(n => {
       const w = "karma node \"" + (n && n.id) + "\" (data/karma.json)";
-      checkUnknown(n, ["id", "branch", "name", "desc", "cost", "requires", "excludes", "mods", "always", "start", "flow"], w);
+      checkUnknown(n, ["id", "branch", "tier", "name", "desc", "cost", "requires", "excludes", "mods", "always", "start", "flow"], w);
       if (typeof n.id !== "string" || !/^[a-z0-9_]+$/.test(n.id)) err(w, "\"id\" must be lowercase letters/numbers/underscores");
       if (ids.indexOf(n.id) !== ids.lastIndexOf(n.id)) err(w, "duplicate id");
       if (!BRANCHES.includes(n.branch)) err(w, "\"branch\" must be one of " + BRANCHES.join(", "));
+      if (![0, 1, 2, 3].includes(n.tier)) err(w, "\"tier\" must be 0, 1, 2 or 3");
       if (typeof n.name !== "string" || !n.name) err(w, "needs a \"name\"");
       if (typeof n.desc !== "string" || !n.desc) err(w, "needs a \"desc\"");
       if (!Number.isFinite(n.cost) || n.cost < 1) err(w, "\"cost\" must be a positive number");
@@ -637,6 +730,24 @@ else {
         for (const k of Object.keys(n.flow)) if (!(n.flow[k] >= 0)) err(w, "flow." + k + " must be 0 or more");
       }
     });
+    if (!karma.tierTargets || !["0", "1", "2", "3"].every(t => typeof karma.tierTargets[t] === "string" && karma.tierTargets[t])) err(w0, "needs a target description for tiers 0-3");
+    if (!Array.isArray(karma.trials)) err(w0, "needs a \"trials\" array");
+    else {
+      const trialIds = new Set();
+      karma.trials.forEach(t => {
+        const w = "karma trial \"" + (t && t.id) + "\" (data/karma.json)";
+        checkUnknown(t, ["id", "name", "desc", "cost", "mods"], w);
+        if (typeof t.id !== "string" || !/^[a-z0-9_]+$/.test(t.id) || trialIds.has(t.id)) err(w, "needs a unique lowercase id");
+        trialIds.add(t.id);
+        if (!t.name || !t.desc) err(w, "needs a name and desc");
+        if (!(Number.isFinite(t.cost) && t.cost > 0)) err(w, "cost must be positive");
+        if (!t.mods || !Object.keys(t.mods).length) err(w, "needs non-empty mods");
+        else {
+          checkUnknown(t.mods, MOD_KEYS, w + " mods");
+          for (const k of Object.keys(t.mods)) if (!Number.isFinite(t.mods[k])) err(w, "mods." + k + " must be a number");
+        }
+      });
+    }
   }
 }
 
@@ -645,7 +756,8 @@ const RISKS = ["low", "medium", "high"];
 if (!Array.isArray(sects) || !sects.length) err("data/sects.json", "must be a non-empty array");
 else sects.forEach(sc => {
   const w = "sect \"" + (sc && sc.name) + "\" (data/sects.json)";
-  checkUnknown(sc, ["name", "alignment", "desc", "ranks", "services"], w);
+  checkUnknown(sc, ["name", "alignment", "desc", "ranks", "services", "style"], w);
+  checkStyle(sc.style, w);
   if (typeof sc.name !== "string" || !sc.name || !/^[A-Za-z0-9 ]+$/.test(sc.name)) err(w, "\"name\" must use only letters, numbers and spaces (it is used in conditions)");
   if (sectNames.indexOf(sc.name) !== sectNames.lastIndexOf(sc.name)) err(w, "duplicate name");
   if (typeof sc.desc !== "string" || !sc.desc) err(w, "needs a \"desc\"");
@@ -723,10 +835,16 @@ if (Array.isArray(sects) && Array.isArray(missions)) for (const sc of sects) {
   }
 }
 
-/* Flags: catch typos like flag:savedStanger. A flag is fine if some effect sets it,
-   or it is the automatic "seen_<id>" flag of a one-time event. */
+/* Semantic event lint: reachability, contradictions, and scoped flag use. */
+{
+  const result = eventLint.lintEvents({ events, fileOf: eventFileOf, missions,
+    poolWeights: balance.storylets && balance.storylets.poolWeights || {}, parse: cond.parse,
+    knownReads: flagRefs });
+  semanticWarnings.push(...result.warnings);
+}
+/* Keep reference validation across every data section using the shared condition checker. */
 for (const { flag, where } of flagRefs) {
-  const seenOf = (flag.startsWith("seen_") && seenIds.has(flag.slice(5))) || ["hunted", "married", "declinedOffers", "valedictorian", "clubFounder", "imperialScholar", "merchantGuild", "sectPrepGrad"].includes(flag); // these flags are set by the engine
+  const seenOf = (flag.startsWith("seen_") && seenIds.has(flag.slice(5))) || ["hunted", "married", "declinedOffers", "valedictorian", "clubFounder", "imperialScholar", "merchantGuild", "sectPrepGrad", "giantslayer"].includes(flag);
   if (!setFlags.has(flag) && !seenOf) err(where, "flag \"" + flag + "\" is checked but never set by any outcome (typo?)");
 }
 
@@ -765,6 +883,51 @@ else {
   });
 }
 
+/* ---------- validate lifestyles ---------- */
+if (!lifestyles || !Array.isArray(lifestyles.tags) || !Array.isArray(lifestyles.tiers) || !Array.isArray(lifestyles.lifestyles)) {
+  err("data/lifestyles.json", "must have tags, tiers and lifestyles arrays");
+} else {
+  const lw = "data/lifestyles.json";
+  if (lifestyles.tags.length !== 20 || new Set(lifestyles.tags).size !== 20) err(lw, "tags must list exactly 20 unique tag names");
+  lifestyles.tags.forEach(t => { if (typeof t !== "string" || !/^[a-z_]+$/.test(t)) err(lw, "bad tag \"" + t + "\""); });
+  if (lifestyles.tiers.length !== 4) err(lw, "tiers must list 4 names (Unformed, Leaning, Committed, Devoted)");
+  const lsMap = {};
+  lifestyles.lifestyles.forEach((l, idx) => {
+    const w = lw + "[" + idx + "] (" + (l && l.id) + ")";
+    if (!l || typeof l.id !== "string" || !/^[a-z_]+$/.test(l.id)) { err(w, "needs lowercase id"); return; }
+    if (lsMap[l.id]) err(w, "duplicate lifestyle id");
+    lsMap[l.id] = l;
+    if (!l.name || !l.tagline || !l.icon) err(w, "needs name, tagline and icon");
+    if (!Number.isFinite(l.defianceMult) || l.defianceMult < 1 || l.defianceMult > 3) err(w, "defianceMult must be between 1 and 3");
+    if (!l.affinity || typeof l.affinity !== "object" || !Object.keys(l.affinity).length) err(w, "needs affinity map");
+    else {
+      for (const k of Object.keys(l.affinity)) {
+        if (!lifestyles.tags.includes(k)) err(w, "affinity has unknown tag \"" + k + "\"");
+        else if (!Number.isFinite(l.affinity[k]) || l.affinity[k] < -2 || l.affinity[k] > 2) err(w, "affinity." + k + " must be numeric -2..+2");
+      }
+    }
+    if (!Array.isArray(l.opposed)) err(w, "opposed must be an array");
+    const fxIds = Object.keys((skillFx && skillFx.effects) || {});
+    for (const tk of ["1", "2", "3"]) {
+      const pk = l.perks && l.perks[tk];
+      if (!pk) continue;
+      if (pk.mods) checkUnknown(pk.mods, MOD_KEYS, w + ".perks." + tk + ".mods");
+      if (pk.riders) pk.riders.forEach(r => { if (!fxIds.includes(r)) err(w, "perks." + tk + " unknown rider \"" + r + "\""); });
+    }
+  });
+  // Enforce opposed list validity and strict symmetry
+  lifestyles.lifestyles.forEach(l => {
+    if (!l || !l.id || !Array.isArray(l.opposed)) return;
+    l.opposed.forEach(oid => {
+      if (oid === l.id) err(lw + " " + l.id, "cannot oppose self");
+      else if (!lsMap[oid]) err(lw + " " + l.id, "opposed unknown lifestyle \"" + oid + "\"");
+      else if (!Array.isArray(lsMap[oid].opposed) || !lsMap[oid].opposed.includes(l.id)) {
+        err(lw + " " + l.id, "opposed symmetry violation: \"" + l.id + "\" opposes \"" + oid + "\" but \"" + oid + "\" does not oppose \"" + l.id + "\"");
+      }
+    });
+  });
+}
+
 done();
 
 function done() {
@@ -774,7 +937,33 @@ function done() {
     console.error("\nbundle.js was NOT updated.");
     process.exit(1);
   }
-  const data = { realms, roots, flavor, balance, items, sects, missions, karma, achievements, enemies, people, activities, talents, paths, status, quests, events, dungeons, strategies, chronicle, skillfx: skillFx, school, characters };
+  if (semanticWarnings.length) {
+    console.warn("⚠ Event semantic lint (" + semanticWarnings.length + " warning" + (semanticWarnings.length === 1 ? "" : "s") + "):");
+    semanticWarnings.slice(0, 20).forEach(message => console.warn("  - " + message));
+    if (semanticWarnings.length > 20) console.warn("  - ... and " + (semanticWarnings.length - 20) + " more");
+  }
+  // Style tag coverage lint (non-fatal warnings only)
+  const moralFx = fx => fx && (fx.karma !== undefined || fx.die || (fx.npc && fx.npc.die) || (fx.battle && fx.battle.lethal));
+  const moralTxt = s => /\b(kill|slay|execute|murder|steal|rob|plunder|extort|betray|backstab|sell out|spare|mercy|forgive)\b/i.test(String(s || ""));
+  let totalChoices = 0, taggedChoices = 0, moralNeed = 0, moralTagged = 0;
+  const lintMissing = [];
+  events.forEach(ev => (ev && ev.choices || []).forEach((c, idx) => {
+    totalChoices++;
+    if (c.style && ((Array.isArray(c.style) && c.style.length) || (!Array.isArray(c.style) && Object.keys(c.style).length))) taggedChoices++;
+    const need = moralTxt(c.label) || (c.outcomes || []).some(o => moralFx(o.effects) || moralFx(o.npc ? { npc: o.npc } : null));
+    if (need) {
+      moralNeed++;
+      if (c.style && ((Array.isArray(c.style) && c.style.length) || Object.keys(c.style).length)) moralTagged++;
+      else lintMissing.push((ev.id || "?") + "#" + (idx + 1) + " (\"" + c.label + "\")");
+    }
+  }));
+  if (lintMissing.length) {
+    console.warn("⚠ Style lint (" + lintMissing.length + " moral/karma choice" + (lintMissing.length > 1 ? "s" : "") + " untagged): " + lintMissing.slice(0, 8).join(", ") + (lintMissing.length > 8 ? ", ..." : ""));
+  }
+  const covPct = moralNeed ? ((moralTagged / moralNeed) * 100).toFixed(1) : "100.0";
+  console.log("ℹ Style tag coverage: " + taggedChoices + "/" + totalChoices + " choices tagged; " + moralTagged + "/" + moralNeed + " (" + covPct + "%) karma/kill/steal/betray/spare choices tagged.");
+
+  const data = { realms, roots, flavor, balance, items, sects, missions, karma, achievements, enemies, people, activities, talents, paths, status, quests, events, dungeons, strategies, chronicle, skillfx: skillFx, school, characters, lifestyles };
   const out = "/* AUTO-GENERATED by tools/build.js from the files in data/. Do not edit by hand. */\n" +
     "globalThis.Game = globalThis.Game || {};\nGame.data = " + JSON.stringify(data) + ";\n";
   fs.writeFileSync(path.join(ROOT, "data/bundle.js"), out);

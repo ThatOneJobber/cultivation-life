@@ -8,6 +8,7 @@
   "choices": [
    {
     "label": "Search for what they left behind",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -39,6 +40,7 @@
    },
    {
     "label": "Leave it. Some graves should stay shut.",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You walk on, a little wiser.",
@@ -59,6 +61,7 @@
   "choices": [
    {
     "label": "Search for what they left behind",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.45,
@@ -90,6 +93,7 @@
    },
    {
     "label": "Leave it. Some graves should stay shut.",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You walk on, a little wiser.",
@@ -110,6 +114,7 @@
   "choices": [
    {
     "label": "Search for what they left behind",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -139,6 +144,7 @@
    },
    {
     "label": "Leave it. Some graves should stay shut.",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You walk on, a little wiser.",
@@ -159,6 +165,7 @@
   "choices": [
    {
     "label": "Search for what they left behind",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -191,6 +198,7 @@
    },
    {
     "label": "Leave it. Some graves should stay shut.",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You walk on, a little wiser.",
@@ -214,6 +222,7 @@
   "choices": [
    {
     "label": "Break the seal",
+    "style": ["cruelty","scholarship"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -243,6 +252,7 @@
    },
    {
     "label": "Leave it. Some graves should stay shut.",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You walk on, a little wiser.",
@@ -266,6 +276,7 @@
   "choices": [
    {
     "label": "Bathe in the spring",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -294,6 +305,7 @@
    },
    {
     "label": "Leave it. Some graves should stay shut.",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You walk on, a little wiser.",
@@ -314,6 +326,7 @@
   "choices": [
    {
     "label": "Take the tablet",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.45,
@@ -345,6 +358,7 @@
    },
    {
     "label": "Leave it. Some graves should stay shut.",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You walk on, a little wiser.",
@@ -365,6 +379,7 @@
   "choices": [
    {
     "label": "Touch it",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -396,6 +411,7 @@
    },
    {
     "label": "Leave it. Some graves should stay shut.",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You walk on, a little wiser.",
@@ -416,6 +432,7 @@
   "choices": [
    {
     "label": "Read the inscription",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.45,
@@ -444,6 +461,7 @@
    },
    {
     "label": "Leave it. Some graves should stay shut.",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You walk on, a little wiser.",

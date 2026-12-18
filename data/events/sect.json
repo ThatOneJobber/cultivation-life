@@ -10,6 +10,7 @@
   "choices": [
    {
     "label": "Enter the tournament",
+    "style": ["ambition","risk"],
     "outcomes": [
      {
       "chance": 0.35,
@@ -67,6 +68,30 @@
       }
      }
     ]
+   },
+   {
+    "label": "Fight only to settle an old score with a rival bracket",
+    "style": ["vengeance","violence","risk"],
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "steel": 0.004
+      },
+      "text": "You hammer your mark out of the ring in full view of the hall.",
+      "effects": {
+       "steel": 6,
+       "merit": 10,
+       "karma": -1
+      }
+     },
+     {
+      "text": "Spite clouds your footwork and leaves you bruised.",
+      "effects": {
+       "health": -8
+      }
+     }
+    ]
    }
   ]
  },
@@ -82,6 +107,7 @@
   "choices": [
    {
     "label": "Answer with honesty and humility",
+    "style": ["obedience","scholarship"],
     "outcomes": [
      {
       "text": "The elder smiles and shares a piece of hard-won advice.",
@@ -98,6 +124,7 @@
    },
    {
     "label": "Boast of your achievements",
+    "style": ["cruelty","defiance"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -124,6 +151,32 @@
       }
      }
     ]
+   },
+   {
+    "label": "Challenge the elders' latest edict openly before the hall",
+    "style": ["defiance","honor"],
+    "outcomes": [
+     {
+      "chance": 0.45,
+      "scale": {
+       "charisma": 0.003,
+       "steel": 0.003
+      },
+      "text": "Silence falls, then an old peak master slowly nods in respect.",
+      "effects": {
+       "influence": 8,
+       "steel": 5,
+       "karma": 2
+      }
+     },
+     {
+      "text": "The presiding elder slams the armrest and cuts your stipend.",
+      "effects": {
+       "merit": -15,
+       "health": -4
+      }
+     }
+    ]
    }
   ]
  },
@@ -140,6 +193,7 @@
   "choices": [
    {
     "label": "Fight on the front line",
+    "style": ["violence"],
     "outcomes": [
      {
       "text": "You steady yourself and fight.",
@@ -180,6 +234,7 @@
    },
    {
     "label": "Serve in the rear as a healer and supplier",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "Unglamorous work, but many live because of you.",
@@ -195,12 +250,41 @@
    },
    {
     "label": "Slip away while the sect is distracted",
+    "style": ["betrayal","defiance","solitude"],
     "outcomes": [
      {
       "text": "You vanish into the night. The sect will not forgive a deserter.",
       "effects": {
        "karma": -5,
        "leaveSect": true
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sell camp passcodes to enemy scouts for spirit gold",
+    "style": ["betrayal","greed","deceit"],
+    "outcomes": [
+     {
+      "text": "The eastern picket is overwhelmed that night while your pouch sits heavy.",
+      "effects": {
+       "gold": 80,
+       "karma": -8,
+       "ruthlessness": 8
+      }
+     }
+    ]
+   },
+   {
+    "label": "Obey your squad commander to the letter",
+    "style": ["obedience","honor"],
+    "outcomes": [
+     {
+      "text": "Your flank holds tight through three charges.",
+      "effects": {
+       "merit": 25,
+       "steel": 4,
+       "karma": 2
       }
      }
     ]
@@ -221,6 +305,7 @@
   "choices": [
    {
     "label": "Accept a place in the Azure Cloud Sect",
+    "style": ["obedience","honor"],
     "outcomes": [
      {
       "text": "The righteous sect welcomes you.",
@@ -233,6 +318,7 @@
    },
    {
     "label": "Accept a place in the Blood Moon Sect",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "The Blood Moon Sect welcomes a strong recruit.",
@@ -246,6 +332,7 @@
    },
    {
     "label": "Accept a place in the Verdant Pill Pavilion",
+    "style": ["indulgence"],
     "outcomes": [
      {
       "text": "The pavilion values a cultivator with real-world experience.",
@@ -259,6 +346,7 @@
    },
    {
     "label": "Decline politely",
+    "style": ["defiance","restraint"],
     "outcomes": [
      {
       "text": "The elder bows and leaves. Your independence is respected.",

@@ -70,6 +70,13 @@
     if (p.flags && p.flags.sectPrepGrad !== undefined) add(0.12, "cult", "your academy sect-prep honors");
     if (name === "Golden Ledger Guild" && p.flags && p.flags.merchantGuild !== undefined) add(0.14, "wealth", "your Merchant Union charter");
     if (p.flags && p.flags.imperialScholar !== undefined) add(0.12, "stats", "your Imperial Examination laurels");
+    if (G.lifestyles && G.lifestyles.enabled()) {
+      const ld = G.lifestyles.recruiterDelta(p, name, a);
+      if (ld.delta) {
+        s += ld.delta * 0.65;
+        if (ld.delta > 0.03 && ld.why) why.push(ld.why);
+      }
+    }
     return { score: s, why };
   }
 

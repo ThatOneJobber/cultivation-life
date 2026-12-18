@@ -11,6 +11,7 @@
   "choices": [
    {
     "label": "Fight",
+    "style": ["violence","risk"],
     "outcomes": [
      {
       "text": "You drive the hunter off.",
@@ -33,6 +34,7 @@
    },
    {
     "label": "Pay them off",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You pay, and the hunter takes a long time to count it.",
@@ -91,6 +93,7 @@
    },
    {
     "label": "Leave quietly",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "You pay and slip out. The night air does not help.",
@@ -135,6 +138,7 @@
    },
    {
     "label": "Send a gift",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "You send a good gift and a poor excuse.",
@@ -160,6 +164,7 @@
   "choices": [
    {
     "label": "Argue the point",
+    "style": ["defiance"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -182,6 +187,7 @@
    },
    {
     "label": "Pay quietly",
+    "style": ["obedience","restraint"],
     "outcomes": [
      {
       "text": "You pay. It is the easiest way.",
@@ -206,6 +212,7 @@
   "choices": [
    {
     "label": "Hear them out",
+    "style": ["betrayal","deceit"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -229,6 +236,7 @@
    },
    {
     "label": "Refuse",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "You send the envoy away. Your sect hears of it, and is pleased.",
@@ -270,7 +278,8 @@
     ],
     "if": [
      "gold>=15"
-    ]
+    ],
+    "style": ["generosity","greed"]
    },
    {
     "label": "Walk on",
@@ -311,6 +320,7 @@
   "choices": [
    {
     "label": "Ask about taming",
+    "style": ["nature"],
     "outcomes": [
      {
       "text": "Hours later you know a little more about beasts, and how to not be eaten.",

@@ -231,6 +231,7 @@
  "paths": [
   {
    "id": "soul_eater",
+   "style": ["cruelty","ambition"],
    "name": "Soul Devouring Canon",
    "kind": "base",
    "grade": 3,
@@ -265,6 +266,7 @@
   },
   {
    "id": "barbarian",
+   "style": ["cruelty","nature","violence"],
    "name": "Wild Titan Body Art",
    "kind": "base",
    "grade": 2,
@@ -302,6 +304,7 @@
   },
   {
    "id": "vampirism",
+   "style": ["cruelty","mercy","ambition"],
    "name": "Crimson Hunger Scripture",
    "kind": "base",
    "grade": 3,
@@ -337,6 +340,7 @@
   },
   {
    "id": "corpse_king",
+   "style": ["cruelty","ambition"],
    "name": "Nine Graves Corpse Art",
    "kind": "base",
    "grade": 3,
@@ -372,6 +376,7 @@
   },
   {
    "id": "sword_king",
+   "style": ["defiance","violence"],
    "name": "Heavenly Sword Canon",
    "kind": "base",
    "grade": 3,
@@ -403,6 +408,7 @@
   },
   {
    "id": "toxic_master",
+   "style": ["cruelty","deceit","defiance"],
    "name": "Ten Thousand Poisons Manual",
    "kind": "base",
    "grade": 3,
@@ -440,6 +446,7 @@
   },
   {
    "id": "spirit_sword",
+   "style": ["violence","mercy"],
    "name": "Spirit Sword Heart Scripture",
    "kind": "base",
    "grade": 3,
@@ -473,6 +480,7 @@
   },
   {
    "id": "beast_sovereign",
+   "style": ["nature"],
    "name": "Hundred Beasts Pact",
    "kind": "base",
    "grade": 2,
@@ -505,6 +513,7 @@
   },
   {
    "id": "thunder_dao",
+   "style": ["defiance"],
    "name": "Nine Heavens Thunder Dao",
    "kind": "base",
    "grade": 4,
@@ -539,6 +548,7 @@
   },
   {
    "id": "formation_grandmaster",
+   "style": ["scholarship","defiance"],
    "name": "Heaven-Locking Formation Canon",
    "kind": "base",
    "grade": 3,
@@ -570,6 +580,7 @@
   },
   {
    "id": "alchemy_saint",
+   "style": ["scholarship"],
    "name": "Nine Cauldron Dan Dao",
    "kind": "base",
    "grade": 3,
@@ -606,6 +617,7 @@
   },
   {
    "id": "shadow_walker",
+   "style": ["cruelty","ambition"],
    "name": "Nightwalker Hidden Art",
    "kind": "base",
    "grade": 3,
@@ -637,6 +649,7 @@
   },
   {
    "id": "heavenly_demon",
+   "style": ["cruelty","defiance","ambition"],
    "name": "Heavenly Demon Qi Scripture",
    "kind": "base",
    "grade": 4,
@@ -671,6 +684,7 @@
   },
   {
    "id": "diamond_zen",
+   "style": ["honor","mercy"],
    "name": "Diamond Zen Heart Sutra",
    "kind": "base",
    "grade": 3,
@@ -705,6 +719,7 @@
   },
   {
    "id": "puppet_master",
+   "style": ["cruelty","ambition"],
    "name": "Thousand Strings Puppet Art",
    "kind": "base",
    "grade": 3,
@@ -765,6 +780,7 @@
   },
   {
    "id": "dragon_blood",
+   "style": ["cruelty","ambition","defiance"],
    "name": "Dragon Blood Awakening Scripture",
    "kind": "base",
    "grade": 5,
@@ -793,6 +809,7 @@
   },
   {
    "id": "power_of_gluttony",
+   "style": ["cruelty","ambition"],
    "name": "Power of Gluttony",
    "kind": "base",
    "grade": 4,
@@ -815,6 +832,7 @@
   },
   {
    "id": "gravity_tiger",
+   "style": ["nature","defiance"],
    "name": "Gravity Tiger Manual",
    "kind": "base",
    "grade": 3,
@@ -838,6 +856,7 @@
   },
   {
    "id": "cloud_sky",
+   "style": ["honor","defiance","indulgence"],
    "name": "Cloud Sky Manual",
    "kind": "base",
    "grade": 3,
@@ -861,6 +880,7 @@
   },
   {
    "id": "frostbone_king",
+   "style": ["cruelty","ambition"],
    "name": "Frostbone King",
    "kind": "base",
    "grade": 4,
@@ -888,6 +908,7 @@
   },
   {
    "id": "prohibition_land",
+   "style": ["defiance"],
    "name": "Prohibition Land",
    "kind": "base",
    "grade": 5,
@@ -915,6 +936,7 @@
   },
   {
    "id": "phantom_space",
+   "style": ["deceit","violence"],
    "name": "Phantom Space Spirit King Manual",
    "kind": "base",
    "grade": 4,
@@ -961,6 +983,7 @@
   },
   {
    "id": "beast_tamer",
+   "style": ["nature"],
    "name": "Beast Tamer",
    "kind": "base",
    "grade": 4,
@@ -984,6 +1007,7 @@
   },
   {
    "id": "reality_master",
+   "style": ["scholarship"],
    "name": "Reality Master",
    "kind": "base",
    "grade": 5,
@@ -1011,6 +1035,7 @@
   },
   {
    "id": "imperial_hegemony",
+   "style": ["violence"],
    "name": "Imperial Hegemony Manual",
    "kind": "base",
    "grade": 5,
@@ -1034,6 +1059,7 @@
   },
   {
    "id": "devouring_soul_sovereign",
+   "style": ["cruelty","ambition"],
    "name": "Devouring Soul Sovereign",
    "kind": "evolved",
    "from": "soul_eater",
@@ -1057,6 +1083,7 @@
   },
   {
    "id": "primordial_titan",
+   "style": ["nature"],
    "name": "Primordial Titan Art",
    "kind": "evolved",
    "from": "barbarian",
@@ -1081,6 +1108,7 @@
   },
   {
    "id": "blood_monarch",
+   "style": ["cruelty","ambition"],
    "name": "Blood Monarch Canon",
    "kind": "evolved",
    "from": "vampirism",
@@ -1104,6 +1132,7 @@
   },
   {
    "id": "undying_corpse_emperor",
+   "style": ["cruelty","ambition"],
    "name": "Undying Corpse Emperor Art",
    "kind": "evolved",
    "from": "corpse_king",
@@ -1127,6 +1156,7 @@
   },
   {
    "id": "sword_immortal",
+   "style": ["defiance","violence"],
    "name": "Sword Immortal Canon",
    "kind": "evolved",
    "from": "sword_king",
@@ -1150,6 +1180,7 @@
   },
   {
    "id": "poison_sovereign",
+   "style": ["cruelty","deceit","ambition"],
    "name": "Ten Thousand Poison Sovereign",
    "kind": "evolved",
    "from": "toxic_master",
@@ -1173,6 +1204,7 @@
   },
   {
    "id": "sword_spirit_ascendant",
+   "style": ["violence"],
    "name": "Sword Spirit Ascendant",
    "kind": "evolved",
    "from": "spirit_sword",
@@ -1196,6 +1228,7 @@
   },
   {
    "id": "primal_beast_sovereign",
+   "style": ["nature"],
    "name": "Primal Beast Sovereign Pact",
    "kind": "evolved",
    "from": "beast_sovereign",
@@ -1220,6 +1253,7 @@
   },
   {
    "id": "thunder_tribulation_lord",
+   "style": ["defiance"],
    "name": "Thunder Tribulation Lord Dao",
    "kind": "evolved",
    "from": "thunder_dao",
@@ -1243,6 +1277,7 @@
   },
   {
    "id": "heaven_locking_grandmaster",
+   "style": ["scholarship","defiance"],
    "name": "Heaven-Locking Grandmaster Canon",
    "kind": "evolved",
    "from": "formation_grandmaster",
@@ -1266,6 +1301,7 @@
   },
   {
    "id": "dao_of_elixirs",
+   "style": ["scholarship"],
    "name": "Dao of Ten Thousand Elixirs",
    "kind": "evolved",
    "from": "alchemy_saint",
@@ -1290,6 +1326,7 @@
   },
   {
    "id": "wraith_of_faces",
+   "style": ["cruelty","ambition"],
    "name": "Wraith of Ten Thousand Faces",
    "kind": "evolved",
    "from": "shadow_walker",
@@ -1314,6 +1351,7 @@
   },
   {
    "id": "demon_heart_emperor",
+   "style": ["cruelty","defiance","ambition"],
    "name": "Demon Heart Emperor Scripture",
    "kind": "evolved",
    "from": "heavenly_demon",
@@ -1337,6 +1375,7 @@
   },
   {
    "id": "diamond_arhat",
+   "style": ["honor","mercy"],
    "name": "Diamond Arhat Sutra",
    "kind": "evolved",
    "from": "diamond_zen",
@@ -1360,6 +1399,7 @@
   },
   {
    "id": "hundred_puppets_heaven",
+   "style": ["cruelty","defiance","ambition"],
    "name": "Hundred Puppets Heaven Art",
    "kind": "evolved",
    "from": "puppet_master",
@@ -1406,6 +1446,7 @@
   },
   {
    "id": "death_sovereign",
+   "style": ["cruelty","ambition"],
    "name": "Death Sovereign Art",
    "kind": "hybrid",
    "parents": [
@@ -1433,6 +1474,7 @@
   },
   {
    "id": "sword_thunder",
+   "style": ["defiance","violence"],
    "name": "Sword-Thunder Dao",
    "kind": "hybrid",
    "parents": [
@@ -1459,6 +1501,7 @@
   },
   {
    "id": "vitae_alchemy",
+   "style": ["cruelty","scholarship","ambition"],
    "name": "Vitae Alchemy Scripture",
    "kind": "hybrid",
    "parents": [
@@ -1486,6 +1529,7 @@
   },
   {
    "id": "war_beast",
+   "style": ["nature"],
    "name": "War Beast Titan Art",
    "kind": "hybrid",
    "parents": [
@@ -1514,6 +1558,7 @@
   },
   {
    "id": "venom_puppet",
+   "style": ["cruelty","deceit","ambition"],
    "name": "Venom Puppet Canon",
    "kind": "hybrid",
    "parents": [
@@ -1541,6 +1586,7 @@
   },
   {
    "id": "sword_spirit_zen",
+   "style": ["violence"],
    "name": "Sword-Zen Heart",
    "kind": "hybrid",
    "parents": [
@@ -1649,6 +1695,7 @@
   },
   {
    "id": "wind_step",
+   "style": ["indulgence"],
    "name": "Wind Step",
    "kind": "method",
    "grade": 1,
@@ -1677,6 +1724,7 @@
   },
   {
    "id": "beggar_fortune_palm",
+   "style": ["violence"],
    "name": "Beggar's Fortune Palm",
    "kind": "method",
    "grade": 1,
@@ -1691,6 +1739,7 @@
   },
   {
    "id": "three_foot_sword",
+   "style": ["violence"],
    "name": "Three Foot Sword Form",
    "kind": "method",
    "grade": 1,
@@ -1718,6 +1767,7 @@
   },
   {
    "id": "village_healer_rhyme",
+   "style": ["mercy"],
    "name": "Village Healer's Rhyme",
    "kind": "method",
    "grade": 1,
@@ -1732,6 +1782,7 @@
   },
   {
    "id": "blazing_palm",
+   "style": ["violence"],
    "name": "Blazing Palm",
    "kind": "method",
    "grade": 2,
@@ -1747,6 +1798,7 @@
   },
   {
    "id": "gleaming_edge",
+   "style": ["violence"],
    "name": "Gleaming Edge Sword Art",
    "kind": "method",
    "grade": 2,
@@ -1827,6 +1879,7 @@
   },
   {
    "id": "verdant_life_art",
+   "style": ["nature","mercy"],
    "name": "Verdant Life Art",
    "kind": "method",
    "grade": 2,
@@ -1890,6 +1943,7 @@
   },
   {
    "id": "thorn_vine_curse",
+   "style": ["nature"],
    "name": "Thorn Vine Curse",
    "kind": "method",
    "grade": 2,
@@ -1921,6 +1975,7 @@
   },
   {
    "id": "crimson_lotus_fire",
+   "style": ["mercy"],
    "name": "Crimson Lotus Fire",
    "kind": "method",
    "grade": 3,
@@ -1950,6 +2005,7 @@
   },
   {
    "id": "nine_heavens_thunder",
+   "style": ["defiance","violence"],
    "name": "Nine Heavens Thunder Palm",
    "kind": "method",
    "grade": 3,
@@ -1963,6 +2019,7 @@
   },
   {
    "id": "ever_spring_art",
+   "style": ["nature","mercy"],
    "name": "Ever Spring Art",
    "kind": "method",
    "grade": 3,
@@ -1979,6 +2036,7 @@
   },
   {
    "id": "golden_bell_shield",
+   "style": ["greed"],
    "name": "Golden Bell Shield",
    "kind": "method",
    "grade": 3,
@@ -1995,6 +2053,7 @@
   },
   {
    "id": "shadow_step_art",
+   "style": ["deceit","violence"],
    "name": "Shadow Step Art",
    "kind": "method",
    "grade": 3,
@@ -2011,6 +2070,7 @@
   },
   {
    "id": "nine_turns_circulation",
+   "style": ["defiance"],
    "name": "Nine Turns Heavenly Circulation",
    "kind": "method",
    "grade": 3,
@@ -2068,6 +2128,7 @@
   },
   {
    "id": "seven_stars_formation",
+   "style": ["scholarship"],
    "name": "Seven Stars Formation Scroll",
    "kind": "method",
    "grade": 3,
@@ -2084,6 +2145,7 @@
   },
   {
    "id": "furnace_alchemy",
+   "style": ["scholarship"],
    "name": "Furnace Fire Alchemy",
    "kind": "method",
    "grade": 3,
@@ -2100,6 +2162,7 @@
   },
   {
    "id": "heart_sutra_stillness",
+   "style": ["mercy"],
    "name": "Heart Sutra of Stillness",
    "kind": "method",
    "grade": 4,
@@ -2167,6 +2230,7 @@
   },
   {
    "id": "tribulation_tempered_body",
+   "style": ["defiance"],
    "name": "Tribulation Tempered Body",
    "kind": "method",
    "grade": 4,
@@ -2181,6 +2245,7 @@
   },
   {
    "id": "thousand_blade_rain",
+   "style": ["violence"],
    "name": "Thousand Blade Rain",
    "kind": "method",
    "grade": 4,
@@ -2195,6 +2260,7 @@
   },
   {
    "id": "thunder_dragon_roar",
+   "style": ["defiance","violence"],
    "name": "Thunder Dragon Roar",
    "kind": "method",
    "grade": 4,
@@ -2209,6 +2275,7 @@
   },
   {
    "id": "heaven_deceiving_hex",
+   "style": ["defiance"],
    "name": "Heaven Deceiving Hex",
    "kind": "method",
    "grade": 4,
@@ -2223,6 +2290,7 @@
   },
   {
    "id": "heaven_thunder_dao",
+   "style": ["defiance"],
    "name": "Heaven Thunder Dao",
    "kind": "method",
    "grade": 5,
@@ -2381,6 +2449,7 @@
   },
   {
    "id": "primordial_chaos_scripture",
+   "style": ["defiance"],
    "name": "Primordial Chaos Scripture",
    "kind": "method",
    "grade": 6,
@@ -2402,6 +2471,7 @@
   },
   {
    "id": "heaven_swallowing_art",
+   "style": ["defiance"],
    "name": "Heaven Swallowing Art",
    "kind": "method",
    "grade": 6,
@@ -2421,6 +2491,7 @@
   },
   {
    "id": "sword_dao_unity",
+   "style": ["violence"],
    "name": "Sword Dao of Unity",
    "kind": "method",
    "grade": 6,
@@ -2479,6 +2550,7 @@
   },
   {
    "id": "blood_refining_scripture",
+   "style": ["cruelty"],
    "name": "Blood Refining Scripture",
    "kind": "method",
    "grade": 2,
@@ -2494,6 +2566,7 @@
   },
   {
    "id": "crimson_rain_blade",
+   "style": ["cruelty","violence"],
    "name": "Crimson Rain Blade",
    "kind": "method",
    "grade": 3,
@@ -2509,6 +2582,7 @@
   },
   {
    "id": "hundred_beasts_primer",
+   "style": ["nature"],
    "name": "Hundred Beasts Primer",
    "kind": "method",
    "grade": 2,
@@ -2524,6 +2598,7 @@
   },
   {
    "id": "beast_soul_resonance",
+   "style": ["nature"],
    "name": "Beast Soul Resonance",
    "kind": "method",
    "grade": 3,
@@ -2539,6 +2614,7 @@
   },
   {
    "id": "sword_heart_sutra",
+   "style": ["violence"],
    "name": "Sword Heart Sutra",
    "kind": "method",
    "grade": 3,
@@ -2553,6 +2629,7 @@
   },
   {
    "id": "nine_furnace_refinement",
+   "style": ["scholarship"],
    "name": "Nine Furnace Refinement",
    "kind": "method",
    "grade": 2,
@@ -2568,6 +2645,7 @@
   },
   {
    "id": "myriad_venom_scripture",
+   "style": ["cruelty"],
    "name": "Myriad Venom Scripture",
    "kind": "method",
    "grade": 2,
@@ -2583,6 +2661,7 @@
   },
   {
    "id": "thunder_palm",
+   "style": ["defiance"],
    "name": "Thunder Palm",
    "kind": "method",
    "grade": 3,
@@ -2613,6 +2692,7 @@
   },
   {
    "id": "soul_piercing_needle",
+   "style": ["mercy"],
    "name": "Soul Piercing Needle",
    "kind": "method",
    "grade": 3,
@@ -2628,6 +2708,7 @@
   },
   {
    "id": "lightning_assassin",
+   "style": ["deceit","defiance","violence"],
    "name": "Lightning Assassin",
    "kind": "method",
    "grade": 3,
@@ -2643,6 +2724,7 @@
   },
   {
    "id": "corpse_refiner",
+   "style": ["cruelty","scholarship"],
    "name": "Corpse Refiner",
    "kind": "method",
    "grade": 3,
@@ -2663,6 +2745,7 @@
   },
   {
    "id": "feast_elixir_buffer",
+   "style": ["scholarship","indulgence"],
    "name": "Feast & Elixir Buffer Manual",
    "kind": "method",
    "grade": 2,
@@ -2679,6 +2762,7 @@
   },
   {
    "id": "primordial_ascendant",
+   "style": ["cruelty","scholarship","violence"],
    "name": "Primordial Ascendant Canon",
    "kind": "method",
    "grade": 6,
@@ -2721,6 +2805,7 @@
   },
   {
    "id": "reality_player_manual",
+   "style": ["scholarship"],
    "name": "Reality Player Masquerade Canon",
    "kind": "method",
    "grade": 6,
@@ -2763,6 +2848,7 @@
   },
   {
    "id": "heavenly_feast_scripture",
+   "style": ["scholarship","defiance","mercy"],
    "name": "Heavenly Feast & Cursecraft Scripture",
    "kind": "method",
    "grade": 4,
@@ -2778,6 +2864,7 @@
   },
   {
    "id": "runic_swordmaster_sutra",
+   "style": ["violence"],
    "name": "Runic Swordmaster Sutra",
    "kind": "method",
    "grade": 5,
@@ -2799,6 +2886,7 @@
   },
   {
    "id": "shadowfire_dominion",
+   "style": ["deceit","violence"],
    "name": "Shadowfire Dominion Manual",
    "kind": "method",
    "grade": 5,
@@ -2840,6 +2928,7 @@
   },
   {
    "id": "arcane_gearwright_wrath",
+   "style": ["vengeance","violence"],
    "name": "Arcane Gearwright's Wrath",
    "kind": "method",
    "grade": 4,
@@ -2855,6 +2944,7 @@
   },
   {
    "id": "digital_oracle_canon",
+   "style": ["scholarship","deceit"],
    "name": "Celestial Array Oracle Canon",
    "kind": "method",
    "grade": 6,
@@ -2876,6 +2966,7 @@
   },
   {
    "id": "leyline_networker_sutra",
+   "style": ["scholarship"],
    "name": "Leyline Networker Sutra",
    "kind": "method",
    "grade": 5,
@@ -2918,6 +3009,7 @@
   },
   {
    "id": "necrotic_seraphim_scripture",
+   "style": ["cruelty","defiance","violence"],
    "name": "Necrotic Seraphim Chimera Scripture",
    "kind": "method",
    "grade": 5,
@@ -2939,6 +3031,7 @@
   },
   {
    "id": "fleshweaving_primordial",
+   "style": ["scholarship","deceit"],
    "name": "Fleshweaving Primordial Manual",
    "kind": "method",
    "grade": 5,
@@ -2960,6 +3053,7 @@
   },
   {
    "id": "dragon_tao_sovereign",
+   "style": ["cruelty","violence"],
    "name": "Dragon-Tao Sovereign Sutra",
    "kind": "method",
    "grade": 5,
@@ -2981,6 +3075,7 @@
   },
   {
    "id": "erosion_ghost_secret",
+   "style": ["deceit","violence"],
    "name": "Erosion Ghost Secret Art",
    "kind": "method",
    "grade": 4,
@@ -2996,6 +3091,7 @@
   },
   {
    "id": "gilded_alchemist_ruin",
+   "style": ["scholarship","deceit","greed"],
    "name": "Gilded Alchemist's Ruin Canon",
    "kind": "method",
    "grade": 4,
@@ -3029,6 +3125,7 @@
   },
   {
    "id": "crimson_sovereign_blood",
+   "style": ["cruelty","nature"],
    "name": "Crimson Sovereign Blood Art",
    "kind": "method",
    "grade": 5,
@@ -3049,6 +3146,7 @@
   },
   {
    "id": "divine_judgmenter_edict",
+   "style": ["violence","mercy"],
    "name": "Divine Judgmenter Edict",
    "kind": "method",
    "grade": 5,
@@ -3069,6 +3167,7 @@
   },
   {
    "id": "devourer_of_realms",
+   "style": ["cruelty"],
    "name": "Devourer of Realms Abyss Sutra",
    "kind": "method",
    "grade": 6,
@@ -3090,6 +3189,7 @@
   },
   {
    "id": "timberborn_sentinel_art",
+   "style": ["violence"],
    "name": "Timberborn & Sylvan Warden Art",
    "kind": "method",
    "grade": 4,
@@ -3105,6 +3205,7 @@
   },
   {
    "id": "wraithwright_artificer",
+   "style": ["scholarship"],
    "name": "Wraithwright Artificer Manual",
    "kind": "method",
    "grade": 5,
@@ -3126,6 +3227,7 @@
   },
   {
    "id": "apex_executioner_canon",
+   "style": ["violence"],
    "name": "Apex Executioner & Void Archon Canon",
    "kind": "method",
    "grade": 6,
@@ -3167,6 +3269,7 @@
   },
   {
    "id": "dreamblade_hearth_manual",
+   "style": ["violence"],
    "name": "Dreamblade & Azure Hearth Manual",
    "kind": "method",
    "grade": 5,
@@ -3188,6 +3291,7 @@
   },
   {
    "id": "bio_architect_manual",
+   "style": ["cruelty","scholarship"],
    "name": "Bio-Architect & Nanite Sutra",
    "kind": "method",
    "grade": 4,
@@ -3203,6 +3307,7 @@
   },
   {
    "id": "apostle_of_probability",
+   "style": ["scholarship","mercy"],
    "name": "Apostle of Probability & Scarlet Dominion",
    "kind": "method",
    "grade": 5,
@@ -3224,6 +3329,7 @@
   },
   {
    "id": "timeline_blademaster",
+   "style": ["violence"],
    "name": "Timeline Blademaster Canon",
    "kind": "method",
    "grade": 6,
@@ -3245,6 +3351,7 @@
   },
   {
    "id": "divine_farmer_sutra",
+   "style": ["nature","violence","mercy"],
    "name": "Divine Farmer & Hearth Sutra",
    "kind": "method",
    "grade": 5,
@@ -3266,6 +3373,7 @@
   },
   {
    "id": "unseen_sentinel",
+   "style": ["deceit"],
    "name": "Unseen Sentinel Survival Manual",
    "kind": "method",
    "grade": 3,
@@ -3282,6 +3390,7 @@
   },
   {
    "id": "chronal_dancer",
+   "style": ["scholarship"],
    "name": "Chronal Dancer & Pendulum Sutra",
    "kind": "method",
    "grade": 4,
@@ -3318,6 +3427,7 @@
   },
   {
    "id": "oathbound_warden",
+   "style": ["violence"],
    "name": "Oathbound Steel Cascade Art",
    "kind": "method",
    "grade": 4,
@@ -3353,6 +3463,7 @@
   },
   {
    "id": "fivefold_elementalist",
+   "style": ["violence"],
    "name": "Five-Fold Wyrmling Sutra",
    "kind": "method",
    "grade": 4,
@@ -3368,6 +3479,7 @@
   },
   {
    "id": "embroidered_veil",
+   "style": ["indulgence"],
    "name": "Embroidered Veil & Peony Sutra",
    "kind": "method",
    "grade": 4,
@@ -3383,6 +3495,7 @@
   },
   {
    "id": "spatial_null_walker",
+   "style": ["scholarship"],
    "name": "Null Walker Spatial Glitch Canon",
    "kind": "method",
    "grade": 6,
@@ -3424,6 +3537,7 @@
   },
   {
    "id": "lord_of_restriction",
+   "style": ["scholarship"],
    "name": "Lord of Restriction & Velvet Court Art",
    "kind": "method",
    "grade": 4,
@@ -3439,6 +3553,7 @@
   },
   {
    "id": "clockwork_gourmand",
+   "style": ["deceit","mercy"],
    "name": "Clockwork Gourmand & Accountant Manual",
    "kind": "method",
    "grade": 4,
@@ -3451,6 +3566,117 @@
    "type": "vitality",
    "sub": "healing",
    "minRealm": 1
+  },
+  {
+   "id": "body_snatcher",
+   "style": [
+    "cruelty",
+    "betrayal",
+    "ambition"
+   ],
+   "name": "Borrowed Skin Scripture",
+   "kind": "base",
+   "special": true,
+   "grade": 4,
+   "desc": "Subdue a broken foe in mind and body, then slip into their flesh and take over their life. Only one stolen body at a time, whatever your rank.",
+   "ethos": "predatory",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.07,
+    "power": 4
+   },
+   "trial": {
+    "name": "The Hundred Faces",
+    "text": "Every body you stole turns to look at you."
+   },
+   "price": 12500,
+   "atk": "soul",
+   "def": "evasion",
+   "sup": "curse",
+   "pas": "intelligence"
+  },
+  {
+   "id": "millennium_life",
+   "style": [
+    "defiance",
+    "risk"
+   ],
+   "name": "Millennium Life Scripture",
+   "kind": "base",
+   "special": true,
+   "grade": 5,
+   "desc": "Lay soul-eggs and hide them well. If you die, a ripe egg lets you be born again, at first only as a mortal. Higher ranks allow more eggs and a stronger rebirth.",
+   "ethos": "patient",
+   "karma": 0,
+   "mods": {
+    "vitality": 0.08,
+    "regen": 2
+   },
+   "trial": {
+    "name": "Cycle of the Cracked Shell",
+    "text": "You die a little, in order to be born again."
+   },
+   "price": 18000,
+   "atk": "spell",
+   "def": "warding",
+   "sup": "blessing",
+   "pas": "regen"
+  },
+  {
+   "id": "parasite_host",
+   "style": [
+    "deceit",
+    "solitude",
+    "greed"
+   ],
+   "name": "Symbiotic Parasite Canon",
+   "kind": "base",
+   "special": true,
+   "grade": 4,
+   "desc": "Live inside another's body as a silent passenger. You cannot steer them. You drain their qi and health each year, and whatever they learn is shared with you, until you drop the husk and try to rebuild your own body.",
+   "ethos": "secretive",
+   "karma": -1,
+   "mods": {
+    "qiMult": 0.07,
+    "regen": 1
+   },
+   "trial": {
+    "name": "Rejection of the Host",
+    "text": "The body you borrowed tries to spit you out."
+   },
+   "price": 11000,
+   "atk": "soul",
+   "def": "evasion",
+   "sup": "curse",
+   "pas": "regen"
+  },
+  {
+   "id": "regressor",
+   "style": [
+    "defiance",
+    "ambition"
+   ],
+   "name": "Clock-Turning Regression Canon",
+   "kind": "base",
+   "special": true,
+   "grade": 5,
+   "desc": "When you die, turn the clock back. How far back depends on your rank. You keep every stat, coin and manual, while relationships and fame return to how they stood then.",
+   "ethos": "fatalistic",
+   "karma": 0,
+   "mods": {
+    "intelligence": 6,
+    "luck": 3,
+    "qiMult": 0.06
+   },
+   "trial": {
+    "name": "Weight of Lost Years",
+    "text": "Every timeline you erased comes back to testify."
+   },
+   "price": 20000,
+   "atk": "strike",
+   "def": "warding",
+   "sup": "formation",
+   "pas": "intelligence"
   }
  ]
 }

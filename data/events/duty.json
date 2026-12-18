@@ -8,6 +8,7 @@
   "choices": [
    {
     "label": "Take the beating",
+    "style": ["obedience","restraint"],
     "outcomes": [
      {
       "text": "It is not quick. He is very thorough, and he leaves a bill.",
@@ -21,6 +22,7 @@
    },
    {
     "label": "Fight the enforcer",
+    "style": ["defiance","violence","risk"],
     "outcomes": [
      {
       "text": "You raise your hands.",
@@ -55,11 +57,35 @@
     "if": [
      "gold>=60"
     ],
+    "style": ["deceit","greed"],
     "outcomes": [
      {
       "text": "He weighs the purse in his hand, and finds a reason to be late with his report.",
       "effects": {
        "gold": -60
+      }
+     }
+    ]
+   },
+   {
+    "label": "Memorize the enforcer's face and ambush him off-duty next month",
+    "style": ["vengeance","defiance"],
+    "outcomes": [
+     {
+      "chance": 0.6,
+      "scale": {
+       "power": 0.004
+      },
+      "text": "You leave him groaning in a dry ditch; no one ever proves it was you.",
+      "effects": {
+       "steel": 6,
+       "karma": -3
+      }
+     },
+     {
+      "text": "He spots your shadow early and leaves you licking fresh bruises.",
+      "effects": {
+       "health": -10
       }
      }
     ]
@@ -75,6 +101,7 @@
   "choices": [
    {
     "label": "Kneel and bear it",
+    "style": ["obedience","restraint"],
     "outcomes": [
      {
       "text": "You kneel on the cold stone until the last name is read. The shame sinks in like damp.",
@@ -89,6 +116,7 @@
    },
    {
     "label": "Stand and stare them down",
+    "style": ["defiance","honor"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -109,12 +137,27 @@
    },
    {
     "label": "Walk out of the sect",
+    "style": ["defiance","cruelty"],
     "outcomes": [
      {
       "text": "You turn your back on the whole courtyard and leave.",
       "effects": {
        "leaveSect": true,
        "karma": -2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Remember every laughing face in that circle for the day you rise",
+    "style": ["vengeance","ambition"],
+    "outcomes": [
+     {
+      "text": "You swallow blood without blinking and burn each name into memory.",
+      "effects": {
+       "steel": 6,
+       "mind": 4,
+       "karma": -1
       }
      }
     ]

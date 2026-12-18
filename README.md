@@ -26,8 +26,9 @@ No build step is needed to play. **Open `index.html` in any browser.** Your prog
 - **🧭 Do** is a menu of things to spend spare time on (three a year): practise in the woods, hunt, tame a wild beast, explore ruins, work odd jobs, gamble, visit shops (herbalist, blacksmith, black market, animal market, manual stall), and darker deeds such as stealing, robbing travellers, killing a stranger or seeking a fling. Everything has consequences for karma, health and the people around you.
 - **🏯 Sects**: join one of seven sects (righteous Azure Cloud and Heavenly Sword Pavilion, demonic Blood Moon and Shadow Lotus Cult, the alchemist Verdant Pill Pavilion, the merchant Golden Ledger Guild, and Hundred Beasts Valley) through recruiters who judge you (talent, learning, methods, karma and alignment all count). Each has seven ranks, and a **roster of members** you can befriend, win as backers, learn from or offend (offend a senior and you may face a mock battle to the death). Each year the **mission board** offers up to three missions (low, some or high risk, some long and interactive; one is compulsory) to earn **merit**, then pass a promotion trial to rise. Every rank pays a yearly gold stipend, gives bonuses, and rewards you with items, qi or lifespan. Joining a different sect starts you over at the bottom.
 - **👪 People**: you are born with parents and maybe siblings, and meet friends, rivals, mentors and pets along the way. Each year you can spend time with a few of them (talk, gifts, advice, ask to be taught a manual, spar, make peace, duel to the death, hire an assassin, feed a pet...). They have their own events: illness, betrayal, weddings, deaths, ambushes. Family: you may meet a partner (a mortal, or a fellow cultivator as a dao companion), strengthen your bond, and have up to three children. A strong bond gives a small luck bonus. Mortal partners grow old and pass away. Train your children with events. When you die, you can **continue as one of your children**: they keep their root, get a boost to intelligence and luck from their talent, and inherit some gold and your best method. Or reincarnate as a new soul.
-- **☯ Karma tree:** karma you earn when you die buys permanent upgrades. Take one **vow**: the Righteous path (works while your karma is 60 or higher), the Wicked path (40 or lower) or the Path of Balance (41-59). Each path has real benefits and a real price (for example the wicked gain power but suffer bad luck and fragile bodies, while the righteous heal and are blessed but lose their edge and are held to a higher standard). Roots of Fate upgrades help every path. You can forget your vows later for a partial refund.
-- **⚔ Battles & Animated Replays:** Your cultivation manuals become active combat skills (`attack`, `defense`, `vitality`, `support`, `cultivation`). Fights resolve automatically and also record a lightweight **animated pixel-art replay** (`js/scene.js`, `js/sprites.js`) showing attacks, crits, shields, debuffs, summons, backdrops, danger ratings (`Trivial`–`Deadly`), speed (`x1`/`x2`/`x4`), and `Skip`, while keeping the collapsible **Battle report** and `🎬 Replay` button in the log. Toggle auto-playback anytime with **🎬 Anim** (off automatically under `prefers-reduced-motion`). Some fights are to the death, and wounds carry over.
+- **☯ Karma tree:** karma is paid at final death or retirement; regression and soul-egg rebirth continue the same life without a payout. Buy permanent upgrades across three vow branches, then choose one owned vow at each birth. Its benefits are full in-band and quarter strength out-of-band; its stated burdens remain for the life. The tree has a clear end, after which you can accept repeatable one-life trials: their cost is paid when you begin, and trials never increase karma income. Lifetime karma adds up to +20 lifespan at 1,200 and +20 luck at 1,000, for ordinary starts and heirs alike. Good and evil alignment at equal distance from neutral earns comparable karma.
+- **🧭 Lifestyle:** your choices, manuals, sect, activities and even some items slowly shape an identity (15 lifestyles, from Saint and Demon to Delinquent, Two-Faced, Hermit, Knight-Errant, Heaven-Defier and more). It forms gradually (Unformed, Leaning, Committed, Devoted). Choices that fit your lifestyle succeed more often and pay a little more; choices against it are harder and cost you peace of mind, but if you succeed anyway you earn a bigger reward and may start to change course. Each lifestyle has perks, battle effects, recruiter leanings and its own events. See the **Lifestyle** card on the System screen.
+- **⚔ Battles & Animated Replays:** Your cultivation manuals become active combat skills (`attack`, `defense`, `vitality`, `support`, `cultivation`). Fights resolve automatically and also record a lightweight **animated pixel-art replay** (`js/scene.js`, `js/sprites.js`) showing attacks, anticipation on critical and finishing blows, brief visual hit-stop, restrained impact shake, crits, shields, debuffs, summons, backdrops, danger ratings (`Trivial`–`Deadly`), speed (`x1`/`x2`/`x4`), and `Skip`, while keeping the collapsible **Battle report** and `🎬 Replay` button in the log. These presentation cues never change combat results and are suppressed by reduced-motion preferences. Toggle auto-playback anytime with **🎬 Anim**. Some fights are to the death, and wounds carry over.
 - **More to happen:** most years bring an event, and some bring a second one right after it.
 - **🏆 Feats (achievements):** 63 permanent milestones across cultivation, long life, wealth, sects, family, methods and many lives. Each unlocks once and pays a little karma. Some are hidden until you earn them.
 - **? Help** reopens the how-to-play guide (it opens by itself the first time). **🔊 Sound**, **🎵 Music** and **Aa Text size** are in the footer; sound effects and the soft generated music are made in your browser, no audio files. Your name glows brighter as your realm rises. Music mood follows your karma.
@@ -60,6 +61,7 @@ js/
   karma.js          the karma upgrade tree
   achievements.js   unlocking achievements
   conditions.js     the "if" mini-language used by the data files
+  lifestyles.js     the lifestyle system: style tags, lean, tiers, fit, defiance (data/lifestyles.json)
   state.js          player state, log, save/load
   engine.js         game rules (no DOM, so it can be tested in Node)
   battle.js         turn-based battles & deterministic replay recorder (DOM-free)
@@ -79,6 +81,7 @@ data/
   missions.json     the missions on the sect mission board
   karma.json        the karma upgrade tree (three paths and a trunk)
   achievements.json the achievements
+  lifestyles.json   the style tags and the 15 lifestyles (affinities, perks, penalties, chronicle lines)
   balance.json      tuning numbers: health regen, old-age decline, risks, equipment sets and refining
   flavor.json       names and "quiet year" text
   events/*.json     all life events (this is where most contributions go)
@@ -86,6 +89,7 @@ data/
 tools/
   build.js          validates data/ and generates data/bundle.js
   simulate.js       plays many lives with a bot and prints balance statistics
+  tag-lifestyles.js proposes `style` tags for event choices, manuals, sects, activities and items
 ```
 
 ## Adding content (no coding needed)
@@ -98,6 +102,8 @@ node tools/build.js
 
 This checks your data for mistakes (typos in flag names, missing fields, and so on) and regenerates `data/bundle.js`. Then refresh `index.html`.
 
+The validator also lints event reachability and simple condition contradictions. Definite unreachable event/choice conditions and unused flag writes are reported as warnings; malformed data and flag reads with no known writer remain build errors. Run `node tools/test-event-lint.js` to check the semantic-lint fixtures.
+
 ### Editing directly on GitHub (nothing to install)
 
 You can also edit any file in `data/` on github.com: open it, click the pencil icon, change it, and commit. A workflow called **Build data bundle** then validates your JSON and rebuilds `data/bundle.js` for you, so the live game updates about a minute later.
@@ -109,23 +115,29 @@ You can also edit any file in `data/` on github.com: open it, click the pencil i
 
 ## Testing balance
 
+Run the deterministic golden-master check with `node tools/check-determinism.js` (or `npm run test:determinism`). It compares the complete output of a 200-life simulation with seed 5 against a checked-in reference and fails if any byte changes. When a simulation change is intentional, review the new output and update the reference with `node tools/check-determinism.js --record`. Karma regression checks run with `node tools/test-karma.js`.
+
 ```
-node tools/simulate.js 1000
+node tools/simulate.js 300
 ```
 
-Plays 1000 lives with a bot (random event choices, but it equips gear, heals when hurt, and shops) and prints average lifespan, realms reached, causes of death, what killed characters, and which events are too rare or too common. Use it after changing events or numbers.
+Plays the requested number of lives with a bot (random event choices, but it equips gear, heals when hurt, and shops) and prints average lifespan, realms reached, causes of death, what killed characters, and which events are too rare or too common. Use it after changing events or numbers.
 
 You can try numbers **without editing any file**, and compare runs by fixing the random seed:
 
 ```
-node tools/simulate.js 1000 --seed=5 --set=balance.regen.max=2 --set=realms.3.need=3000
-node tools/simulate.js 1000 --meditate=0.3     # a player who meditates only 30% of years
-node tools/simulate.js 1000 --no-items         # ignore the inventory system
-node tools/simulate.js 1000 --no-techniques    # the bot stops buying methods
-node tools/simulate.js 1000 --path=evil       # everyone owns the whole Wicked path (good, evil or neutral)
-node tools/simulate.js 1000 --heirs            # each life continues as the most talented child
-node tools/simulate.js 1000 --missions=0       # sect members never take missions (default 0.5 of years)
-node tools/simulate.js 1000 --grant=void_meditation   # everyone starts with this path or method
+node tools/simulate.js 300 --seed=5 --set=balance.regen.max=2 --set=realms.3.need=3000
+node tools/simulate.js 300 --meditate=0.3     # a player who meditates only 30% of years
+node tools/simulate.js 300 --no-items         # ignore the inventory system
+node tools/simulate.js 300 --no-techniques    # the bot stops buying manuals
+node tools/simulate.js 300 --path=evil        # everyone owns the Wicked path and chooses its vow
+node tools/simulate.js 300 --heirs             # each life continues as the most talented child
+node tools/simulate.js 500 --lifestyle=saint --tier=3   # hold every life at one lifestyle from age 16
+node tools/simulate.js 300 --missions=0       # sect members never take missions (default 0.5 of years)
+node tools/simulate.js 300 --grant=void_meditation   # everyone starts with this manual
+node tools/simulate.js 300 --karma-tree       # auto-buy nodes and estimate tree completion
+node tools/simulate.js 300 --grant-node=e_overlord --vow=evil  # test a path through a capstone
+node tools/simulate.js 500 --karma-band=good --vow=good --grant-node=g_saint --manual  # hold in-band for vow balance checks
 ```
 
 `--grant` is handy for checking one path or method on its own.
@@ -147,6 +159,44 @@ Requires [Node.js](https://nodejs.org) 16 or newer for the tools. The game itsel
 - Battle strategies (`data/strategies.json`, `js/strategies.js`): 20 Chinese and European strategies, learned over time and equipped in slots; skills can be toggled off.
 - Equipment: helm and boots slots, refinement, set bonuses, comparison, sell and Equip best (`balance.json` > `equipment`).
 
+## v0.29.0 highlights
+
+- **Soul arts: four new great manuals** (`js/soularts.js`, settings in `balance.soulArts`, `enabled: 0` switches the mechanics off). Borrowed Skin Scripture (take over a defeated human's body and life), Millennium Life Scripture (soul-eggs and rebirth), Symbiotic Parasite Canon (ride inside another person, drain them, rebuild your own body) and Clock-Turning Regression Canon (rewind on death, keeping stats, gold and manuals). Each has 27 skills and a rare find event in `data/events/path-finds.json`. They are marked `"special": true` so random offers never hand them out.
+- New prompts `__snatch__` and `__hosted__`; a Soul arts section in the Manuals tab; `tools/simulate.js` bot plays them (`--grant=regressor` and so on) and prints a "Soul arts:" line.
+
+## v0.30.9
+- Seeded simulations are now identical across platforms and Node versions: `Math.pow` and `Math.log10` (which differ in the last bit between Node/V8 builds) are replaced by exact `Game.util.pow` / `Game.util.log10`.
+
+## v0.30.8
+- Fixed: event cooldowns no longer stay blocked after a Regressor rewind, body snatch or host age change (a cooldown recorded at a later age than the current one is now ignored).
+
+## v0.30.7
+
+- Fixed: a new game showed no character creator and "Reincarnate" did nothing (`defaultVow is not defined` in `openCreator`, js/ui.js).
+
+## v0.30.5 highlights
+
+- **Shared world history:** a bounded history ledger and world clock persist across heirs and new lives. Sect accords, rivalries, joins and senior promotions are recorded with their participants, location, cause and consequences, then shown as sect annals; world-state changes feed the yearly chronicle. Older saves seed the shared world from their existing chronicle conditions. `node tools/simulate.js 200 --seed=5 --history` reports recorded history and sect relations.
+
+## v0.30.4 highlights
+
+- **Event pacing:** event chance remains a yearly opportunity gate and event `weight` remains relative to other eligible events. Events can now set cooldowns and hardship severity; recent hardship decays over time and temporarily reduces the odds of another hardship-tagged event. Outcome losses also contribute, and forced story beats remain available.
+- **Storylet selection:** eligible events are organized into named pools. Pool weights keep large event collections from dominating by volume; bounded salience favors relevant, specific scenes, while event weights still tune choices within a salience rank. Forced and queued story beats retain priority. Use `node tools/simulate.js 200 --seed=5 --storylets` to inspect pool representation and event coverage.
+- **Paper-doll battle sprites:** humanoid layers use a documented back-to-front draw order, shared cloth ramp tokens, and part-local weapon/emblem palette overrides. The player's sprite has a restrained 2.8-second idle breath that yields to replay poses and is disabled by reduced-motion settings.
+
+- Karma vows are permanent unlocks selected at each birth and stored on that life; branch effects run at full strength in-band and quarter strength out-of-band. Existing node IDs and save spending are preserved.
+- Tier prices are retuned to keep purchases coming through the middle game; all three vow branches can be unlocked. At full tree completion, optional paid one-life trials offer a benefit and a measurable burden without modifying karma payout.
+- Karma passive caps are delayed (+20 lifespan by 1,200 lifetime karma; +20 luck by 1,000 for both ordinary births and heirs). Final-death alignment rewards treat equally distant good and evil alignment equally.
+- `node tools/test-karma.js` checks alignment-payout symmetry and spent-karma migration. `node tools/simulate.js 300 --karma-tree` estimates the median lives to complete the tree.
+
+## v0.28.0 highlights
+
+- **Lifestyle system (`js/lifestyles.js`, `data/lifestyles.json`, `data/events/lifestyle.json`):** 20 style tags on event choices, manuals, sects, activities and items feed a hidden "lean" for each of 15 lifestyles. Lean decays slowly each year, so a life can change course. Tiers: Unformed, Leaning, Committed, Devoted. Aligned choices get better odds and gains; against-the-grain choices get worse odds (never removed) and may cost health or a temporary Heart Knot, but a won gamble pays a larger **defiance** reward and shifts your lean. Perks use existing modifiers and battle riders, so a lifestyle can change fights, shop prices, seclusion, sect merit and more.
+- **Reactions:** sect recruiters and auditions, tournament scouts, NPCs, the yearly chronicle and 46 new events (adoption, ascension, trial for each lifestyle, plus a shared Crisis of Path) react to who you are becoming.
+- **Content pass:** about 930 of 1,200 existing choices now carry style tags, and 56 events gained extra choices (betray, avenge, defy, obey). New content should be tagged too: see CONTRIBUTING.md.
+- **Tools:** `tools/tag-lifestyles.js` (dry run by default, `--write` to apply), a style-tag lint in `tools/build.js`, and `--lifestyle=<id> [--tier=n]` in `tools/simulate.js` and `tools/battle-sim.js`. Set `balance.lifestyle.enabled` to `0` to switch the lifestyle mechanics off (the new events then play as ordinary events).
+- **Fix:** declining a beast-tame offer during a dungeon raid no longer throws an error.
+
 ## v0.27.0 highlights
 
 - **Situation-Aware Battle Scenes & Visual Polish (`js/sprites.js`, `js/scene.js`):**
@@ -157,6 +207,7 @@ Requires [Node.js](https://nodejs.org) 16 or newer for the tools. The game itsel
 ## v0.26.0 highlights
 
 - **Animated Pixel-Art Battle Replays (`js/scene.js`, `js/sprites.js`):** Battles now play back in a warm parchment frame with an `atk * hp` danger indicator (`Trivial`–`Deadly`), smooth dual HP bars, 7 xianxia pixel backdrops (`mountain`, `bamboo`, `swamp`, `cave`, `courtyard`, `town`, `tribulation`), element-tinted enemy kinds (`beast`, `spirit`, `human`, `construct`, `boss`), summoned spirit/hero figures, slash arcs, non-overlapping color-coded floating combat numbers, pixel status icons for all 34 combat riders, speed toggle (`x1`/`x2`/`x4`), `Skip`, `🎬 Replay` buttons in the story log, and an **🎬 Anim** footer setting.
+- **Impact cues:** Critical and finishing attacks get a short anticipation pose before contact; impacts add a brief visual hit-stop. Only critical and finishing blows shake the framed stage: at most three critical shakes plus one finisher shake per replay, capped at 3px displacement. Cue timing follows replay speed and respects reduced-motion preferences.
 - **Academy / School System (ages 6–17, `js/school.js`, `data/school.json`, `data/events/school.json`):** BitLife-style classmates, teacher, grades, popularity, Study/Slack/Spar/Groom/Bully actions, Higurashi-inspired joinable or custom-founded School Clubs, interactive World-Lore lessons & exams, Age-16 specialization tracks (**Sect Recruiting Prep**, **Merchant Union Prep**, **Imperial Examination Prep**), school festivals, inter-academy tournaments, school bullies/being a bully, and romance/drama events.
 - **UI Themes & Codex Menu:** Live **`🎨 UI`** theme selector defaulting to **Highfield** (and switching between **Highfield**, **Manhua Cultivation**, and **Fate/stay night VN**), plus a dedicated **`📖 Codex`** menu explaining the continuous DWS stat system, manuals, 12 realms, and 34 combat riders.
 - **Delusional Wall Street continuous stat system + Looks (`js/stats.js`):** replaces the old 1–100 stat cap with a continuous numeric scale (`0–949` mortal / `950–1000` cosmic at Tribulation Transcendence+ and Body Restoration) and Normalized Power Tiers (`T0 Baseline` through `T6 Cosmic`), Banded **Hearts (HP)** (`Band 0: 0–1,000` through `Band 4: 50,001+`), **Constitution** (`T:B:M` with Body and Mind endurance up to `1000` each, `T = B + M`), **Cultivation Manual Power Slots** (`First`, `Second`, `Third`, plus `Extra Manuals` for exceptions such as Power of Gluttony), **Proficiency**, **Looks**, **Social**, **Charisma**, **Ruthlessness** (`0–1000` scale + Detachment `D`), **Wealth**, **Influence**, **River**, and **Steel**. Old saves migrate seamlessly in `normalize()`.

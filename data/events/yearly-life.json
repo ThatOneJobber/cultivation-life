@@ -8,6 +8,7 @@
   "choices": [
    {
     "label": "Sell the surplus at the market",
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "You sell well and sleep with a heavy purse.",
@@ -22,6 +23,7 @@
    },
    {
     "label": "Share it with the neighbours",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "Nobody forgets who filled their bowls this winter.",
@@ -34,6 +36,7 @@
    },
    {
     "label": "Brew rice wine for the festival",
+    "style": ["fellowship","scholarship","indulgence"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -67,6 +70,7 @@
   "choices": [
    {
     "label": "Dig the well deeper",
+    "style": ["sacrifice","mercy"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -90,6 +94,7 @@
    },
    {
     "label": "Walk to the river town for water",
+    "style": ["nature","mercy"],
     "outcomes": [
      {
       "text": "You make the trip with a cart of barrels.",
@@ -102,6 +107,7 @@
    },
    {
     "label": "Pray at the shrine",
+    "style": ["mercy"],
     "outcomes": [
      {
       "chance": 0.35,
@@ -134,6 +140,7 @@
   "choices": [
    {
     "label": "Pay what is asked",
+    "style": ["obedience","restraint"],
     "outcomes": [
      {
       "text": "Painful, but it is over.",
@@ -145,6 +152,7 @@
    },
    {
     "label": "Hide the best grain",
+    "style": ["defiance","deceit"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -167,6 +175,7 @@
    },
    {
     "label": "Argue the amount",
+    "style": ["defiance"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -225,10 +234,12 @@
     "if": [
      "!partner",
      "age>=16"
-    ]
+    ],
+    "style": ["fellowship"]
    },
    {
     "label": "Help in the kitchen",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "Nobody notices, and a few people do.",
@@ -244,6 +255,7 @@
    },
    {
     "label": "Drink with the old men",
+    "style": ["indulgence"],
     "outcomes": [
      {
       "text": "They tell the story of a cultivator who once slept in the barn.",
@@ -278,6 +290,7 @@
    },
    {
     "label": "Pay for the story he does not tell the crowd",
+    "style": ["generosity","scholarship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -300,6 +313,7 @@
    },
    {
     "label": "Heckle him",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "He roasts you in front of everyone.",
@@ -322,6 +336,7 @@
   "choices": [
    {
     "label": "Mediate",
+    "style": ["cruelty","mercy"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -344,6 +359,7 @@
    },
    {
     "label": "Take the richer man's side",
+    "style": ["indulgence"],
     "outcomes": [
      {
       "text": "He pays you in wine and favours.",
@@ -365,6 +381,32 @@
       "effects": {}
      }
     ]
+   },
+   {
+    "label": "Take bribes from both families and whisper insults to each against the other",
+    "style": ["betrayal","greed","deceit"],
+    "outcomes": [
+     {
+      "text": "Both doors bar against each other while your purse swells.",
+      "effects": {
+       "gold": 28,
+       "karma": -5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Respect the village elder's arbitration and enforce it",
+    "style": ["obedience","honor"],
+    "outcomes": [
+     {
+      "text": "Order holds for another season.",
+      "effects": {
+       "karma": 2,
+       "social": 2
+      }
+     }
+    ]
    }
   ]
  },
@@ -378,6 +420,7 @@
   "choices": [
    {
     "label": "Defend the pen",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "The wolf lunges.",
@@ -405,6 +448,7 @@
    },
    {
     "label": "Bar your door and wait",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "You listen to them all night. In the morning, three goats are gone.",
@@ -417,6 +461,7 @@
    },
    {
     "label": "Leave food at the treeline",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "They take it and leave. Your neighbours call you a fool, a tame one.",
@@ -455,6 +500,7 @@
    },
    {
     "label": "Healer",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "text": "You learn which weeds heal and which kill.",
@@ -467,6 +513,7 @@
    },
    {
     "label": "Scribe",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "text": "Ink, patience and a great many dull contracts.",
@@ -478,6 +525,7 @@
    },
    {
     "label": "Stay and work the land",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "No excitement, but your family is glad you stayed.",
@@ -500,6 +548,7 @@
   "choices": [
    {
     "label": "Hide in the hills",
+    "style": ["defiance","solitude"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -532,10 +581,12 @@
     ],
     "if": [
      "gold>=20"
-    ]
+    ],
+    "style": ["betrayal","deceit","greed"]
    },
    {
     "label": "Go and serve",
+    "style": ["obedience","honor"],
     "outcomes": [
      {
       "text": "You see the border and come home harder than you left.",
@@ -579,6 +630,7 @@
   "choices": [
    {
     "label": "Haggle hard",
+    "style": ["greed"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -604,6 +656,7 @@
    },
    {
     "label": "Pick a pocket",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "chance": 0.35,
@@ -641,7 +694,8 @@
     ],
     "if": [
      "gold>=4"
-    ]
+    ],
+    "style": ["generosity"]
    }
   ]
  },
@@ -655,6 +709,7 @@
   "choices": [
    {
     "label": "Save what you can",
+    "style": ["mercy","sacrifice"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -675,6 +730,7 @@
    },
    {
     "label": "Run, and save your own skin",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "You watch it burn from the road.",
@@ -696,6 +752,7 @@
   "choices": [
    {
     "label": "Join the search",
+    "style": ["mercy"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -718,6 +775,7 @@
    },
    {
     "label": "Stay home, it is not your child",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You hear the cheering from your bed.",
@@ -739,6 +797,7 @@
   "choices": [
    {
     "label": "Go down and see",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "The air turns cold.",
@@ -847,6 +906,7 @@
   "choices": [
    {
     "label": "Study through the night",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -869,6 +929,7 @@
    },
    {
     "label": "Copy the neighbour's answers",
+    "style": ["deceit","betrayal"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -914,6 +975,7 @@
   "choices": [
    {
     "label": "Let the stranger in",
+    "style": ["mercy"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -936,6 +998,7 @@
    },
    {
     "label": "Keep the door barred",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You do not look at the door, and in the morning, you do not look outside.",
@@ -957,6 +1020,7 @@
   "choices": [
    {
     "label": "Take the job",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "The bandits come at dusk on the second day.",
@@ -1000,6 +1064,19 @@
       }
      }
     ]
+   },
+   {
+    "label": "Follow the caravan master's route and watch without question",
+    "style": ["obedience"],
+    "outcomes": [
+     {
+      "text": "Every post arrives on schedule and your silver is counted promptly.",
+      "effects": {
+       "gold": 20,
+       "karma": 1
+      }
+     }
+    ]
    }
   ]
  },
@@ -1027,6 +1104,7 @@
    },
    {
     "label": "Humour him and leave",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "You leave him asleep with a blanket over his legs.",
@@ -1048,6 +1126,7 @@
   "choices": [
    {
     "label": "Ask what he would do",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "He tells you to be patient, and to be good first.",
@@ -1102,6 +1181,7 @@
   "choices": [
    {
     "label": "Take it home",
+    "style": ["mercy","nature"],
     "outcomes": [
      {
       "text": "It is warm and hungry and absolutely yours.",
@@ -1117,6 +1197,7 @@
    },
    {
     "label": "Sell it to a trader",
+    "style": ["greed","cruelty","nature"],
     "outcomes": [
      {
       "text": "A good price, and a bad feeling.",
@@ -1132,6 +1213,7 @@
    },
    {
     "label": "Leave it be",
+    "style": ["nature"],
     "outcomes": [
      {
       "text": "Nature will do as nature does.",
@@ -1175,6 +1257,7 @@
    },
    {
     "label": "Take the best plants and go",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "Quick, easy and slightly wrong.",
@@ -1199,6 +1282,7 @@
   "choices": [
    {
     "label": "Sit in the storm and cultivate",
+    "style": ["risk"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -1304,6 +1388,7 @@
   "choices": [
    {
     "label": "Rush in and pull people out",
+    "style": ["sacrifice","mercy"],
     "outcomes": [
      {
       "text": "You carry out three coughing disciples.",
@@ -1317,6 +1402,7 @@
    },
    {
     "label": "Grab the loose pills in the smoke",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You pocket a few that survived.",
@@ -1349,6 +1435,7 @@
   "choices": [
    {
     "label": "Meditate beneath the falls",
+    "style": ["solitude","scholarship"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -1395,6 +1482,7 @@
   "choices": [
    {
     "label": "Answer the challenge",
+    "style": ["vengeance","ambition"],
     "outcomes": [
      {
       "text": "You square up.",
@@ -1430,6 +1518,7 @@
    },
    {
     "label": "Bow and walk around him",
+    "style": ["obedience"],
     "outcomes": [
      {
       "text": "Pride is cheap. Safety is not.",
@@ -1441,6 +1530,7 @@
    },
    {
     "label": "Talk him down",
+    "style": ["mercy"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -1460,6 +1550,19 @@
       }
      }
     ]
+   },
+   {
+    "label": "Wait until dusk, then ambush his lone camp for last month's slight",
+    "style": ["vengeance","betrayal"],
+    "outcomes": [
+     {
+      "text": "An ugly victory in the dark—yet the sting is paid in full.",
+      "effects": {
+       "steel": 4,
+       "karma": -4
+      }
+     }
+    ]
    }
   ]
  },
@@ -1472,6 +1575,7 @@
   "choices": [
    {
     "label": "Take the bounty",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "You find its lair by dusk.",
@@ -1510,6 +1614,32 @@
       "effects": {}
      }
     ]
+   },
+   {
+    "label": "Tip off the fugitive for half his stash instead of turning him in",
+    "style": ["betrayal","greed","deceit"],
+    "outcomes": [
+     {
+      "text": "You pocket silver in the reeds while the bailiffs march the wrong road.",
+      "effects": {
+       "gold": 30,
+       "karma": -4
+      }
+     }
+    ]
+   },
+   {
+    "label": "Take only the magistrate's official warrant and report back cleanly",
+    "style": ["obedience","honor"],
+    "outcomes": [
+     {
+      "text": "The sheriff stamps your completion seal without fuss.",
+      "effects": {
+       "gold": 18,
+       "karma": 2
+      }
+     }
+    ]
    }
   ]
  },
@@ -1542,7 +1672,8 @@
     ],
     "if": [
      "gold>=30"
-    ]
+    ],
+    "style": ["mercy","generosity"]
    },
    {
     "label": "Decline",
@@ -1564,6 +1695,7 @@
   "choices": [
    {
     "label": "Mine it quietly",
+    "style": ["betrayal","greed","solitude"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -1601,10 +1733,12 @@
     ],
     "if": [
      "sect"
-    ]
+    ],
+    "style": ["obedience"]
    },
    {
     "label": "Leave it",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "Cultivators have been poisoned by greed before.",
@@ -1625,6 +1759,7 @@
   "choices": [
    {
     "label": "Join the party",
+    "style": ["nature","honor"],
     "outcomes": [
      {
       "text": "The hunt turns bloody quickly.",
@@ -1662,6 +1797,7 @@
    },
    {
     "label": "Sell them directions instead",
+    "style": ["betrayal","greed"],
     "outcomes": [
      {
       "text": "You get a few coins and a clear conscience, more or less.",
@@ -1731,6 +1867,7 @@
    },
    {
     "label": "Chant until it stops",
+    "style": ["restraint"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -1791,10 +1928,12 @@
     ],
     "if": [
      "gold>=250"
-    ]
+    ],
+    "style": ["generosity","ambition"]
    },
    {
     "label": "Offer a trade of favours",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "He sees something in you.",
@@ -1816,6 +1955,7 @@
   "choices": [
    {
     "label": "Rush to help",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "You reach the village as it charges through the square.",
@@ -1852,6 +1992,7 @@
    },
    {
     "label": "Move on, it is not your fight",
+    "style": ["violence","cruelty"],
     "outcomes": [
      {
       "text": "You hear about it for a week afterwards.",
@@ -1872,6 +2013,7 @@
   "choices": [
    {
     "label": "Fight the restless dead",
+    "style": ["violence","honor","risk"],
     "outcomes": [
      {
       "text": "Rotting hands claw out of the earth.",
@@ -1908,6 +2050,7 @@
    },
    {
     "label": "Offer incense and cross carefully",
+    "style": ["mercy"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -1938,6 +2081,7 @@
   "choices": [
    {
     "label": "Spar",
+    "style": ["violence","risk"],
     "outcomes": [
      {
       "text": "You bow, then begin.",
@@ -1992,6 +2136,7 @@
   "choices": [
    {
     "label": "Meditate under it",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "For an hour, everything is clear.",
@@ -2038,6 +2183,7 @@
   "choices": [
    {
     "label": "Share a meal and a drink",
+    "style": ["generosity","indulgence"],
     "outcomes": [
      {
       "text": "You talk of old times until dawn.",
@@ -2063,6 +2209,7 @@
    },
    {
     "label": "Excuse yourself, you have work",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "He leaves quietly.",
@@ -2103,7 +2250,8 @@
     ],
     "if": [
      "sect"
-    ]
+    ],
+    "style": ["obedience"]
    },
    {
     "label": "Slack off",
@@ -2128,6 +2276,33 @@
     ],
     "if": [
      "sect"
+    ],
+    "style": ["indulgence","cruelty","defiance"]
+   },
+   {
+    "label": "Refuse the humiliating scrub duty openly in front of the steward",
+    "style": ["defiance"],
+    "outcomes": [
+     {
+      "text": "You toss the broom aside and storm back to the training terrace.",
+      "effects": {
+       "merit": -6,
+       "steel": 3
+      }
+     }
+    ]
+   },
+   {
+    "label": "Dump your bucket onto the bully who pinned chores on you",
+    "style": ["vengeance","defiance"],
+    "outcomes": [
+     {
+      "text": "Chaos erupts in the courtyard—and nobody pins extra duty on you again.",
+      "effects": {
+       "steel": 4,
+       "merit": -5
+      }
+     }
     ]
    }
   ]
@@ -2219,7 +2394,8 @@
     ],
     "if": [
      "sect"
-    ]
+    ],
+    "style": ["obedience","honor"]
    },
    {
     "label": "Admit you are stuck",
@@ -2234,6 +2410,20 @@
     ],
     "if": [
      "sect"
+    ],
+    "style": ["obedience","restraint"]
+   },
+   {
+    "label": "Walk out mid-lecture because his path feels smaller than yours",
+    "style": ["defiance"],
+    "outcomes": [
+     {
+      "text": "The elder freezes in shock as your footsteps fade down the corridor.",
+      "effects": {
+       "steel": 4,
+       "merit": -10
+      }
+     }
     ]
    }
   ]
@@ -2249,6 +2439,7 @@
   "choices": [
    {
     "label": "Tell them about your adventures",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "Their eyes go wide. You embellish a little.",
@@ -2262,6 +2453,7 @@
    },
    {
     "label": "Teach them a breathing exercise",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "They giggle through it, and a small one asks to do it again.",
@@ -2282,6 +2474,7 @@
   "choices": [
    {
     "label": "Write a letter to someone you wronged",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You never send it, but it helps.",

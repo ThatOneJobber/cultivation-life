@@ -150,7 +150,24 @@
 
   function playerSkills(p) {
     const off = p.skillOff || [];
-    return G.paths.battleDefs(p).map(b => skillOf(b.def, b.scale, p.realm)).filter(s => !off.includes(s.id));
+    const out = G.paths.battleDefs(p).map(b => skillOf(b.def, b.scale, p.realm)).filter(s => !off.includes(s.id));
+    if (G.lifestyles && G.lifestyles.enabled()) {
+      const lr = G.lifestyles.riders(p), sfx = G.data.skillfx && G.data.skillfx.effects;
+      if (lr.length && sfx) {
+        const mag = magOf(G.lifestyles.tier(p) * 2, 2);
+        lr.forEach(r => {
+          const defR = sfx[r];
+          if (!defR || !R[r]) return;
+          const sk = out.find(s => (!s.fx || !s.fx.includes(r)) && defR.roles.includes(s.type));
+          if (sk) {
+            sk.fx = (sk.fx || []).concat([r]);
+            const ph = R[r](sk, mag * 0.75);
+            if (ph) sk.tip = (sk.tip ? sk.tip + "; " : "") + ph;
+          }
+        });
+      }
+    }
+    return out;
   }
 
   function foeSkills(def, realm, prohibited) {
@@ -475,7 +492,8 @@
   const meInfo = p => {
     const m = G.strategies.mods(p, p.battle);
     const prof = G.cond.value(p, "proficiency"), profMult = 1 + Math.min(0.45, Math.max(0, prof - 30) * 0.0005);
-    return { name: "You", power: G.items.mod(p, "power"), luck: G.cond.value(p, "luck"), guard: Math.max(0, Math.min(cfg().guardCap + 0.15, G.items.mod(p, "guard") * cfg().guardShare + m.guard)), dmgMult: (1 + m.dmg) * profMult * (p.bodyRestored ? 1.25 : 1), critAdd: m.crit, dodgeAdd: m.dodge };
+    const lsMult = (p.battle && G.lifestyles) ? G.lifestyles.battleDmgMult(p, p.battle) : 1;
+    return { name: "You", power: G.items.mod(p, "power"), luck: G.cond.value(p, "luck"), guard: Math.max(0, Math.min(cfg().guardCap + 0.15, G.items.mod(p, "guard") * cfg().guardShare + m.guard)), dmgMult: (1 + m.dmg) * profMult * (p.bodyRestored ? 1.25 : 1) * lsMult, critAdd: m.crit, dodgeAdd: m.dodge };
   };
   const foeInfo = (b, def, p) => {
     const sup = b.foe.fx && b.foe.fx.hegemony ? (1 - b.foe.fx.hegemony) : 1;
@@ -491,7 +509,8 @@
       const info = c === b.me && p ? meInfo(p) : foeInfo(b, foeDefOf(b), p);
       c.fx.summons.forEach(s => {
         if (opp.hp <= 0) return;
-        let sdmg = Math.round(basicOf(b, c, info) * s.pct * (s.hero ? 1.2 : 1));
+        const bp = (c === b.me && p && !s.hero && G.lifestyles) ? (1 + G.lifestyles.special(p, "beastPower")) : 1;
+        let sdmg = Math.round(basicOf(b, c, info) * s.pct * (s.hero ? 1.2 : 1) * bp);
         if (!s.hero && oppInfo && oppInfo.guard) sdmg = Math.max(1, Math.round(sdmg * (1 - oppInfo.guard * 0.5)));
         opp.hp -= sdmg;
         line(b, s.name + " strikes " + (opp === b.me ? "you" : oppInfo.name) + " for " + sdmg + " damage.");

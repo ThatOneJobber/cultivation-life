@@ -13,6 +13,7 @@
   "choices": [
    {
     "label": "Kneel and beg to be taught",
+    "style": ["obedience","scholarship"],
     "outcomes": [
      {
       "chance": 0.45,
@@ -44,6 +45,7 @@
    },
    {
     "label": "Carry his bags for the month he stays",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -106,6 +108,7 @@
   "choices": [
    {
     "label": "Stay with him until the end",
+    "style": ["mercy","scholarship"],
     "outcomes": [
      {
       "chance": 0.85,
@@ -137,6 +140,7 @@
    },
    {
     "label": "Rifle through his pack and leave",
+    "style": ["cruelty","scholarship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -187,6 +191,7 @@
   "choices": [
    {
     "label": "Dig through the rubble",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -220,6 +225,7 @@
    },
    {
     "label": "Leave it to the gods",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You pray, and walk home dry.",
@@ -246,6 +252,7 @@
   "choices": [
    {
     "label": "Pay 80 gold for an hour in the room",
+    "style": ["generosity","greed","scholarship"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -300,6 +307,7 @@
   "choices": [
    {
     "label": "Do his chores for a season and listen",
+    "style": ["mercy","ambition"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -330,6 +338,7 @@
    },
    {
     "label": "Mock him with the other children",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "The hermit just watches you go. You feel small.",
@@ -356,6 +365,7 @@
   "choices": [
    {
     "label": "Keep quiet and keep practicing",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -413,6 +423,7 @@
    },
    {
     "label": "Sell the manual to the local lord",
+    "style": ["betrayal","greed"],
     "outcomes": [
      {
       "text": "The lord pays well and smiles. You are forgotten, and so is the manual.",
@@ -423,6 +434,30 @@
        ],
        "karma": -2,
        "forgetPath": "all"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ambush the hunters on the night road to pay back their threat",
+    "style": ["vengeance","defiance","violence"],
+    "outcomes": [
+     {
+      "chance": 0.55,
+      "scale": {
+       "power": 0.004
+      },
+      "text": "They never expected prey to bite first.",
+      "effects": {
+       "steel": 5,
+       "gold": 25,
+       "karma": -2
+      }
+     },
+     {
+      "text": "You slip away bleeding under the pines.",
+      "effects": {
+       "health": -10
       }
      }
     ]
@@ -443,6 +478,7 @@
   "choices": [
    {
     "label": "Take the Azure Cloud Sect's test",
+    "style": ["obedience","scholarship"],
     "outcomes": [
      {
       "chance": 0.28,
@@ -473,6 +509,7 @@
    },
    {
     "label": "Take the Blood Moon Sect's test",
+    "style": ["cruelty","ambition"],
     "outcomes": [
      {
       "chance": 0.34,
@@ -503,6 +540,7 @@
    },
    {
     "label": "Take the Verdant Pill Pavilion's test",
+    "style": ["scholarship","indulgence"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -537,6 +575,19 @@
       "text": "Your family needs you, and the recruiters leave by sunset.",
       "effects": {
        "karma": 0
+      }
+     }
+    ]
+   },
+   {
+    "label": "Refuse every banner loudly and declare you will carve your own path",
+    "style": ["defiance"],
+    "outcomes": [
+     {
+      "text": "The elders murmur as you turn your heel before the whole market.",
+      "effects": {
+       "steel": 4,
+       "influence": 3
       }
      }
     ]

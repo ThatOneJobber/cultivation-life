@@ -1,12 +1,15 @@
 {
   "name": "cultivation-life",
-  "version": "0.27.0",
+  "version": "0.30.9",
   "description": "An open-source, text-based cultivation (xianxia) life simulator that runs in the browser.",
   "license": "MIT",
   "private": true,
   "scripts": {
     "build": "node tools/build.js",
     "simulate": "node tools/build.js && node tools/simulate.js",
-    "test": "node tools/build.js && node tools/simulate.js 200"
+    "test:determinism": "node tools/check-determinism.js",
+    "test:karma": "node tools/test-karma.js",
+    "test:event-lint": "node tools/test-event-lint.js",
+    "test": "node tools/build.js && node tools/test-karma.js && node tools/test-event-lint.js && node tools/simulate.js 200"
   }
 }

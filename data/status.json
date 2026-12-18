@@ -399,6 +399,32 @@
      "dao_of_elixirs"
     ]
    }
+  },
+  {
+   "id": "dissonance",
+   "name": "Heart Knot",
+   "sev": 1,
+   "desc": "Acting against your formed nature clouds your meridians until your heart settles.",
+   "mods": {
+    "power": -3,
+    "meditation": -0.06,
+    "safety": -0.02
+   },
+   "yearly": {
+    "health": -1
+   },
+   "natural": 0.45,
+   "cure": {
+    "items": [
+     "clarity_pill",
+     "calming_incense",
+     "antidote"
+    ],
+    "services": [
+     "medic",
+     "discipline"
+    ]
+   }
   }
  ]
 }

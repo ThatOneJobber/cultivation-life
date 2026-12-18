@@ -487,6 +487,11 @@ button.replay-btn{font-family:var(--mono);font-size:11px;padding:2px 8px;border-
 .bs-stage.bs-beat-crit{transform:scale(1.06)}
 .bs-stage.bs-beat-revive{box-shadow:inset 0 0 28px rgba(255,216,74,.78);filter:brightness(1.16)}
 .bs-stage.bs-slowmo{transform:scale(1.03);filter:contrast(1.15) sepia(.22)}
+.bs-stage.bs-shake-crit{animation:bsCameraShakeCrit var(--bs-shake-ms,92ms) linear}
+.bs-stage.bs-shake-finisher{animation:bsCameraShakeFinisher var(--bs-shake-ms,118ms) linear}
+.bs-stage.bs-hitstop .bs-actor,.bs-stage.bs-hitstop .bs-actor .bs-spr{animation-play-state:paused!important}
+@keyframes bsCameraShakeCrit{0%,100%{translate:0 0}22%{translate:-2px 1px}48%{translate:2px -1px}73%{translate:-1px 0}}
+@keyframes bsCameraShakeFinisher{0%,100%{translate:0 0}20%{translate:-3px 1px}43%{translate:3px -1px}68%{translate:-2px 1px}84%{translate:1px 0}}
 .bs-bg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block;pointer-events:none}
 .bs-bg.sky{z-index:0}
 .bs-bg.mid{z-index:1;animation:bsParallax 18s ease-in-out infinite alternate}
@@ -546,6 +551,10 @@ button.replay-btn{font-family:var(--mono);font-size:11px;padding:2px 8px;border-
   background:rgba(0,0,0,.38);z-index:1;
 }
 .bs-spr{position:relative;z-index:2;width:168px;height:168px;image-rendering:pixelated;transform-origin:50% 85%}
+/* The player breathes gently at rest; pose/anticipation selectors below take
+   over the same canvas animation slot during replay actions. */
+.bs-actor.bs-player-idle .bs-spr{animation:bsPlayerIdle 2.8s ease-in-out infinite}
+@keyframes bsPlayerIdle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1px) scale(1.008)}}
 .bs-stfx{position:absolute;inset:0;pointer-events:none;z-index:5}
 .bs-st-clone{
   position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;
@@ -614,23 +623,27 @@ button.replay-btn{font-family:var(--mono);font-size:11px;padding:2px 8px;border-
 @keyframes bsCloneFlicker{from{transform:translateX(8px);opacity:.26}to{transform:translateX(-8px);opacity:.48}}
 @keyframes bsAuraPulse{from{transform:scale(.95);opacity:.72}to{transform:scale(1.06);opacity:1}}
 @media (prefers-reduced-motion:reduce){
-  .bs-bg.mid,.bs-weather span,.bs-actor.bs-enter,.bs-actor.bs-stagger .bs-spr,.bs-summon.bs-summon-in canvas,.bs-actor.pose-atk .bs-spr,.bs-actor.pose-cast .bs-spr,.bs-actor.pose-guard .bs-spr,.bs-actor.pose-channel .bs-spr,.bs-st-clone,.bs-st-aura,.bs-st-stun span,.bs-st-burn span,.bs-st-poison span,.bs-st-bleed span{animation:none!important}
-  .bs-stage,.bs-stage.bs-beat-crit,.bs-stage.bs-slowmo{transition:none!important;transform:none!important;filter:none!important}
+  .bs-bg.mid,.bs-weather span,.bs-actor.bs-enter,.bs-actor.bs-stagger .bs-spr,.bs-summon.bs-summon-in canvas,.bs-actor.bs-player-idle .bs-spr,.bs-actor.pose-atk .bs-spr,.bs-actor.pose-cast .bs-spr,.bs-actor.pose-guard .bs-spr,.bs-actor.pose-channel .bs-spr,.bs-st-clone,.bs-st-aura,.bs-st-stun span,.bs-st-burn span,.bs-st-poison span,.bs-st-bleed span{animation:none!important}
+  .bs-actor.lunge-r,.bs-actor.lunge-l,.bs-actor.shake,.bs-actor.dodge-hop,.bs-actor.bs-anticipate .bs-spr,.bs-stage.bs-shake-crit,.bs-stage.bs-shake-finisher{animation:none!important}
+  .bs-actor.shake{filter:none!important}
+  .bs-stage,.bs-stage.bs-beat-crit,.bs-stage.bs-slowmo{transition:none!important;transform:none!important;translate:none!important;filter:none!important}
   .bs-weather{display:none}
 }
-.bs-actor.lunge-r{animation:bsLungeR .22s ease-out}
-.bs-actor.lunge-l{animation:bsLungeL .22s ease-out}
-.bs-actor.shake{animation:bsShake .26s ease-out;filter:brightness(1.55) contrast(1.1)}
-.bs-actor.dodge-hop{animation:bsDodge .26s ease-out}
-.bs-actor.pose-atk .bs-spr{animation:bsPoseAtk .3s ease-out}
-.bs-actor.right.pose-atk .bs-spr{animation:bsPoseAtkL .3s ease-out}
-.bs-actor.pose-cast .bs-spr{animation:bsPoseCast .36s ease-out}
-.bs-actor.pose-guard .bs-spr{animation:bsPoseGuard .38s ease-out}
-.bs-actor.pose-channel .bs-spr{animation:bsPoseChannel .42s ease-in-out}
+.bs-actor.lunge-r{animation:bsLungeR var(--bs-motion-ms,.22s) ease-out}
+.bs-actor.lunge-l{animation:bsLungeL var(--bs-motion-ms,.22s) ease-out}
+.bs-actor.shake{animation:bsShake var(--bs-motion-ms,.26s) ease-out;filter:brightness(1.55) contrast(1.1)}
+.bs-actor.dodge-hop{animation:bsDodge var(--bs-motion-ms,.26s) ease-out}
+.bs-actor.bs-anticipate .bs-spr{animation:bsAnticipate var(--bs-anticipation-ms,88ms) ease-in both}
+.bs-actor.pose-atk .bs-spr{animation:bsPoseAtk var(--bs-pose-ms,.3s) ease-out}
+.bs-actor.right.pose-atk .bs-spr{animation:bsPoseAtkL var(--bs-pose-ms,.3s) ease-out}
+.bs-actor.pose-cast .bs-spr{animation:bsPoseCast var(--bs-pose-ms,.36s) ease-out}
+.bs-actor.pose-guard .bs-spr{animation:bsPoseGuard var(--bs-pose-ms,.38s) ease-out}
+.bs-actor.pose-channel .bs-spr{animation:bsPoseChannel var(--bs-pose-ms,.42s) ease-in-out}
 @keyframes bsLungeR{0%{transform:translateX(0)}45%{transform:translateX(44px)}100%{transform:translateX(0)}}
 @keyframes bsLungeL{0%{transform:translateX(0)}45%{transform:translateX(-44px)}100%{transform:translateX(0)}}
 @keyframes bsShake{0%{transform:translateX(0)}25%{transform:translateX(-6px)}60%{transform:translateX(6px)}100%{transform:translateX(0)}}
 @keyframes bsDodge{0%{transform:translateX(0)}50%{transform:translate(-14px,-8px)}100%{transform:translateX(0)}}
+@keyframes bsAnticipate{0%{transform:translateY(0) scale(1)}70%{transform:translateY(4px) scale(1.035,.94)}100%{transform:translateY(2px) scale(1.02,.97)}}
 @keyframes bsPoseAtk{0%{transform:rotate(0) scale(1)}35%{transform:rotate(8deg) scale(1.06) translateY(-4px)}100%{transform:rotate(0) scale(1)}}
 @keyframes bsPoseAtkL{0%{transform:rotate(0) scale(1)}35%{transform:rotate(-8deg) scale(1.06) translateY(-4px)}100%{transform:rotate(0) scale(1)}}
 @keyframes bsPoseCast{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-8px) scale(1.05);filter:brightness(1.22)}100%{transform:translateY(0) scale(1)}}
@@ -766,4 +779,51 @@ html body .bs-card .bs-btn:hover:not(:disabled),.bs-card .bs-btn:hover:not(:disa
   .stat-matrix{grid-template-columns:repeat(3,minmax(0,1fr))}
   .manual-slots{grid-template-columns:repeat(2,minmax(0,1fr))}
   .row{grid-template-columns:80px 1fr 122px;gap:6px}
+}
+
+/* ---------- Lifestyle UI (Header Badge, System Card & Choice Markers) ---------- */
+.ls-head-badge{
+  display:inline-block;padding:2px 7px;border-radius:4px;cursor:pointer;
+  background:var(--tile-bg);border:1px solid var(--accent-border);color:var(--sys);
+  font-size:10.5px;letter-spacing:.3px;vertical-align:middle;margin-left:4px;
+}
+.ls-head-badge:hover{filter:brightness(1.18)}
+button.choice{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+.ls-cmark{
+  flex-shrink:0;font-family:var(--mono);font-size:10px;padding:2px 6px;border-radius:4px;
+  border:1px solid var(--tile-border);white-space:nowrap;letter-spacing:.2px;
+}
+.ls-cmark.aligned{color:var(--jade);border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.09)}
+.ls-cmark.opposed{color:var(--gold);border-color:rgba(230,193,92,.45);background:rgba(230,193,92,.09)}
+.ls-panel{border:1px solid var(--tile-border);background:var(--tile-bg);border-radius:6px;padding:10px 12px;margin-top:6px}
+.ls-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.ls-main-nm{font-size:14px;color:var(--gold);font-weight:bold}
+.ls-tier-pill{font-size:10.5px;padding:2px 7px;border-radius:4px;border:1px solid var(--accent-border);color:var(--sys);background:rgba(111,215,255,.08)}
+.ls-tagl{font-size:11.5px;color:var(--dim);margin-bottom:8px;line-height:1.4;font-family:var(--prose)}
+.ls-bars{display:flex;flex-direction:column;gap:6px;margin:6px 0 8px}
+.ls-lean-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim)}
+.ls-lean-row.active{color:var(--text)}
+.ls-lnm{width:136px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-lbar{flex:1;height:7px;background:rgba(255,255,255,.09);border-radius:4px;overflow:hidden;border:1px solid var(--tile-border)}
+.ls-lfill{height:100%;background:var(--sys)}
+.ls-lean-row.active .ls-lfill{background:var(--gold)}
+.ls-lval{min-width:74px;text-align:right;font-weight:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ls-rule{font-size:11px;line-height:1.45;margin-top:5px}
+.ls-rule.good{color:var(--jade)}
+.ls-rule.bad{color:var(--gold)}
+.ls-shifts{font-size:10.5px;color:var(--dim);margin-top:7px;padding-top:6px;border-top:1px solid var(--tile-border);line-height:1.45}
+.vow-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}
+.vow-picker .vow-choice{width:100%;min-width:0;min-height:38px;white-space:normal;line-height:1.25;text-align:left;overflow-wrap:anywhere}
+.vow-desc,.vow-status{margin:4px 0 7px;line-height:1.4}
+.vow-status{color:var(--gold)}
+@media (max-width:450px){
+  .ls-lnm{width:108px}
+  .ls-lval{min-width:58px}
+  button.choice{gap:6px}
+  .ls-cmark{font-size:9.5px;padding:1px 5px}
+  .vow-picker{grid-template-columns:1fr}
+  .vow-picker .vow-choice{min-height:42px;font-size:13px;padding:8px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ls-head-badge,.ls-cmark,.ls-lfill{transition:none!important;animation:none!important}
 }

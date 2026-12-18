@@ -11,6 +11,7 @@
   "choices": [
    {
     "label": "Bargain at the stall and carry crates briskly",
+    "style": ["obedience","fellowship"],
     "outcomes": [
      {
       "text": "Merchants praise your sharp tongue and sturdy shoulders; your parents slip a few bright coppers into your sleeve.",
@@ -25,6 +26,7 @@
    },
    {
     "label": "Watch the crowd quietly and jot notes on guild prices",
+    "style": ["solitude","scholarship"],
     "outcomes": [
      {
       "text": "You memorize who buys herbs, who cheats the scales, and how coin flows through town.",
@@ -53,6 +55,7 @@
     "if": [
      "schoolGrade>=65"
     ],
+    "style": ["obedience","fellowship"],
     "outcomes": [
      {
       "text": "Your mother beams and ladles extra pork onto your bowl while your father counts out proud reward silver.",
@@ -67,6 +70,7 @@
    },
    {
     "label": "Admit things have been rough and vow to work harder",
+    "style": ["obedience","scholarship"],
     "outcomes": [
      {
       "text": "After a stern lecture, they sit beside the oil lamp helping you drill until late.",
@@ -90,6 +94,7 @@
   "choices": [
    {
     "label": "Take the shift and sort every drawer cleanly",
+    "style": ["obedience","scholarship"],
     "outcomes": [
      {
       "chance": 0.75,
@@ -117,6 +122,7 @@
    },
    {
     "label": "Pass—you have your own path to walk",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "You keep your afternoon free.",
@@ -151,6 +157,7 @@
    },
    {
     "label": "Calm a drunken rowdy before tables flip",
+    "style": ["restraint"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -188,6 +195,7 @@
   "choices": [
    {
     "label": "Stroll the canal stalls and share candied hawthorns",
+    "style": ["fellowship","generosity"],
     "outcomes": [
      {
       "chance": 0.72,
@@ -219,6 +227,7 @@
    },
    {
     "label": "Talk frankly about your ambitions and burdens",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "{name} listens without interrupting, then nods firmly: 'Whatever storm comes next, count me in.'",
@@ -244,6 +253,7 @@
   "choices": [
    {
     "label": "Watch the misty peaks and breathe the river wind",
+    "style": ["nature"],
     "outcomes": [
      {
       "text": "For three unhurried days, nothing chases you. Both body and mind settle clear as glass.",
@@ -306,6 +316,7 @@
    },
    {
     "label": "Debate a sweeping monk over the meaning of karma",
+    "style": ["solitude","mercy","scholarship"],
     "outcomes": [
      {
       "text": "He smiles without putting down his broom. 'Not what happens to you—only how you answer it.'",
@@ -329,6 +340,7 @@
   "choices": [
    {
     "label": "Stand your ground and fight the bandits",
+    "style": ["defiance","honor","violence"],
     "outcomes": [
      {
       "text": "You step ahead of the travelers and face the bandit leader.",
@@ -365,6 +377,7 @@
    },
    {
     "label": "Bluff coldly that you belong to a sect patrol",
+    "style": ["deceit","cruelty"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -394,6 +407,7 @@
     "if": [
      "gold>=20"
     ],
+    "style": ["solitude","greed"],
     "outcomes": [
      {
       "text": "While they scramble in the mud for spilled coppers, you vanish behind the ridge.",

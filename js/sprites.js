@@ -28,6 +28,14 @@
     return cv;
   }
 
+  // Shared material ramp contract for every humanoid recipe. Outfit palettes
+  // provide cloth base/shadow/highlight/accent; fixed tokens keep skin, hair,
+  // metal and outline swaps scoped to their own materials.
+  const HUMANOID_MATERIAL_TOKENS = Object.freeze({
+    skin: "f", hair: "h", clothBase: "R", clothShadow: "r",
+    clothHighlight: "S", clothAccent: "C", metal: "M", outline: "O"
+  });
+
   function composeParts(partsList, pal, scale, w, h, mirror) {
     const W = w || 32, H = h || 32, sc = scale || 4;
     const buf = Array.from({ length: H }, () => new Array(W).fill(null));
@@ -36,6 +44,9 @@
       const id = Array.isArray(spec) ? spec[0] : spec;
       const ox = Array.isArray(spec) ? (spec[1] || 0) : 0;
       const oy = Array.isArray(spec) ? (spec[2] || 0) : 0;
+      // Optional per-part overrides keep a weapon or emblem palette from
+      // recolouring the robe, face, or any other layer beneath it.
+      const localPal = Array.isArray(spec) && spec[3] ? spec[3] : null;
       const g = PARTS[id];
       if (!g) return;
       for (let y = 0; y < g.length; y++) {
@@ -47,7 +58,7 @@
           if (px < 0 || px >= W) continue;
           const ch = row[x];
           if (ch === ".") continue;
-          const col = pal[ch];
+          const col = (localPal && localPal[ch]) || pal[ch];
           if (col) buf[py][mirror ? (W - 1 - px) : px] = col;
         }
       }
@@ -478,7 +489,7 @@
     genius: { hair: "#d4dce8", hairStyle: "long", robe: "#eaf2fc", trim: "#5ca8f5", weapon: "spirit_blade", motif: "sword" }
   };
 
-  // Returns [partId, ox, oy, extraPal] anchored cleanly into the hand at (x=8, y=19)
+  // Returns [partId, ox, oy, localPalette] anchored at the hand (x=8, y=19).
   function weaponPartFor(wId, atkSub) {
     if (wId === "iron_sword")        return ["wp_sword", 4, 8, { W: "#c4cedb", G: "#b89048" }];
     if (wId === "spirit_blade")      return ["wp_sword", 4, 8, { W: "#8cf0ff", G: "#5ca8f5" }];
@@ -504,14 +515,14 @@
   function composeHumanoid(cfg, scale, mirrorRight) {
     const pal = {
       O: "#17111a",
-      f: cfg.skin || "#e6c3a1",
+      [HUMANOID_MATERIAL_TOKENS.skin]: cfg.skin || "#e6c3a1",
       E: cfg.eyes || "#221814",
-      h: cfg.hair || "#2b2029",
+      [HUMANOID_MATERIAL_TOKENS.hair]: cfg.hair || "#2b2029",
       a: cfg.robe || "#6b5440",
-      R: cfg.robe || "#6b5440",
-      r: cfg.robeDark || cfg.robe || "#453427",
-      S: cfg.trim || "#c9a252",
-      C: cfg.collarCol || cfg.armorAccent || cfg.trim || "#c9a252",
+      [HUMANOID_MATERIAL_TOKENS.clothBase]: cfg.robe || "#6b5440",
+      [HUMANOID_MATERIAL_TOKENS.clothShadow]: cfg.robeDark || cfg.robe || "#453427",
+      [HUMANOID_MATERIAL_TOKENS.clothHighlight]: cfg.trim || "#c9a252",
+      [HUMANOID_MATERIAL_TOKENS.clothAccent]: cfg.collarCol || cfg.armorAccent || cfg.trim || "#c9a252",
       c: cfg.cloak || "#33263d",
       M: cfg.metal || "#9aa6b8",
       B: cfg.boots || "#261b14",
@@ -521,6 +532,9 @@
       b: cfg.maskCol || "#2b222e"
     };
     const parts = [];
+    // Draw order is intentional: back silhouette (wings/cloak), body and
+    // chest details, collar, face/head, facial hair/horns, hair, mask,
+    // headgear, then the foreground held weapon. Later layers cover earlier ones.
     if (cfg.wings === "seraph") parts.push(["wings_seraph", 8, 12]);
     else if (cfg.wings === "dragon") parts.push(["wings_dragon", 8, 11]);
     else if (cfg.wings === "shadow") parts.push(["wings_shadow", 8, 12]);
@@ -535,11 +549,11 @@
     else if (cfg.motif === "lotus") parts.push(["motif_lotus", 11, 20]);
     else if (cfg.motif === "sword") parts.push(["motif_sword", 11, 20]);
     else if (cfg.motif === "cloud") parts.push(["motif_cloud", 11, 20]);
-    else if (cfg.motif === "shadowfire") { pal.G = "#ff5938"; parts.push(["motif_dragon", 11, 20]); }
+    else if (cfg.motif === "shadowfire") parts.push(["motif_dragon", 11, 20, { G: "#ff5938" }]);
     else if (cfg.sectBadge === "cloud") parts.push(["motif_cloud", 11, 20]);
     else if (cfg.sectBadge === "sword") parts.push(["motif_sword", 11, 20]);
     else if (cfg.sectBadge === "lotus" || cfg.sectBadge === "moon") parts.push(["motif_lotus", 11, 20]);
-    else if (cfg.sectBadge === "coin") { parts.push(["helm_coin_cap", 10, 10]); }
+    const coinHeadpiece = cfg.sectBadge === "coin";
 
     if (cfg.collar === "high") parts.push(["collar_high", 10, 16]);
     else if (cfg.collar === "pelt" || cfg.sectBadge === "pelt" || cfg.motif === "fur") parts.push(["collar_pelt", 10, 16]);
@@ -558,6 +572,8 @@
     else if (hs === "short") parts.push(["hair_short", 10, hy]);
     else parts.push(["hair_topknot", 10, hy - 2]);
 
+    if (coinHeadpiece) parts.push(["helm_coin_cap", 10, hy - 2]);
+
     if (cfg.mask === "theater") parts.push(["mask_theater", 11, hy + 2]);
     else if (cfg.mask === "half") parts.push(["mask_half", 11, hy + 2]);
     else if (cfg.mask === "cloth") parts.push(["mask_cloth", 11, hy + 3]);
@@ -573,8 +589,7 @@
 
     const wp = weaponPartFor(cfg.weapon, cfg.atkSub);
     if (wp) {
-      Object.assign(pal, wp[3]);
-      parts.push([wp[0], wp[1], wp[2]]);
+      parts.push([wp[0], wp[1], wp[2], wp[3]]);
     }
     const cv = composeParts(parts, pal, scale || 4, 32, 32, !!mirrorRight);
     if (cfg.aura) drawAura(cv, cfg.aura, mirrorRight ? 0.48 : 0.52);

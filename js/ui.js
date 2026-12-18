@@ -119,7 +119,12 @@
     const badgeWord = uiId === "fate" ? "RANK " : uiId === "highfield" ? "CLASS " : "TIER ";
     if ($("sysHostTag")) $("sysHostTag").textContent = hostWord;
     if ($("sysTitle")) $("sysTitle").textContent = sysHeadWord;
-    $("meta").innerHTML = '<div class="tier-badge">' + badgeWord + pr.tier.tier + " · " + pr.tier.name.toUpperCase() + "</div><br>Life #" + m.lives + " · Earned " + m.karma;
+    const ls = G.lifestyles && G.lifestyles.enabled() ? G.lifestyles : null;
+    const ld = ls && ls.tier(p) >= 1 ? ls.main(p) : null;
+    $("meta").innerHTML = '<div class="tier-badge">' + badgeWord + pr.tier.tier + " · " + pr.tier.name.toUpperCase() + "</div>" +
+      (ld ? ' <span class="ls-head-badge" id="lsHeadBadge" title="' + esc(ld.name + " (" + ls.tierName(p) + "): " + ld.tagline) + '">' + ld.icon + " " + esc(ld.name) + " · T" + ls.tier(p) + "</span>" : "") +
+      "<br>Life #" + m.lives + " · Earned " + m.karma;
+    if ($("lsHeadBadge")) $("lsHeadBadge").onclick = () => openBag("system");
     $("sysCapTag").textContent = "PWR " + ST.fmt(pr.score) + " · CAP " + (ST.isCosmic(p) ? "1000 COSMIC" : "949 MORTAL");
 
     // 1. Vital System Gauges (Hearts HP Band, Qi, Constitution T:B:M)
@@ -231,7 +236,7 @@
       rb.innerHTML = "";
       if (r && r.text) {
         const tagMap = { school: "ACADEMY", relations: "SOCIAL", sect: "SECT", market: "MARKET", life: "RUMOUR", world: "WORLD" };
-        rb.appendChild(el("span", "rumor-tag", (tagMap[r.cat] || "DISPATCH") + " · YR " + (r.age ?? p.age)));
+        rb.appendChild(el("span", "rumor-tag", (tagMap[r.cat] || "DISPATCH") + " · YR " + (r.year ?? r.age ?? p.age)));
         rb.appendChild(el("span", "rumor-txt", r.text));
       }
     }
@@ -334,6 +339,22 @@
       addBtn(a, "⚔ Fight it instead", act(E.tameDecline), "choice");
       return;
     }
+    if (p.pending === "__snatch__" && p.snatchOffer) {
+      const o = p.snatchOffer, SA = G.soulArts;
+      a.appendChild(el("div", "prompt", "Borrowed Skin: " + o.name + " lies broken before you (" + D.realms[o.realm].name + ", age " + o.age + ")"));
+      a.appendChild(el("div", "ds", "Take over this body and this life? Success " + Math.round(o.chance * 100) + "%. You keep " + Math.round(SA.snatchQiKeep(p) * 100) + "% of your qi, your old body is discarded, and your family and friends will not know your new face. You can only ever wear one stolen body."));
+      addBtn(a, "🎭 Seize the body", act(E.snatchAccept), "gold");
+      addBtn(a, "Let them go", act(E.snatchDecline), "choice");
+      return;
+    }
+    if (p.pending === "__hosted__" && G.soulArts.hosted(p)) {
+      const hs = G.soulArts.hostStatus(p), h = hs.h;
+      a.appendChild(el("div", "prompt", "Riding inside " + h.name + " (age " + h.age + ", " + D.realms[h.realm].name + ") · year " + h.years));
+      a.appendChild(el("div", "ds", "You cannot steer them. Each year you drain their qi and health into reconstruction essence " + Math.round(hs.frac * 100) + "% ready. Their vigor: " + Math.max(0, Math.round(h.vigor)) + "%."));
+      addBtn(a, "👁 Spectate another year", act(E.hostSpectate), "primary");
+      addBtn(a, (hs.ready ? "🧬 Drop " : "⚠ Drop early: ") + h.name + " and rebuild my body (" + Math.round(hs.chance * 100) + "%)", act(E.hostDrop), hs.ready ? "gold" : "choice");
+      return;
+    }
     if (p.pending === "__illusion__" && p.realityTrap) {
       a.appendChild(el("div", "prompt", "Something about this world is wrong. Which detail is missing?"));
       addBtn(a, "My Spiritual Root is missing from my status", act(() => E.solveIllusion("root")), "choice");
@@ -386,7 +407,21 @@
     if (p.pending) {
       const ev = E.eventById(p.pending);
       a.appendChild(el("div", "prompt", "What do you do?"));
-      ev.choices.forEach((c, i) => addBtn(a, G.people.fill(p, c.label), act(() => E.choose(i)), "choice", !C.testAll(p, c.if)));
+      const ls = G.lifestyles && G.lifestyles.enabled() ? G.lifestyles : null;
+      const fits = ls ? ls.eventFits(p, ev) : [];
+      const formed = ls && ls.tier(p) >= 1;
+      ev.choices.forEach((c, i) => {
+        const b = addBtn(a, G.people.fill(p, c.label), act(() => E.choose(i)), "choice", !C.testAll(p, c.if));
+        const f = fits[i];
+        if (formed && f && f.fit) {
+          b.classList.add(f.aligned ? "ls-aligned" : "ls-opposed");
+          const mk = el("span", "ls-cmark " + (f.aligned ? "aligned" : "opposed"), f.aligned ? "✦ Aligned" : "⚡ Against grain");
+          b.appendChild(mk);
+          b.title = f.aligned
+            ? "Aligned with your lifestyle (+success chance and gains)"
+            : "Against your lifestyle (harder odds / Heart Knot cost; higher gamble reward if a risk check succeeds)";
+        }
+      });
       return;
     }
     if (E.isBreakthroughReady(p)) {
@@ -501,7 +536,7 @@
         else {
           const worn = p.equip[d.slot] === d.id;
           btns.push(button(worn ? "Worn" : "Equip", bagAct(() => E.equipItem(d.id)), worn));
-          if (!(p.equip[d.slot] === d.id && p.inv[d.id] === 1)) btns.push(button("Sell", bagAct(() => E.sellItem(d.id))));
+          if (!(p.equip[d.slot] === d.id && p.inv[d.id] === 1)) btns.push(button("Sell · " + I.sellPrice(p, d) + "g", bagAct(() => E.sellItem(d.id))));
         }
         const row = itemRow(d, p.inv[d.id], btns);
         if (d.type === "equipment" && p.equip[d.slot] !== d.id) {
@@ -530,7 +565,8 @@
       I.all().filter(d => d.price).sort((a, b) => a.price - b.price).forEach(d => {
         const owned = d.type === "equipment" && I.count(p, d.id) > 0;
         const locked = p.realm < (d.minRealm || 0);
-        const label = owned ? "Owned" : locked ? "Locked" : "Buy · " + d.price + "g";
+        const pr = I.buyPrice(p, d);
+        const label = owned ? "Owned" : locked ? "Locked" : "Buy · " + pr + "g";
         const row = itemRow(d, 0, [button(label, bagAct(() => E.buyItem(d.id)), owned || !E.canBuy(p, d))]);
         if (locked) row.querySelector(".info").appendChild(el("div", "ds", "Requires the " + D.realms[d.minRealm].name + " realm"));
         card.appendChild(row);
@@ -538,12 +574,12 @@
       card.appendChild(el("h3", "", "Cultivation manuals"));
       card.appendChild(el("div", "note", "Great manuals are sold at ruinous prices, only to cultivators. You may follow at most " + D.paths.config.maxPaths + " in a lifetime, so think before you buy."));
       D.paths.paths.filter(d => d.kind === "base" && d.grade <= D.paths.config.shopMaxGrade && (!d.talent || G.talents.has(p, d.talent))).sort((a, b) => a.price - b.price).forEach(d => {
-        const has = PA_has(p, d.id), label = has ? "Followed" : p.realm < 1 ? "Cultivators only" : "Buy · " + d.price + "g";
+        const has = PA_has(p, d.id), pr = G.lifestyles ? G.lifestyles.buyPrice(p, d.price) : d.price, label = has ? "Followed" : p.realm < 1 ? "Cultivators only" : "Buy · " + pr + "g";
         const row = el("div", "irow"), info = el("div", "info");
         info.appendChild(el("div", "nm", d.name)).appendChild(el("i", "", " · " + D.paths.config.grades[d.grade - 1] + " · " + (d.ethos ? D.paths.ethos[d.ethos].name : "")));
         info.appendChild(el("div", "ds", d.desc));
         row.appendChild(info);
-        row.appendChild(button(label, () => { if (!confirm("Accept " + d.name + " for " + d.price + " gold? Cultivation manuals cannot be removed (" + G.paths.realCount(p) + " of " + D.paths.config.maxPaths + " places used).")) return; E.buyPath(d.id); renderBag(); render(); }, has || !E.canBuyPath(p, d.id)));
+        row.appendChild(button(label, () => { if (!confirm("Accept " + d.name + " for " + pr + " gold? Cultivation manuals cannot be removed (" + G.paths.realCount(p) + " of " + D.paths.config.maxPaths + " places used).")) return; E.buyPath(d.id); renderBag(); render(); }, has || !E.canBuyPath(p, d.id)));
         card.appendChild(row);
       });
       card.appendChild(el("h3", "", "Common manuals"));
@@ -551,9 +587,9 @@
       if (!cultivator) card.appendChild(el("div", "note", "Nobody sells cultivation manuals to a mortal. You would have to be introduced, or find one."));
       else card.appendChild(el("div", "note", "Only common manuals are sold. Better ones are found in the world, and the best ones choose who follows them. They count toward the " + D.paths.config.maxPaths + " you may follow in a lifetime."));
       G.paths.methods().filter(d => d.price && cultivator && (!d.talent || G.talents.has(p, d.talent))).sort((a, b) => a.price - b.price).forEach(d => {
-        const locked = p.realm < (d.minRealm || 0), has = PA_has(p, d.id);
-        const label = has ? "Followed" : locked ? "Locked" : "Buy · " + d.price + "g";
-        card.appendChild(methodRow(p, d, button(label, () => { if (!confirm("Accept " + d.name + " for " + d.price + " gold? Cultivation manuals cannot be removed (" + G.paths.realCount(p) + " of " + D.paths.config.maxPaths + " places used).")) return; E.buyPath(d.id); renderBag(); render(); }, has || locked || !E.canBuyPath(p, d.id))));
+        const locked = p.realm < (d.minRealm || 0), has = PA_has(p, d.id), pr = G.lifestyles ? G.lifestyles.buyPrice(p, d.price) : d.price;
+        const label = has ? "Followed" : locked ? "Locked" : "Buy · " + pr + "g";
+        card.appendChild(methodRow(p, d, button(label, () => { if (!confirm("Accept " + d.name + " for " + pr + " gold? Cultivation manuals cannot be removed (" + G.paths.realCount(p) + " of " + D.paths.config.maxPaths + " places used).")) return; E.buyPath(d.id); renderBag(); render(); }, has || locked || !E.canBuyPath(p, d.id))));
       });
     }
   }
@@ -616,6 +652,83 @@
     wrap.appendChild(mgrid);
 
     wrap.appendChild(el("div", "sysline", "Gold " + p.gold + " · Battles won " + (p.wins || 0) + (p.sect ? " · " + p.sect + ", " + X.rankName(p) : "") + (p.bodyRestored ? " · Body Restored" : "")));
+
+    if (G.lifestyles && G.lifestyles.enabled()) {
+      const ls = G.lifestyles, st = ls.ensure(p), ld = ls.main(p), lt = ls.tier(p);
+      const th = (D.balance.lifestyle && D.balance.lifestyle.thresholds) || [0, 5.8, 11.5, 18.0];
+      wrap.appendChild(el("div", "systitle sub", "[ LIFESTYLE IDENTITY ]"));
+      const lsCard = el("div", "ls-panel");
+      if (ld && lt >= 1) {
+        const hdr = el("div", "ls-hdr");
+        hdr.innerHTML = '<span class="ls-main-nm">' + ld.icon + " " + esc(ld.name) + '</span><span class="ls-tier-pill">Tier ' + lt + " · " + esc(ls.tierName(p)) + "</span>";
+        lsCard.appendChild(hdr);
+        lsCard.appendChild(el("div", "ls-tagl", ld.tagline));
+      } else {
+        const hdr = el("div", "ls-hdr");
+        hdr.innerHTML = '<span class="ls-main-nm">⚖ Unformed</span><span class="ls-tier-pill">Tier 0 · Threshold ' + ST.fmt(th[1]) + "</span>";
+        lsCard.appendChild(hdr);
+        lsCard.appendChild(el("div", "ls-tagl", "No fixed identity has crystallized yet; choices and habits shape your lean."));
+      }
+
+      const top3 = ls.topLeans(p, 3);
+      if (top3.length) {
+        const bars = el("div", "ls-bars");
+        const nextGoal = th[Math.min(3, lt + 1)] || th[3];
+        const barMax = Math.max(nextGoal, top3[0].score, 1);
+        top3.forEach(item => {
+          const row = el("div", "ls-lean-row" + (ld && item.id === ld.id ? " active" : ""));
+          const pct = Math.max(3, Math.min(100, (item.score / barMax) * 100));
+          row.innerHTML = '<span class="ls-lnm">' + item.def.icon + " " + esc(item.def.name) + '</span>' +
+            '<div class="ls-lbar"><div class="ls-lfill" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+            '<b class="ls-lval">' + ST.fmt(item.score) + " / " + ST.fmt(nextGoal) + "</b>";
+          bars.appendChild(row);
+        });
+        lsCard.appendChild(bars);
+      }
+
+      if (ld && lt >= 1) {
+        const pk = ld.perks && ld.perks[String(lt)] ? ld.perks[String(lt)] : {};
+        const rew = [];
+        if (pk.mods && Object.keys(pk.mods).length) rew.push(I.modText(pk.mods));
+        if (pk.special) {
+          const sp = pk.special;
+          if (sp.shopDiscount) rew.push("Shop -" + Math.round(sp.shopDiscount * 100) + "%");
+          if (sp.sellMult) rew.push("Sell +" + Math.round(sp.sellMult * 100) + "%");
+          if (sp.goldToPower) rew.push("Gold-to-Power (capped)");
+          if (sp.seclusionMult) rew.push("Seclusion +" + Math.round(sp.seclusionMult * 100) + "%");
+          if (sp.meritMult) rew.push("Sect Merit +" + Math.round(sp.meritMult * 100) + "%");
+          if (sp.masteryMult) rew.push("Manual Mastery +" + Math.round(sp.masteryMult * 100) + "%");
+          if (sp.refineBonus) rew.push("Refine +" + Math.round(sp.refineBonus * 100) + "%");
+          if (sp.beastPower) rew.push("Beast Soldiers +" + Math.round(sp.beastPower * 100) + "%");
+          if (sp.tameBonus) rew.push("Tame +" + Math.round(sp.tameBonus * 100) + "%");
+          if (sp.estateYieldMult) rew.push("Estate +" + Math.round(sp.estateYieldMult * 100) + "%");
+          if (sp.breakFailReduce) rew.push("Breakthrough Fail Dmg -" + Math.round(sp.breakFailReduce * 100) + "%");
+          if (sp.higherFoePower) rew.push("Vs Stronger Foes +" + Math.round(sp.higherFoePower * 100) + "%");
+          if (sp.bullyPower) rew.push("Vs Bullies/Bandits +" + Math.round(sp.bullyPower * 100) + "%");
+          if (sp.rivalPower) rew.push("Vs Rivals +" + Math.round(sp.rivalPower * 100) + "%");
+          if (sp.combatLootMult) rew.push("Combat Loot +" + Math.round(sp.combatLootMult * 100) + "%");
+          if (sp.toxReduce) rew.push("Pill Toxin -" + Math.round(sp.toxReduce * 100) + "%");
+          if (sp.auditionFlat) rew.push("Sect Audition +" + Math.round(sp.auditionFlat * 100) + "%");
+        }
+        if (pk.riders && pk.riders.length) rew.push("Battle Riders: " + pk.riders.join(", "));
+        const dMult = Math.round((1 + ((ld.defianceMult || 1.4) - 1) * (lt / 3)) * 100) / 100;
+        rew.push("Defiance Gamble: x" + dMult);
+        lsCard.appendChild(el("div", "ls-rule good", "Rewards: " + rew.join(" · ")));
+        if (ld.penalties && ld.penalties.summary) {
+          lsCard.appendChild(el("div", "ls-rule bad", "Penalties: " + ld.penalties.summary));
+        }
+      }
+
+      if (st.shifts && st.shifts.length) {
+        const shTxt = st.shifts.slice(-4).reverse().map(x => {
+          const d = ls.def(x.id);
+          return "Age " + x.age + " (" + x.reason + ") → " + (d ? d.name : x.id) + " +" + x.delta;
+        }).join(" · ");
+        lsCard.appendChild(el("div", "ls-shifts", "Recent shifts: " + shTxt));
+      }
+      wrap.appendChild(lsCard);
+    }
+
     card.appendChild(wrap);
 
     const sec = t => card.appendChild(el("div", "systitle sub", "[ " + t + " ]"));
@@ -999,7 +1112,7 @@
     PA.held(p).forEach((e, i) => {
       const d = PA.def(e.id), row = el("div", "irow worn path"), info = el("div", "info");
       const nm = el("div", "nm", d.name);
-      nm.appendChild(el("i", "", " · " + PA.tierName(e.tier) + " (rank " + e.tier + "/" + cfg.tierNames.length + ") · " + cfg.grades[d.grade - 1] + (PA.isMethod(d) ? "" : " · great manual") + (e.devoured ? " · devoured" : "") + (PA.isSuppressed(p, e) ? " · SILENCED" : "") + " · " + e.years + " yrs"));
+      nm.appendChild(el("i", "", " · " + PA.tierName(e.tier) + " (rank " + e.tier + "/" + cfg.tierNames.length + ") · " + cfg.grades[d.grade - 1] + (PA.isMethod(d) ? "" : " · great manual") + (e.borrowed ? " · inherited" : e.devoured ? " · devoured" : "") + (PA.isSuppressed(p, e) ? " · SILENCED" : "") + " · " + e.years + " yrs"));
       info.appendChild(nm);
       info.appendChild(el("div", "ds", d.desc));
       const meth = PA.isMethod(d), last = e.tier >= cfg.tierNames.length, k = meth ? cfg.methodYearsMult : 1;
@@ -1078,8 +1191,56 @@
         card.appendChild(r);
       });
     }
+    renderSoulArts(card, p);
   }
   const PA_has = (p, id) => G.paths.has(p, id);
+
+  function renderSoulArts(card, p) {
+    const SA = G.soulArts, S_ = SA.ensure(p), I_ = SA.IDS;
+    if (PA_has(p, I_.snatch)) {
+      card.appendChild(el("h3", "", "Borrowed Skin"));
+      card.appendChild(el("div", "note", "After you beat a human foe, you may try to take their body and life. Rank " + SA.rank(p, I_.snatch) + ": " + Math.round(SA.snatchQiKeep(p) * 100) + "% of your qi survives the move. Bodies taken this life: " + S_.bodies + " (only the latest is worn)."));
+    }
+    if (PA_has(p, I_.egg)) {
+      const rk = SA.rank(p, I_.egg), cfgE = D.balance.soulArts.eggs;
+      card.appendChild(el("h3", "", "Soul-eggs (" + S_.eggs.length + "/" + SA.maxEggs(p) + ")"));
+      card.appendChild(el("div", "note", "If you die with a ripe egg (" + cfgE.incubate + "+ years old), you are born again as a mortal with " + D.realms[SA.rebirthRealm(p)].name + " realm. Reborn " + S_.reborn + " time" + (S_.reborn === 1 ? "" : "s") + ". Each egg costs " + SA.eggCost(p) + " gold plus the hiding place, " + cfgE.qi + " qi and some health. Safer places lose fewer eggs."));
+      S_.eggs.forEach((e, i) => {
+        const site = SA.siteDef(e.site), r = el("div", "irow worn"), inf = el("div", "info");
+        inf.appendChild(el("div", "nm", "Egg " + (i + 1))).appendChild(el("i", "", " · " + (e.years >= cfgE.incubate ? "ripe" : "incubating " + e.years + "/" + cfgE.incubate + " yrs") + " · " + site.name));
+        inf.appendChild(el("div", "ds", Math.round((site.safe + cfgE.rankSafe * rk) * 100) + "% chance to survive each year."));
+        r.appendChild(inf);
+        cfgE.sites.filter(s2 => s2.id !== e.site && !SA.siteOk(p, s2)).forEach(s2 => r.appendChild(button("Move: " + s2.name.replace(/^An? /, "") + (s2.gold ? " (" + s2.gold + "g)" : ""), bagAct(() => E.eggMove(i, s2.id)), p.pending || p.gold < s2.gold)));
+        card.appendChild(r);
+      });
+      cfgE.sites.forEach(s2 => {
+        const why = SA.eggIssue(p, s2.id), r = el("div", "irow"), inf = el("div", "info");
+        inf.appendChild(el("div", "nm", "Lay an egg: " + s2.name)).appendChild(el("i", "", " · " + Math.round((s2.safe + cfgE.rankSafe * rk) * 100) + "% yearly survival"));
+        inf.appendChild(el("div", "ds", s2.desc + (why ? " (" + why + ")" : "")));
+        r.appendChild(inf);
+        r.appendChild(button("Lay egg", bagAct(() => E.eggCreate(s2.id)), !!why));
+        card.appendChild(r);
+      });
+    }
+    if (PA_has(p, I_.host)) {
+      card.appendChild(el("h3", "", "Symbiotic Parasite"));
+      card.appendChild(el("div", "note", "Slip into someone you know and ride along, unable to steer. Each year you drain their qi and health, and anything they learn is shared with you. When enough essence is stored you can drop them and rebuild your own body. Your own body does not age meanwhile."));
+      SA.hostCandidates(p).forEach(c => {
+        const r = el("div", "irow"), inf = el("div", "info");
+        inf.appendChild(el("div", "nm", c.name)).appendChild(el("i", "", " · " + c.rel + " · age " + c.age + " · " + (c.cultivator ? D.realms[c.realm].name : "mortal")));
+        inf.appendChild(el("div", "ds", Math.round(c.chance * 100) + "% chance to get in. A failure hurts you and costs their trust."));
+        r.appendChild(inf);
+        r.appendChild(button("Enter", () => { closeBag(); act(() => E.hostEnter(c.id))(); }));
+        card.appendChild(r);
+      });
+      if (!SA.hostCandidates(p).length) card.appendChild(el("div", "note", "Nobody here to ride right now (finish what is pending first, or meet someone)."));
+    }
+    if (PA_has(p, I_.regress)) {
+      const rk = SA.rank(p, I_.regress), cfgR = D.balance.soulArts.regress;
+      card.appendChild(el("h3", "", "Clock-Turning Regression"));
+      card.appendChild(el("div", "note", "On death you turn back " + cfgR.years[Math.max(0, rk - 1)] + " year" + (cfgR.years[Math.max(0, rk - 1)] === 1 ? "" : "s") + ". Regressions left this life: " + SA.regressUsesLeft(p) + ". Stats, gold, items and manuals are kept; people and fame return to how they were."));
+    }
+  }
   const T_NAMES = { attack: "Attack", defense: "Defense", support: "Support", vitality: "Vitality", cultivation: "Focus" };
 
   function renderStrategies(card, p) {
@@ -1137,16 +1298,51 @@
   /* ---------- karma tree ---------- */
   const BRANCH_INFO = {
     trunk: ["Roots of Fate", "Gifts from your past lives, always active."],
-    good: ["Path of the Righteous", "Powers that work while your karma is 60 or higher. Cost: you must keep your hands clean."],
-    evil: ["Path of the Wicked", "Powers that work while your karma is 40 or lower. Cost: fate turns against you."],
-    neutral: ["Path of Balance", "Powers that work while your karma stays between 41 and 59. Cost: little fire in battle."]
+    good: ["Path of the Righteous", "Choose this vow at birth. Its benefits are strongest at karma 60 or higher and quarter strength outside that band; its price lasts for the whole life."],
+    evil: ["Path of the Wicked", "Choose this vow at birth. Its benefits are strongest at karma 40 or lower and quarter strength outside that band; its price lasts for the whole life."],
+    neutral: ["Path of Balance", "Choose this vow at birth. Its benefits are strongest at karma 41–59 and quarter strength outside that band; its price lasts for the whole life."]
   };
   const BAND_NAME = { good: "righteous", evil: "wicked", neutral: "balanced" };
+
+  function appendVowChoices(card, f, redraw) {
+    card.appendChild(el("h3", "", "Vow for this life"));
+    card.appendChild(el("div", "note", "Your choice is sealed at birth. Owned vows can be chosen again for later lives."));
+    const choices = [{ branch: null, name: "No vow", desc: "No vow bonuses or vow burdens." }].concat(K.vows(S.meta).map(branch => {
+      const node = K.def(K.vowId(branch)); return { branch, name: node.name, desc: node.desc };
+    }));
+    const box = el("div", "vow-picker");
+    choices.forEach(x => {
+      const b = button((f.vow === x.branch ? "● " : "○ ") + x.name, () => { f.vow = x.branch; redraw(); });
+      b.classList.add("vow-choice"); box.appendChild(b);
+    });
+    card.appendChild(box);
+    const chosen = choices.find(x => x.branch === f.vow) || choices[0];
+    card.appendChild(el("div", "ds vow-desc", chosen.desc));
+  }
+
+  function appendTrialChoices(card, f, redraw) {
+    if (!K.treeComplete(S.meta)) return;
+    card.appendChild(el("h3", "", "Optional one-life trial"));
+    card.appendChild(el("div", "note", "Trials unlock after every permanent node is owned. The cost is paid only when you begin this life; trials never increase karma earned."));
+    const box = el("div", "vow-picker");
+    const none = button((f.trial ? "○ " : "● ") + "No trial", () => { f.trial = null; redraw(); });
+    none.classList.add("vow-choice"); box.appendChild(none);
+    K.trialDefs().forEach(t => {
+      const short = K.available(S.meta) < t.cost;
+      const b = button((f.trial === t.id ? "● " : "○ ") + t.name + " · " + t.cost + " karma", () => { f.trial = t.id; redraw(); }, short);
+      b.classList.add("vow-choice"); box.appendChild(b);
+    });
+    card.appendChild(box);
+    if (f.trial) {
+      const t = K.trialDef(f.trial);
+      card.appendChild(el("div", "ds vow-desc", t.desc + " Cost: " + t.cost + " karma, paid when you begin."));
+    }
+  }
 
   function renderKarma(card, p) {
     const m = S.meta, b = K.band(p);
     card.appendChild(el("h3", "", "Karma Tree"));
-    card.appendChild(el("div", "note", "Karma you earn when you die can buy permanent upgrades. You may follow only one vow (righteous, wicked or balanced). A path's bonuses work only while your karma in this life matches it, and every path has a price. Right now your karma is " + p.stats.karma + " (" + BAND_NAME[b] + "). You have " + K.available(m) + " karma to spend (" + m.karma + " earned in total)."));
+    card.appendChild(el("div", "note", "Karma earned at final death or retirement buys permanent upgrades. This life is bound to the " + (p.vow ? BAND_NAME[p.vow] + " vow" : "no-vow path") + ". Right now your karma is " + p.stats.karma + " (" + BAND_NAME[b] + "). You have " + K.available(m) + " karma to spend (" + m.karma + " earned; " + (m.spent || 0) + " spent on nodes; " + (m.sunk || 0) + " spent on trials)."));
     ["trunk", "good", "evil", "neutral"].forEach(branch => {
       card.appendChild(el("h3", "", BRANCH_INFO[branch][0]));
       card.appendChild(el("div", "note", BRANCH_INFO[branch][1]));
@@ -1158,9 +1354,13 @@
         info.appendChild(el("div", "ds", n.desc));
         const lines = [];
         if (n.start) lines.push("Each life: " + Object.keys(n.start).map(k => k === "karma" ? "start at karma " + n.start[k] : k === "heavenly" ? "+" + Math.round(n.start[k] * 100) + "% chance of a Heavenly root" : "+" + n.start[k] + " " + k).join(", "));
-        if (n.mods) lines.push("While " + BAND_NAME[n.branch] + ": " + I.modText(n.mods));
-        if (n.always) lines.push("Always: " + I.modText(n.always));
+        if (n.mods) lines.push("Vow benefit (full in-band, quarter out-of-band): " + I.modText(n.mods, n.branch === p.vow && b !== p.vow ? 0.25 : 1));
+        if (n.always) lines.push((n.branch === "trunk" ? "Always: " : "Burden while this vow is chosen: ") + I.modText(n.always));
         if (n.flow) lines.push((n.flow.gain !== undefined ? "Karma gains x" + n.flow.gain : "") + (n.flow.gain !== undefined && n.flow.loss !== undefined ? ", " : "") + (n.flow.loss !== undefined ? "karma losses x" + n.flow.loss : ""));
+        if (n.branch !== "trunk") {
+          const status = p.vow === n.branch ? (b === n.branch ? "This life: full-strength vow." : "This life: vow benefits at quarter strength; its burdens remain." ) : "Not selected for this life.";
+          info.appendChild(el("div", "ds vow-status", status));
+        }
         lines.forEach(t => info.appendChild(el("div", "ds fxline", t)));
         row.appendChild(info);
         const why = K.blocked(m, n.id);
@@ -1169,8 +1369,9 @@
         card.appendChild(row);
       });
     });
-    if (Object.keys(m.upgrades).length) {
-      const rb = button("Forget all vows (refund " + Math.round((1 - D.karma.respecKeep) * 100) + "%)", () => { if (confirm("Forget every upgrade? You get back " + Math.round((1 - D.karma.respecKeep) * 100) + "% of the karma you spent.")) { K.respec(); S.save(); render(); renderBag(); } });
+    if (K.treeComplete(m)) card.appendChild(el("div", "note", "Permanent tree complete. You can accept a one-life trial at birth; trials cost karma and never raise your death payout."));
+    if (Object.keys(m.upgrades).length && !p.alive) {
+      const rb = button("Forget purchased nodes (refund " + Math.round((1 - D.karma.respecKeep) * 100) + "% of node cost)", () => { if (confirm("Forget every purchased node? You get back " + Math.round((1 - D.karma.respecKeep) * 100) + "% of its cost. Trial payments are never refunded.")) { K.respec(); S.save(); render(); renderBag(); } });
       card.appendChild(rb);
     }
   }
@@ -1405,6 +1606,13 @@
     const sect = X.current(p), rank = X.rankDef(p), pr = X.promotion(p), busy = !E.canSectAct(p);
     card.appendChild(el("h3", "", sect.name));
     card.appendChild(el("div", "note", sect.desc));
+    if (G.chronicle) {
+      const notes = G.chronicle.recentForSect(sect.name, 4);
+      if (notes.length) {
+        card.appendChild(el("h3", "", "From the sect annals"));
+        notes.forEach(n => card.appendChild(el("div", "note", "Year " + n.year + " · " + n.text)));
+      }
+    }
     const info = el("div", "irow");
     const left = el("div", "info");
     const nm = el("div", "nm", rank.name);
@@ -1498,16 +1706,40 @@
 
   function reincarnate(heir) {
     $("death").classList.add("hidden");
-    if (heir) { S.newLife(heir); render(); return; }
-    openCreator(c => { S.newLife(null, c); render(); });
+    if (heir) {
+      openVowPicker(S.p.vow, (vow, trial) => { S.newLife(heir, null, vow, trial); render(); });
+      return;
+    }
+    openCreator((c, vow, trial) => { S.newLife(null, c, vow, trial); render(); }, S.p.vow);
+  }
+
+  function openVowPicker(defaultVow, done) {
+    const o = $("creator"), card = $("creatorCard");
+    const f = { vow: K.vows(S.meta).includes(defaultVow) ? defaultVow : K.defaultVow(S.meta), trial: null };
+    const draw = () => {
+      card.innerHTML = "";
+      card.appendChild(el("h2", "", "A new life"));
+      appendVowChoices(card, f, draw);
+      appendTrialChoices(card, f, draw);
+      const go = el("div", "btns");
+      go.appendChild(button("Begin as heir", () => {
+        const paid = f.trial ? K.acceptTrial(f.trial) : null;
+        if (f.trial && !paid) { draw(); return; }
+        o.classList.add("hidden"); done(f.vow, paid);
+      }, !!(f.trial && K.available(S.meta) < K.trialDef(f.trial).cost)));
+      go.firstChild.classList.add("primary"); card.appendChild(go);
+      o.classList.remove("hidden");
+    };
+    draw();
   }
 
   /* ---------- character creator ---------- */
   const CR = { pool: 24, base: 45, maxAdd: 35, heavenly: 12, bg: { commoner: 0, merchant: 3, cultivator: 8 } };
-  function openCreator(done) {
+  function openCreator(done, defaultVow) {
     const o = $("creator"), card = $("creatorCard"), roots = D.roots, heav = roots.length - 1;
     const bgs = D.paths.config.birth.backgrounds;
-    const f = { name: "", gender: U.chance(0.5) ? "male" : "female", root: null, bg: "commoner", int: 0, luck: 0, looks: 0, talent: null, manual: null };
+    const f = { name: "", gender: U.chance(0.5) ? "male" : "female", root: null, bg: "commoner", int: 0, luck: 0, looks: 0, talent: null, manual: null,
+      vow: K.vows(S.meta).includes(defaultVow) ? defaultVow : K.defaultVow(S.meta), trial: null };
     const mans = G.paths.methods().filter(d => d.grade <= 2 && !d.talent && !d.chosen), offeredM = [];
     while (offeredM.length < 4 && mans.length) offeredM.push(mans.splice(U.rand(0, mans.length - 1), 1)[0]);
     const offered = [];
@@ -1518,8 +1750,14 @@
       card.innerHTML = "";
       card.appendChild(el("h2", "", "A new life"));
       card.appendChild(el("p", "", "Let fate decide, or shape the soul yourself. Choosing costs points; you have " + CR.pool + "."));
+      appendVowChoices(card, f, draw);
+      appendTrialChoices(card, f, draw);
       const rnd = el("div", "btns");
-      rnd.appendChild(button("🎲 Random life", () => { o.classList.add("hidden"); done(null); }));
+      rnd.appendChild(button("🎲 Random life", () => {
+        const paid = f.trial ? K.acceptTrial(f.trial) : null;
+        if (f.trial && !paid) { draw(); return; }
+        o.classList.add("hidden"); done(null, f.vow, paid);
+      }, !!(f.trial && K.available(S.meta) < K.trialDef(f.trial).cost)));
       card.appendChild(rnd);
       card.appendChild(el("h3", "", "Customize (" + (CR.pool - cost()) + " points left)"));
       const nm = document.createElement("input"); nm.type = "text"; nm.maxLength = 24; nm.placeholder = "Name (blank = random)"; nm.value = f.name; nm.className = "creatorName";
@@ -1559,9 +1797,11 @@
       if (f.manual && f.manual !== "none") { const d = G.paths.def(f.manual); card.appendChild(el("div", "ds", G.paths.gradeName(d) + " grade, " + G.paths.typeName(d) + ". " + d.desc + " " + I.modText(d.mods, 1))); }
       const go = el("div", "btns");
       go.appendChild(button("✔ Begin this life", () => {
+        const paid = f.trial ? K.acceptTrial(f.trial) : null;
+        if (f.trial && !paid) { draw(); return; }
         o.classList.add("hidden");
-        done({ name: f.name.trim() || null, gender: f.gender, root: f.root, bg: f.bg, intelligence: CR.base + f.int, luck: CR.base + f.luck, looks: CR.base + f.looks, talent: f.talent, manual: f.manual === null ? undefined : f.manual });
-      }, cost() > CR.pool));
+        done({ name: f.name.trim() || null, gender: f.gender, root: f.root, bg: f.bg, intelligence: CR.base + f.int, luck: CR.base + f.luck, looks: CR.base + f.looks, talent: f.talent, manual: f.manual === null ? undefined : f.manual }, f.vow, paid);
+      }, cost() > CR.pool || !!(f.trial && K.available(S.meta) < K.trialDef(f.trial).cost)));
       go.firstChild.classList.add("primary");
       card.appendChild(go);
     };
@@ -1641,8 +1881,14 @@
       buildStats();
       wireFooter();
       const fresh = !S.load();
-      if (fresh) { S.newLife(); render(); openCreator(c => { if (c) { S.meta.lives--; S.newLife(null, c); } render(); }); }
-      else render();
+      if (fresh) {
+        openCreator((c, vow, trial) => {
+          S.newLife(null, c, vow, trial); render();
+          if (!G.settings.get("tutorialDone")) G.help.open();
+        });
+        return;
+      }
+      render();
       if (!G.settings.get("tutorialDone") && S.meta.lives <= 1 && S.p.age === 0) G.help.open();
     },
     render

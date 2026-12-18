@@ -6,6 +6,9 @@
 
   const SPEEDS = [1, 2, 4];
   const MAX_VFX = 8;
+  const HITSTOP_MS = { hit: 34, crit: 56, finisher: 72 };
+  const WINDUP_MS = { crit: 88, finisher: 118 };
+  const SHAKE_MS = { crit: 92, finisher: 118 };
   const KIND_LABEL = { beast: "Beast", spirit: "Spirit", human: "Cultivator", construct: "Construct", person: "Duelist" };
   const RIDER_GLOW = {
     burn: "#ff7a29", flame: "#ff7a29",
@@ -52,6 +55,8 @@
   let floatQueueTimers = [];
   let vfxTimers = [];
   let beatTimers = [];
+  let critShakesThisReplay = 0;
+  let finisherShookThisReplay = false;
 
   const fmt = n => {
     const r = Math.round((Number(n) || 0) * 10) / 10;
@@ -79,7 +84,14 @@
     beatTimers.forEach(t => clearTimeout(t));
     beatTimers = [];
     floatLaneIdx = { left: 0, right: 0 };
-    if (els && els.stage) els.stage.classList.remove("bs-beat-crit", "bs-beat-revive", "bs-slowmo");
+    if (els && els.stage) els.stage.classList.remove("bs-beat-crit", "bs-beat-revive", "bs-slowmo", "bs-hitstop", "bs-shake-crit", "bs-shake-finisher");
+    if (els) [els.pWrap, els.fWrap].forEach(el => {
+      if (!el) return;
+      el.classList.remove("bs-anticipate");
+      el.style.removeProperty("--bs-anticipation-ms");
+      el.style.removeProperty("--bs-motion-ms");
+      el.style.removeProperty("--bs-pose-ms");
+    });
   }
 
   function close() {
@@ -179,7 +191,7 @@
     stage.appendChild(summonZone);
 
     const pWrap = document.createElement("div");
-    pWrap.className = "bs-actor left";
+    pWrap.className = "bs-actor left bs-player-idle";
     const pShadow = document.createElement("div"); pShadow.className = "bs-shadow";
     const pSpr = SP().spriteFor("player", rp.me.align, rp.me);
     pSpr.className = "bs-spr";
@@ -383,20 +395,84 @@
   }
 
   function animActor(el, cls, ms) {
-    if (!el) return;
+    if (!el || reducedMotion()) return;
     el.classList.remove("lunge-r", "lunge-l", "shake", "dodge-hop");
     void el.offsetWidth;
+    const duration = Math.max(60, Math.round((ms || 300) / SPEEDS[speedIdx]));
+    el.style.setProperty("--bs-motion-ms", duration + "ms");
     el.classList.add(cls);
-    setTimeout(() => el.classList.remove(cls), ms || 300);
+    setTimeout(() => {
+      el.classList.remove(cls);
+      el.style.removeProperty("--bs-motion-ms");
+    }, duration);
   }
 
   function applyPose(el, pose) {
-    if (!el || !pose) return;
+    if (!el || !pose || reducedMotion()) return;
     const cls = "pose-" + pose;
     el.classList.remove("pose-atk", "pose-cast", "pose-guard", "pose-channel");
     void el.offsetWidth;
+    const duration = Math.max(80, Math.round(390 / SPEEDS[speedIdx]));
+    el.style.setProperty("--bs-pose-ms", duration + "ms");
     el.classList.add(cls);
-    setTimeout(() => el.classList.remove(cls), 390);
+    setTimeout(() => {
+      el.classList.remove(cls);
+      el.style.removeProperty("--bs-pose-ms");
+    }, duration);
+  }
+
+  function scaledMs(ms, min) { return Math.max(min || 16, Math.round(ms / SPEEDS[speedIdx])); }
+
+  function cueAnticipation(frame, kind, done) {
+    const actor = frame.w === 0 ? els.pWrap : els.fWrap;
+    if (!actor || reducedMotion()) { done(); return; }
+    const duration = scaledMs(WINDUP_MS[kind], 24);
+    actor.style.setProperty("--bs-anticipation-ms", duration + "ms");
+    actor.classList.add("bs-anticipate");
+    timer = setTimeout(() => {
+      if (actor) {
+        actor.classList.remove("bs-anticipate");
+        actor.style.removeProperty("--bs-anticipation-ms");
+      }
+      timer = null;
+      if (curReplay) done();
+    }, duration);
+  }
+
+  function cueHitStop(kind) {
+    if (!els || !els.stage || reducedMotion()) return;
+    const start = scaledMs(88, 18), hold = scaledMs(HITSTOP_MS[kind], 18);
+    const startTimer = setTimeout(() => {
+      if (!els || !els.stage || !curReplay) return;
+      els.stage.classList.add("bs-hitstop");
+      const endTimer = setTimeout(() => {
+        if (els && els.stage) els.stage.classList.remove("bs-hitstop");
+      }, hold);
+      beatTimers.push(endTimer);
+    }, start);
+    beatTimers.push(startTimer);
+  }
+
+  function cueScreenShake(kind) {
+    if (!els || !els.stage || reducedMotion()) return;
+    // Per-replay shake budget: up to three critical hits, plus the finisher.
+    if (kind === "crit" && critShakesThisReplay >= 3) return;
+    if (kind === "finisher" && finisherShookThisReplay) return;
+    if (kind === "crit") critShakesThisReplay++;
+    else finisherShookThisReplay = true;
+    const cls = kind === "finisher" ? "bs-shake-finisher" : "bs-shake-crit";
+    els.stage.classList.remove("bs-shake-crit", "bs-shake-finisher");
+    void els.stage.offsetWidth;
+    const duration = scaledMs(SHAKE_MS[kind], 28);
+    els.stage.style.setProperty("--bs-shake-ms", duration + "ms");
+    els.stage.classList.add(cls);
+    const shakeTimer = setTimeout(() => {
+      if (els && els.stage) {
+        els.stage.classList.remove(cls);
+        els.stage.style.removeProperty("--bs-shake-ms");
+      }
+    }, duration);
+    beatTimers.push(shakeTimer);
   }
 
   const shieldAmt = list => { const s = (list || []).find(x => x[0] === "shield"); return s ? (s[1] || 0) : 0; };
@@ -712,17 +788,31 @@
     frameIdx++;
     if (frameIdx >= curReplay.ev.length) return;
     const f = curReplay.ev[frameIdx];
-    applyFrame(f, false);
-    if (frameIdx < curReplay.ev.length - 1) {
-      const nextF = curReplay.ev[frameIdx + 1];
-      const isFinalBlow = nextF && nextF.k === "end" && (f.k === "atk" || f.k === "dot" || f.k === "illusion");
-      if (isFinalBlow && !reducedMotion()) triggerBeat("bs-slowmo", 500);
-      const baseMs = isFinalBlow && !reducedMotion() ? 1050 : 720;
-      const delay = Math.max(90, Math.round(baseMs / SPEEDS[speedIdx]));
-      timer = setTimeout(stepNext, delay);
-    } else {
-      els.skipBtn.textContent = "Close ✕";
-    }
+    const nextF = curReplay.ev[frameIdx + 1];
+    const isFinalBlow = nextF && nextF.k === "end" && (f.k === "atk" || f.k === "dot" || f.k === "illusion");
+    const impactKind = isFinalBlow ? "finisher" : f.c ? "crit" : "hit";
+    const showWindup = f.k === "atk" && (isFinalBlow || f.c) && !reducedMotion();
+    const applyCurrentFrame = () => {
+      if (!curReplay) return;
+      applyFrame(f, false);
+      if (f.k === "atk") {
+        cueHitStop(impactKind);
+        if (impactKind !== "hit") cueScreenShake(impactKind);
+      }
+      continueReplay();
+    };
+    const continueReplay = () => {
+      if (frameIdx < curReplay.ev.length - 1) {
+        if (isFinalBlow && !reducedMotion()) triggerBeat("bs-slowmo", 500);
+        const baseMs = isFinalBlow && !reducedMotion() ? 1050 : 720;
+        const delay = Math.max(90, Math.round(baseMs / SPEEDS[speedIdx]));
+        timer = setTimeout(stepNext, delay);
+      } else {
+        els.skipBtn.textContent = "Close ✕";
+      }
+    };
+    if (showWindup) cueAnticipation(f, impactKind, applyCurrentFrame);
+    else applyCurrentFrame();
   }
 
   function play(replay) {
@@ -730,6 +820,8 @@
     clearTimer();
     curReplay = replay;
     frameIdx = -1;
+    critShakesThisReplay = 0;
+    finisherShookThisReplay = false;
     lastM = replay.me.hp;
     lastF = replay.foe.hp;
     lastMSh = 0; lastFSh = 0; lastFoeLow = false;

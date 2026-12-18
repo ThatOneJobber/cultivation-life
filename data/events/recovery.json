@@ -21,6 +21,7 @@
    },
    {
     "label": "Press on",
+    "style": ["risk"],
     "outcomes": [
      {
       "text": "There is no time to rest.",
@@ -46,6 +47,7 @@
     "if": [
      "gold>=20"
     ],
+    "style": ["greed"],
     "outcomes": [
      {
       "text": "His needles and herbs work wonders.",
@@ -58,6 +60,7 @@
    },
    {
     "label": "Ask for charity",
+    "style": ["generosity","cruelty"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -74,6 +77,7 @@
    },
    {
     "label": "Politely refuse",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "You wave him off.",

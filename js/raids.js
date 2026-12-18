@@ -175,7 +175,7 @@
   function tameDecline(p) {
     const o = p.tameOffer;
     if (!o || !p.raid) return false;
-    const c = cfg(), boss = o.boss, foeId = o.enemyId;
+    const c = cfg(), r = p.raid, d = def(r.id) || {}, boss = o.boss, foeId = o.enemyId;
     p.tameOffer = null;
     p.pending = null;
     G.battle.start(p, { enemy: foeId, relative: true, realm: boss ? c.bossOffset : c.fightRealmOffset, canFlee: !boss,

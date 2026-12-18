@@ -2,6 +2,7 @@
  {
   "name": "Azure Cloud Sect",
   "alignment": "righteous",
+  "style": ["honor","obedience","restraint"],
   "desc": "A mountain order that values discipline, protection of the weak and steady progress. Its robes and formations shield disciples from harm.",
   "ranks": [
    {
@@ -138,6 +139,7 @@
  {
   "name": "Blood Moon Sect",
   "alignment": "demonic",
+  "style": ["cruelty","violence","ambition"],
   "desc": "A ruthless order where the strong devour the weak. It teaches brutal manuals that raise power and qi quickly, at a cost to your karma.",
   "ranks": [
    {
@@ -268,6 +270,7 @@
  {
   "name": "Verdant Pill Pavilion",
   "alignment": "neutral",
+  "style": ["scholarship","restraint","generosity"],
   "desc": "A wealthy guild of alchemists who care about herbs and profit more than sects and feuds. Its members study hard and gain insight and safer cultivation.",
   "ranks": [
    {
@@ -410,6 +413,7 @@
  {
   "name": "Heavenly Sword Pavilion",
   "alignment": "righteous",
+  "style": ["honor","violence","ambition"],
   "desc": "A cliffside school that believes every problem has a clean cut. Its disciples fight with blades and are expected to be honest, loudly.",
   "ranks": [
    {
@@ -545,6 +549,7 @@
  {
   "name": "Golden Ledger Guild",
   "alignment": "neutral",
+  "style": ["greed","fellowship","deceit"],
   "desc": "A merchant house with branches in every city. It values numbers, contacts and results, and will happily sell you the rope.",
   "ranks": [
    {
@@ -679,6 +684,7 @@
  {
   "name": "Hundred Beasts Valley",
   "alignment": "neutral",
+  "style": ["nature","fellowship","solitude"],
   "desc": "A hidden valley where cultivators live beside spirit beasts. Its disciples are rough, loyal and smell faintly of wet fur.",
   "ranks": [
    {
@@ -816,6 +822,7 @@
  {
   "name": "Shadow Lotus Cult",
   "alignment": "demonic",
+  "style": ["deceit","betrayal","risk"],
   "desc": "A cult that recruits in the dark and keeps its contracts in blood. It rewards the ruthless and buries the sentimental.",
   "ranks": [
    {

@@ -1,0 +1,96 @@
+
+Simulated 200 lives (seed 5, bot uses items)
+
+Average age at death : 198.5
+Average events/life  : 157.1
+Reached realm 6+     : 36 (18.0%)
+Lives with a cultivation path: 54.0% (avg top tier 7.4, evolved/hybrid 8)
+Born with a manual: 6.5%. Had a manual at death: 97.0%. Reached Qi Condensation+: 91.0%. Realm 6+ among lives with a manual: 18.6%
+Soul arts: regressions 0, rebirths 0, bodies taken 0 (offers 2), hosts ridden 0 (rebuilt 0), eggs lost 0
+Battles fought: 0 (0.00 per life)
+First manual came from: 
+
+Highest realm reached:
+  Mortal                       18  9.0%
+  Qi Condensation              13  6.5%
+  Foundation Establishment      7  3.5%
+  Golden Core                  25  12.5%
+  Nascent Soul                 44  22.0%
+  Soul Transformation          57  28.5%
+  Void Refinement              13  6.5%
+  Body Integration              7  3.5%
+  Great Vehicle                11  5.5%
+  Tribulation Transcendence     0  0.0%
+  True Immortal                 2  1.0%
+  Body Restoration              3  1.5%
+
+Causes of death (average age):
+  Died of old age                           143   71.5%   age 255
+  Succumbed to wounds and exhaustion         13    6.5%   age 28
+  Died of heart demon                         5    2.5%   age 132
+  Killed for a cultivation manual             4    2.0%   age 30
+  Died trapped inside an endless layered illusion (Mirage Sovereign)    3    1.5%   age 108
+  Slain by Bacchus Wolfhart                   3    1.5%   age 53
+  Slain by Varnak                             3    1.5%   age 64
+  Died of heart knot                          2    1.0%   age 185
+  Slain by Seraphina Drakaris                 2    1.0%   age 54
+  Died of poisoning                           2    1.0%   age 16
+  Slain by Rogue Cultivator                   1    0.5%   age 49
+  Slain by Ma Kai                             1    0.5%   age 29
+  null                                        1    0.5%   age 117
+  Slain by Hellena Ulyses                     1    0.5%   age 20
+  Slain by Qingxuan Zhenren                   1    0.5%   age 55
+  Slain by Guo Wei                            1    0.5%   age 37
+  Slain by Luo Yue                            1    0.5%   age 23
+  Slain by Zhang Tao                          1    0.5%   age 34
+  Slain by Vailus Wolfhart                    1    0.5%   age 73
+  Slain by Wu Chen                            1    0.5%   age 54
+  Slain by Liu Bo                             1    0.5%   age 47
+  Slain by Zhao Nuan                          1    0.5%   age 62
+  Slain by He Jun                             1    0.5%   age 26
+  Slain by Zhu Xia                            1    0.5%   age 21
+  Slain by Chen Jia                           1    0.5%   age 48
+  Slain by Lin Bin                            1    0.5%   age 28
+  Slain by Luo Zhi                            1    0.5%   age 19
+  Died of spirit plague                       1    0.5%   age 28
+  Died of corpse qi                           1    0.5%   age 93
+  Slain by Luo Ning                           1    0.5%   age 40
+
+Died before age 25   : 15 (7.5%)
+Health deaths, by the last thing that happened:
+  event: duty_humiliation               6
+  event: duty_watchdog                  1
+  event: m_collapsed_shrine             1
+  event: sinking_boat                   1
+  event: sect_entrance_exam             1
+  event: poison                         1
+  event: m_manual_hunters               1
+  event: find_gravity_tiger             1
+
+Events seen: 479/506  (never seen: work_apothecary_runner, work_teahouse_shift, rare_pine_bandits, ancestral_memory, family_relic, ls_two_faced_ascend, mountain_trek, flood_relief, build_house, find_dragon_blood, mentor_gift, pet_awakens, partner_cheating, partner_wants_child, child_first_steps, child_trouble_school, school_club_penalty_game, school_club_water_ambush, club_treasure_map, club_midnight_cookoff, club_budget_hearing, club_summer_camp, club_all_school_relay, club_hidden_locker, sect_ancestral_hall, dragon_stirs, elder_advice)
+Rarest 3 : childhood_friend_letter (1), grandchild_story (1), wandering_healer (1)
+Commonest 3: deviation (1427), cave (1334), street_proposal (1214)
+
+By sect (end of life):
+  (no sect)                 164   82.0%   realm 6+  22.0%
+  Blood Moon Sect            14    7.0%   realm 6+   0.0%   final ranks 13/1/0/0/0/0/0/0
+  Azure Cloud Sect            9    4.5%   realm 6+   0.0%   final ranks 5/4/0/0/0/0/0/0
+  Verdant Pill Pavilion       9    4.5%   realm 6+   0.0%   final ranks 8/1/0/0/0/0/0/0
+  Shadow Lotus Cult           3    1.5%   realm 6+   0.0%   final ranks 2/1/0/0/0/0/0/0
+  Golden Ledger Guild         1    0.5%   realm 6+   0.0%   final ranks 1/0/0/0/0/0/0/0
+Missions taken: 3281 (16.4/life). Least taken: strike_stronghold (3), hunt_renegade (13), envoy_banquet (14)
+Raid floors played: 685, retreats 109, clears 75.
+Tournament offers answered: 81, contracts signed: 49
+
+Family: 33.5% had a partner, 36.0% had children (0.38 per life).
+  alone                    91   realm 6+ 19.8%
+  has children             72   realm 6+ 8.3%
+  partner, no children     37   realm 6+ 32.4%
+Achievements unlocked: 56/72. Never: elder, sect_head, beyond_head, full_house, bloodline, dynasty, ancient_house, passing_torch, chaos_scholar, blood_on_hands, cold_blooded, beast_tamer, just_married, valedictorian, club_founder, imperial_laureate
+Karma at death: good 23%, neutral 19%, evil 58%
+
+Lifestyle tier at death: T0 31 (15.5%), T1 67 (33.5%), T2 70 (35.0%), T3 32 (16.0%)
+  First Tier 1 reached: 197/200 (98.5%) avg age 19 [<=15:56 16-24:111 25-34:22 35-49:6 50+:2]
+  First Tier 2 reached: 174/200 (87.0%) avg age 37 [<=15:0 16-24:39 25-34:56 35-49:53 50+:26]
+  First Tier 3 reached: 128/200 (64.0%) avg age 59 [<=15:0 16-24:4 25-34:17 35-49:44 50+:63]
+Lifestyle identities at death: demon:36, (unformed):31, battle_maniac:22, delinquent:20, knight_errant:16, scholar_artisan:14, sovereign:12, heaven_defier:11, loyal_disciple:9, avenger:8, hermit:5, beast_kin:5, carefree_drifter:4, saint:4, merchant_prince:2, two_faced:1

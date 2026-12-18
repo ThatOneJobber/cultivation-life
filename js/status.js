@@ -18,7 +18,7 @@
     let n = 0;
     (p.talents || []).forEach(t => { const d = G.talents.def(t); if (d && d.resist && d.resist.includes(id)) n++; });
     G.paths.held(p).forEach(e => { const a = G.paths.def(e.id), b = G.paths.def(e.origin); if ((a && a.resist && a.resist.includes(id)) || (b && b.resist && b.resist.includes(id))) n++; });
-    return n ? 1 - Math.pow(1 - cfg().resistChance, n) : 0;
+    return n ? 1 - Game.util.pow(1 - cfg().resistChance, n) : 0;
   }
 
   // Returns true if the status was caught.

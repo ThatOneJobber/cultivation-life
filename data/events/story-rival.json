@@ -12,6 +12,7 @@
   "choices": [
    {
     "label": "Duel to the death",
+    "style": ["cruelty","violence"],
     "outcomes": [
      {
       "text": "You steady yourself and fight.",
@@ -55,6 +56,7 @@
    },
    {
     "label": "Defeat him, then spare his life",
+    "style": ["mercy","honor"],
     "outcomes": [
      {
       "text": "You steady yourself and fight.",
@@ -91,6 +93,19 @@
          }
         }
        }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Finish him for every slight he dealt you since youth",
+    "style": ["vengeance","cruelty"],
+    "outcomes": [
+     {
+      "text": "A long grudge ends in silence on the ridge.",
+      "effects": {
+       "steel": 8,
+       "karma": -5
       }
      }
     ]

@@ -295,6 +295,26 @@
       if ((n.rel === "friend" || n.rel === "sibling") && p.age - (n.seen || 0) >= cfg().driftYears && n.bond > 20 && U.chance(0.35)) n.bond--;
     });
     p.children.forEach(c => { if (typeof c.bond !== "number") c.bond = 50; });
+    if (G.lifestyles && G.lifestyles.enabled()) {
+      const ls = G.lifestyles, lid = ls.mainId(p), lt = ls.tier(p);
+      if (lt >= 2) {
+        const exp = ls.exposureRisk(p);
+        if (exp && U.chance(exp)) {
+          const cand = p.people.filter(n => (n.rel === "friend" || n.rel === "member") && n.bond > 12);
+          if (cand.length) {
+            const victim = U.pick(cand);
+            victim.bond = Math.max(0, victim.bond - 4);
+            out.push({ text: victim.name + " catches a cold glimpse behind your polite smile.", cls: "bad" });
+          }
+        }
+        p.people.forEach(n => {
+          if (n.immutable || n.rel === "pet") return;
+          if ((lid === "saint" || lid === "knight_errant") && (n.rel === "friend" || n.rel === "mentor") && n.bond < 90 && U.chance(0.18)) n.bond++;
+          else if (lid === "loyal_disciple" && n.rel === "member" && n.bond < 85 && U.chance(0.22)) n.bond++;
+          else if (lid === "demon" && (n.rel === "friend" || n.rel === "mentor") && n.bond > 15 && U.chance(0.18)) n.bond--;
+        });
+      }
+    }
     out.push.apply(out, rosterYearly(p));
     return out;
   }

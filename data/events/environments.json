@@ -4,6 +4,7 @@
   "text": "The shortest road to the next town crosses a green swamp where birds fall silent. The mist smells of sweet rot.",
   "minAge": 12,
   "weight": 2.5,
+  "pacing": { "hardship": 2, "cooldownYears": 4 },
   "choices": [
    {
     "label": "Cross it quickly",
@@ -68,7 +69,8 @@
     ],
     "if": [
      "path:toxic_master"
-    ]
+    ],
+    "style": ["cruelty"]
    }
   ]
  },
@@ -77,6 +79,7 @@
   "text": "A blizzard catches you on a high pass. The cold is the unnatural kind, grey with qi.",
   "minAge": 12,
   "weight": 2,
+  "pacing": { "hardship": 2, "cooldownYears": 4 },
   "choices": [
    {
     "label": "Push through",
@@ -99,6 +102,7 @@
    },
    {
     "label": "Shelter in a cave and wait",
+    "style": ["mercy","restraint"],
     "outcomes": [
      {
       "text": "Two days wasted, but you are warm.",
@@ -132,9 +136,11 @@
   "text": "Hot vents dot the valley floor. Spirit herbs grow thick between them, along with the occasional charred bone.",
   "minAge": 14,
   "weight": 2,
+  "pacing": { "hardship": 1, "cooldownYears": 3 },
   "choices": [
    {
     "label": "Gather herbs quickly",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "You fill a bag, and your boots are smoking.",
@@ -192,6 +198,7 @@
   "text": "A cracked tomb, half-hidden under tree roots, exhales cold air. Bronze glints inside.",
   "minAge": 14,
   "weight": 2,
+  "pacing": { "hardship": 2, "cooldownYears": 4 },
   "choices": [
    {
     "label": "Take the bronze",
@@ -220,6 +227,7 @@
    },
    {
     "label": "Say a prayer and leave",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You say the words and walk on, and the tomb seems to approve.",
@@ -254,6 +262,7 @@
   "text": "An ancient battlefield. The grass is wrong here: red and tall, and the wind sings over bones.",
   "minAge": 16,
   "weight": 2,
+  "pacing": { "hardship": 2, "cooldownYears": 4 },
   "choices": [
    {
     "label": "Scavenge the field",
@@ -306,7 +315,8 @@
     ],
     "if": [
      "realm>=1"
-    ]
+    ],
+    "style": ["solitude"]
    },
    {
     "label": "Walk by",
@@ -324,9 +334,11 @@
   "text": "A village well, sealed with red cord. A woman begs you to break the seal: 'My son fell in. He is not dead. Please.'",
   "minAge": 14,
   "weight": 1.8,
+  "pacing": { "hardship": 2, "cooldownYears": 4 },
   "choices": [
    {
     "label": "Break the seal",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You pull the boy out alive. The well keeps something.",
@@ -347,6 +359,7 @@
    },
    {
     "label": "Refuse",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You refuse. Her eyes follow you out of the village.",
@@ -369,7 +382,8 @@
     ],
     "if": [
      "path:corpse_king"
-    ]
+    ],
+    "style": ["mercy"]
    }
   ]
  },
@@ -378,9 +392,11 @@
   "text": "A cart of sick villagers sits at the roadside. Nobody will go near it. Whoever tends them risks the same fever.",
   "minAge": 12,
   "weight": 2,
+  "pacing": { "hardship": 3, "cooldownYears": 6 },
   "choices": [
    {
     "label": "Tend them",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You nurse them for three days. All live, and so do you, mostly.",
@@ -414,10 +430,12 @@
     ],
     "if": [
      "item:healing_pill"
-    ]
+    ],
+    "style": ["restraint"]
    },
    {
     "label": "Leave quickly",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You walk on. The cart is a smudge behind you.",
@@ -441,7 +459,8 @@
     ],
     "if": [
      "path:alchemy_saint"
-    ]
+    ],
+    "style": ["mercy"]
    }
   ]
  },
@@ -450,6 +469,7 @@
   "text": "A grey mist rolls through town at dusk. People who breathe it stand still and stare at nothing.",
   "minAge": 14,
   "weight": 1.5,
+  "pacing": { "hardship": 2, "cooldownYears": 4 },
   "choices": [
    {
     "label": "Cover your face and run",
@@ -472,6 +492,7 @@
    },
    {
     "label": "Wade in to pull someone out",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You drag a child clear. Your head spins afterwards.",
@@ -494,6 +515,7 @@
     "if": [
      "path:soul_eater"
     ],
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "The mist is rich and sweet, and it makes you stronger.",
@@ -514,6 +536,7 @@
   "text": "The plain ahead is dark with storm. Lightning keeps hitting the same dead tree. Qi crackles on your skin.",
   "minAge": 14,
   "weight": 1.5,
+  "pacing": { "hardship": 1, "cooldownYears": 3 },
   "choices": [
    {
     "label": "Cross it at a run",
@@ -535,6 +558,7 @@
    },
    {
     "label": "Wait for the storm to pass",
+    "style": ["restraint","risk"],
     "outcomes": [
      {
       "text": "You wait two days and cross in peace.",
@@ -579,6 +603,7 @@
   "text": "A worn text tells of a forbidden seated meditation: three days, no sleep, no water, power for the one who survives.",
   "minAge": 18,
   "weight": 1.5,
+  "pacing": { "hardship": 3, "cooldownYears": 6 },
   "choices": [
    {
     "label": "Attempt it",
@@ -611,6 +636,7 @@
    },
    {
     "label": "Burn it",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "You burn the text. The flames go green.",

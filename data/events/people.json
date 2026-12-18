@@ -1,12 +1,14 @@
 [
  {
   "id": "parent_illness",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "{name} has fallen ill, and the fever will not break.",
   "minAge": 14,
   "weight": 5,
   "choices": [
    {
     "label": "Nurse {name} day and night",
+    "style": ["obedience","sacrifice","mercy"],
     "outcomes": [
      {
       "chance": 0.62,
@@ -42,6 +44,7 @@
     "if": [
      "gold>=60"
     ],
+    "style": ["obedience","generosity"],
     "outcomes": [
      {
       "chance": 0.85,
@@ -74,6 +77,7 @@
     "if": [
      "item:healing_pill"
     ],
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "The pill spreads warmth through {name}'s frail body. By morning, the colour is back in {his} cheeks.",
@@ -94,6 +98,7 @@
    },
    {
     "label": "You are too busy to visit",
+    "style": ["betrayal","solitude"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -126,12 +131,14 @@
  },
  {
   "id": "parent_last_words",
+  "pacing": { "hardship": 3, "cooldownYears": 10 },
   "text": "{name} is dying, and asks for you.",
   "minAge": 18,
   "weight": 6,
   "choices": [
    {
     "label": "Sit with {name} to the end",
+    "style": ["obedience","fellowship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -171,6 +178,7 @@
    },
    {
     "label": "Say your goodbyes and leave quickly",
+    "style": ["betrayal","solitude"],
     "outcomes": [
      {
       "text": "It is too hard to watch. You will think about this for a long time.",
@@ -194,6 +202,7 @@
  },
  {
   "id": "parent_debt",
+  "pacing": { "hardship": 1, "cooldownYears": 4 },
   "text": "Men come to your door, looking for {name}. There is a debt.",
   "minAge": 16,
   "weight": 5,
@@ -203,6 +212,7 @@
     "if": [
      "gold>=60"
     ],
+    "style": ["generosity","greed"],
     "outcomes": [
      {
       "text": "The men leave. {name} is ashamed, and grateful.",
@@ -221,6 +231,7 @@
    },
    {
     "label": "Drive the collectors off",
+    "style": ["defiance","honor","fellowship"],
     "outcomes": [
      {
       "text": "You step outside and look at them. Things get physical.",
@@ -255,6 +266,7 @@
    },
    {
     "label": "Let {name} deal with it",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You keep out of it. {name} sells a few things to settle the matter.",
@@ -284,6 +296,7 @@
   "choices": [
    {
     "label": "Listen carefully",
+    "style": ["obedience","restraint"],
     "outcomes": [
      {
       "text": "It stings, and it helps. {name} has seen more than you.",
@@ -302,6 +315,7 @@
    },
    {
     "label": "Argue back",
+    "style": ["cruelty","fellowship","defiance"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -320,6 +334,22 @@
       },
       "npc": {
        "bond": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Obey quietly and do exactly as {name} asks",
+    "style": ["obedience","fellowship"],
+    "outcomes": [
+     {
+      "text": "{name} sighs in relief and presses a warm packet into your hand.",
+      "effects": {
+       "karma": 2,
+       "gold": 8
+      },
+      "npc": {
+       "bond": 8
       }
      }
     ]
@@ -362,6 +392,7 @@
    },
    {
     "label": "Say you are busy",
+    "style": ["cruelty","solitude"],
     "outcomes": [
      {
       "text": "{name} leaves the bundle at the door and goes.",
@@ -397,6 +428,7 @@
     "if": [
      "gold>=40"
     ],
+    "style": ["generosity","greed"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -425,6 +457,7 @@
    },
    {
     "label": "Refuse",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "{name} nods and goes. The silence between you is long.",
@@ -471,6 +504,7 @@
  },
  {
   "id": "sibling_fight",
+  "pacing": { "hardship": 1, "cooldownYears": 4 },
   "text": "{name} picks a fight with you over something small, and it escalates fast.",
   "minAge": 8,
   "maxAge": 40,
@@ -478,6 +512,7 @@
   "choices": [
    {
     "label": "Fight back",
+    "style": ["vengeance","violence","risk"],
     "outcomes": [
      {
       "text": "You trade blows.",
@@ -508,6 +543,7 @@
    },
    {
     "label": "Walk away",
+    "style": ["restraint"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -567,6 +603,7 @@
   "choices": [
    {
     "label": "Teach {name} the basics",
+    "style": ["mercy","restraint"],
     "outcomes": [
      {
       "chance": 0.45,
@@ -603,6 +640,7 @@
    },
    {
     "label": "Say no. It is too dangerous",
+    "style": ["risk"],
     "outcomes": [
      {
       "text": "{name} is hurt, but understands.",
@@ -633,6 +671,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["generosity","greed"],
     "outcomes": [
      {
       "text": "The wedding is lovely, and so is the food. {name} will not forget your gift.",
@@ -669,6 +708,7 @@
    },
    {
     "label": "Miss it for your cultivation",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "{name} says nothing about it. That is worse.",
@@ -689,12 +729,14 @@
  },
  {
   "id": "sibling_injured",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "Word comes that {name} has been badly hurt in an accident.",
   "minAge": 12,
   "weight": 4,
   "choices": [
    {
     "label": "Rush to {name}'s side",
+    "style": ["sacrifice","mercy"],
     "outcomes": [
      {
       "text": "You arrive in time. Your care speeds the recovery, and your bond.",
@@ -716,6 +758,7 @@
     "if": [
      "gold>=50"
     ],
+    "style": ["greed","restraint"],
     "outcomes": [
      {
       "text": "The money pays for a good healer. {name} recovers, with a note of thanks.",
@@ -734,6 +777,7 @@
    },
    {
     "label": "Do nothing",
+    "style": ["betrayal","solitude"],
     "outcomes": [
      {
       "text": "{name} recovers slowly, and remembers who came.",
@@ -753,12 +797,14 @@
  },
  {
   "id": "friend_betrayal",
+  "pacing": { "hardship": 1, "cooldownYears": 5 },
   "text": "You discover that {name} has been talking behind your back, and has sold something you told {him} in confidence.",
   "minAge": 12,
   "weight": 5,
   "choices": [
    {
     "label": "Confront {name}",
+    "style": ["vengeance","honor"],
     "outcomes": [
      {
       "chance": 0.45,
@@ -787,6 +833,7 @@
    },
    {
     "label": "Forgive quietly",
+    "style": ["mercy","solitude"],
     "outcomes": [
      {
       "text": "You say nothing, but {name} knows you know.",
@@ -801,6 +848,7 @@
    },
    {
     "label": "Take revenge",
+    "style": ["vengeance"],
     "outcomes": [
      {
       "text": "You make {name} regret it, publicly.",
@@ -824,12 +872,14 @@
  },
  {
   "id": "friend_in_danger",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "{name} stumbles to your door, bloodied. \"They are right behind me.\"",
   "minAge": 14,
   "weight": 5,
   "choices": [
    {
     "label": "Stand your ground",
+    "style": ["honor"],
     "outcomes": [
      {
       "text": "Three armed men round the corner.",
@@ -874,6 +924,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["cruelty","mercy","generosity"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -902,6 +953,7 @@
    },
    {
     "label": "Close the door",
+    "style": ["betrayal","solitude"],
     "outcomes": [
      {
       "text": "You bar the door and listen to {name} knock, and plead, and go quiet.",
@@ -910,6 +962,24 @@
       },
       "npc": {
        "die": "Killed by pursuers outside your door"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sell out {name}'s hiding place to their pursuers for coin",
+    "style": ["betrayal","greed"],
+    "outcomes": [
+     {
+      "text": "The pursuers toss you silver without looking twice.",
+      "effects": {
+       "gold": 40,
+       "karma": -6,
+       "ruthlessness": 6
+      },
+      "npc": {
+       "rel": "rival",
+       "bond": -60
       }
      }
     ]
@@ -924,12 +994,14 @@
  },
  {
   "id": "friend_slain",
+  "pacing": { "hardship": 3, "cooldownYears": 10 },
   "text": "News arrives: {name} was killed on the road, by bandits.",
   "minAge": 14,
   "weight": 4,
   "choices": [
    {
     "label": "Hunt the killers",
+    "style": ["vengeance","honor","violence"],
     "outcomes": [
      {
       "text": "You track them to their camp.",
@@ -968,6 +1040,7 @@
    },
    {
     "label": "Mourn quietly",
+    "style": ["cruelty","restraint","solitude"],
     "outcomes": [
      {
       "text": "You light incense for {name} and sit in the quiet for a long time.",
@@ -997,6 +1070,7 @@
   "choices": [
    {
     "label": "Study it together",
+    "style": ["scholarship"],
     "outcomes": [
      {
       "chance": 0.6,
@@ -1040,6 +1114,7 @@
     "if": [
      "paths>=2"
     ],
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "{name} copies out one of your manuals in exchange, carefully.",
@@ -1058,6 +1133,7 @@
    },
    {
     "label": "Decline politely",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "{name} shrugs. \"Your loss.\"",
@@ -1088,6 +1164,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["generosity","greed"],
     "outcomes": [
      {
       "text": "A happy day. {name}'s family treats you like one of their own.",
@@ -1204,6 +1281,7 @@
     "if": [
      "gold>=80"
     ],
+    "style": ["generosity","greed","fellowship"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -1232,6 +1310,7 @@
    },
    {
     "label": "Lecture {name}",
+    "style": ["restraint"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -1272,6 +1351,7 @@
  },
  {
   "id": "rival_ambush",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "{name} steps out of the shadows on a lonely road. \"Today we settle this.\"",
   "minAge": 16,
   "minRealm": 0,
@@ -1279,6 +1359,7 @@
   "choices": [
    {
     "label": "Fight",
+    "style": ["vengeance","violence","risk"],
     "outcomes": [
      {
       "text": "{name} comes at you.",
@@ -1320,6 +1401,7 @@
    },
    {
     "label": "Talk it down",
+    "style": ["fellowship","restraint"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -1389,6 +1471,22 @@
       }
      }
     ]
+   },
+   {
+    "label": "Swear on your dao-heart to return this ambush tenfold",
+    "style": ["vengeance","defiance"],
+    "outcomes": [
+     {
+      "text": "You break clear with a bleeding lip and a vow etched in bone.",
+      "effects": {
+       "steel": 5,
+       "health": -6
+      },
+      "npc": {
+       "bond": -15
+      }
+     }
+    ]
    }
   ],
   "with": {
@@ -1406,6 +1504,7 @@
   "choices": [
    {
     "label": "Pay your respects",
+    "style": ["cruelty","generosity"],
     "outcomes": [
      {
       "text": "Rivals make each other better. You burn incense, and mean it.",
@@ -1420,6 +1519,7 @@
    },
    {
     "label": "Feel nothing",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You turn the page. It is easier than you thought.",
@@ -1431,6 +1531,7 @@
    },
    {
     "label": "Celebrate loudly",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "You drink to {name}'s death in public. People remember.",
@@ -1475,6 +1576,7 @@
     "if": [
      "gold>=40"
     ],
+    "style": ["vengeance","deceit","betrayal"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -1501,6 +1603,7 @@
    },
    {
     "label": "Send congratulations",
+    "style": ["fellowship","mercy"],
     "outcomes": [
      {
       "chance": 0.3,
@@ -1542,6 +1645,7 @@
   "choices": [
    {
     "label": "Accept the truce",
+    "style": ["generosity","fellowship"],
     "outcomes": [
      {
       "text": "The two of you share a cup. Old enemies, new allies.",
@@ -1558,6 +1662,7 @@
    },
    {
     "label": "Refuse",
+    "style": ["vengeance","defiance"],
     "outcomes": [
      {
       "text": "You will not forgive so easily. {name} leaves in silence.",
@@ -1569,6 +1674,7 @@
    },
    {
     "label": "Take advantage",
+    "style": ["betrayal","deceit"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -1606,6 +1712,7 @@
  },
  {
   "id": "rival_frames_you",
+  "pacing": { "hardship": 1, "cooldownYears": 4 },
   "text": "{name} spreads a rumour that you have been stealing from the villagers.",
   "minAge": 12,
   "maxAge": 60,
@@ -1613,6 +1720,7 @@
   "choices": [
    {
     "label": "Clear your name",
+    "style": ["deceit","honor"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -1649,6 +1757,7 @@
    },
    {
     "label": "Challenge {name}",
+    "style": ["vengeance","ambition","honor"],
     "outcomes": [
      {
       "text": "You settle it with your fists.",
@@ -1677,6 +1786,35 @@
       }
      }
     ]
+   },
+   {
+    "label": "Set up an innocent junior to take the blame instead",
+    "style": ["betrayal","deceit"],
+    "outcomes": [
+     {
+      "text": "Suspicion shifts away from you, though cold eyes linger.",
+      "effects": {
+       "karma": -5,
+       "ruthlessness": 5
+      }
+     }
+    ]
+   },
+   {
+    "label": "Frame {name} right back twice as hard",
+    "style": ["vengeance","deceit"],
+    "outcomes": [
+     {
+      "text": "{name} is dragged into confinement before sunset.",
+      "effects": {
+       "karma": -3,
+       "influence": 4
+      },
+      "npc": {
+       "bond": -25
+      }
+     }
+    ]
    }
   ],
   "with": {
@@ -1691,6 +1829,7 @@
   "choices": [
    {
     "label": "Spar with {name}",
+    "style": ["violence","fellowship","risk"],
     "outcomes": [
      {
       "text": "{name} gives no quarter, but does not strike to kill.",
@@ -1760,6 +1899,46 @@
       }
      }
     ]
+   },
+   {
+    "label": "Refuse {name}'s rigid form and show your own",
+    "style": ["defiance","ambition"],
+    "outcomes": [
+     {
+      "chance": 0.5,
+      "scale": {
+       "intelligence": 0.004
+      },
+      "text": "{name}'s eyes widen—your unorthodox stroke breaks the pattern.",
+      "effects": {
+       "proficiency": 5,
+       "steel": 4
+      }
+     },
+     {
+      "text": "{name} smacks your wrist with a bamboo ruler.",
+      "effects": {
+       "health": -4,
+       "river": 2
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bow deep and execute every stance strictly as {name} taught",
+    "style": ["obedience","scholarship"],
+    "outcomes": [
+     {
+      "text": "{name} nods slowly in rare approval.",
+      "effects": {
+       "proficiency": 3,
+       "mind": 4
+      },
+      "npc": {
+       "bond": 8
+      }
+     }
+    ]
    }
   ],
   "with": {
@@ -1777,6 +1956,7 @@
   "choices": [
    {
     "label": "Accept humbly",
+    "style": ["obedience","scholarship"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -1828,12 +2008,14 @@
  },
  {
   "id": "mentor_farewell",
+  "pacing": { "hardship": 2, "cooldownYears": 6 },
   "text": "{name} is old, and says it is time to go.",
   "minAge": 30,
   "weight": 6,
   "choices": [
    {
     "label": "Honour {name}'s last teaching",
+    "style": ["obedience","scholarship"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -1867,6 +2049,7 @@
    },
    {
     "label": "Beg {name} to stay",
+    "style": ["cruelty","restraint"],
     "outcomes": [
      {
       "text": "It cannot be helped. {name} smiles, and goes.",
@@ -1890,6 +2073,7 @@
  },
  {
   "id": "mentor_in_trouble",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "{name}'s old enemies have found {him}, and a fight is coming.",
   "minAge": 18,
   "minRealm": 1,
@@ -1897,6 +2081,7 @@
   "choices": [
    {
     "label": "Stand with {name}",
+    "style": ["honor","fellowship"],
     "outcomes": [
      {
       "text": "You and {name} face them together.",
@@ -1932,6 +2117,7 @@
    },
    {
     "label": "Stay out of it",
+    "style": ["betrayal","restraint"],
     "outcomes": [
      {
       "text": "This is {name}'s fight. {name} wins it alone, and remembers.",
@@ -1955,6 +2141,7 @@
  },
  {
   "id": "pet_sick",
+  "pacing": { "hardship": 1, "cooldownYears": 4 },
   "text": "{name} is limp and won't eat.",
   "minAge": 5,
   "weight": 6,
@@ -1964,6 +2151,7 @@
     "if": [
      "gold>=20"
     ],
+    "style": ["generosity","cruelty","greed"],
     "outcomes": [
      {
       "chance": 0.85,
@@ -1995,6 +2183,7 @@
     "if": [
      "item:qi_pill"
     ],
+    "style": ["generosity","nature"],
     "outcomes": [
      {
       "text": "The pill's warmth works wonders. {name} bounces back, glowing faintly.",
@@ -2015,6 +2204,7 @@
    },
    {
     "label": "Nurse {name} yourself",
+    "style": ["cruelty","nature"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -2047,12 +2237,14 @@
  },
  {
   "id": "pet_runs_away",
+  "pacing": { "hardship": 1, "cooldownYears": 5 },
   "text": "{name} is gone. The door was open, and there is no sign of {him}.",
   "minAge": 5,
   "weight": 4,
   "choices": [
    {
     "label": "Search for {name}",
+    "style": ["nature"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -2080,6 +2272,7 @@
    },
    {
     "label": "Let {name} go",
+    "style": ["nature"],
     "outcomes": [
      {
       "text": "Pets, like people, come and go.",
@@ -2105,6 +2298,7 @@
   "choices": [
    {
     "label": "Thank {name}",
+    "style": ["mercy","nature"],
     "outcomes": [
      {
       "text": "{name} took the bite meant for you, and recovers. You are never closer.",
@@ -2137,6 +2331,7 @@
   "choices": [
    {
     "label": "Nurture {name}'s awakening",
+    "style": ["nature","fellowship","mercy"],
     "outcomes": [
      {
       "text": "{name} has begun to absorb qi. {he} will always be a spirit beast now.",
@@ -2156,6 +2351,7 @@
    },
    {
     "label": "Watch from a distance",
+    "style": ["fellowship","nature"],
     "outcomes": [
      {
       "text": "{name} goes through the change alone, and comes out the other side.",
@@ -2186,6 +2382,7 @@
     "if": [
      "gold>=15"
     ],
+    "style": ["generosity","greed","nature"],
     "outcomes": [
      {
       "text": "You apologise and pay. {name} looks smug.",
@@ -2203,6 +2400,7 @@
    },
    {
     "label": "Argue with the owner",
+    "style": ["fellowship","nature"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -2229,6 +2427,7 @@
  },
  {
   "id": "partner_cheating",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "You hear whispers: {name} has been seen with someone else.",
   "minAge": 22,
   "maxAge": 70,
@@ -2236,6 +2435,7 @@
   "choices": [
    {
     "label": "Confront {name}",
+    "style": ["vengeance","honor"],
     "outcomes": [
      {
       "chance": 0.4,
@@ -2261,6 +2461,7 @@
    },
    {
     "label": "Follow {name} in secret",
+    "style": ["vengeance","deceit"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -2307,12 +2508,14 @@
  },
  {
   "id": "partner_attacked",
+  "pacing": { "hardship": 2, "cooldownYears": 5 },
   "text": "A stranger corners {name} in the street, demanding something {he} does not have.",
   "minAge": 18,
   "weight": 4,
   "choices": [
    {
     "label": "Step in",
+    "style": ["vengeance","honor","violence"],
     "outcomes": [
      {
       "text": "The stranger turns on you.",
@@ -2353,6 +2556,7 @@
     "if": [
      "gold>=60"
     ],
+    "style": ["greed","generosity"],
     "outcomes": [
      {
       "text": "Gold changes hands. The stranger vanishes.",
@@ -2370,6 +2574,7 @@
    },
    {
     "label": "Let {name} handle it",
+    "style": ["betrayal","solitude"],
     "outcomes": [
      {
       "text": "{name} cannot, and is badly shaken. {he} will not forget that you stood by.",
@@ -2389,12 +2594,14 @@
  },
  {
   "id": "partner_ill",
+  "pacing": { "hardship": 2, "cooldownYears": 6 },
   "text": "{name} falls ill, and weakens day by day.",
   "minAge": 30,
   "weight": 5,
   "choices": [
    {
     "label": "Care for {name}",
+    "style": ["cruelty","sacrifice","mercy"],
     "outcomes": [
      {
       "chance": 0.75,
@@ -2427,6 +2634,7 @@
     "if": [
      "gold>=80"
     ],
+    "style": ["cruelty","greed","restraint"],
     "outcomes": [
      {
       "chance": 0.92,
@@ -2474,6 +2682,7 @@
   "choices": [
    {
     "label": "Yes, let us start a family",
+    "style": ["fellowship"],
     "outcomes": [
      {
       "text": "Months later, the news arrives. A child, and a cradle.",
@@ -2555,12 +2764,14 @@
  },
  {
   "id": "partner_quarrel",
+  "pacing": { "hardship": 1, "cooldownYears": 4 },
   "text": "You and {name} have the biggest argument of your lives.",
   "minAge": 20,
   "weight": 5,
   "choices": [
    {
     "label": "Apologise first",
+    "style": ["obedience","mercy"],
     "outcomes": [
      {
       "chance": 0.65,
@@ -2585,6 +2796,7 @@
    },
    {
     "label": "Dig in your heels",
+    "style": ["defiance"],
     "outcomes": [
      {
       "text": "Neither of you will bend. The quarrel leaves a mark.",
@@ -2599,6 +2811,7 @@
    },
    {
     "label": "Leave for a few days",
+    "style": ["solitude"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -2628,6 +2841,7 @@
  },
  {
   "id": "child_sick",
+  "pacing": { "hardship": 2, "cooldownYears": 6 },
   "text": "{name} has a fever, and it is rising.",
   "minAge": 18,
   "weight": 5,
@@ -2637,6 +2851,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["cruelty","greed"],
     "outcomes": [
      {
       "chance": 0.92,
@@ -2666,6 +2881,7 @@
    },
    {
     "label": "Sit up through the night",
+    "style": ["cruelty","sacrifice","mercy"],
     "outcomes": [
      {
       "chance": 0.8,
@@ -2709,6 +2925,7 @@
   "choices": [
    {
     "label": "Catch {name}",
+    "style": ["restraint"],
     "outcomes": [
      {
       "text": "{name} giggles and clutches your sleeve. You will remember this forever.",
@@ -2742,6 +2959,7 @@
   "choices": [
    {
     "label": "Talk with {name} patiently",
+    "style": ["honor"],
     "outcomes": [
      {
       "chance": 0.7,
@@ -2767,6 +2985,7 @@
    },
    {
     "label": "Punish {name}",
+    "style": ["obedience","restraint"],
     "outcomes": [
      {
       "text": "{name} hates it, but behaves.",
@@ -2816,6 +3035,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["generosity","greed"],
     "outcomes": [
      {
       "text": "{name} leaves with a bundle and your blessing. Letters will come.",
@@ -2871,6 +3091,7 @@
   "choices": [
    {
     "label": "Take it in",
+    "style": ["generosity","nature"],
     "outcomes": [
      {
       "text": "You feed it, and it looks up at you with trust. You name it {name}.",
@@ -2886,6 +3107,7 @@
    },
    {
     "label": "Shoo it away",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "It looks hurt, and trots off.",
@@ -2909,6 +3131,7 @@
   "choices": [
    {
     "label": "Let it stay",
+    "style": ["nature"],
     "outcomes": [
      {
       "text": "The cat accepts this as its due. You name it {name}.",
@@ -2944,6 +3167,7 @@
   "choices": [
    {
     "label": "Nurse it back to health",
+    "style": ["nature","mercy","restraint"],
     "outcomes": [
      {
       "chance": 0.45,
@@ -2977,6 +3201,7 @@
    },
    {
     "label": "Leave it be",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "text": "Nature must take its course.",
@@ -3001,6 +3226,7 @@
   "choices": [
    {
     "label": "Take it home and keep it warm",
+    "style": ["nature","mercy"],
     "outcomes": [
      {
       "chance": 0.55,
@@ -3026,6 +3252,7 @@
    },
    {
     "label": "Leave it",
+    "style": ["restraint","nature"],
     "outcomes": [
      {
       "text": "Some things are not yours to take.",
@@ -3049,6 +3276,7 @@
   "choices": [
    {
     "label": "Share your lunch",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "It is the start of something lasting. Meet {name}.",
@@ -3065,6 +3293,7 @@
    },
    {
     "label": "Keep to yourself",
+    "style": ["solitude"],
     "outcomes": [
      {
       "text": "Some doors stay closed."
@@ -3085,6 +3314,7 @@
   "choices": [
    {
     "label": "Share another round",
+    "style": ["generosity"],
     "outcomes": [
      {
       "text": "You part as friends. Meet {name}.",
@@ -3122,6 +3352,7 @@
   "choices": [
    {
     "label": "Take the challenge",
+    "style": ["ambition"],
     "outcomes": [
      {
       "text": "You answer with a smile that is not entirely friendly. This is going to be a long story.",
@@ -3137,6 +3368,7 @@
    },
    {
     "label": "Walk away",
+    "style": ["restraint","ambition"],
     "outcomes": [
      {
       "text": "Some quarrels are not worth having. This one finds you anyway.",
@@ -3166,6 +3398,7 @@
   "choices": [
    {
     "label": "Ask for guidance",
+    "style": ["obedience"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -3197,6 +3430,19 @@
       "text": "You pass each other like water and stone."
      }
     ]
+   },
+   {
+    "label": "Sneak away with the elder's forgotten jade pendant",
+    "style": ["betrayal","greed"],
+    "outcomes": [
+     {
+      "text": "He never looks back, and you vanish with the treasure.",
+      "effects": {
+       "gold": 35,
+       "karma": -5
+      }
+     }
+    ]
    }
   ]
  },
@@ -3212,6 +3458,7 @@
   "choices": [
    {
     "label": "Accept the teaching",
+    "style": ["obedience","scholarship"],
     "outcomes": [
      {
       "text": "You study under {name} for years. A good influence on your mind.",

@@ -8,6 +8,7 @@
   "choices": [
    {
     "label": "Fight back",
+    "style": ["violence","honor"],
     "outcomes": [
      {
       "text": "You steady yourself and fight.",
@@ -42,12 +43,27 @@
     "if": [
      "gold>=50"
     ],
+    "style": ["deceit","greed"],
     "outcomes": [
      {
       "text": "He weighs the coins and vanishes into the dark.",
       "effects": {
        "gold": -50,
        "karma": -1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Torture him for his employer's name and swear vengeance on that house",
+    "style": ["vengeance","cruelty"],
+    "outcomes": [
+     {
+      "text": "You pry a seal-name from his teeth before tossing him out.",
+      "effects": {
+       "steel": 5,
+       "ruthlessness": 5,
+       "karma": -3
       }
      }
     ]
@@ -62,6 +78,7 @@
   "choices": [
    {
     "label": "Drink it anyway",
+    "style": ["indulgence","restraint"],
     "outcomes": [
      {
       "chance": 0.5,
@@ -105,6 +122,19 @@
       }
      }
     ]
+   },
+   {
+    "label": "Quietly swap your cup with the host's nearest lieutenant",
+    "style": ["vengeance","betrayal","deceit"],
+    "outcomes": [
+     {
+      "text": "Toast rings out—moments later, the lieutenant clutches his throat.",
+      "effects": {
+       "karma": -4,
+       "intelligence": 3
+      }
+     }
+    ]
    }
   ]
  },
@@ -117,6 +147,7 @@
   "choices": [
    {
     "label": "Put on the mask",
+    "style": ["cruelty"],
     "outcomes": [
      {
       "chance": 0.35,
@@ -143,6 +174,7 @@
    },
    {
     "label": "Destroy it",
+    "style": ["mercy"],
     "outcomes": [
      {
       "text": "It shatters with a scream. The whispers stop.",
@@ -164,6 +196,7 @@
   "choices": [
    {
     "label": "Fight",
+    "style": ["violence","honor"],
     "outcomes": [
      {
       "text": "You steady yourself and fight.",
@@ -197,6 +230,7 @@
     "if": [
      "gold>=30"
     ],
+    "style": ["greed","generosity"],
     "outcomes": [
      {
       "text": "He snorts and lets you pass.",
@@ -222,6 +256,19 @@
       "effects": {
        "gold": "-all",
        "health": -10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Kneel and offer a neighbouring village's head-count to buy your life",
+    "style": ["betrayal","obedience"],
+    "outcomes": [
+     {
+      "text": "The cultist laughs and lets you walk away with blood on your conscience.",
+      "effects": {
+       "karma": -8,
+       "ruthlessness": 8
       }
      }
     ]
@@ -257,6 +304,7 @@
    },
    {
     "label": "Help others first",
+    "style": ["mercy","sacrifice"],
     "outcomes": [
      {
       "chance": 0.5,
